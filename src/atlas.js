@@ -141,8 +141,11 @@ export function atlasScreen(){
  '<div class="tabs" role="group" aria-label="数据库">'+Object.entries(tabs).map(([t,n],i)=>btn('tab:'+t,n+' <small>'+[ '2,813','26,622','2,213','7,793','2,129','20,149','727',herbs.length][i]+'</small>',t===tab?'on':'')).join('')+'</div>'+
  '<div class="catalog"><div class="catalogSearch">'+icon('Search')+'<input id="lookup" aria-label="检索'+tabs[tab]+'" type="search" autocomplete="off" value="'+esc(query)+'" placeholder="'+({crops:'如 孜然、豆科、Ocimum、Caraway',world:'中文名、英文名、科属或学名，如 伞形科',sea:'试试 大西洋鲑、Salmo salar',forms:'中英文关键词或 FoodOn 编号，如 孜然、coriander',local:'搜中文名、样品编号、俗名，如 芫荽',food:'英文名或常见中文，如 牛肉、Coriander',additives:'试试 果胶、E440、增稠剂',med:'搜索文件名目，如 姜黄、枸杞子'})[tab]+'"></div><div id="facets"></div></div><p class="meta">'+desc[tab]+'</p><div id="geomount"></div><div id="records"><p class="loading">正在整理 '+tabs[tab]+' …</p></div></div>'
 }
-const shortFact=(label,val)=>'<div><dt>'+label+'</dt><dd>'+esc(val||'未记录')+'</dd></div>'
-const recordBtn=(i,title,line,key,im='',risk=false)=>'<button class="record" data-act="record:'+i+'">'+im+'<span><small>'+esc(key)+'</small><strong>'+esc(title)+'</strong><span>'+esc(line)+'</span>'+(risk?'<em class="caution">另有毒物用途记录</em>':'')+'</span>'+icon('ChevronRight',17)+'</button>'
+const shortFact=(label,val)=>'<div><dt>'+label+'</dt><dd'+(label==='文件学名简写'?' class="scientific"':'')+'>'+esc(val||'未记录')+'</dd></div>'
+function recordBtn(i,title,line,key,im='',risk=false,scientificName=''){
+ const sciClass=value=>scientificName && value===scientificName?' class="scientific"':''
+ return '<button class="record" data-act="record:'+i+'">'+im+'<span><small>'+esc(key)+'</small><strong'+sciClass(title)+'>'+esc(title)+'</strong><span'+sciClass(line)+'>'+esc(line)+'</span>'+(risk?'<em class="caution">另有毒物用途记录</em>':'')+'</span>'+icon('ChevronRight',17)+'</button>'
+}
 function fieldTag(sc,name){
  const n=fieldNotes.get(sc)
  return n?(n.label!==name?n.label+' · ':'')+'风味笔记 · ':''
@@ -151,14 +154,14 @@ function renderRow(d,t,i){
  const r=d.rows[i]
  if(t==='crops'){
   const p=matches.get(r[0]),title=r[2]||fieldNotes.get(r[0])?.label||lookup(r[0])[2]||p?.name||r[6]||r[3]||lookup(r[0])[3]||r[0]
-  return recordBtn(i,title,title===r[0]?r[1]:r[0],fieldTag(r[0],title)+(cropTags(r).slice(0,3).join(' · ')||'作物记录'),itemImage(r[0],p),risky(r[0],r[8]))
+  return recordBtn(i,title,title===r[0]?r[1]:r[0],fieldTag(r[0],title)+(cropTags(r).slice(0,3).join(' · ')||'作物记录'),itemImage(r[0],p),risky(r[0],r[8]),r[0])
  }
  if(t==='world'){
   const p=matches.get(r[1])
-  return recordBtn(i,r[12]||fieldNotes.get(r[1])?.label||lookup(r[1])[2]||p?.name||r[13]||lookup(r[1])[3]||r[1],r[12]||p||r[13]||lookup(r[1])[2]||lookup(r[1])[3]?r[1]:habit(r[4]),fieldTag(r[1],r[12])+txt(d.names[r[2]],r[2]),itemImage(r[1],p),risky(r[1],r[9]))
+  return recordBtn(i,r[12]||fieldNotes.get(r[1])?.label||lookup(r[1])[2]||p?.name||r[13]||lookup(r[1])[3]||r[1],r[12]||p||r[13]||lookup(r[1])[2]||lookup(r[1])[3]?r[1]:habit(r[4]),fieldTag(r[1],r[12])+txt(d.names[r[2]],r[2]),itemImage(r[1],p),risky(r[1],r[9]),r[1])
  }
  if(t==='local')return recordBtn(i,r[1],r[4]||r[0],r[2])
- if(t==='sea')return recordBtn(i,r[6]||r[4]||r[2],r[2],txt(seaCats[r[0]],special[r[1]]))
+ if(t==='sea')return recordBtn(i,r[6]||r[4]||r[2],r[2],txt(seaCats[r[0]],special[r[1]]),'',false,r[2])
  if(t==='forms')return recordBtn(i,r[1],r[2].length+' 个上级 · '+(d.children.get(r[0])?.length||0)+' 个下级','FOODON:'+r[0])
  if(t==='food')return recordBtn(i,r[1],r[3]==null?'能量暂无数据':r[3]+' kcal / 100 g',foodGroups[r[2]])
  if(t==='additives'){

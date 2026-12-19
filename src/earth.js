@@ -1,7 +1,7 @@
 import {icon,btn,esc,select,link,$} from './ui'
 import {amount} from './data'
-const palette=['#e6eadf','#b8df9c','#82c879','#43a46a','#208450','#075539']
-const rangeColors=['#dce6da','#178354','#f49c35','#a38bd6','#ad6765']
+const palette=['#e5e5dc','#ccdac5','#9cbca1','#689975','#3a7955','#13462B']
+const rangeColors=['#e1e2d8','#3c7853','#bb8448','#798699','#965d55']
 const rangeLabels=['无记录','原生','引入','存疑','当地已消失']
 
 const density=n=>n===0?0:n<100?1:n<500?2:n<1000?3:n<2000?4:5
@@ -19,7 +19,7 @@ function paint(e,values,isRange,selected){
   if(tiny)dots.push('<circle '+attr+' cx="'+x+'" cy="'+y+'" r="'+(k?2.8:1.6)+'"/>')
  }
  const marker=selected===''?'':'<circle class="placePin" cx="'+e.polygons[+selected][3]+'" cy="'+e.polygons[+selected][4]+'" r="7"/>'
- return '<div class="mapScroll"><svg class="land" viewBox="0 0 1000 500" role="img" aria-label="'+(isRange?'此物种的全球分布，各记录区可在下方列表中查看':'当前条件下各地区的植物分类记录数量，也可用下方菜单选区')+'"><path fill="#d9eff4" d="'+e.outline+'"/>'+parts.join('')+dots.join('')+marker+'</svg></div>'
+ return '<div class="mapScroll"><svg class="land" viewBox="0 0 1000 500" role="img" aria-label="'+(isRange?'此物种的全球分布，各记录区可在下方列表中查看':'当前条件下各地区的植物分类记录数量，也可用下方菜单选区')+'"><path fill="#f9faf7" d="'+e.outline+'"/>'+parts.join('')+dots.join('')+marker+'</svg></div>'
 }
 function tools(){
  return '<div class="mapTools">'+btn('scaleMap:-1', '－','circle','缩小地图')+btn('scaleMap:1','＋','circle','放大地图')+'</div>'

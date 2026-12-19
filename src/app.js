@@ -4,8 +4,9 @@ import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molec
 import {wheel,tasteWheel,spin,setTaste,wheelMatches} from './wheel'
 import {board,sets,plateFromKey,boardItems,table} from './board'
 import './style.css'
+import {engraving} from './engraving'
 import {plates,byId,byName,unique,norm,url} from './data'
-import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save,image} from './ui'
+import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
 import {relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,taxonIndex} from './atlas'
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
@@ -13,7 +14,7 @@ const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
 const saved=new Set(read('stars',[]).filter(i=>byId(i)))
 const savedCount=()=>saved.size+markCount()
 const pages={home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平'}
-const categories={'全部':0,'香辛料':2,'香草':4,'蔬菜':33,'水果':38,'谷豆':71,'菌藻':45,'饮品':40,'动物食材':90,'辅料':53,'药食同源':48}
+const categories={'全部':'LayoutGrid','香辛料':'Flame','香草':'Leaf','蔬菜':'Carrot','水果':'Apple','谷豆':'Wheat','菌藻':'Waves','饮品':'Coffee','动物食材':'Fish','辅料':'Beaker','药食同源':'Sprout'}
 const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','动物食材':'肉蛋奶鱼类动物食材','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
 const terms=plates.map(p=>fields(p).map(norm))
@@ -25,12 +26,11 @@ function nav(){
  $('header').innerHTML='<div class="wrap navbar">'+brand+'<nav aria-label="主导航">'+Object.entries(pages).slice(0,4).map(([id,text],i)=>'<a data-act="go:'+id+'" href="#'+id+'" '+((page===id||page==='board'&&id==='home'||(page==='wheel'||page==='molecules'||page==='balance')&&id==='lab')?'aria-current="page"':'')+'>'+icon(['BookOpen','Globe2','FlaskConical','Gamepad2'][i],19)+text+'</a>').join('')+'</nav>'+btn('go:saved',icon('Heart',19)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')+'</div>'
 }
 $('footer').innerHTML='<div class="wrap foot">'+brand+'<span>从种子到餐桌，一起认识食物。<br>图鉴仅供科普，请勿据图采食。</span>'+btn('about','关于与资料来源 '+icon('ArrowUpRight',15),'textbutton')+btn('top',icon('ArrowUp',17),'circle','回到顶部')+'</div>'
-const mascot=(id,pos)=>btn('item:'+id,'<span>我是'+byId(id).name+'！</span>','mascot '+pos,'认识'+byId(id).name)
 function home(){
- return '<section class="hero"><div class="artwork" style="--art:url('+url('art/garden.webp')+')"></div>'+mascot(9,'tomato')+mascot(12,'bok')+mascot(33,'carrot')+mascot(45,'mushroom')+mascot(2,'pepper')+
- '<div class="intro"><div class="overline"><i></i> THE FOOD ATLAS <i></i></div><h1>食物的<span>前世今生<svg viewBox="0 0 300 23" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbd23" d="M4 14Q108 -8 272 6Q317 12 278 17Q111 6 19 22Q-10 24 4 14"/></svg></span></h1><p>从一粒种子开始，探索餐桌上的万千风味</p>'+
+ return '<section class="hero">'+engraving+
+ '<div class="intro"><div class="overline">THE FOOD ATLAS</div><h1>食物的前世今生</h1><p>从一粒种子开始，探索餐桌上的万千风味</p>'+
  '<form class="finder" role="search">'+icon('Search',23)+'<input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名…" value="'+esc(f.q)+'"><button class="submit" aria-label="搜索">'+icon('ArrowRight',23)+'</button></form><div class="hot"><span>试试</span>'+['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')+'</div></div></section>'+
- '<div class="wrap explore" id="explore"><div class="sectionbar"><h2><span class="sunflower" aria-hidden="true">✿</span>探索食材</h2><div class="tools">'+btn('go:board',icon('ScanSearch',18)+'标本桌','tray')+btn('random',icon('Dices',19)+'随机逛逛','random')+btn('filter',icon('SlidersHorizontal',17)+'筛选','pill filter '+(f.panel?'on':''))+'</div></div><div id="options"></div><div id="list"></div></div>'
+ '<div class="wrap explore" id="explore"><div class="sectionbar"><h2>探索食材</h2><div class="tools">'+btn('go:board',icon('ScanSearch',18)+'标本桌','tray')+btn('random',icon('Dices',19)+'随机逛逛','random')+btn('filter',icon('SlidersHorizontal',17)+'筛选','pill filter '+(f.panel?'on':''))+'</div></div><div id="options"></div><div id="list"></div></div>'
 }
 function getList(){
  const q=norm(f.q),a=plates.filter(p=>(f.group==='全部'||(f.group==='药食同源'?p.med:p.group===f.group))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&(!q||terms[p.id-1].some(t=>t.includes(q))))
@@ -40,7 +40,7 @@ function getList(){
 function filters(){
  const field=(k,items,title)=>select(k,title,unique(plates.flatMap(items)).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
  const last=$('.categories')?.scrollLeft||0
- $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+Object.entries(categories).map(([n,i])=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+(i?image(byId(i),'',false):'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></svg>')+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
+ $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+Object.entries(categories).map(([n,i])=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+icon(i,16)+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
  $('.categories').scrollLeft=last
  const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family))
 }
