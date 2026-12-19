@@ -1,0 +1,260 @@
+import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
+import {changeSize,hoverPlace,pickRange} from './earth'
+import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molecule'
+import {wheel,tasteWheel,spin,setTaste,wheelMatches} from './wheel'
+import {board,sets,plateFromKey,boardItems,table} from './board'
+import './style.css'
+import {plates,byId,byName,unique,norm,url} from './data'
+import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save,image} from './ui'
+import {cards,close,detail,stage,zoomContent,heart,about} from './content'
+import {relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,taxonIndex} from './atlas'
+import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
+const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
+const saved=new Set(read('stars',[]).filter(i=>byId(i)))
+const savedCount=()=>saved.size+markCount()
+const pages={home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平'}
+const categories={'全部':0,'香辛料':2,'香草':4,'蔬菜':33,'水果':38,'谷豆':71,'菌藻':45,'饮品':40,'动物食材':90,'辅料':53,'药食同源':48}
+const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','动物食材':'肉蛋奶鱼类动物食材','菌藻':'菌菇藻类蘑菇菌藻'}
+const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
+const terms=plates.map(p=>fields(p).map(norm))
+const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',panel:false,limit:20})
+let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,request=0
+const pageHash=()=>location.hash.slice(1).split('/')[0]
+const brand='<a href="#home" class="brand" data-act="go:home"><img src="'+url('sprout.svg')+'" alt=""><span>食趣园<small>FlavorFlora</small></span></a>'
+function nav(){
+ $('header').innerHTML='<div class="wrap navbar">'+brand+'<nav aria-label="主导航">'+Object.entries(pages).slice(0,4).map(([id,text],i)=>'<a data-act="go:'+id+'" href="#'+id+'" '+((page===id||page==='board'&&id==='home'||(page==='wheel'||page==='molecules'||page==='balance')&&id==='lab')?'aria-current="page"':'')+'>'+icon(['BookOpen','Globe2','FlaskConical','Gamepad2'][i],19)+text+'</a>').join('')+'</nav>'+btn('go:saved',icon('Heart',19)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')+'</div>'
+}
+$('footer').innerHTML='<div class="wrap foot">'+brand+'<span>从种子到餐桌，一起认识食物。<br>图鉴仅供科普，请勿据图采食。</span>'+btn('about','关于与资料来源 '+icon('ArrowUpRight',15),'textbutton')+btn('top',icon('ArrowUp',17),'circle','回到顶部')+'</div>'
+const mascot=(id,pos)=>btn('item:'+id,'<span>我是'+byId(id).name+'！</span>','mascot '+pos,'认识'+byId(id).name)
+function home(){
+ return '<section class="hero"><div class="artwork" style="--art:url('+url('art/garden.webp')+')"></div>'+mascot(9,'tomato')+mascot(12,'bok')+mascot(33,'carrot')+mascot(45,'mushroom')+mascot(2,'pepper')+
+ '<div class="intro"><div class="overline"><i></i> THE FOOD ATLAS <i></i></div><h1>食物的<span>前世今生<svg viewBox="0 0 300 23" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbd23" d="M4 14Q108 -8 272 6Q317 12 278 17Q111 6 19 22Q-10 24 4 14"/></svg></span></h1><p>从一粒种子开始，探索餐桌上的万千风味</p>'+
+ '<form class="finder" role="search">'+icon('Search',23)+'<input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名…" value="'+esc(f.q)+'"><button class="submit" aria-label="搜索">'+icon('ArrowRight',23)+'</button></form><div class="hot"><span>试试</span>'+['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')+'</div></div></section>'+
+ '<div class="wrap explore" id="explore"><div class="sectionbar"><h2><span class="sunflower" aria-hidden="true">✿</span>探索食材</h2><div class="tools">'+btn('go:board',icon('ScanSearch',18)+'标本桌','tray')+btn('random',icon('Dices',19)+'随机逛逛','random')+btn('filter',icon('SlidersHorizontal',17)+'筛选','pill filter '+(f.panel?'on':''))+'</div></div><div id="options"></div><div id="list"></div></div>'
+}
+function getList(){
+ const q=norm(f.q),a=plates.filter(p=>(f.group==='全部'||(f.group==='药食同源'?p.med:p.group===f.group))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&(!q||terms[p.id-1].some(t=>t.includes(q))))
+ if(q){const rank=p=>p.name===f.q?-1:terms[p.id-1].findIndex(t=>t.includes(q));a.sort((a,b)=>rank(a)-rank(b))}
+ return a
+}
+function filters(){
+ const field=(k,items,title)=>select(k,title,unique(plates.flatMap(items)).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
+ const last=$('.categories')?.scrollLeft||0
+ $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+Object.entries(categories).map(([n,i])=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+(i?image(byId(i),'',false):'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="7" height="7" rx="2"/><rect x="9" width="7" height="7" rx="2"/><rect y="9" width="7" height="7" rx="2"/><rect x="9" y="9" width="7" height="7" rx="2"/></svg>')+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
+ $('.categories').scrollLeft=last
+ const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family))
+}
+let searchWait
+function list(){
+ clearTimeout(searchWait)
+ const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family)
+ const results=has?'<div class="resultsHeading"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+btn('reset','清空条件','textbutton')+'</div>':''
+ const expand=f.q&&norm(f.q)&&f.group==='全部'&&!f.part&&!f.family&&!f.flavor
+ const exact=ps.some(p=>terms[p.id-1].slice(0,5).some(t=>t.includes(norm(f.q))))
+ const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
+ $('#list').innerHTML=results+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+(f.group==='药食同源'?'<div class="insights">按文件名目关联到食材，点开详卡可核对部位。'+btn('tab:med','查看名目索引 '+icon('ArrowRight',16),'textbutton')+'</div>':'')+
+ (ps.length?'<div class="grid">'+cards(ps.slice(0,f.limit),saved)+'</div>'+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
+ '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · 10,006 条食品成分记录 · 727 个辅料索引项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
+ if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
+ $('.random').disabled=!ps.length
+}
+function savedScreen(){
+ const ps=[...saved].reverse().map(byId)
+ const library=markCount()?'<h2>名录记录 <small>'+markCount()+'</small></h2><div class="records" id="savedRecords"><p class="loading">正在打开收藏…</p></div>':''
+ const profiles=ps.length?(markCount()?'<h2>食材详卡 <small>'+ps.length+'</small></h2>':'')+'<div class="grid">'+cards(ps,saved)+'</div>':''
+ return '<div class="wrap inner saved"><div class="sectionbar"><h1>我的收藏 <small>'+savedCount()+'</small></h1>'+btn('go:home',icon('Plus',17)+'继续逛逛','pill')+'</div><p class="meta">收藏保存在这个浏览器里。</p>'+(savedCount()?library+profiles:empty('还没有收藏的食材','点图鉴里的小爱心，也能收藏全球名录里的记录。',btn('go:home','去看食材图鉴','pill on')))+'</div>'
+}
+function refreshSaved(){
+ nav()
+ if(page==='saved'){main.innerHTML=savedScreen();showMarks()}
+}
+function render(){
+ nav();main.innerHTML=({home,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
+ if(page==='home'){filters();list()}
+ if(page==='balance')moveScale(balance.count)
+ if(page==='atlas')atlasResults(true)
+ if(page==='saved')showMarks()
+ document.title=pages[page]+' · 食趣园 FlavorFlora'
+}
+function go(next,top=true){
+ if(dialog.open)hide(false)
+ page=Object.hasOwn(pages,next)?next:'home'
+ if(pageHash()!==page)history.pushState({},'','#'+page)
+ render()
+ if(top){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}
+}
+function openPanel(obj,record=true){
+ request++
+ if(!dialog.open){oldFocus=document.activeElement;historyStack=[]}
+ if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop})
+ active=obj
+ dialog.className=obj.type
+ dialog.innerHTML=obj.type==='item'?detail(byId(obj.id),saved,historyStack.length):obj.type==='about'?about():obj.type==='molecule'?moleculeDetail(obj.id,historyStack.length,close):recordHtml(obj.tab,obj.id,historyStack.length)
+ if(!dialog.open)dialog.showModal()
+ document.body.classList.add('locked')
+ $('.close',dialog).focus({preventScroll:true})
+ dialog.scrollTop=obj.scroll||0
+}
+function hide(restore=true){
+ request++;zoom.close();dialog.close();document.body.classList.remove('locked');active=null;historyStack=[]
+ if(restore&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true})
+}
+function showZoom(id,idx){
+ zoomState={id,idx}
+ zoom.innerHTML=zoomContent(byId(id),idx)
+ if(!zoom.open)zoom.showModal()
+ $('.close',zoom).focus()
+ if(active?.type==='item')$('.gallery').innerHTML=stage(byId(id),idx)
+}
+function toggle(id){
+ if(saved.has(id))saved.delete(id);else saved.add(id)
+ const ok=save('stars',[...saved])
+ for(let el of document.querySelectorAll('[data-act="heart:'+id+'"]')){
+ const focus=el===document.activeElement,root=el.parentNode
+ el.outerHTML=heart(byId(id),saved,el.classList.contains('compact'))
+ if(focus)$('.heart',root).focus({preventScroll:true})
+ }
+ refreshSaved()
+ if(!ok)toast('浏览器禁止存储，本次收藏仅在当前页面有效')
+ else if(!dialog.open)toast(saved.has(id)?'已收藏'+byId(id).name:'已取消收藏')
+}
+function scrollExplore(){$('#explore')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function search(q){f={...base(),q};$('#search').value=q;filters();list()}
+function switchAtlas(t,q='',cat=''){setTab(t,q,cat);go('atlas')}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]')
+ if(e.target===dialog||e.target===zoom){
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target===zoom?zoom.close():hide()
+ }
+ if(!el||el.disabled||e.ctrlKey||e.metaKey)return
+ e.preventDefault()
+ const [act,k,b]=el.dataset.act.split(':'),i=Number(k)
+ switch(act){
+ case 'weigh':weigh(k);go('balance');break
+ case 'randomBalance':randomBalance();render();$('[data-act="randomBalance"]').focus({preventScroll:true});break
+ case 'samplePair':preset(i);render();$('.seedOptions .on')?.focus({preventScroll:true});break
+ case 'adjust':moveScale(balance.count+i);break
+ case 'solve':solve();break
+ case 'go':if(k==='home')f=base();if(k==='atlas')setTab('crops');if(k==='molecules')Object.assign(chemState,{q:'',group:'全部'});go(k);break
+ case 'top':window.scrollTo({top:0,behavior:'smooth'});break
+ case 'about':openPanel({type:'about'});break
+ case 'try':search(k);scrollExplore();break
+ case 'mol':openPanel({type:'molecule',id:i});break
+ case 'chemGroup':chemState.group=k;render();$('.chemTools .on').focus({preventScroll:true});break
+ case 'clearChem':Object.assign(chemState,{q:'',group:'全部'});render();break
+ case 'item':openPanel({type:'item',id:i});break
+ case 'slide':$('.gallery').innerHTML=stage(byId(i),+b);$('[data-act="'+el.dataset.act+'"]',dialog).focus({preventScroll:true});break
+ case 'zoom':showZoom(i,+b);break
+ case 'unzoom':zoom.close();break
+ case 'close':hide();break
+ case 'back':openPanel(historyStack.pop(),false);break
+ case 'heart':toggle(i);break
+ case 'scaleMap':changeSize(el,i);break
+ case 'mapToggle':atlas.geo=!atlas.geo;await atlasResults();$('.globeToggle')?.focus({preventScroll:true});break
+ case 'occ':atlas.occ=i;atlas.limit=36;atlas.area='';await atlasResults(true);break
+ case 'place':
+ if(el.closest('.rangeMap'))pickRange(k)
+ else{
+  if(atlas.reg!==''&&+atlas.reg!==regionFor(i))atlas.reg=''
+  atlas.area=atlas.area===k?'':k;atlas.limit=36;await atlasResults(true)
+ }
+ break
+ case 'openArea':setTab('world');atlas.geo=true;atlas.area=k;atlas.occ=+b;go('atlas');break
+ case 'exploreEarth':setTab('world');atlas.geo=true;go('atlas');break
+ case 'mark':toggleMark(active.tab,active.id);refreshSaved();break
+ case 'fetchMarks':showMarks();break
+ case 'group':f.group=k;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
+ case 'filter':f.panel=!f.panel;filters();break
+ case 'random':openPanel({type:'item',id:rnd(getList()).id});break
+ case 'more':f.limit+=20;list();break
+ case 'reset':search('');break
+ case 'compare':compare(i);go('lab');break
+ case 'exploreNote':setTaste(k);go('wheel');break
+ case 'sector':wheel.family=i;wheel.tag='';render();$('.sector[aria-pressed=true]').focus({preventScroll:true});break
+ case 'spin':spin();render();$('.rotor').classList.add('spinning');$('.spin').focus({preventScroll:true});break
+ case 'hint':wheel.tag=k;render();$('.wheelTags .on').focus({preventScroll:true});break
+ case 'wheelPair':[lab.left,lab.right]=shuffle(wheelMatches()).slice(0,2).map(x=>x.id);lab.layer='taste';go('lab');break
+ case 'preset':lab.left=i;lab.right=+b;render();break
+ case 'layer':lab.layer=k;render();break
+ case 'randomPair':[lab.left,lab.right]=shuffle(plates).slice(0,2).map(p=>p.id);render();break
+ case 'tray':board.type=k;board.show.clear();board.order=null;render();break
+ case 'blind':board.hidden=!board.hidden;board.show.clear();render();break
+ case 'mix':board.order=shuffle(sets[board.type][2]);board.show.clear();render();break
+ case 'reveal':board.show.add(boardItems()[i]);render();break
+ case 'spec':{
+ const sample=boardItems()[i],p=plateFromKey(sample)
+ openPanel({type:'item',id:p.id})
+ if(typeof sample==='string')$('.gallery').innerHTML=stage(p,p.gallery.indexOf(sample)+1)
+ break}
+ case 'pick':board.selected=board.selected.includes(i)?board.selected.filter(x=>x!==i):[...board.selected.slice(-1),i];render();break
+ case 'boardCompare':[lab.left,lab.right]=board.selected;lab.layer='taste';go('lab');break
+ case 'game':startQuiz(k);render();break
+ case 'answer':answer(i);render();$('.feedback')?.scrollIntoView({block:'nearest'});break
+ case 'nextQ':quiz.current++;quiz.answer=0;render();$('.game').scrollIntoView({block:'nearest'});break
+ case 'extend':switchAtlas(k,f.q);break
+ case 'tab':switchAtlas(k,page==='atlas'?atlas.query:'');break
+ case 'onlyNotes':atlas.notes=!atlas.notes;atlas.limit=36;await atlasResults();$('.noteFilter')?.focus({preventScroll:true});break
+ case 'moreAtlas':atlas.limit+=36;atlasResults();break
+ case 'resetAtlas':setTab(atlas.tab);render();break
+ case 'formRoot':openPanel({type:'record',tab:'forms',id:formRoot()});break
+ case 'quick':openPanel({type:'record',tab:k,id:+b});break
+ case 'record':openPanel({type:'record',tab:active?.tab||atlas.tab,id:i});break
+ case 'retryAtlas':atlasResults(true);break
+ case 'family':switchAtlas('world','',k);break
+ case 'cropFamily':setTab('crops');atlas.reg=k;go('atlas');break
+ case 'medPlant':{
+ const ticket=++request;el.disabled=true
+ try{
+  const item=await relatedHerb(i)
+  if(ticket!==request)return
+  if(item)openPanel(item)
+  else el.textContent='本版没有同名物种记录'
+ }catch{el.disabled=false;el.textContent='重试'}
+ break}
+ case 'cropWorld':{
+ const ticket=++request;el.disabled=true
+ try{const [id,sc]=await cropWorld(i);if(ticket!==request)return
+ if(id!=null)openPanel({type:'record',tab:'world',id})
+ else {el.textContent='本版没有完全匹配的植物记录';el.disabled=true}
+ }catch{el.textContent='重试';el.disabled=false}
+ break}
+ case 'taxon':{
+ const ticket=++request;el.disabled=true;el.textContent='正在查找…'
+ try{const id=await taxonIndex(byId(i));if(request!==ticket)return
+ if(id>=0)openPanel({type:'record',tab:'world',id});else switchAtlas('world',byId(i).sci)
+ }catch{el.textContent='加载失败，点此重试';el.disabled=false}break}
+ case 'local':switchAtlas('local',byId(i).name);break
+ case 'forms':switchAtlas('forms',byId(i).name);break
+ case 'fdc':switchAtlas('food',byId(i).name);break
+ }
+})
+document.addEventListener('pointerover',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target)})
+document.addEventListener('pointerout',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target,true)})
+document.addEventListener('input',e=>{
+ if(e.target.id==='chemSearch'){chemState.q=e.target.value;$('#chemResults').innerHTML=chemResults()}
+ if(e.target.id==='quantity')moveScale(Number(e.target.value))
+ if(e.target.id==='search'){f.q=e.target.value.trim();f.limit=20;list()}
+ if(e.target.id==='lookup'){atlas.query=e.target.value.trim();atlas.limit=36;atlasResults()}
+})
+document.addEventListener('change',({target:{id,value}})=>{
+ if(['part','family','flavor'].includes(id)){f[id]=value;f.limit=20;filters();list()}
+ if(id==='cat'||id==='reg'||id==='area'){atlas[id]=value;if(id==='reg')atlas.area='';atlas.limit=36;atlasResults()}
+ if(id==='sampleA'||id==='sampleB'){const focus=chooseSample(id,value);render();$('#'+focus).focus({preventScroll:true})}
+ if(id==='rangeArea')pickRange(value)
+ if(id==='left'||id==='right'){lab[id]=+value;render();$('#'+id).focus({preventScroll:true})}
+})
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.classList.contains('finder')){document.activeElement.blur();scrollExplore()}})
+dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
+window.addEventListener('keydown',e=>{
+ if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
+ const {id,idx}=zoomState,n=byId(id).gallery.length+1;showZoom(id,(idx+n+(e.key==='ArrowRight'?1:-1))%n);return
+ }
+ if(dialog.open||zoom.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='/'&&page==='home'){e.preventDefault();$('#search').focus()}
+ if(page==='quiz'&&/^[1234]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
+})
+window.addEventListener('hashchange',()=>{if(pageHash()!=='main')go(pageHash())})
+window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(byId(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
+page=Object.hasOwn(pages,pageHash())?pageHash():'home'
+render()

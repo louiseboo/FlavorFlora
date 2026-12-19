@@ -1,0 +1,33 @@
+{
+  "name": "flavorflora",
+  "version": "1.0.0",
+  "description": "食趣园 · FlavorFlora | 食物的前世今生",
+  "scripts": {
+    "test": "node tests/content.mjs && node tests/records.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "verify": "node tests/smoke.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify:a11y": "node tests/accessibility.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "d3-geo": "^3.1.2",
+    "lucide": "^1.94.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "vite": "^6.4.6",
+    "world-atlas": "^2.0.2"
+  },
+  "type": "module",
+  "private": true
+}

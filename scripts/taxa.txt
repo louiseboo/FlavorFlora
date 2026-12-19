@@ -1,0 +1,96 @@
+Coriandrum sativum|Coriander
+Capsicum annuum|Capsicum annuum
+Illicium verum|Illicium verum
+Mentha spicata|Spearmint
+Perilla frutescens|Perilla frutescens
+Zingiber officinale|Ginger
+Ocimum basilicum|Basil
+Zanthoxylum bungeanum|Zanthoxylum bungeanum
+Solanum lycopersicum|Tomato
+Salvia rosmarinus|Rosemary
+Cinnamomum cassia|Cinnamomum cassia
+Brassica rapa|Bok choy
+Anethum graveolens|Dill
+Cuminum cyminum|Cumin
+Piper nigrum|Black pepper
+Foeniculum vulgare|Fennel
+Syzygium aromaticum|Clove
+Elettaria cardamomum|Cardamom
+Curcuma longa|Turmeric
+Myristica fragrans|Nutmeg
+Thymus vulgaris|Thymus vulgaris
+Petroselinum crispum|Parsley
+Laurus nobilis|Laurus nobilis
+Allium sativum|Garlic
+Spinacia oleracea|Spinach
+Brassica oleracea|Kale
+Lactuca sativa|Lettuce
+Glebionis coronaria|Glebionis coronaria
+Beta vulgaris|Chard
+Eruca vesicaria|Eruca vesicaria
+Ipomoea aquatica|Ipomoea aquatica
+Basella alba|Basella alba
+Daucus carota|Carrot
+Raphanus sativus|Radish
+Cucumis sativus|Cucumber
+Solanum melongena|Eggplant
+Citrus limon|Lemon
+Fragaria × ananassa|Strawberry
+Theobroma cacao|Cocoa bean
+Coffea arabica|Coffea arabica
+Oryza sativa|Rice
+Glycine max|Soybean
+Sesamum indicum|Sesame
+Zea mays|Maize
+Lentinula edodes|Shiitake
+Saccharina japonica|Saccharina japonica
+Nelumbo nucifera|Nelumbo nucifera
+Lycium barbarum|Lycium barbarum
+Salvia officinalis|Salvia officinalis
+Origanum vulgare|Oregano
+Cymbopogon citratus|Cymbopogon citratus
+Allium schoenoprasum|Chives
+Vanilla planifolia|Vanilla planifolia
+Crocus sativus|Saffron
+Trigonella foenum-graecum|Fenugreek
+Pimenta dioica|Allspice
+Brassica juncea|Brassica juncea
+Pimpinella anisum|Anise
+Carum carvi|Caraway
+Nigella sativa|Nigella sativa
+Allium cepa|Onion
+Allium fistulosum|Allium fistulosum
+Allium tuberosum|Allium tuberosum
+Apium graveolens|Celery
+Solanum tuberosum|Potato
+Ipomoea batatas|Sweet potato
+Cucurbita moschata|Cucurbita moschata
+Pisum sativum|Pea
+Vigna angularis|Adzuki bean
+Arachis hypogaea|Peanut
+Triticum aestivum|Common wheat
+Avena sativa|Oat
+Camellia sinensis|Camellia sinensis
+Vitis vinifera|Vitis vinifera
+Malus domestica|Apple
+Mangifera indica|Mangifera indica
+Ziziphus jujuba|Jujube
+Dioscorea polystachya|Dioscorea polystachya
+Houttuynia cordata|Houttuynia cordata
+Siraitia grosvenorii|Siraitia grosvenorii
+Crataegus pinnatifida|Crataegus pinnatifida
+Glycyrrhiza uralensis|Glycyrrhiza uralensis
+Coix lacryma-jobi|Job's tears
+Portulaca oleracea|Portulaca oleracea
+Agaricus bisporus|Agaricus bisporus
+Pleurotus ostreatus|Pleurotus ostreatus
+Saccharomyces cerevisiae|Saccharomyces cerevisiae
+Aspergillus oryzae|Aspergillus oryzae
+Apis mellifera|Honey
+Gallus gallus domesticus|Egg as food
+Bos taurus|Milk
+Salmo salar|Atlantic salmon
+Chondrus crispus|Chondrus crispus
+Ceratonia siliqua|Carob
+Cyamopsis tetragonoloba|Guar
+Pectin|Pectin
