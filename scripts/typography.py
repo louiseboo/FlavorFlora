@@ -49,6 +49,7 @@ zh = {ord(c) for c in titles if ord(c) > 255}
 copy = "".join(p.read_text() for p in sorted((ROOT/"src").glob("*.js")))
 copy += (ROOT/"src/entries.txt").read_text() + (ROOT/"src/molecules.json").read_text()
 copy += (ROOT/"scripts/cover.mjs").read_text()
+copy += (ROOT/"public/data/guide.json").read_text() + (ROOT/"src/regulations.json").read_text()
 book = zh | {ord(c) for c in re.findall(r"[、-〿一-鿿！-～]", copy)}
 
 

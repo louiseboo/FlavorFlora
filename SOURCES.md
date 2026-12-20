@@ -15,9 +15,9 @@ The MIT license covers original software and developer documentation. Data, edit
 - `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
 - [风味分子](src/molecule.js) 的化合物标识、分子式和结构信息取自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/)，按 CID 链接原条目。二维图由 [RDKit](https://www.rdkit.org/) 绘制。关联举例不代表实测浓度。
 
-## 八个名录
+## 十四个资料库
 
-八个索引合计 62,552 条记录。原始资料的分类口径与覆盖范围不同，学名、俗名和食用形式存在交叉。地区名和部分字段经简体中文整理。
+十四个资料库合计 71,848 条记录。食材总索引的七个主题是不同切面，主题之间可以重叠，不能相加。原始资料的分类口径与覆盖范围不同，学名、俗名和食用形式存在交叉。地区名和部分字段经简体中文整理。
 
 | 名录 | 记录 | 来源与整理方式 |
 | --- | ---: | --- |
@@ -28,7 +28,27 @@ The MIT license covers original software and developer documentation. Data, edit
 | 水产 | 2,129 | [FDA Seafood List](https://hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=SeafoodList)。保留英文名称和原有限制标记，按学名匹配中文检索名。 |
 | 食物分类 | 20,149 | [FoodOn](https://foodon.org/) 的食物材料分支，2026-09-20，CC BY 4.0。取名称、标识和显式分类关系。 |
 | 辅料 | 727 | [Open Food Facts](https://static.openfoodfacts.org/data/taxonomies/additives.json) 的 E 编码、类别、名称与功能，部分名称取自 Wikidata。[下载单独的改编数据库](public/data/additives.json)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 继续提供。 |
-| 中国食药物质 | 106 | 按[原文件索引](src/data.js)中的 2002、2019、2023、2024 年四份公告及附件整理。2002 年条目只录名称，后续部分条目有基原和部位说明。 |
+| 中国食药物质 | 106 | [国家正式文件与核对快照](src/regulations.json)。括号内名称不拆分，生物观察与法规列名分开存放。 |
+| 厨房笔记 | 409 | [检索词、部位、物种举例与观察](public/data/guide.json)。AI 辅助整理。源于印度香料局 52 个编号的笔记有 54 则，另含各地调味、蔬果、蛋白原料、谷物和配料。 |
+| 国内分类 | 478 | [GB 2763—2026](https://nyncw.sh.gov.cn/ncpaqnybz/20260814/4f267e467b904868a83fd68fe239f661.html) 食品举例 355 项、[GB 14880—2012](https://www.nhc.gov.cn/sps/c100088/201203/100839a08ca743c298c6fcf9c7373680/files/1732844486534_52257.pdf) 营养强化剂相关表 85 行、[2022 年第 4 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202208/t20220829_2363.html) 附件 1 的 38 行食品菌种。 |
+| 国际商品 | 2,556 | [Codex 农残数据库](https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues/commodity-categories)的 1,510 条记录，另按 [CXA 4-1989 分类文件](https://openknowledge.fao.org/handle/20.500.14283/cd9135en)增补 1,046 条名称与页码。 |
+| 美日成分 | 2,962 | [USDA Foundation Foods](https://fdc.nal.usda.gov/download-datasets/) 2026 年 10 月版 424 项，CC0。[日本食品標準成分表（八訂）増補2023年から引用](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)，2026 年 3 月勘误版 2,538 项。保留样品编号和原文名称，节选 10 个字段，中文由本项目整理。 |
+| 添加剂国标 | 2,362 | [GB 2760—2024](https://gdgrain.gd.gov.cn/attachment/0/561/561845/4506199.pdf) 的表 A.1、B.2、B.3、C.1、C.2、C.3。按品种组或表内序号索引，不含具体使用条件。 |
+| 原料公告 | 529 | [20 份文件及附件](scripts/pantry/notices.json)，收录 158 条新食品原料和 371 条食品添加剂相关记录。以[2009—2021 年汇总](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202305/t20230515_2517.html)为起点，另查 2022 年至 [2026 年第 7 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202611/t20261127_3395.html)。同名调整分列，未纳入食品相关产品。 |
+
+[国际分类增补索引](public/data/cxa.json)的原始文献为 FAO and WHO. 2026. *Classification of foods and animal feeds*. CXA 4-1989. Codex Alimentarius Commission, Rome. © FAO and WHO, 2026. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。本项目整理中文检索词、分组、编码与页码，按学名匹配物种，保留原许可。该索引为独立整理的检索辅助材料，未经两机构审定。食品分类包括有毒、受限或不能直接食用的品项。不能以分类或文献记录推定某种原料或其部位可食。
+
+[日本文部科学省数据引用说明](https://www.mext.go.jp/a_menu/syokuhinseibun/)及[使用条款](https://www.mext.go.jp/b_menu/1351168.htm)。三类成分索引共有 12,968 条样本。原表计量方法和处理条件有差异，营养素缺失、推定值和微量标记分开处理。
+
+### 中国食药物质与调味名称
+
+- [卫法监发〔2002〕51 号附件 1](https://zwfw.nhc.gov.cn/kzx/zcfg/xspylsp_237/200202/t20020228_1316.html)的 87 项只按名称收录。未把附件 2 的保健食品原料并入。
+- [2019 年第 8 号](https://zwfw.nhc.gov.cn/kzx/tzgg/qt_235/202001/t20200106_1452.html)新增 6 项，均限香辛料和调味品用途。[2023 年第 9 号附件](https://www.nhc.gov.cn/sps/c100088/202311/5b062dd13fe646198b56c7d76a99aab4/files/1734002827682_24428.pdf) 9 项和[2024 年第 4 号附件](https://www.nhc.gov.cn/sps/c100088/202408/53150d0918ec40899b5293147ec0dd01/files/1743489816870_85520.pdf) 4 项均有按干品计的安全限量。人群说明另见 [2023 年官方说明](https://www.samr.gov.cn/xw/sj/art/2023/art_8d005589c2914083a4aa9442102babf8.html)和 [2024 年公告解读](https://wsjk.ln.gov.cn/wsjk/index/syxwxx/zcjd/2024082618294573714/index.shtml)。
+- [市场监管总局公布的总数](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_fcdb8ed8982e45ed8250cdb0adcdb586.html)与本次整理的 106 项一致。核对日期见快照。[目录管理规定](https://www.nhc.gov.cn/cms-search/downFiles/095988c378c549e28082c987d2ab0af2.pdf#page=10)明确动态管理。实际使用需继续查验现行文件。
+- [厨房笔记的分项阅读资料](src/guide-sources.json)按稳定标识关联文章。参考了[美国 21 CFR ` 182.10（2025 版）](https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol3/xhtml/CFR-2025-title21-vol3-sec182-10.html)中的部分香草名、[农业部门的品种介绍](https://nyncw.cq.gov.cn/zwxx_161/mtbb/202209/t20220921_11127975.html)和 [Kew 的异名处理](https://powo.science.kew.org/)。美国文件仅供对读名称。普通食品另查各自依据，例如[五指毛桃复函](https://zwfw.nhc.gov.cn/kzx/tzgg/xspylsp_225/201403/t20140313_1277.html)。检索词覆盖亲缘植物、不同品种、加工品和易混名称，不能当作物种异名表或准入目录。
+- [印度香料局编号](https://www.indianspices.com/sites/default/files/spices%20list%20under%20purview%20of%20spices%20board.pdf)与中国调味名称是两套参考。中国部分以 [GB/T 12729.1—2008](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=340A4AF12A860FB365729480933AFDC8)、[2026 版实施信息](https://std.samr.gov.cn/gb/search/gbDetailed?id=5CB12E0EFAA02034E06397BE0A0A34FB)和[食品伙伴网的整理](https://yanfa.foodmate.net/news/show-2571.html)为检索参考。2026 版定于 2027 年 4 月 1 日实施。罂粟种子另见[卫计生函〔2013〕113 号](https://www.nhc.gov.cn/sps/c100087/201306/757c0cedc1504f4c924483368e3a1f0d.shtml)。
+
+新增资料的[复核与重建方法](scripts/pantry/README.md)独立于常规构建。网站与离线 CSV 使用同一份目录，检索时不改动正式列名。
 
 [Wikidata 标签](https://www.wikidata.org/wiki/Wikidata:Licensing) 为 CC0。[iNaturalist 俗名索引](https://www.inaturalist.org/taxa/inaturalist-taxonomy.dwca.zip) 用于辅助检索。保留各来源的分类差异。
 

@@ -1,0 +1,180 @@
+Hummus|鹰嘴豆泥
+Tomatoes|番茄
+Beans|豆类
+Frankfurter|法兰克福香肠
+Nuts|坚果
+Kale|羽衣甘蓝
+Egg|蛋
+Onion rings|洋葱圈
+Pickles|腌菜
+Cheese|奶酪
+Grapefruit juice|葡萄柚汁
+Peaches|桃子
+Seeds|种子
+Mustard|芥末
+Kiwifruit|猕猴桃
+Nectarines|油桃
+Yogurt|酸奶
+Oil|食用油
+Chicken|鸡肉
+Sauce|酱汁
+Ham|火腿
+Olives|油橄榄
+Cookies|饼干
+Fish|鱼
+Restaurant|餐厅食品
+Beef|牛肉
+Carrots|胡萝卜
+Figs|无花果
+Lettuce|生菜
+Melons|甜瓜
+Oranges|橙子
+Milk|牛奶
+Pears|梨
+Salt|盐
+Sausage|香肠
+Sugars|糖
+Turkey|火鸡肉
+Broccoli|西兰花
+Ketchup|番茄沙司
+Eggs|鸡蛋
+Pork|猪肉
+Butter|黄油
+Flour|面粉
+Onions|洋葱
+Garlic|大蒜
+Bananas|香蕉
+Apples|苹果
+Mushroom|蘑菇
+Mushrooms|蘑菇
+Soy milk|豆奶
+Almond milk|扁桃仁奶
+Spinach|菠菜
+Tomato|番茄
+Apple juice|苹果汁
+Orange juice|橙汁
+Grape juice|葡萄汁
+Cranberry juice|蔓越莓汁
+Tomato juice|番茄汁
+Oat milk|燕麦奶
+Peppers|辣椒
+Buttermilk|酪乳
+Peanut butter|花生酱
+Sesame butter|芝麻酱
+Almond butter|扁桃仁酱
+Flaxseed|亚麻籽
+Cottage cheese|茅屋奶酪
+Cream cheese|奶油奶酪
+Cream|稀奶油
+Oats|燕麦
+Pineapple|菠萝
+Cherries|樱桃
+Potatoes|马铃薯
+Sweet potatoes|红薯
+Celery|芹菜
+Cucumber|黄瓜
+Cabbage|甘蓝
+Strawberries|草莓
+Raspberries|树莓
+Blueberries|蓝莓
+Grapes|葡萄
+Applesauce|苹果泥
+Buckwheat|荞麦
+Millet|小米
+Rice|稻米
+Peanuts|花生
+Chickpeas|鹰嘴豆
+Lentils|兵豆
+Blackeye pea|黑眼豆
+Chickpeas (garbanzo beans|鹰嘴豆
+Peas|豌豆
+Crustaceans|甲壳类
+Squash|南瓜
+Cauliflower|花椰菜
+Collards|无头甘蓝
+Brussels sprouts|抱子甘蓝
+Beets|甜菜根
+Eggplant|茄子
+Apricot|杏
+Plantains|大蕉
+Chia seeds|奇亚籽
+Bulgur|布格麦
+Wild rice|菰米
+Arugula|芝麻菜
+Asparagus|芦笋
+Avocado|牛油果
+Corn|玉米
+Einkorn|一粒小麦
+Farro|古麦
+Fonio|福尼奥米
+Khorasan|呼罗珊小麦
+Kiwifruit (kiwi)|猕猴桃
+Mandarin|橘子
+Mango|芒果
+Corn flour|玉米粉
+Pear|梨
+Plum|李子
+Sorghum bran|高粱麸
+Sorghum flour|高粱粉
+Sorghum grain|高粱米
+Sorghum|高粱
+Lamb|羊肉
+Bison|美洲野牛肉
+Pawpaw|泡泡果
+Rutabaga|芜菁甘蓝
+Blackberries|黑莓
+Tomatillos|墨西哥酸浆
+Leeks|韭葱
+Green onion|青葱
+Shallots|红葱头
+Juice|果汁
+Anchovies|鳀鱼
+Beet greens|甜菜叶
+Cod|鳕鱼
+Fennel|茴香
+Halibut|大比目鱼
+Lobster|龙虾
+Mahi mahi|鲯鳅
+Parsnips|欧洲防风
+Radicchio|红菊苣
+Radishes|萝卜
+Scallops|扇贝
+Sea bass|海鲈
+Snapper|笛鲷
+Snow crab|雪蟹
+Squid (calamari)|鱿鱼
+Swordfish|剑鱼
+Tuna|金枪鱼
+Turnips|芜菁
+Watermelon|西瓜
+Rhubarb|食用大黄
+Cranberries|蔓越莓
+Grapefruit|葡萄柚
+Plums|李子
+Raisins|葡萄干
+Edamame|毛豆
+Baked beans|烤豆
+Refried beans|炒豆泥
+Mayonnaise|蛋黄酱
+Salad dressing|沙拉酱
+Dressing|调味汁
+Sweetened condensed milk|甜炼乳
+Bologna|博洛尼亚香肠
+Bread|面包
+Tortilla|墨西哥饼
+Pasta|意面
+Lunchmeat|午餐肉
+Salami|萨拉米香肠
+Pepperoni|意式辣香肠
+Alaska Pollock|明太鱼
+Quinoa|藜麦
+Mushroom corn|爆米花玉米
+Kamut|卡姆小麦
+Winter wheat|冬小麦
+Brown rice|糙米
+Amaranth|籽粒苋
+Wheat|小麦
+Quinoa flour|藜麦粉
+White rice|白米
+Chickpea flour|鹰嘴豆粉
+Kernza flour|多年生麦粉

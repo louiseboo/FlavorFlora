@@ -183,5 +183,5 @@ for(let i=0;i<40;i++)for(let mode of ['seed','leaf','story']){
  answer(q.p.id);assert.equal(quiz.score,j+1);quiz.answer=0;quiz.current++
  }
 }
-console.log('OK · 96 profiles, '+ids.size+' credited images, 8 catalogs, '+Object.keys(sets).length+' trays, 600 quiz questions')
+console.log('OK · 96 profiles, '+ids.size+' credited images, 8 base catalogs, '+Object.keys(sets).length+' trays, 600 quiz questions')
 }finally{await server.close()}

@@ -1,0 +1,662 @@
+{
+  "checked": "2026-12-21",
+  "management": "https://www.nhc.gov.cn/cms-search/downFiles/095988c378c549e28082c987d2ab0af2.pdf#page=10",
+  "countSource": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_fcdb8ed8982e45ed8250cdb0adcdb586.html",
+  "countDate": "2026-10-16",
+  "documents": [
+    {
+      "year": "2002",
+      "ref": "卫法监发〔2002〕51 号 · 附件 1",
+      "date": "2002-02-28",
+      "doc": "卫生部 · 既是食品又是药品的物品名单",
+      "link": "https://zwfw.nhc.gov.cn/kzx/zcfg/xspylsp_237/200202/t20020228_1316.html",
+      "announcement": "https://zwfw.nhc.gov.cn/kzx/zcfg/xspylsp_237/200202/t20020228_1316.html"
+    },
+    {
+      "year": "2019",
+      "ref": "2019 年第 8 号公告",
+      "date": "2019-11-25",
+      "doc": "国家卫生健康委、市场监管总局 · 2019 年第 8 号公告",
+      "link": "https://zwfw.nhc.gov.cn/kzx/tzgg/qt_235/202001/t20200106_1452.html",
+      "announcement": "https://zwfw.nhc.gov.cn/kzx/tzgg/qt_235/202001/t20200106_1452.html"
+    },
+    {
+      "year": "2023",
+      "ref": "2023 年第 9 号公告",
+      "date": "2023-11-09",
+      "doc": "国家卫生健康委、市场监管总局 · 2023 年第 9 号公告",
+      "link": "https://www.nhc.gov.cn/sps/c100088/202311/5b062dd13fe646198b56c7d76a99aab4/files/1734002827682_24428.pdf",
+      "announcement": "https://www.nhc.gov.cn/cms-search/downFiles/afd501ee12ee480fb2ccb9e638e7ed90.pdf#page=18"
+    },
+    {
+      "year": "2024",
+      "ref": "2024 年第 4 号公告",
+      "date": "2024-08-12",
+      "doc": "国家卫生健康委、市场监管总局 · 2024 年第 4 号公告",
+      "link": "https://www.nhc.gov.cn/sps/c100088/202408/53150d0918ec40899b5293147ec0dd01/files/1743489816870_85520.pdf",
+      "announcement": "https://www.nhc.gov.cn/bgt/c100275/202501/39eb7d552dfb4b13ac4e08f53003a857/files/1741759576414_75843.pdf#page=3"
+    }
+  ],
+  "entries": [
+    {
+      "year": "2002",
+      "name": "丁香"
+    },
+    {
+      "year": "2002",
+      "name": "八角茴香",
+      "aliases": "八角 大料 大茴香"
+    },
+    {
+      "year": "2002",
+      "name": "刀豆"
+    },
+    {
+      "year": "2002",
+      "name": "小茴香",
+      "aliases": "茴香籽 茴香子"
+    },
+    {
+      "year": "2002",
+      "name": "小蓟"
+    },
+    {
+      "year": "2002",
+      "name": "山药",
+      "aliases": "淮山 淮山药"
+    },
+    {
+      "year": "2002",
+      "name": "山楂"
+    },
+    {
+      "year": "2002",
+      "name": "马齿苋",
+      "aliases": "马齿菜"
+    },
+    {
+      "year": "2002",
+      "name": "乌梢蛇"
+    },
+    {
+      "year": "2002",
+      "name": "乌梅"
+    },
+    {
+      "year": "2002",
+      "name": "木瓜",
+      "aliases": "皱皮木瓜 贴梗海棠"
+    },
+    {
+      "year": "2002",
+      "name": "火麻仁"
+    },
+    {
+      "year": "2002",
+      "name": "代代花"
+    },
+    {
+      "year": "2002",
+      "name": "玉竹"
+    },
+    {
+      "year": "2002",
+      "name": "甘草"
+    },
+    {
+      "year": "2002",
+      "name": "白芷"
+    },
+    {
+      "year": "2002",
+      "name": "白果",
+      "aliases": "银杏种子 银杏果"
+    },
+    {
+      "year": "2002",
+      "name": "白扁豆"
+    },
+    {
+      "year": "2002",
+      "name": "白扁豆花"
+    },
+    {
+      "year": "2002",
+      "name": "龙眼肉（桂圆）",
+      "aliases": "龙眼 桂圆肉"
+    },
+    {
+      "year": "2002",
+      "name": "决明子"
+    },
+    {
+      "year": "2002",
+      "name": "百合"
+    },
+    {
+      "year": "2002",
+      "name": "肉豆蔻",
+      "aliases": "肉蔻"
+    },
+    {
+      "year": "2002",
+      "name": "肉桂"
+    },
+    {
+      "year": "2002",
+      "name": "余甘子",
+      "aliases": "油甘 余甘果 油柑"
+    },
+    {
+      "year": "2002",
+      "name": "佛手"
+    },
+    {
+      "year": "2002",
+      "name": "杏仁（甜、苦）",
+      "aliases": "甜杏仁 苦杏仁"
+    },
+    {
+      "year": "2002",
+      "name": "沙棘"
+    },
+    {
+      "year": "2002",
+      "name": "牡蛎"
+    },
+    {
+      "year": "2002",
+      "name": "芡实",
+      "aliases": "鸡头米"
+    },
+    {
+      "year": "2002",
+      "name": "花椒"
+    },
+    {
+      "year": "2002",
+      "name": "赤小豆",
+      "aliases": "红小豆"
+    },
+    {
+      "year": "2002",
+      "name": "阿胶"
+    },
+    {
+      "year": "2002",
+      "name": "鸡内金"
+    },
+    {
+      "year": "2002",
+      "name": "麦芽"
+    },
+    {
+      "year": "2002",
+      "name": "昆布",
+      "aliases": "海带"
+    },
+    {
+      "year": "2002",
+      "name": "枣（大枣、酸枣、黑枣）",
+      "aliases": "红枣"
+    },
+    {
+      "year": "2002",
+      "name": "罗汉果"
+    },
+    {
+      "year": "2002",
+      "name": "郁李仁"
+    },
+    {
+      "year": "2002",
+      "name": "金银花"
+    },
+    {
+      "year": "2002",
+      "name": "青果",
+      "aliases": "橄榄 青橄榄"
+    },
+    {
+      "year": "2002",
+      "name": "鱼腥草",
+      "aliases": "折耳根"
+    },
+    {
+      "year": "2002",
+      "name": "姜（生姜、干姜）",
+      "aliases": "鲜姜"
+    },
+    {
+      "year": "2002",
+      "name": "枳椇子"
+    },
+    {
+      "year": "2002",
+      "name": "枸杞子",
+      "aliases": "枸杞"
+    },
+    {
+      "year": "2002",
+      "name": "栀子"
+    },
+    {
+      "year": "2002",
+      "name": "砂仁"
+    },
+    {
+      "year": "2002",
+      "name": "胖大海"
+    },
+    {
+      "year": "2002",
+      "name": "茯苓"
+    },
+    {
+      "year": "2002",
+      "name": "香橼"
+    },
+    {
+      "year": "2002",
+      "name": "香薷"
+    },
+    {
+      "year": "2002",
+      "name": "桃仁"
+    },
+    {
+      "year": "2002",
+      "name": "桑叶"
+    },
+    {
+      "year": "2002",
+      "name": "桑椹",
+      "aliases": "桑葚"
+    },
+    {
+      "year": "2002",
+      "name": "桔红",
+      "aliases": "橘红"
+    },
+    {
+      "year": "2002",
+      "name": "桔梗"
+    },
+    {
+      "year": "2002",
+      "name": "益智仁"
+    },
+    {
+      "year": "2002",
+      "name": "荷叶"
+    },
+    {
+      "year": "2002",
+      "name": "莱菔子",
+      "aliases": "萝卜籽 萝卜子"
+    },
+    {
+      "year": "2002",
+      "name": "莲子"
+    },
+    {
+      "year": "2002",
+      "name": "高良姜",
+      "aliases": "良姜 小良姜"
+    },
+    {
+      "year": "2002",
+      "name": "淡竹叶"
+    },
+    {
+      "year": "2002",
+      "name": "淡豆豉"
+    },
+    {
+      "year": "2002",
+      "name": "菊花"
+    },
+    {
+      "year": "2002",
+      "name": "菊苣"
+    },
+    {
+      "year": "2002",
+      "name": "黄芥子"
+    },
+    {
+      "year": "2002",
+      "name": "黄精"
+    },
+    {
+      "year": "2002",
+      "name": "紫苏",
+      "aliases": "苏叶 紫苏叶"
+    },
+    {
+      "year": "2002",
+      "name": "紫苏籽",
+      "aliases": "紫苏子 苏子"
+    },
+    {
+      "year": "2002",
+      "name": "葛根",
+      "aliases": "野葛"
+    },
+    {
+      "year": "2002",
+      "name": "黑芝麻",
+      "aliases": "黑脂麻"
+    },
+    {
+      "year": "2002",
+      "name": "黑胡椒",
+      "aliases": "黑胡椒粒"
+    },
+    {
+      "year": "2002",
+      "name": "槐米"
+    },
+    {
+      "year": "2002",
+      "name": "槐花"
+    },
+    {
+      "year": "2002",
+      "name": "蒲公英"
+    },
+    {
+      "year": "2002",
+      "name": "蜂蜜"
+    },
+    {
+      "year": "2002",
+      "name": "榧子"
+    },
+    {
+      "year": "2002",
+      "name": "酸枣仁"
+    },
+    {
+      "year": "2002",
+      "name": "鲜白茅根"
+    },
+    {
+      "year": "2002",
+      "name": "鲜芦根"
+    },
+    {
+      "year": "2002",
+      "name": "蝮蛇"
+    },
+    {
+      "year": "2002",
+      "name": "橘皮",
+      "aliases": "陈皮"
+    },
+    {
+      "year": "2002",
+      "name": "薄荷"
+    },
+    {
+      "year": "2002",
+      "name": "薏苡仁",
+      "aliases": "薏米 薏仁"
+    },
+    {
+      "year": "2002",
+      "name": "薤白"
+    },
+    {
+      "year": "2002",
+      "name": "覆盆子"
+    },
+    {
+      "year": "2002",
+      "name": "藿香"
+    },
+    {
+      "year": "2019",
+      "name": "当归",
+      "from": "当归",
+      "latin": "Angelica sinensis",
+      "family": "伞形科",
+      "part": "根"
+    },
+    {
+      "year": "2019",
+      "name": "山柰",
+      "from": "山柰",
+      "latin": "Kaempferia galanga",
+      "family": "姜科",
+      "part": "根茎",
+      "aliases": "沙姜 山奈"
+    },
+    {
+      "year": "2019",
+      "name": "西红花",
+      "from": "番红花",
+      "latin": "Crocus sativus",
+      "family": "鸢尾科",
+      "part": "柱头",
+      "aliases": "番红花 藏红花"
+    },
+    {
+      "year": "2019",
+      "name": "草果",
+      "from": "草果",
+      "latin": "Amomum tsao-ko",
+      "family": "姜科",
+      "part": "果实",
+      "aliases": "Lanxangia tsao-ko"
+    },
+    {
+      "year": "2019",
+      "name": "姜黄",
+      "from": "姜黄",
+      "latin": "Curcuma longa",
+      "family": "姜科",
+      "part": "根茎"
+    },
+    {
+      "year": "2019",
+      "name": "荜茇",
+      "from": "荜茇",
+      "latin": "Piper longum",
+      "family": "胡椒科",
+      "part": "果穗",
+      "aliases": "长胡椒"
+    },
+    {
+      "year": "2023",
+      "name": "党参",
+      "from": "党参、素花党参、川党参",
+      "latin": "Codonopsis pilosula、Codonopsis pilosula var. modesta、Codonopsis tangshen",
+      "family": "桔梗科",
+      "part": "根",
+      "limits": [
+        "1.0",
+        "0.5",
+        "0.5",
+        "0.1",
+        "400"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "肉苁蓉（荒漠）",
+      "from": "肉苁蓉",
+      "latin": "Cistanche deserticola",
+      "family": "列当科",
+      "part": "肉质茎",
+      "aliases": "荒漠肉苁蓉",
+      "limits": [
+        "1.0",
+        "0.5",
+        "0.5",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "铁皮石斛",
+      "from": "铁皮石斛",
+      "latin": "Dendrobium officinale",
+      "family": "兰科",
+      "part": "茎",
+      "limits": [
+        "1.0",
+        "0.5",
+        "0.5",
+        "0.05"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "西洋参",
+      "from": "西洋参",
+      "latin": "Panax quinquefolium",
+      "family": "五加科",
+      "part": "根",
+      "aliases": "花旗参",
+      "limits": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "0.3"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "黄芪",
+      "from": "蒙古黄芪、膜荚黄芪",
+      "latin": "Astragalus membranaceus var. mongholicus、Astragalus membranaceus",
+      "family": "豆科",
+      "part": "根",
+      "aliases": "黄耆",
+      "limits": [
+        "1.0",
+        "0.5",
+        "0.5",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "灵芝",
+      "from": "赤芝、紫芝",
+      "latin": "Ganoderma lucidum、Ganoderma sinense",
+      "family": "多孔菌科",
+      "part": "子实体",
+      "limits": [
+        "1.0",
+        "0.5",
+        "1.0",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "山茱萸",
+      "from": "山茱萸",
+      "latin": "Cornus officinalis",
+      "family": "山茱萸科",
+      "part": "果实",
+      "aliases": "山萸肉",
+      "limits": [
+        "1.0",
+        "0.1",
+        "0.5",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "天麻",
+      "from": "天麻",
+      "latin": "Gastrodia elata",
+      "family": "兰科",
+      "part": "块茎",
+      "limits": [
+        "1.0",
+        "1.0",
+        "0.5",
+        "0.05",
+        "400"
+      ]
+    },
+    {
+      "year": "2023",
+      "name": "杜仲叶",
+      "from": "杜仲",
+      "latin": "Eucommia ulmoides",
+      "family": "杜仲科",
+      "part": "叶",
+      "limits": [
+        "2.0",
+        "0.5",
+        "1.0",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2024",
+      "name": "地黄",
+      "from": "地黄",
+      "latin": "Rehmannia glutinosa",
+      "family": "玄参科",
+      "part": "块根",
+      "limits": [
+        "1.0",
+        "0.5",
+        "1.0",
+        "0.2"
+      ]
+    },
+    {
+      "year": "2024",
+      "name": "麦冬",
+      "from": "麦冬",
+      "latin": "Ophiopogon japonicus",
+      "family": "百合科",
+      "part": "块根",
+      "aliases": "麦门冬",
+      "limits": [
+        "1.0",
+        "0.5",
+        "0.5",
+        "0.1"
+      ]
+    },
+    {
+      "year": "2024",
+      "name": "天冬",
+      "from": "天冬",
+      "latin": "Asparagus cochinchinensis",
+      "family": "百合科",
+      "part": "块根",
+      "aliases": "天门冬",
+      "limits": [
+        "1.0",
+        "0.5",
+        "1.0",
+        "0.1",
+        "400"
+      ]
+    },
+    {
+      "year": "2024",
+      "name": "化橘红",
+      "from": "化州柚、柚",
+      "latin": "Citrus grandis ‘Tomentosa’、Citrus grandis",
+      "family": "芸香科",
+      "part": "外层果皮",
+      "limits": [
+        "1.0",
+        "0.1",
+        "0.5",
+        "0.1"
+      ]
+    }
+  ]
+}

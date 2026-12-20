@@ -30,6 +30,8 @@
 
 | 还想知道什么？ | 去哪里找 |
 | --- | --- |
+| 薏米、藜麦和大麦，分别能在哪些资料里找到？ | [食材总索引](https://louiseboo.github.io/FlavorFlora/#pantry) · 从七个主题开始查 |
+| 白胡椒和黑胡椒都列入了中国食药物质目录吗？ | [按文件名称核对](https://louiseboo.github.io/FlavorFlora/#atlas/med) · 也可[下载完整目录 CSV](https://louiseboo.github.io/FlavorFlora/data/food-medicine-cn.csv) |
 | 一株植物从开花到上桌，长什么样？ | [翻开香菜](https://louiseboo.github.io/FlavorFlora/#food/1) · 看不同阶段的照片、风味和来历 |
 | 肉桂和八角都带甜香，差别在哪里？ | [风味实验室](https://louiseboo.github.io/FlavorFlora/#lab) · 并排比较两种食材 |
 | 还有什么食物闻起来像柑橘？ | [风味轮](https://louiseboo.github.io/FlavorFlora/#wheel) · 沿着香气找下一种食材 |
@@ -39,14 +41,16 @@
 ## 这本图鉴收了多少？
 
 - **96 张食材详卡**，配有 365 张署名照片和图版、142 条风味笔记、45 种代表性分子。
-- **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 8 份索引，共 62,552 条记录。可以查作物、食用植物、营养成分、水产、食物分类、辅料和中国食药物质。来源之间有交叉，记录数不能当作独立食材数。
+- **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 14 个资料库，共 71,848 条记录。同一物种的叶、果、种子、制品和成分样本可能分别收录，记录数不能当作独立食材数。
+- **[409 则厨房笔记](https://louiseboo.github.io/FlavorFlora/#atlas/guide)**，从中文俗名、物种和部位分辨原料。[香辛料](https://louiseboo.github.io/FlavorFlora/#pantry/spice)有新旧版名称对照，[蛋白来源](https://louiseboo.github.io/FlavorFlora/#pantry/protein)可以按每 100 克可食部分比较成分数据。
+- **[中国食药物质 106 项](https://louiseboo.github.io/FlavorFlora/#atlas/med)** 按四批国家正式文件核对，单独列出用途限制和出处。国家目录动态管理，资料日期和[核对方法](scripts/pantry/README.md)可查。
 - **2,326 张名录缩略图**，另有种子资料链接和部分实测性状。每个条目的资料详略不同。
 
 封面摄影来自 [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩放、裁切。96 种食材的首页照片都能点开查看署名。标本桌的叶片为 AI 示意图。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
 
 ## 把它带到没有网络的地方
 
-下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 85 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
+下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 86 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
 
 <details>
 <summary><strong>开发者 · 本地启动、构建与验证</strong></summary>
