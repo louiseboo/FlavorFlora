@@ -2,7 +2,7 @@ import {seedPanel,observed} from './biology'
 import {kitchen,kitchenTopics,noteHtml,kitchenMatch} from './additives'
 import {globe,rangeMap} from './earth'
 import {fieldNotes,plates,byId,herbs,norm,unique,amount,foodGroups,classNames,labels,url,docUrl,foodUrl,offUrl} from './data'
-import {btn,icon,link,option,select,esc,topHero,empty,$,image,read,save,toast} from './ui'
+import {btn,icon,link,select,esc,topHero,empty,$,image,read,save} from './ui'
 import {close} from './content'
 export const tabs={crops:'作物用途',world:'食用植物',local:'中文成分',food:'美国成分',sea:'水产名录',forms:'食物分类',additives:'辅料索引',med:'药食同源'}
 const seaCats={V:'脊椎动物',I:'无脊椎动物','I(C)':'甲壳类'}
@@ -137,7 +137,7 @@ export const atlas={tab:'crops',query:'',cat:'',reg:'',notes:false,geo:false,are
 export function setTab(tab,q='',cat=''){Object.assign(atlas,{tab,query:q,cat,reg:'',notes:false,geo:false,area:'',occ:0,limit:36})}
 export function atlasScreen(){
  const {tab,query}=atlas
- return '<div class="wrap inner">'+topHero([byId(3),byId(25),byId(14)],'THE WORLD PANTRY','全球名录','从一个学名、一块产地或一行配料出发。')+
+ return '<div class="wrap inner">'+topHero(byId(3),'The World Pantry','全球名录','从一个学名、一块产地或一行配料出发。')+
  '<div class="tabs" role="group" aria-label="数据库">'+Object.entries(tabs).map(([t,n],i)=>btn('tab:'+t,n+' <small>'+[ '2,813','26,622','2,213','7,793','2,129','20,149','727',herbs.length][i]+'</small>',t===tab?'on':'')).join('')+'</div>'+
  '<div class="catalog"><div class="catalogSearch">'+icon('Search')+'<input id="lookup" aria-label="检索'+tabs[tab]+'" type="search" autocomplete="off" value="'+esc(query)+'" placeholder="'+({crops:'如 孜然、豆科、Ocimum、Caraway',world:'中文名、英文名、科属或学名，如 伞形科',sea:'试试 大西洋鲑、Salmo salar',forms:'中英文关键词或 FoodOn 编号，如 孜然、coriander',local:'搜中文名、样品编号、俗名，如 芫荽',food:'英文名或常见中文，如 牛肉、Coriander',additives:'试试 果胶、E440、增稠剂',med:'搜索文件名目，如 姜黄、枸杞子'})[tab]+'"></div><div id="facets"></div></div><p class="meta">'+desc[tab]+'</p><div id="geomount"></div><div id="records"><p class="loading">正在整理 '+tabs[tab]+' …</p></div></div>'
 }

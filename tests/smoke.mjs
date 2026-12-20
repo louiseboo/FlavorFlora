@@ -30,6 +30,46 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  const noOverflow=async ()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+page.url())
  await noOverflow()
  console.log('home',width)
+ // The new cover, photo credits and feature must also work without a network.
+ const checkPhoto=async selector=>page.locator(selector).evaluate(async img=>{
+  await img.decode()
+  return img.naturalWidth>0
+ })
+ assert.ok(await checkPhoto('.coverPhoto img'))
+ assert.ok(await checkPhoto('.basketPhoto img'))
+ assert.ok(await page.locator('.masthead').evaluate(el=>{
+  const mark=el.querySelector('.wordmark')
+  return mark.offsetWidth<=el.clientWidth+1 && mark.offsetWidth>el.clientWidth*.92
+ }))
+ await click('print:0')
+ await check('#zoom .credit','Laila Pozzo')
+ await page.keyboard.press('ArrowLeft')
+ await check('#zoom .credit','Neil Lloyd')
+ await page.keyboard.press('ArrowRight')
+ await check('#zoom strong','枝头')
+ await click('unzoom')
+ await click('print:1')
+ await page.goto(url+'#lab')
+ await page.locator('#zoom').waitFor({state:'hidden'})
+ await click('go:home')
+ await click('go:journal')
+ await page.waitForURL('**#journal')
+ await noOverflow()
+ assert.ok(await checkPhoto('[data-act="print:2"] img'))
+ await click('print:3')
+ await check('#zoom strong','横切面')
+ await click('unzoom')
+ await click('item:37')
+ await check('#dialogTitle','柠檬')
+ await click('close')
+ await click('browse')
+ assert.ok(await page.locator('#catalogTitle').evaluate(el=>document.activeElement===el))
+ await click('find')
+ assert.ok(await page.locator('#search').evaluate(el=>document.activeElement===el))
+ await page.locator('#search').blur()
+ await page.keyboard.press('/')
+ assert.ok(await page.locator('#search').evaluate(el=>document.activeElement===el))
+ console.log('issue, feature photos, credits and catalog shortcuts',width)
  await page.fill('#search','西兰花')
  await check('#quick','甘蓝')
  await page.locator('#quick .record').first()[interact]()
@@ -282,7 +322,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  console.log('board, lab, quizzes',width)
  for(const w of onDisk?[320,360,390,430,540,670]:[768,820,1000,1024,1190,1280,1440,1920]){
  await page.setViewportSize({width:w,height:800})
- for(const name of ['home','board','lab','wheel','molecules','balance','quiz','atlas','saved']){
+ for(const name of ['home','journal','board','lab','wheel','molecules','balance','quiz','atlas','saved']){
  if(name==='board')await click('go:home')
  if(name==='wheel')await click('go:lab')
  await click('go:'+name)
@@ -293,7 +333,10 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await click('go:home')
  for(let i=1;i<=96;i++){
  if(i>20&&(i-1)%20===0)await click('more')
- await page.locator('.opencard[data-act="item:'+i+'"]')[interact]()
+ const card=page.locator('.opencard[data-act="item:'+i+'"]')
+ await card[interact]()
+ assert.equal(await page.locator('.stage img').getAttribute('src'),await card.locator('img').getAttribute('src'))
+ await page.locator('.gallery .credit a').first().waitFor()
  assert.ok(await page.locator('#dialog img').evaluateAll(imgs=>Promise.all(imgs.filter(el=>el.loading!=='lazy').map(el=>el.decode())).then(()=>true)))
  await click('close')
  }

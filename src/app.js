@@ -6,8 +6,8 @@ import {board,sets,plateFromKey,boardItems,table} from './board'
 import './style.css'
 import './edition.css'
 import {githubLink,foreword,copyPlate,repository} from './edition'
-import {engraving} from './engraving'
-import {plates,byId,byName,unique,norm,url} from './data'
+import {cover,feature,printZoom,movePrint} from './journal'
+import {plates,byId,unique,norm} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
 import {relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,taxonIndex} from './atlas'
@@ -15,28 +15,63 @@ import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
 const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
 const saved=new Set(read('stars',[]).filter(i=>byId(i)))
 const savedCount=()=>saved.size+markCount()
-const pages={home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平'}
-const categories={'全部':'LayoutGrid','香辛料':'Flame','香草':'Leaf','蔬菜':'Carrot','水果':'Apple','谷豆':'Wheat','菌藻':'Waves','饮品':'Coffee','动物食材':'Fish','辅料':'Beaker','药食同源':'Sprout'}
+const pages={home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
+const categories=['全部','香辛料','香草','蔬菜','水果','谷豆','菌藻','饮品','动物食材','辅料','药食同源']
 const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','动物食材':'肉蛋奶鱼类动物食材','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
 const terms=plates.map(p=>fields(p).map(norm))
 const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',panel:false,limit:20})
 let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,request=0
 const pageHash=()=>location.hash.slice(1).split('/')[0]
-const brand='<a href="#home" class="brand" data-act="go:home"><img src="'+url('sprout.svg')+'" alt=""><span>食趣园<small>FlavorFlora</small></span></a>'
+
+const brand='<a href="#home" class="brand" data-act="go:home" aria-label="食趣园，回到封面"><span>食趣园</span></a>'
+const inLab=()=>['lab','wheel','balance','molecules'].includes(page)
 function nav(){
- $('header').innerHTML='<div class="wrap navbar">'+brand+'<nav aria-label="主导航">'+Object.entries(pages).slice(0,4).map(([id,text],i)=>'<a data-act="go:'+id+'" href="#'+id+'" '+((page===id||page==='board'&&id==='home'||(page==='wheel'||page==='molecules'||page==='balance')&&id==='lab')?'aria-current="page"':'')+'>'+icon(['BookOpen','Globe2','FlaskConical','Gamepad2'][i],19)+text+'</a>').join('')+'</nav><div class="navUtility">'+btn('go:saved',icon('Heart',19)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')+githubLink()+'</div></div>'
+ const section=inLab()?'lab':page==='board'?'home':page
+ const sections=['home','atlas','lab','quiz'].map(id=>{
+   const cmd=id==='home'?'browse':'go:'+id
+   return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
+ }).join('')
+ $('header').innerHTML=`<div class="wrap navbar">
+    <div class="identity">${brand}${btn('letter','<span>写给大人和孩子</span><span>卷首语</span>','letterLink','卷首语 · 写给大人和孩子')}</div>
+    <nav aria-label="主导航">${sections}</nav>
+    <div class="navUtility">
+      ${btn('find',icon('Search',20),'findNav','搜索食材')}
+      ${btn('go:saved',icon('Heart',18)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')}
+      ${githubLink()}
+    </div>
+  </div>`
 }
-$('footer').innerHTML='<div class="wrap foot">'+brand+
- '<span>给大人和孩子的食物图鉴。<br>图鉴仅供科普，请勿据图采食。</span>'+
- '<div class="footLinks">'+btn('letter','写在卷首','textbutton')+btn('about','资料来源','textbutton','关于与资料来源')+
- '<a href="'+repository+'/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>'+
- githubLink('Star on GitHub')+'</div>'+btn('top',icon('ArrowUp',17),'circle','回到顶部')+'</div>'
+$('footer').innerHTML=`<div class="wrap foot">
+  <div class="footTitle">${brand}<span lang="en">FlavorFlora</span></div>
+  <div class="footLinks">
+    ${btn('letter','写在卷首','textbutton')}
+    ${btn('go:journal','柠檬皮','textbutton')}
+    ${btn('about','资料来源','textbutton','关于与资料来源')}
+    <a href="${repository}/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>
+    ${githubLink('Star on GitHub')}
+  </div>
+  ${btn('top',icon('ArrowUp',19),'circle','回到顶部')}
+  <div class="footLine"><span>懂得吃，是一种高级的审美。</span><small>写给大人和孩子的食物图鉴。仅供科普，请勿据图采食。</small></div>
+</div>`
 function home(){
- return '<section class="hero">'+engraving+
- '<div class="intro"><div class="overline">THE FOOD ATLAS</div><h1>食物的前世今生</h1><p><span>懂得吃，是一种高级的审美。</span>'+btn('letter','写给大人和孩子 '+icon('ArrowUpRight',14),'letterLink')+'</p>'+
- '<form class="finder" role="search">'+icon('Search',23)+'<input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名…" value="'+esc(f.q)+'"><button class="submit" aria-label="搜索">'+icon('ArrowRight',23)+'</button></form><div class="hot"><span>试试</span>'+['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')+'</div></div></section>'+
- '<div class="wrap explore" id="explore"><div class="sectionbar"><h2>探索食材</h2><div class="tools">'+btn('go:board',icon('ScanSearch',18)+'标本桌','tray')+btn('random',icon('Dices',19)+'随机逛逛','random')+btn('filter',icon('SlidersHorizontal',17)+'筛选','pill filter '+(f.panel?'on':''))+'</div></div><div id="options"></div><div id="list"></div></div>'
+ return cover()+`<section class="wrap explore" id="explore" aria-labelledby="catalogTitle">
+   <div class="sectionbar">
+    <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${plates.length}</small></h2>
+    <form class="finder" role="search">
+      ${icon('Search',20)}
+      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名" value="${esc(f.q)}">
+      <button class="submit" aria-label="搜索">${icon('ArrowRight',20)}</button>
+    </form>
+    <div class="tools">
+      ${btn('go:board','标本桌','tray')}
+      ${btn('random','随机逛逛','random')}
+      ${btn('filter','筛选'+icon('SlidersHorizontal',16),'filter '+(f.panel?'on':''))}
+    </div>
+   </div>
+   <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}</div>
+   <div id="options"></div><div id="list"></div>
+ </section>`
 }
 function getList(){
  const q=norm(f.q),a=plates.filter(p=>(f.group==='全部'||(f.group==='药食同源'?p.med:p.group===f.group))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&(!q||terms[p.id-1].some(t=>t.includes(q))))
@@ -46,7 +81,7 @@ function getList(){
 function filters(){
  const field=(k,items,title)=>select(k,title,unique(plates.flatMap(items)).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
  const last=$('.categories')?.scrollLeft||0
- $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+Object.entries(categories).map(([n,i])=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+icon(i,16)+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
+ $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+categories.map(n=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
  $('.categories').scrollLeft=last
  const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family))
 }
@@ -68,14 +103,15 @@ function savedScreen(){
  const ps=[...saved].reverse().map(byId)
  const library=markCount()?'<h2>名录记录 <small>'+markCount()+'</small></h2><div class="records" id="savedRecords"><p class="loading">正在打开收藏…</p></div>':''
  const profiles=ps.length?(markCount()?'<h2>食材详卡 <small>'+ps.length+'</small></h2>':'')+'<div class="grid">'+cards(ps,saved)+'</div>':''
- return '<div class="wrap inner saved"><div class="sectionbar"><h1>我的收藏 <small>'+savedCount()+'</small></h1>'+btn('go:home',icon('Plus',17)+'继续逛逛','pill')+'</div><p class="meta">收藏保存在这个浏览器里。</p>'+(savedCount()?library+profiles:empty('还没有收藏的食材','点图鉴里的小爱心，也能收藏全球名录里的记录。',btn('go:home','去看食材图鉴','pill on')))+'</div>'
+ return '<div class="wrap inner saved"><div class="sectionbar"><h1>我的收藏 <small>'+savedCount()+'</small></h1>'+btn('browse','继续逛逛 '+icon('MoveRight',21),'readFeature')+'</div><p class="meta">收藏保存在这个浏览器里。</p>'+(savedCount()?library+profiles:empty('还没有收藏的食材','点图鉴里的小爱心，也能收藏全球名录里的记录。',btn('browse','去看食材图鉴','pill on')))+'</div>'
 }
 function refreshSaved(){
  nav()
  if(page==='saved'){main.innerHTML=savedScreen();showMarks()}
 }
 function render(){
- nav();main.innerHTML=({home,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
+ document.body.dataset.page=page
+ nav();main.innerHTML=({home,journal:feature,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
  if(page==='home'){filters();list()}
  if(page==='balance')moveScale(balance.count)
  if(page==='atlas')atlasResults(true)
@@ -96,6 +132,8 @@ function openPanel(obj,record=true){
  active=obj
  dialog.className=obj.type
  dialog.innerHTML=obj.type==='letter'?foreword(close):obj.type==='item'?detail(byId(obj.id),saved,historyStack.length):obj.type==='about'?about():obj.type==='molecule'?moleculeDetail(obj.id,historyStack.length,close):recordHtml(obj.tab,obj.id,historyStack.length)
+ // Keep the close control in reach for long profiles and references.
+ dialog.prepend($('.close',dialog))
  if(!dialog.open)dialog.showModal()
  document.body.classList.add('locked')
  $('.close',dialog).focus({preventScroll:true})
@@ -111,7 +149,13 @@ function showZoom(id,idx){
  zoom.innerHTML=zoomContent(byId(id),idx)
  if(!zoom.open)zoom.showModal()
  $('.close',zoom).focus()
- if(active?.type==='item')$('.gallery').innerHTML=stage(byId(id),idx)
+ if(active?.type==='item'&&active.id===id)$('.gallery').innerHTML=stage(byId(id),idx)
+}
+function showPrint(i){
+ zoomState={print:i}
+ zoom.innerHTML=printZoom(i)
+ if(!zoom.open)zoom.showModal()
+ $('.close',zoom).focus({preventScroll:true})
 }
 function toggle(id){
  if(saved.has(id))saved.delete(id);else saved.add(id)
@@ -144,6 +188,15 @@ document.addEventListener('click',async e=>{
  case 'adjust':moveScale(balance.count+i);break
  case 'solve':solve();break
  case 'go':if(k==='home')f=base();if(k==='atlas')setTab('crops');if(k==='molecules')Object.assign(chemState,{q:'',group:'全部'});go(k);break
+ case 'browse':
+ case 'find':
+  if(act==='browse')f=base()
+  if(page!=='home'||act==='browse')go('home',false)
+  if(act==='find')$('#search').focus({preventScroll:true})
+  else $('#catalogTitle').focus({preventScroll:true})
+  scrollExplore()
+  break
+ case 'print':showPrint(i);break
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break
  case 'about':openPanel({type:'about'});break
  case 'letter':openPanel({type:'letter'});break
@@ -254,17 +307,26 @@ document.addEventListener('change',({target:{id,value}})=>{
  if(id==='left'||id==='right'){lab[id]=+value;render();$('#'+id).focus({preventScroll:true})}
 })
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.classList.contains('finder')){document.activeElement.blur();scrollExplore()}})
+zoom.addEventListener('close',()=>{
+ if(dialog.open&&active?.type==='item'&&zoomState?.id===active.id){
+   // The original zoom trigger was replaced when the filmstrip changed.
+   $('.gallery .stage',dialog)?.focus({preventScroll:true})
+ }
+})
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 window.addEventListener('keydown',e=>{
  if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
+ if(zoomState.print!==undefined){showPrint(movePrint(zoomState.print,e.key==='ArrowRight'?1:-1));return}
  const {id,idx}=zoomState,n=byId(id).gallery.length+1;showZoom(id,(idx+n+(e.key==='ArrowRight'?1:-1))%n);return
  }
  if(dialog.open||zoom.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key==='/'&&page==='home'){e.preventDefault();$('#search').focus()}
+ if(e.key==='/'){e.preventDefault();$('.findNav').click()}
  if(page==='quiz'&&/^[1234]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
 })
 // Shared links open inside the atlas, including in the offline file.
 function openAddress(){
+ // A zoom can be opened directly, without the ingredient dialog beneath it.
+ if(zoom.open)zoom.close()
  const route=pageHash()
  if(route==='main')return
  if(route==='letter'||route==='food'){

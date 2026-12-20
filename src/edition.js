@@ -1,5 +1,5 @@
-import {btn, esc, icon, toast} from './ui'
-import {url} from './data'
+import { btn, esc, icon, toast } from './ui'
+import { wordmark } from './journal'
 
 export const repository = 'https://github.com/louiseboo/FlavorFlora'
 export const website = 'https://louiseboo.github.io/FlavorFlora/'
@@ -9,13 +9,9 @@ export const githubLink = (label = 'GitHub', className = 'sourceLink') =>
 
 export function foreword(close) {
   return `<article class="letter">${close}
-    <div class="letterPlate" aria-hidden="true">
-      <img src="${url('art/1.webp')}" alt="">
-      <em>FlavorFlora</em>
-      <img src="${url('art/3.webp')}" alt="">
-    </div>
+    <div class="letterPlate" aria-hidden="true">${wordmark}</div>
     <div class="letterText">
-      <small>FLAVORFLORA　 /　 卷首语</small>
+      <small>卷首语</small>
       <h2 id="dialogTitle">写给大人和孩子</h2>
       <p>香菜和芫荽籽，闻起来为什么这么不像？</p>
       <p>一把鲜叶切开，有青草气。把香料罐里的芫荽籽轻轻压碎，闻到的却是温暖的柑橘香。它们长在同一株植物上。那颗圆圆的「籽」，其实还是一枚果实。</p>
@@ -24,37 +20,48 @@ export function foreword(close) {
       <blockquote>懂得吃，是一种高级的审美。</blockquote>
       <p>愿我们都能尝出细微的差别，也说得出自己为什么喜欢这一口。</p>
       <div class="signed">Louise Lu</div>
-      <div class="actions">${btn('item:1','从香菜开始 '+icon('ArrowRight',16),'pill on')}${btn('go:board','看看标本桌','pill')}${githubLink('Star on GitHub')}</div>
+      <div class="actions">${btn('item:1', '从香菜开始 ' + icon('ArrowRight', 16), 'pill on')}${btn('go:board', '看看标本桌', 'pill')}${githubLink('Star on GitHub')}</div>
     </div>
   </article>`
 }
 
-export const shareLink = p => btn('copyPlate:'+p.id,icon('Link2',16)+'复制链接','shareLink','复制链接 · '+p.name+'图鉴')
+export const shareLink = (p) =>
+  btn(
+    'copyPlate:' + p.id,
+    icon('Link2', 16) + '复制链接',
+    'shareLink',
+    '复制链接 · ' + p.name + '图鉴',
+  )
 
 export async function copyPlate(p, button) {
-  const link = website+'#food/'+p.id
-  if(button.dataset.copying)return
-  button.dataset.copying='true'
+  const link = website + '#food/' + p.id
+  if (button.dataset.copying) return
+  button.dataset.copying = 'true'
   const initial = button.innerHTML
   try {
     await navigator.clipboard.writeText(link)
-    button.innerHTML = icon('Check',16)+'已复制'
-    button.setAttribute('aria-label','已复制 · '+p.name+'图鉴链接')
-    toast('已复制'+p.name+'的图鉴链接')
-    setTimeout(()=>{
+    button.innerHTML = icon('Check', 16) + '已复制'
+    button.setAttribute('aria-label', '已复制 · ' + p.name + '图鉴链接')
+    toast('已复制' + p.name + '的图鉴链接')
+    setTimeout(() => {
       delete button.dataset.copying
       button.innerHTML = initial
-      button.setAttribute('aria-label','复制链接 · '+p.name+'图鉴')
-    },1800)
+      button.setAttribute('aria-label', '复制链接 · ' + p.name + '图鉴')
+    }, 1800)
   } catch {
     delete button.dataset.copying
-    const host=button.closest('.right')
-    if(!host)return
-    let input=host.querySelector('.shareAddress')
-    if(!input){
-      const label=esc('选择并复制'+p.name+'的图鉴链接')
-      host.querySelector('.eyebrow').insertAdjacentHTML('afterend',`<input class="shareAddress" readonly aria-label="${label}" value="${esc(link)}">`)
-      input=host.querySelector('.shareAddress')
+    const host = button.closest('.right')
+    if (!host) return
+    let input = host.querySelector('.shareAddress')
+    if (!input) {
+      const label = esc('选择并复制' + p.name + '的图鉴链接')
+      host
+        .querySelector('.eyebrow')
+        .insertAdjacentHTML(
+          'afterend',
+          `<input class="shareAddress" readonly aria-label="${label}" value="${esc(link)}">`,
+        )
+      input = host.querySelector('.shareAddress')
     }
     input.focus()
     input.select()

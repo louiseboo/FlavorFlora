@@ -13,7 +13,7 @@ export const boardItems=()=>board.order||sets[board.type][2]
 export const plateFromKey=k=>byId(String(k).split('-')[0])
 export function table(){
  const [label,sub]=sets[board.type],items=boardItems()
- return '<div class="wrap inner"><div class="boardHead">'+btn('go:home',icon('ArrowLeft',18)+' 食材图鉴','textbutton')+'<section><small>OBSERVATION TABLE</small><h1>标本桌</h1></section>'+btn('blind',icon(board.hidden?'Eye':'EyeOff',17)+(board.hidden?'显示名称':'遮住名称'),'pill')+'</div>'+
+ return '<div class="wrap inner"><div class="boardHead">'+btn('browse',icon('ArrowLeft',18)+' 食材图鉴','textbutton')+'<section><small>Observation Table</small><h1>标本桌</h1></section>'+btn('blind',icon(board.hidden?'Eye':'EyeOff',17)+(board.hidden?'显示名称':'遮住名称'),'pill')+'</div>'+
  '<div class="types">'+Object.entries(sets).map(([key,v])=>btn('tray:'+key,v[0],key===board.type?'on':'')).join('')+'</div><div class="boardBar"><p>'+sub+'</p>'+btn('mix',icon('Shuffle',17)+'打乱','textbutton')+'</div>'+
  '<section class="board '+board.type+'" aria-label="'+label+'">'+items.map((key,i)=>{
  const p=plateFromKey(key),k=photoInfo[key],hidden=board.hidden&&!board.show.has(key),title=hidden?'点我揭晓':p.name

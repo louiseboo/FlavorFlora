@@ -1,73 +1,144 @@
-// Optional publisher artwork. Render our local type and specimens with Playwright.
+// Repository and link previews use the actual masthead, type and cover photograph.
 import fs from 'node:fs'
-import {chromium} from 'playwright'
+import { chromium } from 'playwright'
 import sharp from 'sharp'
-import {engraving} from '../src/engraving.js'
+import { createServer } from 'vite'
 
-const data = (path, type) => `data:${type};base64,${fs.readFileSync('public/' + path).toString('base64')}`
-const type = ['serif', 'ink', 'corm', 'italic'].map(name =>
-  `@font-face{font-family:f${name};src:url('${data('fonts/' + name + '.woff2','font/woff2')}')}`
-).join('\n')
-const food = (id, x, y, size, angle = 0) => `<img alt="" style="position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;object-fit:contain;transform:rotate(${angle}deg);filter:drop-shadow(2px 8px 7px #46260b29)" src="${data('art/' + id + '.webp', 'image/webp')}">`
-const common = `
-${type}
-*{box-sizing:border-box}
-body{position:relative;overflow:hidden;margin:0;background:#103e30;color:#faf6e9;font-family:fcorm,serif;width:100vw;height:100vh}
-.frame{position:absolute;inset:27px;border:1.5px solid #bfc7aa85;pointer-events:none}
-.engraving{position:absolute;width:555px;opacity:.16;color:#e1e6c0;stroke-width:.84}
-.bough{left:-140px;bottom:-210px;transform:rotate(40deg)}
-.umbels{top:-55px;right:-100px}
-h1,h2,p{margin:0;font-weight:400}
-.label{font:24px fcorm;letter-spacing:.225em;color:#d6dcbf;display:flex;align-items:center;gap:20px}
-.label:before{content:'';width:52px;height:1px;background:currentColor}
-h1{font:136px/1.08 fserif;letter-spacing:.055em;margin:29px 0 0 -6px}
-h2{font:100px/1.02 fitalic;letter-spacing:-.024em;margin:6px 0 0 -5px}
-p{font:36px/1.3 fink;margin-top:38px}
-.print{position:absolute;top:50%;left:105px;transform:translateY(-51%)}
-.dish{position:absolute;right:82px;top:69px;width:502px;height:502px;background:#f5f0df;border:10px solid #103e30;border-radius:50%;box-shadow:0 0 0 1.5px #f6f0de}
-.dish:before,.dish:after{position:absolute;inset:13px;border:1px solid #96997f80;border-radius:50%;content:''}
-.dish:after{inset:18px}
+const server = await createServer({
+  server: { host: '127.0.0.1', port: 0, hmr: false, open: false },
+  logLevel: 'error',
+})
+const browser = await chromium.launch(
+  process.env.BROWSER
+    ? { channel: process.env.BROWSER }
+    : fs.existsSync('/Applications/Google Chrome.app')
+      ? { channel: 'chrome' }
+      : {},
+)
+const page = await browser.newPage({
+  viewport: { width: 1280, height: 640 },
+  deviceScaleFactor: 2,
+  reducedMotion: 'reduce',
+})
+const css = `
+  body{padding:0 3.75vw}
+  .jacket{height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+  .jacket .masthead{padding:.4vw 0}
+  .jacket .wordmark{line-height:.93}
+  .spread{display:grid;grid-template-columns:61fr 32fr;gap:3vw;min-height:0}
+  .spread img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 47%}
+  .jacket .intro{border-top:2px solid;display:flex;flex-direction:column;
+    align-items:start;justify-content:center;gap:1.25vw;padding-bottom:.9vw}
+  .intro h1{font:610 6vw/1.25 var(--display);margin:0 0 .35vw -.04em}
+  .intro p{font:500 2.1vw/1.4 var(--display)}
+  .intro small{font:470 1.48vw/1.5 var(--display);letter-spacing:.02em}
+  .jacket figcaption{display:flex;justify-content:space-between;align-items:center;
+    height:3.8vw;font:500 1.32vw/1 var(--roman)}
 `
-const nameplate = `<div class="print"><div class="label">THE FOOD ATLAS</div><h1>食趣园</h1><h2>FlavorFlora</h2><p>懂得吃，是一种高级的审美。</p></div>`
-const dish = `<div class="dish">
-  ${food(1,6,-33,290,-13)}
-  ${food(5,230,36,203,5)}
-  ${food(3,52,246,145,18)}
-  ${food(2,143,141,346,10)}
-  ${food(18,317,352,94)}
-</div>`
-const grid = [
-  [1,'Coriander'],[2,'Chili pepper'],[3,'Star anise'],
-  [5,'Perilla'],[11,'Cinnamon'],[10,'Rosemary']
-].map(([id,name],i) => `<div class="spec">${food(id,24,0,168)}<em>${name}</em></div>`).join('')
-const cover = `
- body{background:linear-gradient(90deg,#103e30 0 46%,#f5f1e6 46%)}
- .frame{border-color:#c3ba9690}
- .umbels{right:54%;top:-100px;width:316px;opacity:.23}
- .bough{left:-248px;bottom:-232px;opacity:.12}
- .print{left:99px}
- .tray{position:absolute;inset:0 0 0 46%;display:grid;grid-template-columns:repeat(3,1fr);padding:49px 70px 42px;row-gap:23px}
- .spec{position:relative;display:flex;align-items:flex-end;justify-content:center}
- .spec img{left:50%!important;margin-left:-84px}
- .spec em{font:30px/1.15 fitalic;color:#204c38}
-`
-const browser = await chromium.launch(process.env.BROWSER ? {channel:process.env.BROWSER} : fs.existsSync('/Applications/Google Chrome.app') ? {channel:'chrome'} : {})
-async function render(file, width, height, css, content) {
-  const tab = await browser.newPage({viewport:{width,height},deviceScaleFactor:2})
-  await tab.setContent(`<!doctype html><meta charset="utf-8"><style>${common}${css}</style>${engraving}${content}<div class="frame"></div>`)
-  await tab.evaluate(() => document.fonts.ready)
-  const shot = await tab.screenshot()
-  const meta = await sharp(shot).resize(width, height).png({compressionLevel:9}).toFile(file)
-  console.log(file,meta.width,meta.height,meta.size)
-  await tab.close()
+async function render(file, width, height) {
+  await page.setViewportSize({ width, height })
+  await page.evaluate(async () => {
+    await document.querySelector('.spread img').decode()
+    await document.fonts.ready
+    if (document.documentElement.scrollHeight > innerHeight) throw Error('Cover text overflow')
+  })
+  const image = await page.screenshot({ animations: 'disabled' })
+  const info = await sharp(image).resize(width, height).png({ compressionLevel: 9 }).toFile(file)
+  console.log(file, info.width, info.height, info.size)
 }
+// Capture live examples for both READMEs so they stay in sync with the edition.
+async function renderExamples(address) {
+  const demo = await browser.newPage({
+    viewport: { width: 1440, height: 1110 },
+    reducedMotion: 'reduce',
+  })
+  await demo.goto(address + '#board')
+  const board = demo.locator('.board')
+  await board.waitFor()
+  const clip = await board.evaluate(async (node) => {
+    await document.fonts.ready
+    const samples = Array.from(node.querySelectorAll('article')).slice(0, 12)
+    await Promise.all(samples.map((sample) => sample.querySelector('img').decode()))
+    const { x, y, width } = node.getBoundingClientRect()
+    const height = samples.at(-1).getBoundingClientRect().bottom - y + 14
+    return { x, y, width, height }
+  })
+  await demo.screenshot({ path: 'docs/leaves.png', clip })
+  await demo.goto(address + '#balance')
+  await demo.locator('[data-act="samplePair:0"]').click()
+  const scale = demo.locator('.balanceGame')
+  const frames = [],
+    delay = []
+  let raw
+  for (const n of [
+    1, 4, 8, 14, 22, 31, 39, 46, 52, 58, 65, 72, 78, 83, 90, 96, 100, 98, 95, 91, 87, 84, 82, 80, 79,
+  ]) {
+    await demo.locator('#quantity').fill(String(n))
+    const shot = await scale.screenshot({ animations: 'disabled' })
+    const { data, info } = await sharp(shot)
+      .resize(940)
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    if (raw && raw.pageHeight !== info.height) throw Error('Balance example changed size')
+    raw = {
+      width: info.width,
+      height: info.height * (frames.length + 1),
+      pageHeight: info.height,
+      channels: info.channels,
+    }
+    frames.push(data)
+    delay.push(n === 1 ? 1700 : n === 79 ? 3000 : n === 100 ? 820 : 130)
+  }
+  if (!(await demo.locator('.balanceGame.solved').count()))
+    throw Error('Balance example did not resolve')
+  await sharp(Buffer.concat(frames), { raw })
+    .gif({
+      delay,
+      loop: 0,
+      effort: 7,
+      colours: 192,
+      dither: 0.25,
+      interFrameMaxError: 4,
+    })
+    .toFile('docs/balance.gif')
+  console.log('docs/leaves.png and docs/balance.gif rendered')
+  await demo.close()
+}
+
 try {
-  fs.mkdirSync('docs',{recursive:true})
-  await render('public/social.png',1280,640,'',nameplate+dish)
-  await render('docs/cover.png',1560,566,cover,nameplate+'<div class="tray">'+grid+'</div>')
-  const sprout=fs.readFileSync('public/sprout.svg','utf8')
-  const icon=`<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" width="180" height="180"><rect width="180" height="180" fill="#F8F7F3"/>${sprout.replace('<svg ', '<svg x="25" y="25" width="130" height="130" ')}</svg>`
+  fs.mkdirSync('docs', { recursive: true })
+  await server.listen()
+  const address = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
+  await page.goto(address)
+  await page.locator('.coverPhoto img').waitFor()
+  await page.addStyleTag({ content: css })
+  const paper = await page.evaluate(() => {
+    const masthead = document.querySelector('.masthead')
+    const fruit = document.querySelector('.coverPhoto img')
+    document.body.innerHTML = `<figure class="jacket">
+      <div class="spread"><div class="intro">
+        <small>写给大人和孩子的食物图鉴</small>
+        <h1>食趣园</h1>
+        <p>懂得吃，是一种高级的审美。</p>
+      </div></div>
+      <figcaption><span>Siracusa, Sicilia</span><span>Photograph by Laila Pozzo · CC BY 3.0</span></figcaption>
+    </figure>`
+    document.querySelector('.jacket').prepend(masthead)
+    document.querySelector('.spread').prepend(fruit)
+    return getComputedStyle(document.body).getPropertyValue('--paper').trim()
+  })
+  await render('public/social.png', 1280, 640)
+  await render('docs/cover.png', 1560, 730)
+
+  const sprout = fs.readFileSync('public/sprout.svg', 'utf8')
+  const icon = `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+    <rect width="180" height="180" fill="${paper}"/>
+    ${sprout.replace('<svg ', '<svg x="25" y="25" width="130" height="130" ')}
+  </svg>`
   await sharp(Buffer.from(icon)).png().toFile('public/apple-touch-icon.png')
+  await renderExamples(address)
 } finally {
   await browser.close()
+  await server.close()
 }

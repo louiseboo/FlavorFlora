@@ -1,6 +1,6 @@
 import molecules from './molecules.json'
 import {byId,norm,url} from './data'
-import {icon,btn,image,link,esc,topHero,$} from './ui'
+import {icon,btn,image,link,esc,topHero} from './ui'
 import {labNav} from './wheel'
 export const allMolecules=molecules
 export const chemState={q:'',group:'全部'}
@@ -16,7 +16,7 @@ const smallLink=m=>btn('mol:'+m.cid,icon('Orbit',16)+esc(m.name),'chemTag')
 export const plateChem=p=>molecules.filter(m=>m.plates.includes(p.id)).map(smallLink).join('')
 export const chemMatches=q=>norm(q)?molecules.filter(m=>[m.name,en(m),m.en,m.formula,m.cid].some(t=>norm(t).includes(norm(q)))).slice(0,5).map(smallLink).join(''):''
 export function chemPage(){
- return '<div class="wrap inner chemPage">'+labNav('molecules')+topHero([byId(4),byId(3),byId(6)],'SENSORY CHEMISTRY','风味分子','香气、滋味、刺激感和颜色，各自从哪里来？')+
+ return '<div class="wrap inner chemPage">'+labNav('molecules')+topHero(byId(40),'Sensory Chemistry','风味分子','香气、滋味、刺激感和颜色，各自从哪里来？')+
  '<div class="chemTools"><div class="tabs">'+['全部',...groups].map(g=>btn('chemGroup:'+g,g,g===chemState.group?'on':'')).join('')+'</div><div class="catalogSearch">'+icon('Search')+'<input id="chemSearch" type="search" spellcheck="false" placeholder="搜分子、食材、分子式或 CID" aria-label="搜索风味分子" value="'+esc(chemState.q)+'"></div></div><div id="chemResults">'+chemResults()+'</div><p class="meta">二维结构源自 PubChem 记录，以 RDKit 绘制。所举成分用于解释风味与色泽，不代表含量、用量或食品添加许可。</p></div>'
 }
 export function chemResults(){

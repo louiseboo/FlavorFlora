@@ -1,3 +1,4 @@
+import { coverPhoto } from './portraits'
 import {
   ArrowRight,
   ArrowLeft,
@@ -6,7 +7,6 @@ import {
   Heart,
   X,
   BookOpen,
-  Leaf,
   Globe2,
   FlaskConical,
   Dices,
@@ -15,54 +15,26 @@ import {
   ChevronDown,
   ChevronLeft,
   Check,
-  ScanSearch,
-  Gamepad2,
   RotateCcw,
-  Microscope,
-  Sparkles,
-  Maximize2,
   Shuffle,
-  RefreshCw,
   Sprout,
   Wind,
-  MapPin,
-  Images,
-  Info,
   Plus,
   ZoomIn,
   Scale,
   Eye,
   EyeOff,
   Download,
-  Menu,
-  Wheat,
-  Timer,
   Bookmark,
-  Flower2,
   Trophy,
-  LibraryBig,
-  ChefHat,
   Orbit,
-  ScanLine,
-  Camera,
   MoveRight,
-  Utensils,
   Shapes,
-  AudioLines,
-  BookMarked,
   ArrowUp,
-  LayoutGrid,
-  Flame,
-  Carrot,
-  Apple,
-  Waves,
-  Coffee,
-  Fish,
-  Beaker,
   Link2,
   Star,
 } from 'lucide'
-import { url } from './data'
+import { url, photoInfo } from './data'
 const icons = {
   ArrowRight,
   ArrowLeft,
@@ -71,7 +43,6 @@ const icons = {
   Heart,
   X,
   BookOpen,
-  Leaf,
   Globe2,
   FlaskConical,
   Dices,
@@ -80,50 +51,22 @@ const icons = {
   ChevronDown,
   ChevronLeft,
   Check,
-  ScanSearch,
-  Gamepad2,
   RotateCcw,
-  Microscope,
-  Sparkles,
-  Maximize2,
   Shuffle,
-  RefreshCw,
   Sprout,
   Wind,
-  MapPin,
-  Images,
-  Info,
   Plus,
   ZoomIn,
   Scale,
   Eye,
   EyeOff,
   Download,
-  Menu,
-  Wheat,
-  Timer,
   Bookmark,
-  Flower2,
   Trophy,
-  LibraryBig,
-  ChefHat,
   Orbit,
-  ScanLine,
-  Camera,
   MoveRight,
-  Utensils,
   Shapes,
-  AudioLines,
-  BookMarked,
   ArrowUp,
-  LayoutGrid,
-  Flame,
-  Carrot,
-  Apple,
-  Waves,
-  Coffee,
-  Fish,
-  Beaker,
   Link2,
   Star,
 }
@@ -205,8 +148,12 @@ export const image = (p, cl = '', lazy = true) =>
   '" ' +
   (lazy ? 'loading="lazy"' : '') +
   ' draggable="false">'
-export const bg = () => '#F3F1EA'
-export const tile = (p) => 'style="--tint:' + bg(p) + '"'
+// Keep the print and attribution on the same plate, whichever page opens it.
+export function portrait(p, lazy = true) {
+  const key = coverPhoto(p)
+  const label = esc(p.name + ' · ' + photoInfo[key][0])
+  return `<img alt="${label}" src="${url('photos/' + key + '.webp')}" ${lazy ? 'loading="lazy"' : ''} draggable="false">`
+}
 export const rnd = (arr) => arr[Math.floor(Math.random() * arr.length)]
 export function shuffle(arr) {
   const copy = arr.slice()
@@ -239,16 +186,16 @@ export function save(key, v) {
     return false
   }
 }
-export const topHero = (pic, eyebrow, title, sub) =>
-  '<section class="subhero"><div><small>' +
-  eyebrow +
-  '</small><h1>' +
-  title +
-  '</h1><p>' +
-  sub +
-  '</p></div><div class="subart">' +
-  pic.map((p) => image(p, '', false)).join('') +
-  '</div></section>'
+export function topHero(p, eyebrow, title, sub) {
+  const number = String(p.id).padStart(2, '0')
+  return `<section class="subhero">
+    <div><small lang="en">${eyebrow}</small><h1>${title}</h1><p>${sub}</p></div>
+    <figure class="subart">
+      ${btn('item:' + p.id, portrait(p, false), 'pressPhoto', '看' + p.name + '的图鉴与署名')}
+      <figcaption><span>Nº ${number}</span> ${esc(p.name)}</figcaption>
+    </figure>
+  </section>`
+}
 export const empty = (title, why, actions) =>
   '<div class="empty"><img src="' +
   url('sprout.svg') +

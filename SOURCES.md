@@ -6,10 +6,13 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
+- 首页、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
+- [图鉴封面索引](src/portraits.js) 从每种食材原有的相册中选取一张照片。详情默认展示同一张照片和出处。
+
 - [详卡图片索引](src/photos.json) 对应 `public/photos/<编号>.webp`。365 张照片与图版来自 Wikimedia Commons。每行依次为用途、文件名、作者、许可名称、许可链接、原文件页面。
 - [名录图片索引](public/data/credits.json) 对应 `public/botany/<编号>.webp`。共 2,326 张缩略图。每行依次为标题、作者、许可名称、许可链接、原始页面。来自 Wikimedia Commons 及 [GBIF 收录的 iNaturalist 研究级观测](https://doi.org/10.15468/ab3s5x)。观察资料按学名关联，未逐一鉴定。
 - 上述文件按比例缩小并转换为 WebP。各自适用索引中的许可版本，包括 CC BY、CC BY-SA、CC0 及公有领域标注。CC BY-SA 图片的转换版沿用各自的相同许可。
-- `public/art/` 的封面与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
+- `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
 - [风味分子](src/molecule.js) 的化合物标识、分子式和结构信息取自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/)，按 CID 链接原条目。二维图由 [RDKit](https://www.rdkit.org/) 绘制。关联举例不代表实测浓度。
 
 ## 八个名录
@@ -38,7 +41,9 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 字体和图标
 
-标题用 [Noto Serif SC](public/licenses/NotoSerifSC.txt)，题记用[霞鹜文楷](public/licenses/LXGWWenKai.txt)，英文用 [Cormorant Garamond](public/licenses/Cormorant.txt)。网页版本由[子集脚本](scripts/typography.py)提取必要字符、固定字重并重新命名。各字体遵循 SIL Open Font License 1.1。保留的 [Noto Sans SC](public/licenses/NotoSansSC.txt) 与 [Fredoka](public/licenses/Fredoka.txt) 授权也随文件提供。界面图标使用 [Lucide](public/licenses/Lucide.txt)。
+中文标题与特写正文使用 [Noto Serif SC](public/licenses/NotoSerifSC.txt)。刊名、英文题签与图版编号使用 [Fraunces](public/licenses/Fraunces.txt)。[子集脚本](scripts/typography.py) 提取字形并为子集重新命名，中文保留 420 至 680 的可变字重。两套字体均随网站和离线文件提供。界面和资料表格优先使用系统字体。
+
+早期版面使用的[霞鹜文楷](public/licenses/LXGWWenKai.txt)、[Cormorant Garamond](public/licenses/Cormorant.txt)、[Noto Sans SC](public/licenses/NotoSansSC.txt) 与 [Fredoka](public/licenses/Fredoka.txt) 仍保留在仓库中。各字体遵循 SIL Open Font License 1.1。界面图标使用 [Lucide](public/licenses/Lucide.txt)。
 
 ## 如何纠错
 

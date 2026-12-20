@@ -11,14 +11,18 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from sys import argv
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(argv[1]) if len(argv) > 1 else ROOT / ".cache/fonts"
 FONTS = ROOT / "public/fonts"
 G = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 C = G + "cormorantgaramond/CormorantGaramond"
+SONG = (G+"notoserifsc/NotoSerifSC%5Bwght%5D.ttf", "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9")
 SOURCES = [
-    ("serif", G+"notoserifsc/NotoSerifSC%5Bwght%5D.ttf", "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9", 645),
+    ("press", G+"fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf", "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb", {"wght":535,"SOFT":15,"WONK":0,"opsz":82}),
+    ("book", *SONG, {"wght":(420,680)}),
+    ("serif", *SONG, 645),
     ("ink", "https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/fonts/TTF/LXGWWenKai-Medium.ttf", "f4b8a34d1f838fe411540cb7c97b1c384ac9738a876c4104500bc42508b2312a", 500),
     ("corm", C+"%5Bwght%5D.ttf", "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0", 600),
     ("italic", C+"-Italic%5Bwght%5D.ttf", "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d", 600)
@@ -41,8 +45,16 @@ for row in (ROOT/"src/entries.txt").read_text().splitlines():
 latin = set(range(32, 384)) | set(map(ord, "–—·’‘”“×°→↗•№"))
 zh = {ord(c) for c in titles if ord(c) > 255}
 
+# Journal headings and articles share a single, locally served range of Song weights.
+copy = "".join(p.read_text() for p in sorted((ROOT/"src").glob("*.js")))
+copy += (ROOT/"src/entries.txt").read_text() + (ROOT/"src/molecules.json").read_text()
+copy += (ROOT/"scripts/cover.mjs").read_text()
+book = zh | {ord(c) for c in re.findall(r"[、-〿一-鿿！-～]", copy)}
+
+
 def generate(key, url, digest, weight):
-    origin = CACHE / (key + ".ttf")
+    # The previous static and new variable Song subsets use the same source.
+    origin = CACHE / ("serif.ttf" if url == SONG[0] else key + ".ttf")
     if not origin.exists():
         with urlopen(url, timeout=90) as response:
             origin.write_bytes(response.read())
@@ -54,10 +66,11 @@ def generate(key, url, digest, weight):
     opt.name_IDs = [0,1,2,3,4,5,6,13,14,16,17]
     opt.hinting = False
     sub = subset.Subsetter(options=opt)
-    sub.populate(unicodes=(zh if key in ["serif","ink"] else latin))
+    characters = {"book": book, "serif": zh, "ink": zh}.get(key, latin)
+    sub.populate(unicodes=characters)
     sub.subset(font)
     if "fvar" in font:
-        instantiateVariableFont(font, {"wght":weight}, inplace=True)
+        instantiateVariableFont(font, weight if isinstance(weight, dict) else {"wght":weight}, inplace=True)
     # Create independent names for the modified versions; keep copyright & OFL.
     family = "FlavorFlora "+key.capitalize()
     for record in font["name"].names:
@@ -73,4 +86,5 @@ def generate(key, url, digest, weight):
 if __name__ == "__main__":
     CACHE.mkdir(parents=True, exist_ok=True)
     for src in SOURCES:
-        generate(*src)
+        if len(argv) < 3 or src[0] in argv[2:]:
+            generate(*src)

@@ -11,7 +11,7 @@ const css=read(file('.css')).replace(/url\((?:["'])?[^)]*?fonts\/([a-z]+\.woff2)
 const js=read(file('.js'))
 const images={}
 const credited=JSON.parse(read('data/credits.json'))
-for(const dir of ['art','photos','structures','botany','licenses','data']){
+for(const dir of ['art','photos','journal','structures','botany','licenses','data']){
  for(const f of fs.readdirSync('dist/'+dir)){
   if(f.startsWith('.')||dir==='botany'&&!Object.hasOwn(credited,f.split('.')[0]))continue
   const p=dir+'/'+f

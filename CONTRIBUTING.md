@@ -40,7 +40,7 @@ npm run verify:a11y
 - 交互测试覆盖桌面和手机，含收藏、检索、直达链接、剪贴板不可用的情况和小游戏。WebKit 触控复核可用 `npx playwright install webkit` 后运行 `ENGINE=webkit npm run verify`。
 - 无障碍测试用 axe 扫描桌面和手机的常用界面。修改布局时也请检查键盘焦点、放大显示和窄屏换行。
 
-如需重绘项目封面，`npm run cover` 会使用本地字体与图鉴插图。日常构建无需更新字体。修改子集时请阅读 [scripts/typography.py](scripts/typography.py) 中的来源、版本摘要与 [SOURCES.md](SOURCES.md) 中的许可。
+如需重绘项目封面，`npm run cover` 会读取首页刊头、本地字体与封面摄影。日常构建无需更新字体。修改子集时请阅读 [scripts/typography.py](scripts/typography.py) 中的来源、版本摘要与 [SOURCES.md](SOURCES.md) 中的许可。
 
 ## Contributions in English
 

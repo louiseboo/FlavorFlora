@@ -84,39 +84,65 @@ let pieces = []
 const stand = () => {
   const { a, b } = balance
   pieces = pile(maxCount())
+  // The two pans stay level. All moving parts share the original pivot and arm span.
   const side = (key, x) => `<g class="pan ${key}">
-    <path d="M${x - 87} 183 L${x} 55 L${x + 87} 183" fill="none" stroke="#47604F" stroke-width="2.5"/>
-    <circle cx="${x}" cy="55" r="7" fill="#BD9C62" stroke="#193D2D" stroke-width="3"/>
-    <ellipse cx="${x}" cy="183" rx="92" ry="9" fill="#E8DECA" stroke="#90734D" stroke-width="2"/>
+    <path d="M${x - 87} 183L${x} 55l87 128" fill="none" stroke="#27493a" stroke-width="1.7"/>
+    <path d="M${x} 55v119" stroke="#746447" stroke-width="1"/>
+    <circle cx="${x}" cy="55" r="7.5" fill="url(#brass)" stroke="#183829" stroke-width="1.8"/>
+    <circle cx="${x}" cy="55" r="2.4" fill="#183829"/>
+    <ellipse cx="${x}" cy="183" rx="92" ry="9" fill="#e5d8be" stroke="#715c36" stroke-width="1.4"/>
     ${key === 'panL' ? '<g class="grainPile"></g>' : unit('grainB', 640, 151, 35, 36)}
-    <path d="M${x - 93} 182 q93 16 186 0 q-15 43-93 43 t-93-43Z" fill="#BDA373" stroke="#7C653E" stroke-width="2"/>
-    <path d="M${x - 87} 192q87 14 174 0 M${x - 67} 204q17 12 46 14" stroke="#F4E8CE" stroke-width="2" fill="none"/>
+    <g transform="translate(${x} 0)" stroke="#6c542d">
+      <path d="M-93 182q93 16 186 0q-15 43-93 43t-93-43Z" fill="url(#brass)" stroke-width="1.5"/>
+      <path d="M-91 186q91 16 182 0m-178 6q87 14 174 0" fill="none" stroke-width="1.1"/>
+      <path d="M-87 191q87 14 174 0" fill="none" stroke="#fffcde" stroke-width="1.8"/>
+      <path d="M-79 201Q0 227 79 201Q55 226 0 225Q-57 226-79 201" fill="url(#etch)" stroke="none"/>
+      <path d="M-19 224q19 5 38 0" fill="#8a7243" stroke-width="1.2"/>
+    </g>
   </g>`
   const ticks = Array.from(
-    { length: 13 },
-    (_, i) => `<path transform="rotate(${(i - 6) * 2.5} 380 55)" d="M380 199v-${i % 2 ? 7 : 12}"/>`,
+    { length: 25 },
+    (_, i) =>
+      `<path transform="rotate(${(i - 12) * 1.25} 380 55)" d="M380 199v-${i % 4 ? (i % 2 ? 5 : 8) : 15}" stroke-width="${i % 4 ? 1 : 1.8}"/>`,
   ).join('')
   return `<svg viewBox="0 0 760 310" class="scaleArt" aria-hidden="true">
-    <defs>${symbol(a, 'grainA')}${symbol(b, 'grainB')}</defs>
-    <ellipse cx="380" cy="283" rx="103" ry="6" fill="#16241C" opacity=".07"/>
-    <g stroke="#13462B" stroke-width="2">
-      <path d="M374 56h12l9 196h-30Z" fill="#496A54"/>
-      <path d="M380 65v189" stroke="#94AA91"/>
-      <path d="M306 278Q309 264 340 262L365 251H395L420 262Q451 264 454 278Z" fill="#254E39"/>
-      <path d="M339 262h82" stroke="#BA9F72"/>
-      <rect x="298" y="276" width="164" height="7" rx="2" fill="#13462B"/>
-      <path d="M346 164A114 114 0 0 0 414 164L426 197A150 150 0 0 1 334 197Z" fill="#F8F7F3" stroke="#94815E"/>
+    <defs>${symbol(a, 'grainA')}${symbol(b, 'grainB')}
+      <linearGradient id="brass">
+        <stop stop-color="#917242"/><stop offset=".14" stop-color="#cfaf70"/>
+        <stop offset=".33" stop-color="#f5e9c6"/><stop offset=".63" stop-color="#ceb078"/>
+        <stop offset=".91" stop-color="#a38549"/><stop offset="1" stop-color="#d8ba84"/>
+      </linearGradient>
+      <pattern id="etch" patternUnits="userSpaceOnUse" width="3.3" height="4">
+        <path d="M1 0v4" stroke="#332919" stroke-width=".92" opacity=".57"/>
+      </pattern>
+    </defs>
+    <ellipse cx="380" cy="284" rx="109" ry="4" fill="#16241C" opacity=".08"/>
+    <g stroke="#214333" fill="#234934" stroke-width="1.6">
+      <path d="M374 55h12l6 191h-24Z" fill="url(#brass)"/>
+      <path d="M376 65l-3 173m11-173 3 173M380 65v173" fill="none" stroke="#6f5736" stroke-width="1"/>
+      <rect x="366" y="225" width="28" height="4" rx="2" fill="url(#brass)"/>
+      <path d="M367 230h26l3 17q3 10 21 11v5h-74v-5q18-1 21-11Z"/>
+      <path d="M361 248h38m-47 10h56" stroke="#e8d496" stroke-width="1.35"/>
+      <path d="M306 277Q309 265 344 263h72q35 2 38 14Z"/>
+      <path d="M315 271q65-5 130 0" fill="none" stroke="#c7b97e" stroke-width="1.2"/>
+      <rect x="298" y="276" width="164" height="7" rx="1.5"/>
+      <path d="M302 279h156" stroke="#b79652" stroke-width="1.25"/>
+      <path d="M346 164A114 114 0 0 0 414 164L426 197A150 150 0 0 1 334 197Z" fill="var(--paper)" stroke="#80643c"/>
+      <path d="M343 195A148 148 0 0 0 417 195" fill="none" stroke-width="1"/>
       ${ticks}
     </g>
     <g class="beam">
-      <path d="M120 52L380 45L640 52V58L380 65L120 58Z" fill="#29533F" stroke="#163D2B" stroke-width="2"/>
-      <path d="M120 55H640" stroke="#B6AE88" stroke-width="1.5"/>
-      <path d="M375 61H385L380 193Z" fill="#957144"/>
+      <path d="M120 52L380 45L640 52V58L380 65L120 58Z" fill="#204635" stroke="#143526" stroke-width="1.7"/>
+      <path d="M120 55H640" stroke="#cbae77" stroke-width="1.8"/>
+      <path d="M376 61H384L380 193Z" fill="#906735" stroke="#76572b" stroke-width="1"/>
     </g>
     ${side('panL', 120)}${side('panR', 640)}
-    <circle cx="380" cy="55" r="20" fill="#F2F0E8" stroke="#163D2B" stroke-width="4"/>
-    <circle cx="380" cy="55" r="13" fill="#BDA373" stroke="#7C653E" stroke-width="2"/>
-    <circle cx="380" cy="55" r="5" fill="#163D2B"/>
+    <g stroke="#173a2a">
+      <circle cx="380" cy="55" r="18" fill="url(#brass)" stroke-width="2"/>
+      <circle cx="380" cy="55" r="13" fill="none"/>
+      <circle cx="380" cy="55" r="6" fill="#173a2a"/>
+      <path d="M377 58l6-6" stroke="#e1ce9b" stroke-width="1.4"/>
+    </g>
   </svg>`
 }
 const maxCount = () => Math.max(5, Math.ceil((1.65 * balance.b.mass) / balance.a.mass))
@@ -202,7 +228,7 @@ export function balancePage() {
   return (
     '<div class="wrap inner balance">' +
     labNav('balance') +
-    '<section class="balanceGame"><div class="balanceHead"><small>SEED BALANCE</small><h1>种子天平</h1><p>几粒<b>' +
+    '<section class="balanceGame"><div class="balanceHead"><small>Seed Balance</small><h1>种子天平</h1><p>几粒<b>' +
     esc(a.label) +
     '</b>的种子，能和一粒<b>' +
     esc(b.label) +

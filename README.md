@@ -1,4 +1,4 @@
-<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora · 懂得吃，是一种高级的审美。香菜、辣椒、八角、紫苏、肉桂和迷迭香排成两行。"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora · 西西里枝头的柠檬。写给大人和孩子的食物图鉴。懂得吃，是一种高级的审美。"></a>
 
 <p align="center">
   <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线图鉴</a></strong> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">玩天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">离线版</a> · <a href="README.en.md">English</a>
@@ -42,11 +42,11 @@
 - **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 8 份索引，共 62,552 条记录。可以查作物、食用植物、营养成分、水产、食物分类、辅料和中国食药物质。来源之间有交叉，记录数不能当作独立食材数。
 - **2,326 张名录缩略图**，另有种子资料链接和部分实测性状。每个条目的资料详略不同。
 
-封面食材和叶片标本为 AI 示意图，详卡另附照片与出处。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
+封面摄影来自 [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩放、裁切。96 种食材的首页照片都能点开查看署名。标本桌的叶片为 AI 示意图。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
 
 ## 把它带到没有网络的地方
 
-下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 84 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
+下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 85 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
 
 <details>
 <summary><strong>开发者 · 本地启动、构建与验证</strong></summary>

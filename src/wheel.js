@@ -1,5 +1,5 @@
 import {plates,byId,url} from './data'
-import {btn,icon,image,rnd,esc} from './ui'
+import {btn,icon,image,portrait,rnd,esc} from './ui'
 
 // A discovery aid for qualitative words in the profiles, not a measured sensory scale.
 export const families=[
@@ -26,7 +26,12 @@ export function wheelMatches(){
  const targets=wheel.tag?[wheel.tag]:families[wheel.family][3]
  return plates.filter(p=>p.notes.some(x=>targets.includes(x))).sort((a,b)=>b.notes.filter(x=>targets.includes(x)).length-a.notes.filter(x=>targets.includes(x)).length)
 }
-export const labNav=on=>'<div class="labNav tabs" aria-label="实验室方式">'+btn('go:lab',icon('Scale',17)+' 食材对比',on===false?'on':'')+btn('go:wheel',icon('Flower2',18)+' 风味轮',on===true?'on':'')+btn('go:molecules',icon('Orbit',17)+' 风味分子',on==='molecules'?'on':'')+btn('go:balance',icon('Sprout',17)+' 种子天平',on==='balance'?'on':'')+'</div>'
+const modes = [['lab','食材对比'],['wheel','风味轮'],['molecules','风味分子'],['balance','种子天平']]
+export function labNav(current) {
+  return '<div class="labNav tabs" role="group" aria-label="风味实验室">' +
+    modes.map(([id, label]) => `<button type="button" data-act="go:${id}" class="${current===id?'on':''}" aria-pressed="${current===id}">${label}</button>`).join('') +
+    '</div>'
+}
 const polar=(deg,r)=>[50+Math.sin(deg*Math.PI/180)*r,50-Math.cos(deg*Math.PI/180)*r].map(v=>v.toFixed(3))
 function wheelButtons(){
  const step=360/families.length
@@ -41,7 +46,7 @@ function wheelButtons(){
 export function tasteWheel(){
  const [name,,,options,title,text]=families[wheel.family],matches=wheelMatches()
  const choices=['',...options].map(tag=>btn('hint:'+tag,tag||'这一组','pill '+(tag===wheel.tag?'on':''))).join('')
- return '<div class="wrap inner wheelPage">'+labNav(true)+'<div class="palette"><section><small>FLAVOR WHEEL</small><h1>今天想尝什么味道？</h1><p>选一块颜色，或点中间的小芽随机转一转。</p>'+wheelButtons()+'</section>'+
- '<section class="wheelList"><div class="wheelInfo"><small>'+icon('Wind',17)+' '+name+'</small><h2>'+title+'</h2><p>'+text+'</p></div><div class="wheelTags">'+choices+'</div>'+
- '<div class="resultsHeading"><span aria-live="polite">找到 <b>'+matches.length+'</b> 种食材</span>'+btn('wheelPair',icon('Scale',16)+' 挑两种对比','textbutton'+(matches.length<2?' gone':''))+'</div><div class="miniGrid">'+matches.map(p=>btn('item:'+p.id,image(p)+ '<strong>'+p.name+'</strong><small>'+esc(p.notes.filter(n=>options.includes(n)).join(' · '))+'</small>','wItem')).join('')+'</div></section></div><p class="meta">按图鉴里的感官描述分组，色块大小不代表香气强度。</p></div>'
+ return '<div class="wrap inner wheelPage">'+labNav('wheel')+'<div class="palette"><section><small>Flavor Wheel</small><h1>今天想尝什么味道？</h1><p>选一块颜色，或点中间的小芽随机转一转。</p>'+wheelButtons()+'</section>'+
+ '<section class="wheelList"><div class="wheelInfo"><small><span>Nº '+String(wheel.family+1).padStart(2,'0')+'</span> '+name+'</small><h2>'+title+'</h2><p>'+text+'</p></div><div class="wheelTags">'+choices+'</div>'+
+ '<div class="resultsHeading"><span aria-live="polite">找到 <b>'+matches.length+'</b> 种食材</span>'+btn('wheelPair',icon('Scale',16)+' 挑两种对比','textbutton'+(matches.length<2?' gone':''))+'</div><div class="miniGrid">'+matches.map(p=>btn('item:'+p.id,portrait(p)+ '<strong>'+p.name+'</strong><small>'+esc(p.notes.filter(n=>options.includes(n)).join(' · '))+'</small>','wItem')).join('')+'</div></section></div><p class="meta">按图鉴里的感官描述分组，色块大小不代表香气强度。</p></div>'
 }

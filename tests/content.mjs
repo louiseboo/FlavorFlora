@@ -120,7 +120,23 @@ for(const tag of groups){
  assert.ok(wheelMatches().every(p=>p.notes.includes(tag))&&wheelMatches().length>0,tag)
  assert.doesNotMatch(tasteWheel(),/undefined/)
 }
-const allImages=['botany','photos','art'].flatMap(dir=>fs.readdirSync('public/'+dir).filter(f=>f.endsWith('.webp')).map(f=>'public/'+dir+'/'+f))
+const {coverPhoto,coverSlide}=await server.ssrLoadModule('/src/portraits.js')
+const {journalCredits,printZoom}=await server.ssrLoadModule('/src/journal.js')
+assert.equal(new Set(plates.map(coverPhoto)).size,plates.length)
+for(const font of ['press','book']){
+ const bytes=fs.readFileSync('public/fonts/'+font+'.woff2')
+ assert.equal(bytes.toString('ascii',0,4),'wOF2')
+}
+for(const [i,k] of ['lemon','baskets','orchard'].entries()){
+ assert.ok(fs.existsSync('public/journal/'+k+'.webp'))
+ const zoom=printZoom(i)
+ assert.ok(zoom.includes('journal/'+k+'.webp'))
+ assert.match(zoom,/Laila Pozzo/)
+ assert.match(zoom,/CC BY 3\.0/)
+ assert.ok(journalCredits().includes('Limone_di_Siracusa_IGP_'))
+}
+assert.match(printZoom(3),/Neil Lloyd/)
+const allImages=['botany','photos','art','journal'].flatMap(dir=>fs.readdirSync('public/'+dir).filter(f=>f.endsWith('.webp')).map(f=>'public/'+dir+'/'+f))
 for(let i=0;i<allImages.length;i+=15)await Promise.all(allImages.slice(i,i+15).map(async f=>{
  const img=sharp(f)
  const m=await img.metadata()
@@ -134,6 +150,12 @@ const ids=new Set()
 for(const p of plates){
  assert.ok(fs.existsSync('public/'+p.image))
  assert.ok(p.gallery.length,p.name)
+ const key=coverPhoto(p)
+ assert.ok(key.startsWith(p.id+'-')&&p.gallery.includes(key),p.name)
+ assert.equal(p.gallery[coverSlide(p)-1],key)
+ const profile=detail(p,new Set(),false)
+ assert.ok(profile.includes('data-act="zoom:'+p.id+':'+coverSlide(p)+'"'),p.name)
+ assert.ok(profile.includes(photoInfo[key][5].replaceAll('&','&amp;')),p.name)
  assert.ok(p.pairs.every(n=>byName(n)),p.name)
  assert.ok(!p.med||p.med.split(' ').every(m=>herbs.find(h=>h.name===m)),p.name)
  assert.ok(p.id>84||p.id===45||p.id===46||sci.has(p.taxon),p.name)

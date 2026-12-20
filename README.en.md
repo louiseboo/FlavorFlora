@@ -1,4 +1,4 @@
-<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora. A field guide to food, from coriander to cinnamon."></a>
+<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora. Sicilian lemons on the branch, on the cover of a food atlas for children and adults."></a>
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open atlas</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">Seed scale</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">Offline</a> · <a href="README.md">中文</a></p>
 
@@ -21,11 +21,11 @@ The atlas is in **Simplified Chinese**. You can search by an English name or a s
 - [Aroma molecules](https://louiseboo.github.io/FlavorFlora/#molecules) · Explore 45 compounds, their structures and selected food associations.
 - [Global index](https://louiseboo.github.io/FlavorFlora/#atlas) · Browse 62,552 records across eight **overlapping** catalogs. Record counts do not represent unique foods.
 
-The illustrated collection contains 96 ingredient profiles, 365 credited photographs and plates, 142 short tasting notes and six specimen sets. The index includes a further 2,326 credited thumbnails. Cover illustrations are AI-generated. This educational collection is unsuitable for wild food identification, medical advice or regulatory decisions.
+The illustrated collection contains 96 ingredient profiles, 365 credited photographs and plates, 142 short tasting notes and six specimen sets. The index includes a further 2,326 credited thumbnails. Cover photograph by [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg), cropped and resized under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Open each profile for its photo credits. The specimen table uses AI-generated leaf illustrations. This educational collection is unsuitable for wild food identification, medical advice or regulatory decisions.
 
 ## Take it offline
 
-[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 84 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
+[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 85 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
 
 ## Run from source
 
