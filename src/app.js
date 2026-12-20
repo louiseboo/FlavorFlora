@@ -4,6 +4,8 @@ import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molec
 import {wheel,tasteWheel,spin,setTaste,wheelMatches} from './wheel'
 import {board,sets,plateFromKey,boardItems,table} from './board'
 import './style.css'
+import './edition.css'
+import {githubLink,foreword,copyPlate,repository} from './edition'
 import {engraving} from './engraving'
 import {plates,byId,byName,unique,norm,url} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
@@ -23,12 +25,16 @@ let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,req
 const pageHash=()=>location.hash.slice(1).split('/')[0]
 const brand='<a href="#home" class="brand" data-act="go:home"><img src="'+url('sprout.svg')+'" alt=""><span>食趣园<small>FlavorFlora</small></span></a>'
 function nav(){
- $('header').innerHTML='<div class="wrap navbar">'+brand+'<nav aria-label="主导航">'+Object.entries(pages).slice(0,4).map(([id,text],i)=>'<a data-act="go:'+id+'" href="#'+id+'" '+((page===id||page==='board'&&id==='home'||(page==='wheel'||page==='molecules'||page==='balance')&&id==='lab')?'aria-current="page"':'')+'>'+icon(['BookOpen','Globe2','FlaskConical','Gamepad2'][i],19)+text+'</a>').join('')+'</nav>'+btn('go:saved',icon('Heart',19)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')+'</div>'
+ $('header').innerHTML='<div class="wrap navbar">'+brand+'<nav aria-label="主导航">'+Object.entries(pages).slice(0,4).map(([id,text],i)=>'<a data-act="go:'+id+'" href="#'+id+'" '+((page===id||page==='board'&&id==='home'||(page==='wheel'||page==='molecules'||page==='balance')&&id==='lab')?'aria-current="page"':'')+'>'+icon(['BookOpen','Globe2','FlaskConical','Gamepad2'][i],19)+text+'</a>').join('')+'</nav><div class="navUtility">'+btn('go:saved',icon('Heart',19)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')+githubLink()+'</div></div>'
 }
-$('footer').innerHTML='<div class="wrap foot">'+brand+'<span>从种子到餐桌，一起认识食物。<br>图鉴仅供科普，请勿据图采食。</span>'+btn('about','关于与资料来源 '+icon('ArrowUpRight',15),'textbutton')+btn('top',icon('ArrowUp',17),'circle','回到顶部')+'</div>'
+$('footer').innerHTML='<div class="wrap foot">'+brand+
+ '<span>给大人和孩子的食物图鉴。<br>图鉴仅供科普，请勿据图采食。</span>'+
+ '<div class="footLinks">'+btn('letter','写在卷首','textbutton')+btn('about','资料来源','textbutton','关于与资料来源')+
+ '<a href="'+repository+'/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>'+
+ githubLink('Star on GitHub')+'</div>'+btn('top',icon('ArrowUp',17),'circle','回到顶部')+'</div>'
 function home(){
  return '<section class="hero">'+engraving+
- '<div class="intro"><div class="overline">THE FOOD ATLAS</div><h1>食物的前世今生</h1><p>从一粒种子开始，探索餐桌上的万千风味</p>'+
+ '<div class="intro"><div class="overline">THE FOOD ATLAS</div><h1>食物的前世今生</h1><p><span>懂得吃，是一种高级的审美。</span>'+btn('letter','写给大人和孩子 '+icon('ArrowUpRight',14),'letterLink')+'</p>'+
  '<form class="finder" role="search">'+icon('Search',23)+'<input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名…" value="'+esc(f.q)+'"><button class="submit" aria-label="搜索">'+icon('ArrowRight',23)+'</button></form><div class="hot"><span>试试</span>'+['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')+'</div></div></section>'+
  '<div class="wrap explore" id="explore"><div class="sectionbar"><h2>探索食材</h2><div class="tools">'+btn('go:board',icon('ScanSearch',18)+'标本桌','tray')+btn('random',icon('Dices',19)+'随机逛逛','random')+btn('filter',icon('SlidersHorizontal',17)+'筛选','pill filter '+(f.panel?'on':''))+'</div></div><div id="options"></div><div id="list"></div></div>'
 }
@@ -74,7 +80,7 @@ function render(){
  if(page==='balance')moveScale(balance.count)
  if(page==='atlas')atlasResults(true)
  if(page==='saved')showMarks()
- document.title=pages[page]+' · 食趣园 FlavorFlora'
+ document.title=page==='home'?'食趣园 FlavorFlora · 食物的前世今生':pages[page]+' · 食趣园 FlavorFlora'
 }
 function go(next,top=true){
  if(dialog.open)hide(false)
@@ -89,13 +95,14 @@ function openPanel(obj,record=true){
  if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop})
  active=obj
  dialog.className=obj.type
- dialog.innerHTML=obj.type==='item'?detail(byId(obj.id),saved,historyStack.length):obj.type==='about'?about():obj.type==='molecule'?moleculeDetail(obj.id,historyStack.length,close):recordHtml(obj.tab,obj.id,historyStack.length)
+ dialog.innerHTML=obj.type==='letter'?foreword(close):obj.type==='item'?detail(byId(obj.id),saved,historyStack.length):obj.type==='about'?about():obj.type==='molecule'?moleculeDetail(obj.id,historyStack.length,close):recordHtml(obj.tab,obj.id,historyStack.length)
  if(!dialog.open)dialog.showModal()
  document.body.classList.add('locked')
  $('.close',dialog).focus({preventScroll:true})
  dialog.scrollTop=obj.scroll||0
 }
 function hide(restore=true){
+ if(restore && ['food','letter'].includes(pageHash()))history.replaceState({},'','#'+page)
  request++;zoom.close();dialog.close();document.body.classList.remove('locked');active=null;historyStack=[]
  if(restore&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true})
 }
@@ -139,6 +146,8 @@ document.addEventListener('click',async e=>{
  case 'go':if(k==='home')f=base();if(k==='atlas')setTab('crops');if(k==='molecules')Object.assign(chemState,{q:'',group:'全部'});go(k);break
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break
  case 'about':openPanel({type:'about'});break
+ case 'letter':openPanel({type:'letter'});break
+ case 'copyPlate':if(byId(i))await copyPlate(byId(i),el);break
  case 'try':search(k);scrollExplore();break
  case 'mol':openPanel({type:'molecule',id:i});break
  case 'chemGroup':chemState.group=k;render();$('.chemTools .on').focus({preventScroll:true});break
@@ -254,7 +263,24 @@ window.addEventListener('keydown',e=>{
  if(e.key==='/'&&page==='home'){e.preventDefault();$('#search').focus()}
  if(page==='quiz'&&/^[1234]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
 })
-window.addEventListener('hashchange',()=>{if(pageHash()!=='main')go(pageHash())})
+// Shared links open inside the atlas, including in the offline file.
+function openAddress(){
+ const route=pageHash()
+ if(route==='main')return
+ if(route==='letter'||route==='food'){
+  if(dialog.open)hide(false)
+  page='home'
+  f=base()
+  render()
+  const id=Number(/^#food\/(\d+)$/.exec(location.hash)?.[1])
+  if(route==='letter')openPanel({type:'letter'})
+  else if(Number.isInteger(id)&&id>0&&byId(id))openPanel({type:'item',id})
+  else history.replaceState({},'','#home')
+  return
+ }
+ go(route||'home')
+}
+window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(byId(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
-page=Object.hasOwn(pages,pageHash())?pageHash():'home'
-render()
+if(pageHash()&&pageHash()!=='main')openAddress()
+else render()

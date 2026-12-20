@@ -22,9 +22,10 @@ for(const dir of ['art','photos','structures','botany','licenses','data']){
 }
 images['sprout.svg']=data('sprout.svg','image/svg+xml')
 let html=read('index.html').replace('./sprout.svg',images['sprout.svg'])
+.replace('./apple-touch-icon.png',data('apple-touch-icon.png','image/png'))
 .replace(/<script type="module"[^>]*><\/script>/g,'')
 .replace(/<link rel="stylesheet"[^>]*>/g,()=>'<style>'+css+'</style>')
 .replace('</body>',()=>'<script type="module">window.FLORA='+JSON.stringify(images)+';\n'+js.replaceAll('</script','<\\/script')+'</script></body>')
-if(!html.includes('<style>')||!html.includes('window.FLORA=')||html.includes('src="./assets/'))throw Error('Unexpected build layout')
+if(!html.includes('<style>')||!html.includes('window.FLORA=')||html.includes('src="./assets/')||html.includes('href="./')||/url\([\x22\x27]?(?!data:)[^)]*fonts\//.test(css))throw Error('Unexpected build layout')
 fs.writeFileSync('食趣园.html',html)
 console.log('Offline HTML ready, '+(Buffer.byteLength(html)/1024/1024).toFixed(1)+' MiB')

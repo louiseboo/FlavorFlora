@@ -299,6 +299,37 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  }
  console.log('96 profiles rendered with all photo thumbnails')
  }
+ // A reader arriving from the README should be able to share a specimen,
+ // even if the browser blocks clipboard access or the atlas runs offline.
+ await page.setViewportSize({width:onDisk?375:1440,height:860})
+ const base='https://louiseboo.github.io/FlavorFlora/'
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),base)
+ assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),base+'social.png')
+ assert.equal(await page.locator('header .sourceLink').getAttribute('href'),'https://github.com/louiseboo/FlavorFlora')
+ await page.goto(url+'#letter')
+ await check('#dialogTitle','写给大人和孩子')
+ await noOverflow()
+ await page.locator('#dialog [data-act="item:1"]')[interact]()
+ await check('#dialogTitle','香菜')
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined}))
+ await click('copyPlate:1')
+ assert.equal(await page.locator('.shareAddress').inputValue(),base+'#food/1')
+ await noOverflow()
+ await click('close')
+ await page.waitForURL('**#home')
+ await page.goto(url+'#food/3')
+ await check('#dialogTitle','八角')
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+   writeText:async value=>{window.lastShared=value}
+ }}))
+ await click('copyPlate:3')
+ await check('.shareLink','已复制')
+ assert.equal(await page.evaluate(()=>window.lastShared),base+'#food/3')
+ await click('close')
+ await page.goto(url+'#food/99999')
+ await page.waitForURL('**#home')
+ assert.equal(await page.locator('dialog[open]').count(),0)
+ console.log('foreword, sharing, invalid links and clipboard fallback',onDisk?'offline':'web')
  await page.close()
 }
 assert.deepEqual(errors,[])

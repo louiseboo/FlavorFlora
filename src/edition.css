@@ -1,0 +1,231 @@
+/* Type specimens are curated subsets. Keep the system stack for mixed-language records. */
+@font-face {
+  font-family: 'Folio Song';
+  src: url('/fonts/serif.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600 700;
+}
+@font-face {
+  font-family: 'Folio Margin';
+  src: url('/fonts/ink.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Folio Garamond';
+  src: url('/fonts/corm.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Folio Garamond';
+  src: url('/fonts/italic.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  font-style: italic;
+}
+
+:root {
+  --display: 'Folio Song',var(--serif);
+  --roman: 'Folio Garamond',Georgia,serif;
+  --inscription: 'Folio Margin', 'Kaiti SC','STKaiti',var(--serif);
+}
+
+/* Bookplate */
+.brand span, .sectionbar h2, h1, .cardtext strong, .right #dialogTitle, .letter #dialogTitle, .specBody h2 {
+  font-family:var(--display);
+}
+.brand small, .foot .brand small {
+  font:italic 600 17px/.98 var(--roman);
+  letter-spacing:.012em;
+  margin-left:-1px;
+}
+.brand span{gap:1px}
+.overline {
+  font:600 14px/1.2 var(--roman);
+  display:flex;gap:14px;align-items:center;
+}
+.overline::before,.overline::after {
+  content:'';
+  height:1px;width:34px;
+  background:currentColor;opacity:.45;
+}
+.intro h1 {
+  letter-spacing:.048em;
+  margin-bottom:12px;
+}
+.intro p{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--ink);
+}
+.intro p>span{
+  font:500 19px/1.4 var(--inscription);
+  letter-spacing:.02em;
+}
+.letterLink{
+  padding:3px 0 3px 14px;
+  position:relative;
+  color:var(--green);
+  gap:4px;
+  font-size:13px;
+  letter-spacing:.055em;
+}
+.letterLink::before{
+  content:'';
+  position:absolute;
+  height:13px;
+  left:0;
+  width:1px;
+  background:#C1CABB;
+}
+.cardtext strong{font-weight:700}
+.en,.right h2 span{
+  font:italic 600 18px/1.05 var(--roman);
+  letter-spacing:.005em;
+}
+.right h2 span{font-size:24px}
+.cardtext{gap:5px}
+.cards{font-variant-numeric:tabular-nums}
+.navUtility,.footLinks,.sourceLink {
+  display:flex;align-items:center;
+}
+.navUtility{gap:18px}
+.sourceLink {
+  gap:6px;
+  white-space:nowrap;
+  color:var(--green);
+  font:600 14px/1.4 var(--sans);
+  min-height:38px;
+}
+.sourceLink svg{transition:fill .2s}
+.sourceLink:hover svg{fill:currentColor}
+.sourceLink:hover,.letterLink:hover,.shareLink:hover {
+  color:var(--deep);
+  text-decoration:underline;text-underline-offset:4px;
+}
+.footLinks{gap:26px;flex-wrap:wrap}
+.footLinks .textbutton,.footLinks .sourceLink{font-size:13px}
+.footLinks .sourceLink{margin-left:6px}
+.eyebrow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.right .eyebrow{padding-right:22px}
+.shareLink{font:500 12px/1.5 var(--sans);color:var(--green);gap:5px;letter-spacing:normal;min-height:28px}
+.shareAddress{width:100%;padding:8px 12px;border:1px solid var(--line);font-size:13px;background:var(--paper);border-radius:8px}
+
+/* Opening letter */
+dialog.letter {
+  width:min(674px,94%);
+  background:var(--paper);
+  border:none;
+}
+.letterPlate {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  height:145px;
+  background:var(--deep);
+  color:#F8F3E3;
+  overflow:hidden;
+  box-shadow:inset 0 -1px #fff2;
+}
+.letterPlate img {
+  object-fit:contain;
+  width:112px;height:108px;
+  filter:drop-shadow(2px 4px 5px #0818084d);
+}
+.letterPlate img:first-child{transform:rotate(-20deg)}
+.letterPlate img:last-child{transform:rotate(12deg);width:99px}
+.letterPlate em{
+  font:italic 600 48px/1 var(--roman);
+  white-space:nowrap;
+}
+.letterText{padding:36px clamp(22px,5vw,56px) 39px}
+.letterText small{color:var(--green);font-size:12px;letter-spacing:.16em}
+.letterText h2{font-size:32px;margin:9px 0 25px}
+.letterText p{font-size:16px;line-height:1.95;margin:14px 0;text-wrap:pretty}
+.letterText blockquote {
+  color:var(--deep);
+  font:500 clamp(20px,3vw,27px)/1.45 var(--inscription);
+  margin:26px 0;
+}
+.signed{
+  color:var(--green);
+  font:italic 600 25px/1 var(--roman);text-align:right;
+  margin:23px 1px;
+}
+.letterText .actions{border-top:1px solid var(--line);padding-top:23px}
+.letterText .sourceLink{margin-left:auto}
+
+@media(min-width:1051px){
+  .navbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .navbar .brand{justify-self:start}
+  .navUtility{justify-self:end}
+}
+@media(max-width:1050px){
+  .navUtility{gap:10px}
+  .navUtility .sourceLink{width:35px}
+  .navUtility .sourceLink span{display:none}
+  .foot{gap:16px}
+  .footLinks{gap:15px}
+  .intro p>span{font-size:18px}
+  .en{font-size:17px}
+}
+@media(max-width:880px){
+  .brand small{font-size:16px}
+  .footLinks{gap:12px}
+  .foot .brand{gap:6px}
+  .footLinks .sourceLink{margin-left:0}
+  .footLinks .sourceLink,.footLinks .textbutton{font-size:12px}
+  .foot>span{min-width:150px}
+  .right .eyebrow{padding-right:30px}
+}
+@media(max-width:700px){
+  .brand small,.foot .brand small{font-size:15px}
+  .navUtility{gap:14px}
+  .navUtility .sourceLink{width:auto;font-size:13px}
+  .navUtility .sourceLink span{display:inline}
+  .navUtility .sourceLink svg{width:15px;height:15px}
+  .overline{font-size:12px;gap:10px}
+  .overline::before,.overline::after{width:24px}
+  .intro h1{margin-bottom:10px}
+  .intro p{gap:6px}
+  .intro p>span{font-size:clamp(14px,4vw,17px)}
+  .letterLink{font-size:12px;letter-spacing:0;gap:2px;padding-left:10px}
+  .en{font-size:16px;line-height:1.14}
+  .right h2 span{font-size:21px}
+  .right .eyebrow{padding-right:0}
+  .foot{gap:14px}
+  .foot .circle{margin-left:auto}
+  .footLinks{order:3;flex-basis:100%;gap:5px 14px;justify-content:space-between}
+  .footLinks .textbutton{margin-left:0}
+  .footLinks .textbutton,.footLinks .sourceLink{font-size:13px}
+  .foot>span{order:4}
+  .letterPlate{height:110px;gap:10px}
+  .letterPlate em{font-size:35px}
+  .letterPlate img,.letterPlate img:last-child{width:68px;height:70px}
+  .letterText{padding-top:26px}
+  .letterText h2{font-size:26px;margin-bottom:19px}
+  .letterText p{font-size:15px}
+  .letterText .actions{gap:10px}
+  .letterText .sourceLink{margin-left:0}
+  .letterText blockquote{margin:22px 0}
+}
+@media(max-width:395px){
+  .footLinks{gap:5px 8px}
+  .footLinks .textbutton,.footLinks .sourceLink{font-size:12px}
+  .letterPlate{gap:4px}
+  .letterPlate img,.letterPlate img:last-child{width:55px}
+  .letterPlate em{font-size:29px}
+}
+@media(max-width:357px){
+ .navUtility .sourceLink span{display:none}
+ .navUtility .sourceLink{width:30px}
+ .intro p{gap:3px}
+ .letterLink{padding-left:6px;font-size:11px}
+ .letterLink svg{display:none}
+ .intro p>span{font-size:13.5px}
+ .footLinks .sourceLink{width:100%;justify-content:flex-start}
+}

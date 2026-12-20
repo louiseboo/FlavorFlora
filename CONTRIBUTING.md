@@ -1,0 +1,47 @@
+# 一起修订食趣园
+
+欢迎从一条小改动开始。你可以帮忙补一个家乡叫法，核对一张图，或修复一个手机上的排版问题。
+
+## 不写代码也能参与
+
+到 [Issues](https://github.com/louiseboo/FlavorFlora/issues/new/choose) 留下食材名、具体位置和建议。如果是纠错，最好附上原始论文、数据库记录、机构公告或照片的原始文件页。食材详卡右上角可以复制直达链接。
+
+- 俗名请写明地区、语言和对应部位，同名不同物种时尤其有用。
+- 图片请提供可公开复用的来源、作者和具体许可，注明是否裁切或调整过。无需上传未经授权的图片或私人素材。
+- 食用历史、药用记载、获准使用和现代食用安全是不同的问题。请避免把它们混写成建议。
+
+## 参与开发
+
+用 Node.js 22 运行 `npm ci` 和 `npm run dev`。数据已经随仓库提供，普通开发不需要运行联网采集脚本。请在分支上提交小而完整的修改，在 PR 里写明读者会看到的变化、验证结果和适用的数据出处。
+
+| 位置 | 内容 |
+| --- | --- |
+| `src/entries.txt`、`scripts/taxa.txt`、`src/data.js` | 食材、学名和字段解析。已有编号同时用于收藏与分享链接，请保持稳定。 |
+| `src/content.js`、`src/atlas.js` | 详卡、资料说明和名录视图 |
+| `src/biology.js`、`src/balance.js`、`src/molecule.js` | 种子、天平和分子 |
+| `src/app.js`、`src/edition.js`、`src/ui.js` | 路由、分享、卷首语与交互 |
+| `src/style.css`、`src/edition.css` | 界面和印刷风格 |
+| `src/photos.json`、`public/data/credits.json` | 图片来源、作者和许可 |
+| `public/data/`、`scripts/` | 分开发布的数据、可选整理工具及构建脚本 |
+
+## 如何验证
+
+本机没有 Chrome 时，先执行 `npx playwright install chromium`。
+
+```sh
+npm test
+npm run build
+npm run verify
+npm run verify:a11y
+```
+
+- 内容校验会遍历八份名录，并检查题库、署名和资源关联。
+- 构建输出静态目录与独立 HTML。通过 `npm run preview` 预览，另外断网打开 `食趣园.html` 检查图片和字体。
+- 交互测试覆盖桌面和手机，含收藏、检索、直达链接、剪贴板不可用的情况和小游戏。WebKit 触控复核可用 `npx playwright install webkit` 后运行 `ENGINE=webkit npm run verify`。
+- 无障碍测试用 axe 扫描桌面和手机的常用界面。修改布局时也请检查键盘焦点、放大显示和窄屏换行。
+
+如需重绘项目封面，`npm run cover` 会使用本地字体与图鉴插图。日常构建无需更新字体。修改子集时请阅读 [scripts/typography.py](scripts/typography.py) 中的来源、版本摘要与 [SOURCES.md](SOURCES.md) 中的许可。
+
+## Contributions in English
+
+Issues in English are welcome. Include the ingredient, the relevant link or screenshot, what you observed and a source for factual changes. Keep existing food IDs stable. Please run the four checks above before submitting code and document image provenance and licenses separately.

@@ -59,6 +59,8 @@ import {
   Coffee,
   Fish,
   Beaker,
+  Link2,
+  Star,
 } from 'lucide'
 import { url } from './data'
 const icons = {
@@ -122,6 +124,8 @@ const icons = {
   Coffee,
   Fish,
   Beaker,
+  Link2,
+  Star,
 }
 export function icon(name, size = 20) {
   return (

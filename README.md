@@ -1,26 +1,66 @@
-# 食趣园 · FlavorFlora
+<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora · 懂得吃，是一种高级的审美。香菜、辣椒、八角、紫苏、肉桂和迷迭香排成两行。"></a>
 
-从一片香菜叶到一颗成熟的双悬果，从植物分类到香气分子。这是一个以香辛料、蔬菜和食材形态为主的中文互动图鉴。
+<p align="center">
+  <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线翻开图鉴</a></strong>　 · 　<a href="https://louiseboo.github.io/FlavorFlora/#balance">玩种子天平</a>　 · 　<a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">下载离线版</a>　 · 　<a href="README.en.md">English</a>
+</p>
 
-- 在图鉴里搜索名称、别名、学名或风味，翻看种子、原植物、实物和加工形态。
-- 在标本桌并排观察叶片、种子与果实、粉末、花序、显微图和植物图版。
-- 在风味实验室比较两种食材，沿风味轮找相似风味，查看分子结构，或用种子天平探索质量差异。
-- 在名录里检索作物、食用植物、成分、水产、分类、辅料和中国食药物质。八个名录合计 62,552 条记录，来源之间有交叉。详卡、图片与观察数据的覆盖程度各不相同。
+# 为什么香菜叶和芫荽籽闻起来这么不像？
 
-## 打开与构建
+切开一把香菜，有股鲜明的青草气。再把香料罐里的芫荽籽轻轻压碎，闻到的却像橘子皮。它们长在同一株植物上。更有意思的是，厨房里叫作「籽」的那一小颗，其实是[果实](https://louiseboo.github.io/FlavorFlora/#food/1)。
 
-使用 Node.js 22 和 npm。源码已包含构建所需的数据和本地资源，无需先运行数据采集脚本。
+我做食品研发，常常觉得，饭桌上最有意思的就是这种小问题。
+
+我想做一本大人和孩子都能翻的食物图鉴。小朋友可以数一数八角的角，大人也可以试试，能不能把一碗汤里的香气一一说出来。我们每天都要吃饭，都值得认识餐桌上的食物。
+
+**懂得吃，是一种高级的审美。** 能尝出两种相似的味道差在哪儿，也能说清楚自己为什么喜欢这一口。
+
+[读卷首语](https://louiseboo.github.io/FlavorFlora/#letter)　·　[Louise Lu](https://github.com/louiseboo)
+
+## 先遮住名字，认得出这两排叶子吗？
+
+<a href="https://louiseboo.github.io/FlavorFlora/#board"><img src="docs/leaves.png" width="100%" alt="标本桌上的十二种叶片，从羽衣甘蓝到紫苏。点开可隐藏名称并选择两种并排观察。"></a>
+
+打开[标本桌](https://louiseboo.github.io/FlavorFlora/#board)，点「遮住名称」。香菜和欧芹常被认错，挑出这两片叶子并排放大，看看叶缘。认完叶片，再试试种子与果实、粉末、花序、微观世界和植物图版。
+
+## 一粒大豆，大约等于几粒芝麻？
+
+<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="docs/balance.gif" alt="种子天平演示。按图鉴中的样本数据，左盘增加到 79 粒芝麻时，与右盘一粒大豆最接近平衡。" width="100%"></a>
+
+先猜一个数，再去[拖动天平](https://louiseboo.github.io/FlavorFlora/#balance)。用这组样本的千粒重换算，最接近的整数是 **79 粒**。换一批种子，答案可能就变了。每一组都可以追到称量数据和材料说明。
+
+| 还想知道什么？ | 去哪里找 |
+| --- | --- |
+| 一株植物从开花到上桌，长什么样？ | [翻开香菜](https://louiseboo.github.io/FlavorFlora/#food/1) · 看不同阶段的照片、风味和来历 |
+| 肉桂和八角都带甜香，差别在哪里？ | [风味实验室](https://louiseboo.github.io/FlavorFlora/#lab) · 并排比较两种食材 |
+| 还有什么食物闻起来像柑橘？ | [风味轮](https://louiseboo.github.io/FlavorFlora/#wheel) · 沿着香气找下一种食材 |
+| 哪些分子参与了我们闻到的味道？ | [分子图鉴](https://louiseboo.github.io/FlavorFlora/#molecules) · 看结构和关联食材 |
+| 只看种子，家里谁认得最多？ | [猜猜我是谁](https://louiseboo.github.io/FlavorFlora/#quiz) · 选一种玩法，每轮五题 |
+
+## 这本图鉴收了多少？
+
+- **96 张食材详卡**，配有 365 张署名照片和图版、142 条风味笔记、45 种代表性分子。
+- **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 8 份索引，共 62,552 条记录。可以查作物、食用植物、营养成分、水产、食物分类、辅料和中国食药物质。来源之间有交叉，记录数不能当作独立食材数。
+- **2,326 张名录缩略图**，另有种子资料链接和部分实测性状。每个条目的资料详略不同。
+
+封面食材和叶片标本为 AI 示意图，详卡另附照片与出处。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
+
+## 把它带到没有网络的地方
+
+下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 84 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
+
+<details>
+<summary><strong>开发者 · 本地启动、构建与验证</strong></summary>
+
+使用 Node.js 22 和 npm。数据和字体已随仓库提供，无需先运行采集脚本。
 
 ```sh
+git clone https://github.com/louiseboo/FlavorFlora.git
+cd FlavorFlora
 npm ci
 npm run dev
 ```
 
-`npm run build` 同时生成静态站点 `dist/` 和独立的 `食趣园.html`。用 `npm run preview` 预览静态站点。单文件版可直接在浏览器中打开，图鉴、图片、搜索、收藏和互动均可离线使用，站外参考文献需要联网。收藏和答题记录保存在当前浏览器内，不同网址与本地文件分别存储。
-
-## 验收
-
-Chrome 或 Playwright Chromium 可用于页面和可访问性验证。如果环境中没有浏览器，先运行 `npx playwright install chromium`。
+如果没有 Chrome，先运行 `npx playwright install chromium`。浏览器验收使用上一步构建的文件。
 
 ```sh
 npm test
@@ -29,15 +69,14 @@ npm run verify
 npm run verify:a11y
 ```
 
-- `npm test` 校验图片、署名、记录关联与题库，遍历八个名录的详情模板。
-- `npm run verify` 校验静态站和断网单文件的交互，覆盖 14 个视口宽度和 96 张详卡。
-- `npm run verify:a11y` 使用 axe 扫描桌面和手机端的 40 个界面状态。
-- 如需复核 WebKit 触控，先运行 `npx playwright install webkit`，再运行 `ENGINE=webkit npm run verify`。
+构建同时生成静态网站 `dist/` 和离线单文件 `食趣园.html`。用 `npm run preview` 预览静态站。触控测试可另运行 `npx playwright install webkit` 和 `ENGINE=webkit npm run verify`。
 
-## 视觉与资料
+[开发与贡献指南](CONTRIBUTING.md) · [源代码 MIT 许可](LICENSE) · [数据及媒体许可](SOURCES.md)
 
-`src/style.css` 定义纸色、字体、边框、交互状态及响应式布局。`src/engraving.js` 提供首页单色线稿，`public/sprout.svg` 为品牌图形。界面使用系统字体。保留的旧插图和字体文件不参与页面展示。
+</details>
 
-页脚「关于与资料来源」列出数据出处、改编说明与许可。食材封面是 AI 示意图。实拍照片和图版的署名及许可可在详情中查看，也可查阅 `src/photos.json` 与 `public/data/credits.json`。各资源沿用原许可。
+## 下一道问题，从你的餐桌上来
 
-图鉴用于科普和风味观察。名录中的历史食用记录、分布区、植物照片或食药物质名称，均不能单独用于野外采食、可食性鉴定、医疗或合规判断。
+有一种家乡叫法，或者一个从小好奇到大的食物问题？[留给我](https://github.com/louiseboo/FlavorFlora/issues/new/choose)。欢迎带着照片出处或文献来[一起修订图鉴](CONTRIBUTING.md)。
+
+如果这本图鉴让你在下一顿饭多看了一眼盘子里的食物，欢迎在右上角点一颗 **Star**，让更多人找到它。
