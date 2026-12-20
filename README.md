@@ -1,7 +1,7 @@
 <a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora · 懂得吃，是一种高级的审美。香菜、辣椒、八角、紫苏、肉桂和迷迭香排成两行。"></a>
 
 <p align="center">
-  <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线翻开图鉴</a></strong>　 · 　<a href="https://louiseboo.github.io/FlavorFlora/#balance">玩种子天平</a>　 · 　<a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">下载离线版</a>　 · 　<a href="README.en.md">English</a>
+  <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线图鉴</a></strong> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">玩天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">离线版</a> · <a href="README.en.md">English</a>
 </p>
 
 # 为什么香菜叶和芫荽籽闻起来这么不像？

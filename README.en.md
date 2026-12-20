@@ -1,6 +1,6 @@
 <a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora. A field guide to food, from coriander to cinnamon."></a>
 
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open the atlas</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">Try the seed scale</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">Download for offline use</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open atlas</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">Seed scale</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">Offline</a> · <a href="README.md">中文</a></p>
 
 # One plant, two very different scents
 
