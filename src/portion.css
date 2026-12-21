@@ -1,0 +1,120 @@
+/* The weight controls are local to each nutrition record. */
+.measurePanel {
+  min-width: 0;
+  margin: 12px 0;
+  color: var(--ink);
+  padding: 16px 0;
+  border-block: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+}
+.sheet .measurePanel, .folioText .measurePanel {
+  font: 15px/1.66 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.measurePanel > summary, .helpingPage details > summary {
+  color: var(--deep);
+  font: 600 15px/1.65 var(--sans);
+}
+.measurePanel .helpingPage {
+  margin: 12px 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.helpingPage h4 { margin: 16px 0 10px; font: 600 17px/1.5 var(--display); }
+.helpingGallery {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 8px;
+  padding: 10px 4px;
+  background: #fcfbf7;
+  border: 1px solid var(--line);
+}
+.helpingGallery figure { margin: 0; text-align: center; max-width: 160px; min-width: 0; flex:1; }
+.helpingGallery img.helpingPhoto {
+  display: block;
+  max-width: 160px;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+}
+.helpingGallery figcaption { font: 500 14px/1.6 var(--sans); color: var(--ink); }
+.record > img.recordPhoto.servingThumb { background-color: transparent; object-fit: contain; }
+.measurePanel .helpingPage details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.helpingPage details ol { padding-inline-start: 20px; }
+.helpingPage details > summary, .helpingPage details ol { font-size: 14px; }
+.weighForm {
+  display: flex;
+  gap: 14px;
+  margin: 15px 0 12px;
+  flex-wrap: wrap;
+}
+.weighForm label {
+  flex: 1 1 112px;
+  display: grid;
+  color: var(--muted);
+  font: 500 14px/1.55 var(--sans);
+  min-width: 0;
+  gap: 5px;
+}
+.weighForm label:has(select) { flex: 3 1 130px; }
+.weighForm select, .weighForm input[type=number] {
+  min-height: 44px;
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  background: white;
+  color: var(--ink);
+  padding: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  appearance: auto;
+  font: 500 16px/1.4 var(--sans);
+}
+.weighForm select { cursor: pointer; }
+.weighForm label:only-child { max-width: 198px; }
+.waterLine { margin: 12px 0 16px; color: var(--ink); }
+.waterLine > div {
+  height: 6px;
+  overflow: hidden;
+  margin-top: 9px;
+  background: #deddd4;
+}
+.waterLine span { display: block; height: 100%; background: #286657; }
+.portionResult {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  background-color: var(--line);
+  border: 1px solid var(--line);
+  gap: 1px;
+}
+.portionResult > div {
+  padding: 10px 12px;
+  min-width: 0;
+  background-color: white;
+  line-height: 1.5;
+}
+.portionResult small { display: block; color: var(--muted); font-size: 13px; }
+.portionResult strong { margin-right: 4px; font: 600 18px/1.5 var(--sans); }
+.portionResult i { font: 14px/1.5 Georgia,serif; color: var(--muted); }
+.measurePanel p, .folioText .measurePanel p {
+  margin: 10px 0;
+  font: 14px/1.7 var(--sans);
+  color: var(--muted);
+}
+.measurePanel p.measureError {
+  grid-column: 1/-1;
+  color: #842e22;
+  background-color: white;
+  margin: 0;
+  padding: 12px;
+}
+@media(max-width:520px) {
+  .portionResult {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portionResult > div {padding:9px 11px}
+  .helpingGallery {gap:5px}
+}

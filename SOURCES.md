@@ -23,6 +23,23 @@ The MIT license covers original software and developer documentation. Data, edit
 - `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
 - [风味分子](src/molecule.js) 的化合物标识、分子式和结构信息取自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/)，按 CID 链接原条目。二维图由 [RDKit](https://www.rdkit.org/) 绘制。关联举例不代表实测浓度。
 
+## 标本、学名和地区名
+
+- [图像索引](public/data/portraits.json)按学名指向一幅参考图，另列馆藏或文献入口。参考图可复用其他图册中的署名编号。`media` 每行依次为包名、偏移、字节数、来源类型、题名、作者或收藏机构、原许可、许可链接、原始记录。`record` 和 `existing` 表示名录配图，`synonym` 保留图源使用的不同学名，`group` 只展示该属的一个例种。杂交种缺图时列出已知亲本供对照。均不据此认定产地、可食部位或合法用途。
+- 原始来源包括 [Wikimedia Commons](https://commons.wikimedia.org/)、[iNaturalist](https://www.inaturalist.org/)、[史密森尼开放馆藏](https://github.com/Smithsonian/OpenAccess)、[邱园](https://www.gbif.org/dataset/cd6e21c8-9e8a-493a-8a76-fbf7862069e5)、[梅瑟植物园](https://www.gbif.org/dataset/b740eaa0-0679-41dc-acb7-990d562dfa37)、[JACQ](https://jacq.org/imprint)、[Naturalis](https://bioportal.naturalis.nl/) 及 GBIF 记录中逐项注明的机构。原图按比例缩小并转换为 WebP，照片许可独立于观察记录许可。署名和相同方式共享等条件按每幅图列出的版本保留。整理和导出办法见[图像包说明](scripts/fieldguide/README.md)。
+- 香辛料、种子、菜蔬和加工状态的摄影还包括 [Sethy](https://data.mendeley.com/datasets/6cd8ysg63c/1)、[Islam 等](https://data.mendeley.com/datasets/9xgk2vc3sv/2)、[Thite 等](https://data.mendeley.com/datasets/vg77y9rtjb/3)、[Rahman 等](https://data.mendeley.com/datasets/xpvm6d6k6h/1)、[Partho 等](https://data.mendeley.com/datasets/h9pphm522g/2)、[Chin 等](https://doi.org/10.5281/zenodo.21537568)和 [Begum 与 Rahman](https://doi.org/10.5281/zenodo.21417053) 的开放数据集，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。部分原数据使用分割背景，研究样本不能代表所有批次。作者全名及文件标识见图注。
+- [植物名称与异名](public/data/nomenclature.json)来自 Govaerts R (ed.). 2026. [WCVP: World Checklist of Vascular Plants](https://doi.org/10.34885/egs6-cp24). Facilitated by the Royal Botanic Gardens, Kew. [2026 年 6 月版本](https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip)，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。筛选种级、同科且编号无冲突的记录，保留原名、命名人、发表文献、分类状态和异名。雪莲果另查 [Polymnia sonchifolia](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A206580-2)，近似拼写另核 [Dystaenia](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A837779-1)。
+- [水产名称](public/data/aquatic.json)来自 WoRMS Editorial Board (2026). [World Register of Marine Species](https://www.marinespecies.org/about.php), [doi:10.14284/170](https://doi.org/10.14284/170)。按学名与层级提取接受名、分类资料和水域标记，保留 AphiaID 及各记录的推荐引文。具体作者与 CC BY 条款见记录和原站。
+- [地区名](public/data/otherNames.json)使用 [TaiCOL 臺灣物種名錄](https://taicol.tw/static/upload/TaiCOL_taxon_20261030.zip) 2026-10-30 版（[CC BY 4.0](https://taicol.tw/zh-hant/policy)）及台湾地区政府开放资料 [134250](https://data.gov.tw/dataset/134250)、[24403](https://data.gov.tw/dataset/24403)（[政府资料开放授权条款第 1 版](https://data.gov.tw/license)）。原文用于核对，另以 OpenCC 转换简体检索词。市场名不参与物种归并。
+
+## 样本、份量和食物化学
+
+- [中国疾病预防控制中心营养与健康所的食物营养成分查询平台](https://nlc.chinanutri.cn/fq/)提供大陆食物成分表的[样品入口](src/folios/mainland.json)。站内保留便于辨认的短名与链接标识，营养数据与图片留在原站。大陆的分类标准条目与成分表样本分别标注。
+- [美国农业部 FoodData Central](https://fdc.nal.usda.gov/data-documentation.html) 的 SR Legacy 提供[每百克水分和家用量具的折算克数](public/data/measures.json)。同名的 SR Legacy 与 Foundation Foods 样本保留 FDC ID 和来源，缺项、微量与零分列。[样本对照索引](src/folios/matched.json)区分原名完全一致、大小写或标点差异。称量仅用于展示不同食物形态，不构成份量建议。
+- [份量图索引](public/data/helpings.json)源于美国国家癌症研究所 [ASA24 Portion Size Images](https://epi.grants.cancer.gov/asa24/resources/portionsize.html)。Image credit: Children's Nutrition Research Center, Baylor College of Medicine, Westat, and the National Cancer Institute. 依美国农业部 [FNDDS](https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/food-surveys-research-group/docs/fndds-download-databases) 各版单一原料的编号与 USDA 样本关联，保留原文件名、原始份量说明与调查版本。图像缩小并转换为 WebP。碗盘大小与样本检验量是两个概念。
+- [天然成分](public/data/constituents.json)与[食品添加剂结构](public/data/substances.json)按 [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 的 CID、分子式和结构式关联，使用 [RDKit](https://www.rdkit.org/) 绘图。食材关联见[按部位的记录](public/data/phytochem.json)及[详卡文献](public/data/dossiers.json)。观察到的成分可能与气味无关。食品用合成香料优先按 [FEMA 号](https://www.femaflavor.org/fema-flavor-ingredient-library)核对，另按 [FAO 与 WHO 的 JECFA](https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/en/) 的 INS 注释核对编号和英文名。不同编号体系保留各自原文。
+- [天然香料观察笔记](scripts/fieldguide/natural.txt)据 GB 2760—2024 表 B.2 的编号逐条整理，引用[原料图](scripts/fieldguide/natural-photos.json)、上述各图册和[分子参考](scripts/fieldguide/natural-compounds.json)。原料实物、举例、辨名、结构和工艺示意分开标明。来源植物、萃取物和加工制品不能互代。以 N005 八角与 N229 大茴香油为例，须同时查原料学名和产品英文名。
+
 ## 十四个资料库
 
 十四个资料库合计 71,848 条记录。食材总索引的七个主题是不同切面，主题之间可以重叠，不能相加。原始资料的分类口径与覆盖范围不同，学名、俗名和食用形式存在交叉。地区名和部分字段经简体中文整理。

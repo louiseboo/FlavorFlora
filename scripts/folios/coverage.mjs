@@ -6,10 +6,18 @@ const { spices, common, bySource } = read('src/folios/lookup.json')
 const dossiers = read('public/data/dossiers.json')
 const media = read('public/data/plateCredits.json')
 const med = read('src/regulations.json').entries
+const mainland = read('src/folios/mainland.json')
+const us = new Set(Object.values(bySource.food))
+for (const [id, k] of Object.entries(bySource.composition)) if (id.startsWith('F')) us.add(k)
+const sameOrigin = new Map()
+for (const plate of cards) if (plate[3]) sameOrigin.set(plate[3], [...(sameOrigin.get(plate[3]) || []), plate[0]])
+const originLinks = new Set()
+const linkedComposition = Object.keys(mainland).filter(k=>us.has(k))
 const buckets = [
   ['原株与生境', '株田芽'],
   ['花与叶', '花叶穗'],
-  ['籽实与核', '籽果核壳'],
+  ['籽实与核', '籽核'],
+  ['果与外壳', '果壳'],
   ['鲜品', '鲜'],
   ['干品', '干'],
   ['粉与碎粒', '粉'],
@@ -43,6 +51,9 @@ const register = [
     '绘图参考资料',
     '香港标本馆链接',
     '原料或辨名对照链接',
+    '大陆成分表（外部链接数）',
+    '可并排比较的成分样本数',
+    '同一学名的其他主题',
     '直达链接',
   ],
 ]
@@ -54,6 +65,10 @@ for (const [key, name, en, sc, , , cover, count, groups, , m] of cards) {
   const id = m == null ? key : 'M' + m
   const illustrations = studies.get(id) || []
   const areas = new Set()
+  if (mainland[key]) areas.add('中国大陆')
+  const records = (samples || []).filter(([source])=>source!=='cn')
+  const sameSpecies = (sameOrigin.get(sc) || []).filter(k => k !== key)
+  if (sameSpecies.length) originLinks.add(sc)
   for (const [s, u] of samples ?? []) {
     areas.add(
       s === 'composition'
@@ -87,6 +102,9 @@ for (const [key, name, en, sc, , , cover, count, groups, , m] of cards) {
     refs[id]?.length ?? 0,
     vouchers[key]?.length ?? 0,
     relations.get(key)?.length ?? 0,
+    mainland[key]?.length ?? 0,
+    records.length >= 2 ? records.length : 0,
+    sameSpecies.join('、'),
     'https://louiseboo.github.io/FlavorFlora/#folio/' + key,
   ])
 }
@@ -120,7 +138,12 @@ console.log({
     (n, g) => n + Object.keys(g).length,
     0,
   ),
-  crossRegion: Object.keys(common).length,
+  crossRegion: new Set([...Object.keys(common), ...linkedComposition]).size,
+  paired: Object.values(dossiers).filter(d=>d.samples?.filter(([tab])=>tab!=='cn').length>=2).length,
+  mainlandTopics: Object.keys(mainland).length,
+  mainlandLinks: Object.values(mainland).flat().length,
+  usAndMainlandComposition: linkedComposition.length,
+  sharedNames: originLinks.size,
   spiceTopics: spices.length,
   medicine: med.length,
   shared: Object.values(bySource.med).filter((k) => c.has(k)).length,

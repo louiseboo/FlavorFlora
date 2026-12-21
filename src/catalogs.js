@@ -24,7 +24,7 @@ export const hints = {
   cn: '如 油麦菜、羽衣甘蓝、乳双歧杆菌、乳铁蛋白',
   codex: '如 柑橘、罗勒、海鱼、Macadamia',
   composition: '如 牛奶、鸡蛋、とうもろこし、Salmon',
-  gb: '如 小苏打、INS 500(ii)、CNS 06.001、丁香叶油',
+  gb: '如 小苏打、INS 500(ii)、N229、丁香叶油',
   notices: '如 人参、酵母蛋白、阿洛酮糖、2026年第7号',
 }
 export const descriptions = {
@@ -246,7 +246,8 @@ export function extraMeta(t, r, d) {
       fn,
       gloss(id.slice(2)),
       'GB 2760 食品添加剂',
-      id.startsWith('N') || id.startsWith('S') ? id[0] + n : '',
+      // The printed row and the flavour number diverge where identifiers have gaps.
+      table.startsWith('B') ? '序号' + n : '',
     ]
     primary = [id.replace(/^A:/, ''), ins, cns, label]
   } else if (t === 'notices') {

@@ -1,3 +1,4 @@
+import {openPlates} from './fieldguide/plates.mjs'
 import {build} from 'vite'
 import fs from 'node:fs'
 import {gzipSync} from 'node:zlib'
@@ -27,10 +28,18 @@ if(!html.includes('<style>')||html.includes('src="./assets/')||html.includes('hr
 const [intro,outro]=html.split('</body>')
 const out='食趣园.html'
 fs.writeFileSync(out,intro)
+// Move inert media to an off-document fragment in bounded batches. This keeps
+// browser text/accessible-name traversal and page.find off hundreds of MB of
+// base64 without converting the payload to a giant JS string. All lookups
+// still work synchronously with the network disabled.
+function shelve(){
+ fs.appendFileSync(out,'<script>{const vault=window.FLORA_BIN??=document.createDocumentFragment();for(const part of document.querySelectorAll(\'script[type="application/octet-stream"]\'))vault.append(part);document.currentScript.remove()}</script>\n')
+}
 function flush(){
  if(!chunk)return
  fs.appendFileSync(out,'<script type="application/octet-stream" id="ff'+ordinal+'">'+chunk+'</script>\n')
  chunk='';ordinal++
+ if(ordinal%32===0)shelve()
 }
 function pack(path,uri){
  if(chunk.length+uri.length>chunkSize)flush()
@@ -39,7 +48,7 @@ function pack(path,uri){
 }
 const credited=JSON.parse(read('data/credits.json'))
 const visual=JSON.parse(read('data/plateCredits.json'))
-for(const dir of ['art','photos','journal','structures','botany','cabinet','licenses','data']){
+for(const dir of ['art','photos','journal','structures','botany','cabinet','aromatics','licenses','data']){
  const inputs=fs.readdirSync('public/'+dir).sort()
  if(dir==='data')inputs.push('food-medicine-cn.csv')
  for(const f of inputs){
@@ -49,11 +58,15 @@ for(const dir of ['art','photos','journal','structures','botany','cabinet','lice
   const p=dir+'/'+f
   if(dir==='data'&&p.endsWith('.json')&&f!=='additives.json'){
    images[p]='data:application/gzip;base64,'+gzipSync(fs.readFileSync('dist/'+p),{level:9}).toString('base64')
-  }else if(['botany','photos','cabinet','journal','art'].includes(dir))pack(p,data(p,'image/webp'))
+  }else if(['botany','photos','cabinet','aromatics','journal','art'].includes(dir))pack(p,data(p,'image/webp'))
   else images[p]=data(p,p.endsWith('.csv')?'text/csv;charset=utf-8':dir==='structures'?'image/svg+xml':dir==='licenses'?'text/plain;charset=utf-8':'application/json')
  }
 }
+for(const collection of ['portraits','helpings'])for(const {id,image} of openPlates('dist',collection)){
+ pack('specimens/'+id+'.webp','data:image/webp;base64,'+image.toString('base64'))
+}
 flush()
+shelve()
 images['sprout.svg']=data('sprout.svg','image/svg+xml')
 fs.appendFileSync(out,'<script type="module">window.FLORA='+JSON.stringify(images)+';\nwindow.FLORA_INDEX='+JSON.stringify(inline)+';\n')
 fs.appendFileSync(out,js.replaceAll('</script','<\\/script')+'</script></body>'+outro)

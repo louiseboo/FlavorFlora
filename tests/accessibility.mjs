@@ -125,11 +125,32 @@ try{
   await t.goto(url+'#regions')
   await t.locator('.regionButtons').waitFor()
   await test('regional-index')
+  await t.locator('.usCases summary').click()
+  await test('same-name-list')
+  await t.locator('.matchExample button').first().click()
+  await t.locator('.sameLabel').scrollIntoViewIfNeeded()
+  await test('same-name-detail')
+  await click('close')
   await click('group:药食同源')
   await test('medicine-gallery')
   await t.goto(url+'#folio/C79/food/170921')
   await t.locator('.currentSource').first().waitFor()
   await test('dried-coriander')
+  await t.locator('.samplePair summary').click()
+  await t.locator('.pairTable table').waitFor()
+  await test('paired-readings')
+  await t.locator('.samplePair summary').click()
+  await t.selectOption('[data-plate-list="C79"]','2')
+  await test('alternate-photo')
+  await t.locator('.returnSample').click()
+  await t.locator('.measurePanel > summary').click()
+  await test('grams-and-spoons')
+  await t.locator('[data-mass]').fill('0')
+  await test('invalid-grams')
+  await t.locator('[data-mass]').fill('0.6')
+  await t.locator('.mentions summary').first().click()
+  await t.locator('.mentions select').selectOption({label:'芳樟醇'})
+  await test('compound-mentions')
   await t.locator('.studyHint').first().click()
   await t.locator('#zoom .studySide[data-side="1"] summary').click()
   await test('compare-illustrations')
@@ -143,12 +164,50 @@ try{
   await t.locator('.phyto summary').first().click()
   await t.locator('.bibliography summary').click()
   await test('sources-and-compounds')
+  const choose=async (key,match)=>{
+   const select=t.locator('.phyto [data-section='+key+']')
+   await select.selectOption(await select.locator('option').filter({hasText:match}).first().getAttribute('value'))
+  }
+  await choose('tissue',/^叶 ·/)
+  await choose('entry','癸醛')
+  await t.locator('.phyto .assaySource summary').first().click()
+  await test('tissue-chemistry')
+  await t.locator('button.folioSample').filter({hasText:'Coriander (cilantro) leaves, raw'}).first().click()
+  await t.locator('.measurePanel > summary').click()
+  await t.locator('.helpingPhoto').first().scrollIntoViewIfNeeded()
+  await test('reference-portions')
   await t.goto(url+'#folio/C99')
   await t.locator('.hkSpecimens summary').click()
   await test('voucher-links')
   await t.goto(url+'#folio/G74')
   await t.locator('.materialEntry').first().waitFor()
   await test('spice-blend-ingredients')
+  await click('close')
+  await t.goto(url+'#plates/med/powder?art=study')
+  await t.locator('.formCard.drawn').first().waitFor()
+  await test('medicine-form-index')
+  await click('art:source')
+  await t.locator('.formCard:not(.drawn)').first().waitFor()
+  await test('powder-reference-index')
+  for(const [tab,q,title,content] of [
+   ['gb','N229','大茴香油','.extractVisual'],
+   ['gb','N106','香附子油','.extractHint'],
+   ['gb','N399','酶处理异槲皮苷','.extractVisual'],
+   ['gb','S0091','丁香酚','.appendixProfile'],
+   ['gb','S0012','4-己烯-1-醇','.appendixProfile select'],
+   ['world','Borassus madagascariensis','Borassus madagascariensis','.scientificCard'],
+   ['world','Brassica carinata','Brassica carinata','.sameTaxon'],
+   ['sea','Ammodytes spp.','Ammodytes spp.','.guidePicture'],
+   ['forms','FOODON:03000224','coriander seed','.termContext'],
+   ['sea','尼罗吴郭鱼','Oreochromis niloticus','.scientificCard']
+  ]){
+   await t.goto(url+'#atlas/'+tab)
+   await t.fill('#lookup',q)
+   await t.locator('#records .record').filter({hasText:title}).first().click()
+   await t.locator('#dialog '+content).first().scrollIntoViewIfNeeded()
+   await test('reference-'+q)
+   await click('close')
+  }
   await context.close()
  }
  console.log(count,'WCAG scans,',failures.length,'states with violations')

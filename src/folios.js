@@ -1,11 +1,24 @@
+import {auditOverview} from './readings'
 import {illustrations} from './studies'
 import list from './folios/index.json'
 import searchIndex from './folios/search.json'
+import mainland from './folios/mainland.json'
 import concordance from './folios/lookup.json'
 import {byId,herbs,norm,url} from './data'
 import {esc,btn,icon} from './ui'
 
 const {bySource,thumbnail,common,spices} = concordance
+// Mainland composition entries are links only. Do not treat a classification
+// name as a nutrient sample, or fetch the linked tables in the offline edition.
+const usTopics=new Set(Object.values(bySource.food))
+for(const [id,key] of Object.entries(bySource.composition))if(id.startsWith('F'))usTopics.add(key)
+const shared=new Map(Object.entries(common))
+const sampleNames=new Map()
+for(const [key,items] of Object.entries(mainland)){
+ sampleNames.set(key,items.map(([,name])=>name))
+ if(usTopics.has(key))shared.set(key,[true,true,common[key]?.[2]??false])
+}
+export const mainlandLinks=key=>Object.hasOwn(mainland,key)?mainland[key]:[]
 // Folio keys survive reordering. Classic plate numbers also remain the saved keys.
 export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,legacy,medIndex,parts,notes],offset)=>{
  const plate=legacy&&byId(legacy)
@@ -23,14 +36,14 @@ export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).
 export const matchesRecord=(key,tab,uid)=>volume.has(key)&&Object.hasOwn(bySource,tab)&&bySource[tab][uid]===key
 export function searchFields(p){
  const [names,chemical,aroma,part,compounds]=searchIndex.topics[p.key]
- return [names,part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
+ return [names,...(sampleNames.get(p.key)||[]),part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
 }
 export const sourceUid=(tab,row)=>String(tab==='med'?row.name:tab==='sea'?row[5]:row[0])
 export function fromSource(tab,row){
  if(!row)return
  return volume.get(bySource[tab]?.[sourceUid(tab,row)])
 }
-export const picturePath=id=>id.startsWith('p')?'photos/'+id.slice(1)+'.webp':id.startsWith('b')?'botany/'+id.slice(1)+'.webp':'cabinet/'+id+'.webp'
+export const picturePath=id=>id.startsWith('u')?'aromatics/'+id+'.webp':id.startsWith('p')?'photos/'+id.slice(1)+'.webp':id.startsWith('b')?'botany/'+id.slice(1)+'.webp':'cabinet/'+id+'.webp'
 export const picture=id=>url(picturePath(id))
 export const sourcePhoto=(tab,row,p=fromSource(tab,row))=>p&&(thumbnail[tab]?.[sourceUid(tab,row)]||p.cover)
 export const thumbHtml=id=>id?'<img loading="lazy" class="recordPhoto" alt="" src="'+picture(id)+'">':''
@@ -41,22 +54,23 @@ export const plateLink=p=>{
  return btn('folio:'+entry.key,'<span>形态图版与各地叫法</span><span>'+(entry.count+illustrations(entry).length)+' 幅 '+icon('ArrowRight',16)+'</span>','allViews')
 }
 export const sharedKey='中美对照'
-export const markets=['中美都有记录','中国大陆与美国','台湾地区与美国','三地都有记录']
+export const markets=['中美都有记录','中国大陆与美国','台湾地区与美国','三地都有记录','大陆和美国都有成分表']
 export function overlap(key,which=''){
- const record=common[key]
+ const record=shared.get(key)
  if(!record)return false
+ if(which===markets[4])return sampleNames.has(key)
  const [,cn,tw]=record
  return which===markets[1]?cn:which===markets[2]?tw:which===markets[3]?cn&&tw:true
 }
 export const overlapCounts=markets.map(m=>folios.filter(p=>overlap(p.key,m)).length)
 export function overlapInfo(which){
- return `<section class="regionIntro"><div><h3>同一种食材，各地叫什么？</h3><p>中国大陆的分类名称和台湾地区的成分表，分别与美国农业部的样本对照。按食材主题合并阅读，保留品种、部位、加工方式和每次测定。国家标准中的分类名称没有热量值。</p></div><div class="regionButtons">${markets.map((m,i)=>`<button class="cat" data-act="market:${i}" aria-pressed="${m===(which||markets[0])}">${m} <b>${overlapCounts[i]}</b></button>`).join('')}</div></section>`
+ return `<section class="regionIntro"><div><h3>同一种食材，各地叫什么？</h3><p>对照美国农业部的样本，看中国大陆和台湾地区怎样称呼同一种食材。每种食材只计一次，鲜干、生熟与不同部位分列。大陆记录含国标分类名和中国疾控中心的成分表链接，选择「大陆和美国都有成分表」可排除只有分类名的条目。</p></div><div class="regionButtons">${markets.map((m,i)=>`<button class="cat" data-act="market:${i}" aria-pressed="${m===(which||markets[0])}">${m} <b>${overlapCounts[i]}</b></button>`).join('')}</div>${auditOverview()}</section>`
 }
 // Limit the alternate lookup to names. Matching e.g. "garlic" inside a recipe must
 // not turn the recipe into a garlic specimen.
 const nameIndex=new Map()
 for(const p of folios){
- for(const name of [p.name,p.en,p.sci,...p.alias.split(' ')]){
+ for(const name of [p.name,p.en,p.sci,...p.alias.split(' '),...(sampleNames.get(p.key)||[])]){
   if(!name||(!/[\u3400-\u9fff]/.test(name)&&name!==p.en&&name!==p.sci))continue
   const q=norm(name)
   if(!nameIndex.has(q))nameIndex.set(q,new Set())
@@ -64,7 +78,7 @@ for(const p of folios){
  }
 }
 export function regionalMatches(tab,term){
- if(!['food','local','cn','composition'].includes(tab))return
+ if(!['food','local','cn','composition','sea','forms'].includes(tab))return
  return nameIndex.get(norm(term))
 }
 export function cardBody(p,lazy,medicine=false){

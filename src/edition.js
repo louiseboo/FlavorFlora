@@ -63,6 +63,7 @@ export async function copyPlate(p, button, sample = '') {
         )
       input = host.querySelector('.shareAddress')
     }
+    input.value = link
     input.focus()
     input.select()
   }

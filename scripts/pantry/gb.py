@@ -89,6 +89,10 @@ for key, size in [("N",388), ("S",1504), ("C1",37), ("C2",80), ("C3",66)]:
         if key in ("N", "S"):
             no, code, name, _, fema = row
             assert re.fullmatch(key + r"\d{3,4}", code)
+            # Three subscripts land after the whole Chinese cell in the PDF text layer.
+            # Restore CO2 in place (table B.2 pp. 164, 167, PDF page numbering).
+            if code in ("N286", "N377", "N379") and name.endswith("CO)提取物2"):
+                name = name[:-1].replace("CO)", "CO2)")
             # 29 chemical characters are small raster images in the PDF.
             # Prefer the parallel name printed in that cell when one is available.
             if code in "S0064 S0072 S0073 S0179 S0580 S0745 S0868 S0907 S0957 S0999 S1000 S1061 S1296 S1335 S1344 S1364 S1417 S1463".split():

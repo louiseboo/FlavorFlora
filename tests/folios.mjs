@@ -32,10 +32,12 @@ try {
     fromSource,
     picturePath,
     sourcePhoto,
-    overlapCounts,
+    overlapCounts, markets, overlap, mainlandLinks, regionalMatches,
     searchFields,
     matchesRecord,
   } = await server.ssrLoadModule('/src/folios.js')
+  const { startingPair, readingTable, partner, sameTitle } = await server.ssrLoadModule('/src/readings.js')
+  const {peerPlates} = await server.ssrLoadModule('/src/kinship.js')
   const { pantryHits } = await server.ssrLoadModule('/src/pantry.js')
   const { illustrations, references, drawStudy } =
     await server.ssrLoadModule('/src/studies.js')
@@ -55,8 +57,22 @@ try {
   const used = set(
     Object.values(slides.plant).concat(
       Object.values(slides.seed).map(([id]) => id),
+      Object.values(slides.harvest).flat().map(([id]) => id),
     ),
   )
+  assert.ok(Object.keys(slides.harvest).length >= 20)
+  for (const [name, samples] of Object.entries(slides.harvest)) {
+    assert.ok(name && samples.length)
+    for (const [id, caption] of samples) {
+      assert.match(caption,/孟加拉国样本/)
+      assert.ok(media[id][0].includes(name))
+      assert.equal(media[id][4], 'https://doi.org/10.5281/zenodo.21417053')
+    }
+  }
+  const china = json('src/folios/mainland.json')
+  const linkIDs = new Set()
+  let compareCount = 0
+  const siblingSets=new Set()
   let slots = 0
   for (const [key, p] of volume) {
     assert.match(key, /^[A-Z]\d+$/)
@@ -91,6 +107,33 @@ try {
       web(url)
     }
     const essay = folioHtml(p, { close: '', heart: '' })
+    assert.deepEqual(mainlandLinks(key),china[key] || [])
+    for(const [id,caption] of mainlandLinks(key)){
+      assert.ok(Number.isInteger(id) && id>0 && !linkIDs.has(id), key)
+      linkIDs.add(id)
+      assert.ok(essay.includes('https://nlc.chinanutri.cn/fq/foodinfo/'+id+'.html'),key)
+      assert.ok(caption && searchFields(p).includes(caption), key)
+      assert.ok(regionalMatches('food',caption)?.has(key),caption)
+    }
+    const entries=item.samples || []
+    const eligible=entries.filter(([tab])=>['food','local','composition'].includes(tab))
+    const pair=startingPair(entries)
+    assert.equal(Boolean(pair),eligible.length>1,key)
+    assert.equal(essay.includes('data-measure-pair="'+key+'"'),Boolean(pair))
+    if(pair){
+      compareCount++
+      for(const item of eligible){
+        const [tab,uid]=item
+        const [a,b]=startingPair(entries,tab,uid)
+        assert.notEqual(a,b,key)
+        assert.equal(entries[a],item)
+        assert.ok(eligible.includes(entries[b]),key)
+      }
+    }
+    const peers=peerPlates(p)
+    assert.deepEqual(peers.map(c=>c.key),[...volume.values()].filter(o=>o.sci&&o.sci===p.sci&&o.key!==p.key).map(o=>o.key))
+    if(peers.length) siblingSets.add(p.sci)
+    for(const item of peers) assert.ok(essay.includes('data-act="folio:'+item.key+'"'))
     const plates = illustrations(p)
     const deck = comparisonDeck(key, item.photos, labels, medium)
     assert.equal(deck.length, p.count + plates.length, key)
@@ -241,9 +284,16 @@ try {
   )
 
   let linked = 0
+  assert.equal(siblingSets.size,68)
+  assert.equal(Object.keys(china).length,311)
+  assert.equal(linkIDs.size,490)
+  assert.ok(compareCount>=567,compareCount)
+  const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
   for (const [tab, index] of Object.entries(bySource)) {
     const { rows } = await data(tab)
+    if(['food','local','composition'].includes(tab))
+      rawTables.set(tab,new Map(rows.map(row=>[String(row[0]),row])))
     const seen = new Set()
     for (const [i, row] of rows.entries()) {
       const uid = sourceUid(tab, row)
@@ -281,19 +331,53 @@ try {
     }
     assert.deepEqual(seen, set(Object.keys(index)), tab)
   }
+  for(const [,left,right] of json('src/folios/matched.json')) {
+    for(const [one,other] of [[left,right],[right,left]]){
+      const [tab,id]=partner(one[0])
+      assert.equal(id,other[0])
+      const html=sameTitle(tab,rawTables.get(tab).get(id))
+      assert.ok(html.includes(one[0].replace(/^F/,'')))
+    }
+  }
   for (const key of volume.keys()) {
+    const entries=book[key].samples
+    const match=startingPair(entries)
+    if(match){
+      const pair=match.map(i=>entries[i])
+      const rows=pair.map(([tab,uid])=>rawTables.get(tab).get(uid))
+      const html=readingTable(key,entries,match,rows)
+      assert.doesNotMatch(html,/undefined|NaN/)
+      assert.match(html,/维生素 C <small>mg/)
+      assert.equal((html.match(/<td>/g)||[]).length,20)
+      for (const [i,entry] of pair.entries()){
+        const [tab,uid]=entry
+        const original=rows[i]
+        const values=tab==='food'?original.slice(3,13):tab==='local'?original.slice(7,17):original[5]
+        assert.equal(values.length,10,uid)
+        const cells=[...html.matchAll(/<td>(.*?)<\/td>/g)].map(([,s])=>s)
+        for (const [j,v] of values.entries()){
+          assert.equal(cells[2*j+i],v==null||['','-','—'].includes(String(v).trim())?'—':String(v),tab+uid)
+        }
+      }
+    }
     const { us, cn, local } = regions
     const expected =
       us.has(key) && (cn.has(key) || local.has(key))
         ? [true, cn.has(key), local.has(key)]
         : undefined
     assert.deepEqual(common[key], expected, key)
+    const ref=Object.hasOwn(china,key)
+    const main=cn.has(key)||ref
+    const tw=local.has(key)
+    const marketsForTopic=[main||tw,main,tw,main&&tw,ref].map(flag=>us.has(key)&&flag)
+    assert.deepEqual(markets.map(m=>overlap(key,m)),marketsForTopic,key)
   }
   assert.equal(
     overlapCounts[0],
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
+  assert.deepEqual(overlapCounts,[346,299,290,243,236])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],
@@ -318,13 +402,41 @@ try {
   )
   for (const key of ['L1', 'L6', 'L11', 'L15'])
     assert.equal(book[key].caution, 'conflict')
+  assert.ok(Object.keys(bySource.sea).length >= 41)
+  assert.ok(Object.keys(bySource.forms).length >= 1356)
+  for (const [name, tab] of [['sea', bySource.sea], ['forms', bySource.forms]]) {
+    for (const [uid, key] of Object.entries(tab)) {
+      assert.ok(book[key].references.some(([source, id]) => source === name && uid === id))
+      if (name === 'sea') {
+        const { id } = await recordByUid('sea', uid)
+        const raw = (await data('sea')).rows[id]
+        assert.equal(volume.get(key).sci, raw[2])
+        assert.deepEqual(book[key].seaNames.slice(0, 2), [raw[6], raw[4]])
+        assert.ok(recordHtml('sea', id).includes('FDA · 核对名称限制'))
+      }
+    }
+  }
+  for (const [uid, key, caption] of [
+    ['03000223', 'C79', /香菜叶/],
+    ['03000224', 'C79', /芫荽.*干果/],
+    ['00005229', 'C77', /外果皮/],
+  ]) {
+    assert.equal(bySource.forms[uid], key)
+    const current = records.thumbnail.forms[uid]
+    assert.match(book[key].photos.find(([id]) => id === current)[2], caption)
+    assert.match(recordHtml('forms', (await recordByUid('forms', uid)).id), /FoodOn 术语/)
+  }
+  assert.ok(book.S129.seaNames[2].includes('尼羅吳郭魚'))
+  assert.equal(bySource.sea['?set=SeafoodList&id=Gadus_chalcogrammus'], 'S130')
+  assert.ok(book.S130.related.includes('T111'))
+  assert.ok(!book.T111.seaNames)
   assert.notEqual(bySource.med['牡蛎'], 'S151')
   assert.equal(volume.get('S127').sci, '')
   assert.equal(volume.get('T143').sci, 'Anguilla japonica')
   console.log(
     'OK ·',
     linked,
-    'source entries checked, overlaps (union, mainland, TW, intersection)',
+    'source entries checked, overlaps (union, mainland, TW, intersection, mainland composition)',
     overlapCounts,
   )
 } finally {

@@ -1,0 +1,84 @@
+/* The side-by-side sample reader uses the same paper rules as the plate. */
+.regionIntro > *, .pairBody, .matchExample, .pairTable { min-width: 0; }
+.usCases, .samplePair, .sameLabel {
+  overflow-wrap: anywhere;
+  font: 400 15px/1.7 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.usCases { grid-column: 1/-1; border-top: 1px solid var(--divider); padding: 8px 0 0; }
+.usCases summary, .samplePair summary { cursor: pointer; padding-block: 9px; color: var(--deep); font-weight: 600; }
+.usCases > div { max-width: 780px; }
+.usCases > div > p, .folioText .pairTable p, .sameLabel p {
+  margin: 8px 0 13px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.usCases label, .pairControls label { display: grid; min-width: 0; gap: 3px; font-weight: 550; font-size: 14px; }
+.usCases select, .samplePair select {
+  display: block;
+  font: 400 16px/1.45 var(--sans);
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  height: 44px;
+  padding: 6px 31px 6px 10px;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  background-color: #fff;
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+}
+.matchExample > span { display: block; margin: 19px 0 5px; font-size: 14px; color: var(--muted); }
+.matchColumns, .pairControls {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.matchColumns { padding-block: 11px; border-block: 1px solid var(--divider); }
+.matchColumns > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 4px; }
+.matchColumns b { font-weight: 550; }
+.matchColumns small { font-size: 13px; color: var(--muted); }
+.matchColumns :is(b,span,small,button) { min-width: 0; max-width: 100%; }
+.matchColumns .textbutton, .sameLabel .textbutton {
+  display: inline-flex;
+  margin-top: auto;
+  padding: 6px 0;
+  min-height: 42px;
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.6;
+  color: var(--green);
+  white-space: normal;
+}
+.matchColumns .ic, .sameLabel .ic { flex-shrink: 0; }
+.sameLabel { margin: 12px 0 26px; padding: 16px; background: var(--sand); }
+.folioSpread .sameLabel p { margin: 5px 0; color: var(--muted); }
+.samplePair { margin: 12px 0; padding: 3px 0; border-block: 1px solid var(--divider); }
+.pairBody { container-type: inline-size; }
+.pairControls { padding-block: 6px 15px; }
+.pairTable { font-size: 14px; }
+.pairTable > table { border-collapse: collapse; width: 100%; table-layout: fixed; color: var(--ink); }
+.pairTable table :is(th,td) {
+  font-size: 14px;
+  white-space: normal;
+  line-height: 1.6;
+  text-align: right;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.pairTable tr th:first-child { width: 41%; text-align: left; }
+.pairTable table thead th { background: var(--sand); font-weight: 550; }
+.pairTable td { font-variant-numeric: tabular-nums; }
+.pairTable th small { font-size: 13px; color: var(--muted); }
+@container (max-width: 385px) {
+  .pairControls { grid-template-columns: minmax(0,1fr); }
+  .pairControls label { grid-template-columns: 3.6em minmax(0,1fr); align-items: center; }
+  .pairTable .matchColumns { gap: 10px; }
+  .pairTable .matchColumns .textbutton { font-size: 13px; }
+}
+@media(max-width:530px) {
+  .usCases .matchColumns { grid-template-columns: minmax(0,1fr); }
+}

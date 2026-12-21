@@ -1,0 +1,341 @@
+1|C103@p17-14|Clove leaf|这里用的是叶。把它和 N003 放在一起，同一味丁香，取香的位置就变了。
+2-3|C103@wcc824083e8940|Clove bud|先看还没展开的花蕾。酊和油都写了花蕾，不能把叶油的名称挪过来。
+4|C93@w153b7c284dab3|Basil|对照甜罗勒的叶片。罗勒有多个芳香类型，单看这两个字很难猜出油里哪种成分占上风。
+5|C88@w676ff8ca2e5e9|Star anise|八角的星形轮廓来自聚在一起的几个小果。与 N012 的小茴香并排看，原植物差别很大。
+6|Murraya_paniculata|Orange jasmine|九里香开白花，和素馨属的茉莉分属不同的科。英文名里的 jasmine 容易让人联想到后者。
+7|C218@wab2ace798d89f|Patchouli|把广藿香与食药物质目录的“藿香”分别查阅，俗名相似时先核对植物来源。
+8|~Tagetes_erecta|Tagetes|英文列到万寿菊属。图中取一例，具体的植物来源要看品种资料。
+10-11|C85@wf68d6d62f3403|Cardamom|这里的小豆蔻可从绿色蒴果找到线索。不要只凭“豆蔻”把它认成肉豆蔻。
+12|C86@s3666edc1ab378|Fennel|香料罐里的“小茴香籽”是细长、有纵棱的果实。茴香苗则属于这株植物的另一部分。
+13|C40@wf95eeab083848|Litsea cubeba berry|山苍子还有个名字叫山鸡椒。英文中的 berry 提示，可以从小果而非叶片开始看。
+14|~M6@p81-1|Hawthorn fruit|原表列到山楂属。用果实对照，图中的一种山楂不能代表整个属。
+15-16|C67@weea119d2a79c6|Garlic|同一头蒜在这里分成油和油树脂两个名称。原料闻起来辛辣，也不意味着两种制品的香气强度相同。
+17|~S117@w8f9c8bca937cf|Green cognac oil|康酿克是 Cognac 的音译。葡萄酒只供理解原料背景，图中没有展示这款油。
+18|~M82@w8819d64416973|L-menthol|留意英文中的 L。这里列的是特定构型的薄荷醇，和薄荷植株或薄荷油各有自己的名称。
+19|C303@w62cf0fad40437|Costus root|英文名称点出根。木香、土木香和中文名字带“木”的其他原料，应分开查其学名。
+20|C89@p23-2|Sweet bay leaf|月桂叶就是常说的香叶。先看叶片，再和取自树皮的肉桂对照。
+21|M9@wc951b026ec1be|Smoked plum|先辨认乌梅的皱缩果肉，再看同一植物的鲜果。梅花、果仁和果肉的用途不能互推。
+22|~C265@i410155614|Buchu leaf|英文名称沿用 Barosma 属名。图中以圆叶布枯作对照，另有长叶布枯。
+23|C104@w0cffd6afae4b0|Cocoa|可可果中一排排种子藏在果肉里，发酵、干燥和烘焙会改变种子的气味。
+24|~C104@w0cffd6afae4b0|Cocoa husk|英文中的 husk 把壳单列。原料示例展示可可种子，不能把整颗豆的成分直接套在壳上。
+25|Nardostachys_jatamansi|Chinese spikenard|国标英文采用 Nardostachys chinensis 这一名称。查标本时也会遇见 N. jatamansi。
+26-27|~M14@w6c2c7138fde05|Licorice|英文名列到甘草属。原料有甜味，当它被制成酊或流浸膏，两个名字仍需分开看。
+28|X51@i775870936|Wintergreen|看英文中的 Gaultheria。这个 wintergreen 与中文植物名“冬青”可能指向不同植物。
+29,31-32|C190@wc78d1c701248c|White champaca flower|白兰花和白兰叶来自同一棵树。把这一项和 N030 放在一起，先辨花与叶，再辨提取物的名称。
+30|C190@w81ffa41d7cfe7|White champaca leaf|这里的 leaf 是叶片。旁边三个白兰条目都把花写进了名称。
+33|M15@w0eac4724cbf35|Angelica dahurica|原表中的种名 dahurica 是重要线索。和圆叶当归、当归分别查阅，留意伞形科不同的根。
+34-35|C29@w17acfc791203f|Lime|白柠檬在这一组中对应 lime。果皮油与其中的萜烯部分分列，留意两项的取材范围。
+36,75|C109@w3ddd17cb8adbe|Ginger|生姜横切后能看到一圈圈纤维和带芽的分枝。姜油和姜油树脂的编号也分开列出。
+37-38|C91@wb1d687a0f9549|Nutmeg|种仁外面包着红色网状假种皮，英文称 mace。这里查的是 nutmeg。
+39-40|~C76@w8bbde6b4f5362|Chinese cassia|对照树皮的断面和卷曲方向。国标使用 cassia 一名，查原植物时还会遇到其他学名写法。
+41|S168@w1146c9c0f99fa|Black tea|英文里的 black tea 对应中文红茶。茶叶在加工中发生氧化，叶色和香气都跟着改变。
+42|Artemisia_pallens|Davana|用 Davana 和 Artemisia pallens 两个名字查找。近缘蒿属植物很多，仅凭“蒿”字无法判断种类。
+43-44|~C200@wa50779382a1b7|Tolu balsam|“吐鲁”指向一类香脂。原料香膏和以它得到的酊在表中分列。
+45|T60@wbf49e6c661bc8|Fermented soybean|先看豆豉里的大豆颗粒。发酵赋予原料的气味，和酊的形态可以分开观察。
+46|C36@w3d5863aeaa9a0|Juniper berry|英语习惯称 berry，植物学上是肉质球果。球果内部才有种子。
+47|C79@p1-1|Coriander fruit|香菜叶、干叶与芫荽籽同株。这里标的是果实一端的香气，不应借用叶片的成分记录。
+48|C71@w41ac45671a508|Celery flower|白色小花聚成伞形花序。和 N049 对照，取香的部位从花变成了果实。
+49|C71@p64-9|Celery seed|厨房所称“芹菜籽”属于伞形科小果。查芹菜茎叶时会看到另一组样本。
+50|~Vitex_negundo|Chinese chaste tree leaf|原表英文用 Vitex cannabifolia。图供观察牡荆近缘叶形，不能据图确定工业原料。
+51|S11@w78f0d7f8b4619|Grapefruit|原表英文写的是 grapefruit，经常叫西柚或葡萄柚。不要与柚子及其果皮油混为同一条。
+52|Atractylodes_lancea|Atractylodes|原名同时给出“苍术硬脂”和“苍术油”。检索两个名字都应回到同一个编号。
+53|M36@i562341827|Chinese date|英文又称 common jujube，指的是枣。它和名字里也常出现 date 的椰枣来自不同植物。
+54-56|~C290@w563c0a4a16eb1|Rose|英文列到蔷薇属。以大马士革玫瑰为例，看同一种花材如何出现在油、净油和浸膏的不同名称里。
+57-58|~C281@wf39b0c03d68fc|Orris|想象中最惹眼的是鸢尾的花，orris 指向的香材却在地下。原表列出数种鸢尾。
+59-60|~M63@w9919fe4d79a04|Hangzhou chrysanthemum|“杭白菊”指向特定菊花材料。图中的菊花用于观察头状花序，无法据此确认栽培品种。
+61-62|~K266@w59c6aee109744|Maple|表中写到槭属。这里借糖槭的叶片认识原树，枫糖浆的甜度和稠度不能代表这两种香料。
+63|C143@wcd810de764d05|Labdanum|岩蔷薇的芳香树脂也称劳丹脂。赖百当是 labdanum 的另一种中文写法。
+64|~C78@p40-7|Coffee|以阿拉比卡咖啡为例。咖啡豆是种子，从鲜果到烘焙豆，香气发生了很大的改变。
+65|M37@w2b638ced311dc|Monk fruit|以干果剖面对照。罗汉果酊与单独标示的罗汉果甜苷是两种不同的名称。
+66|C256@i80807432|Cassie|这里的 cassie 来自金合欢。它与拼写只差一个字母的 cassia 肉桂有不同的植物来源。
+67|C134@w1796cf84958ec|Ylang-ylang|看看细长、扭曲的花瓣。原表的 Cananga odorata 也常以依兰这个名字出现。
+68-69|C182@waebb5b088fd2c|Jasminum grandiflorum|大花茉莉也称大花素馨。用 grandiflorum 和 sambac 区分两组茉莉花材。
+70-71|C35@w384118f53fe57|Jasminum sambac|小花茉莉的学名是 Jasminum sambac。可与 N068、N069 的大花茉莉对读。
+72|M25@w9e89d96dec151|Fingered citron|柑橘类果实里，佛手的顶端分裂成指状。和香橼一样，果皮上可以观察到油点。
+73|C117@w0595fb1dd48cb|Angelica root|原表的英文名写明 root。这里的圆叶当归与食药物质目录中的当归应分别核对。
+74|C65@wb8b881581d457|Onion|洋葱一层层套叠的是肉质鳞叶。与 N015 大蒜对照，两者都有鲜明的含硫气味。
+76-78|C82@wed0717ba63f64|Turmeric|同一段橙黄根茎，可以出现油、油树脂和浸膏三种条目。黄色深浅不足以判断香气强弱。
+79|C106@w18c3a254fe66e|Fenugreek|对照葫芦巴有棱角的种子和三出复叶。同一种植物的不同部位，香气也会有差别。
+80-81|C145@wf17412de481b0|Daidai flower|玳玳也常写作代代。这里的取材部位是花，和 N082 的果实分列。
+82|T148@w360c0aa5bebe2|Daidai fruit|原表中的 fruit 点明了果实。把它与同一组的花油、花浸膏放在一起看。
+83|R190@wb1382d9f7012b|Pomelo peel|柚子外层果皮能看到细小的油点。对照 N051，西柚在原表里另有其名。
+84|Thuja_occidentalis|Thuja leaf|遇到“柏木”这样的通名，应继续核对学名。这里英文列出的植物是 Thuja occidentalis。
+85|C81@see0b9b511e156|Cumin seed|枯茗就是孜然。比较孜然与小茴香的果实，看哪一种更窄，颜色更接近土黄。
+86-88|C77@w0d6422829a9dd|Lemon peel|整油、无萜油、萜烯分列三项。沿着柠檬外果皮找找油腔，果汁的酸和果皮的香来自不同部位。
+89|C77@w0a2e4c7259e4b|Lemon leaf|柠檬叶油单独列名。把一片柠檬叶和外层黄皮并排看，两个部位都能带出香气。
+90|~C84@wf17c7885614b1|Lemongrass|这是禾本科的草，叶片狭长。英文列出不止一种香茅，柠檬树并不在其中。
+91|M45@w93140299d4971|Gardenia flower|看栀子的白色花朵。食药物质条目中用于观察的栀子果，不能代替这里的花。
+92-94|Aglaia_odorata|Chinese perfume plant flower|树兰也叫米兰。原表三个名称取的都是花，区别在油、酊和浸膏。
+95-96|~Pseudevernia_furfuracea|Tree moss|这里的树苔指地衣类香材。观察分枝的地衣体，它与有根、茎、叶的植物不同。
+97-98|C209@w074adca6257ca|Rose geranium|“香叶”容易让人想到卤味中的月桂叶。这里的英文是 geranium，线索在香叶天竺葵。
+99|~Isodon_japonicus|Xiang Feng cha|另一个中文名称是香茶菜油。图中选取香茶菜属的一种，不能把这个名称当作茶树的茶叶油。
+101|~C145@w360c0aa5bebe2|Bergamot|中文的香柠檬在此对应 bergamot。原表在酸橙名下写明 bergamia，和手指状的佛手分开列名。
+102-103|Chrysopogon_zizanioides|Vetiver|查香根草时可同时找 Vetiveria 和 Chrysopogon 这两种属名。留意成丛的草叶和须根。
+104-105|~C107@w72acc8aa6da53|Vanilla bean|Vanilla bean 看上去像一条长豆荚，植物学上却是兰科的果实。剖开荚后可以看见许多小籽。
+106|!Cyperus_rotundus|Cyperus oil|英文通名写 Cyperus oil，括号内却为 Cupressus sempervirens，二者的属名不同。此处只做名称辨析，基原须另核权威文件。
+107|C68@wac8a2482833af|Chive|细香葱的中空叶细而长。这里的学名是 Allium schoenoprasum，不能和所有俗称“香葱”的产品画等号。
+108|G164@wcdb70c5e0ec9c|Clary sage|香紫苏也叫快乐鼠尾草。它属于鼠尾草属，和紫苏叶条目的 Perilla 要分开读。
+109|M76@wb6b5a1cdd3445|Torreya shell|看香榧种子的硬壳。这里取壳，和剥壳后见到的种仁分别观察。
+110-111|C28@we3625ce7a46c6|Mandarin|先看橘子外皮上密布的小点，再区分普通橘子油和除萜橘子油。二者都不同于果汁。
+112-113|C34@i4725726|Hop|啤酒花的雌花序像小松果，苞片层层叠叠。原表把酒花酊、浸膏分别列名。
+114|C168@w295ec27c8590f|Blue gum|蓝桉是这里明列的植物。叶片中的芳香成分可以用桉叶素来理解，但一种分子代表不了整份油。
+115|~Castor_canadensis|Castoreum|此项属于动物来源的历史香材。图中仅举河狸属的一种，不提供利用野生动物的建议。
+116|~C25@we86826ec0aa24|Ceylon cinnamon bark|拿一段卷起的桂皮看横断面，能看到薄薄几层。下一项取材于同种植物的叶。
+117|C25@wcc58f8b116528|Ceylon cinnamon leaf|看肉桂叶片上从基部向前延伸的叶脉。同一棵树上，叶与树皮会带来不同的气味。
+118-120|C47@w69bf48b47f269|Osmanthus|小花簇生在叶腋。对读同一组中的净油、酊和浸膏，三项都保留了桂花这个原料名。
+121|M19@w7b508cf29d262|Longan|桂圆就是龙眼，干制后果肉颜色变深。对照果肉与中央光滑的种子。
+122|C90@w66e1d210aecca|Spearmint|留兰香又常叫绿薄荷。把它的叶片与胡椒薄荷对照，气味上的差别往往比叶形更容易记住。
+123|R262@o34eb8ecfce7c9|Walnut shell|原表用 shell 指定核桃壳。壳、种仁和包在最外面的青皮属于不同部分。
+124|C183@w570e849251609|Common white jasmine|这条记录写的是 Jasminum officinale。另两组茉莉以 grandiflorum 和 sambac 区分。
+125|!Betula_lenta|Sweet birch|中文写桦焦油，英文栏为 Birch sweet oil，并列出 Betula lenta。仅记录原文差异，不能由名称推定加工方式。
+126|K92@wfdbb818025067|Broad bean flower|这次取材的部位在豆荚长成以前就能看见。试着在植株上找蚕豆的蝶形花。
+127|C72@w490886a039fda|Green tea|绿茶和红茶都来自茶树。对照 N041，从叶片加工的差别理解两种茶香。
+128|Rosa_multiflora|Multiflora rose|“野玫瑰”在这里指向 Rosa multiflora，检索时可用野蔷薇。它和以蔷薇属作统称的几个玫瑰条目有所区别。
+129|~C86@s3666edc1ab378|Sweet fennel|这里特意标出甜小茴香。可用伞形科小果观察条棱，不能凭图鉴定所用栽培类型。
+130|C298@w6c72f1e6bd47e|Stevia|原表此处写的是油。即使原植物有甜味，也要把它与甜菊糖苷的名称分开。
+131-133|X84@wc49423fdfcd34|Sweet orange|普通甜橙油、除萜甜橙油和甜橙油萜烯分列，类似的命名方式在柠檬组里也能看到。
+134|C21@wf9f6554a8aa4b|Chicory|菊苣的根与叶在厨房中有不同用途。这个条目的简名没有标明部位，不能凭一张植株图替它补定。
+135|Polianthes_tuberosa|Tuberose|英文名 tuberose 指晚香玉。把它与 rose 条目对照，同样带有 rose 这几个字母，花形却相去甚远。
+136|C259@we0e52d2638acd|Violet leaf|名称中最容易漏看的是“叶”字。这里取的是香堇菜的叶片，不是紫色的花。
+137|C44@w862aecd10d875|Peppermint|椒样薄荷还有个常用名叫胡椒薄荷。和留兰香对照，试着分辨凉感与闻到的草本香。
+138-139|C227@i725151648|Blackcurrant|黑加仑与黑醋栗指向同一类果实。检索英文时还可用 Ribes nigrum。
+140-141|M73@w96d27b4a664e7|Japanese pagoda tree flower|对照花蕾“槐米”与已经开放的槐花。此处把树的花写入了名称。
+142|~C73@p2-22|Capsicum|原名列到辣椒属。用一种辣椒的果实作例子，不能从图中的颜色判断制品辣度。
+143|C73@w17ca438dfe6d9|Paprika|原表还给出“灯笼辣椒油树脂”。辣椒粉用于辨认原料，整果研磨和提取分属不同形态。
+144|~Bulnesia_sarmientoi|Guaiac wood|英文把 wood 写进了名称。查木材时会遇到 Bulnesia 这个属名，需连同具体种名一起核对。
+145|Valeriana_officinalis|Valerian root|英文明确指出是根。观察植株图时，注意地面上的花序和地下根系的差别。
+146-147|~C290@w563c0a4a16eb1|Crimson Glory rose|这里的墨红指玫瑰栽培品种。借同属花朵看花瓣，图中品种不作墨红的鉴定依据。
+149|C145@wd630ead64fd69|Petitgrain bigarade|原表的学名指向酸橙，取材线索在叶。橙花和果皮在其他条目另有名字。
+150-151|Mentha_arvensis|Cornmint|英文中的 partially dementholized 表示已部分脱去薄荷脑。对比两条记录，可以看到对原油处理方式的补充。
+152|C239@w0cfaf2a1c51cc|Sandalwood|这里的檀香可用 Santalum album 定位。观察木质材料的纹理，和从花瓣取香的例子对照。
+153|C38@wa9af5720c258d|Lavender|原表指向狭叶薰衣草。薰衣草有多个物种，N170 和 N223 还会遇到另两个名称。
+154|Thymbra_capitata|Conehead thyme|头状百里香在原表使用 Thymus capitatus。查分类资料时，可与 Thymbra capitata 这个组合对照。
+155|C151@w7a9cac794bdbf|Kola nut|可乐果是热带乔木，英语中的 kola nut 主要指向种子。注意可乐果与可可的拼写。
+156|C240@w1bf1ed667ee08|Schinus molle|“加州胡椒”和“秘鲁胡椒树”在此用同一学名查找。把它和黑胡椒的果穗并排看。
+157|~Croton_eluteria|Cascarilla bark|英文把部位写成 bark，指向树皮。原表标到巴豆属，图中仅举一种供辨认名称。
+158|C105@w4e7fd24b73e6c|Thyme|和头状百里香对照。这里的种名是 vulgaris，厨房也常把这种香草称作麝香草。
+159|~K163@w28b301def810e|Butter starter distillate|取香线索是用于发酵的起子，成品名中还有“蒸馏物”。黄油只用来交代乳品背景。
+160|C134@w1796cf84958ec|Cananga|它与 N067 的依兰依兰油列出了相同的拉丁学名。名字可以互查，原表的编号仍然分开保留。
+161|C89@p23-2|Sweet bay leaf extract|这里将提取物与油树脂写在同一个名称里。另看 N020，可找到月桂叶油。
+162|C109@w3ddd17cb8adbe|Ginger extract|对照 N036、N075，三项都能追到姜的根茎，制品名称却不同。鲜姜的水分数据只描述鲜品。
+163|~S59@bQ469555|White oak chips|英文写明 oak chips。配图只用来辨认白栎，木屑和橡实是这棵树上的不同材料。
+164|C12@w60236f5b4d4d6|Tarragon|龙蒿也叫塔拉贡。观察它狭长的叶，再与同属其他蒿草的叶片对照。
+165|Cinnamomum_camphora|White camphor|从樟树追溯原料。白樟油与 N220 的 d-樟脑在编号和名称上分列。
+166|C91@wfefa218e5d943|Mace|肉豆蔻衣是网状假种皮。它裹住的那颗种子是 N037 名字里的肉豆蔻，两项容易混淆。
+167|C97@w9fd4a4919dfa7|Allspice leaf|众香叶也可从多香果这棵树找。叶片与小圆果分别观察，名称点出此项取的是叶。
+168|Salvia_lavandulifolia|Spanish sage|西班牙鼠尾草与日常所说的药用鼠尾草有不同种名。可用 Spanish sage 查对英文记录。
+169|~C28@we3625ce7a46c6|Tangerine|原表把红橘油列在 tangerine 名下。另见 mandarin，二者都可查到 Citrus reticulata。
+170|Lavandula_×_intermedia|Lavandin|英文 lavandin 常用于杂交薰衣草材料。对照狭叶薰衣草，注意种名中的杂交符号。
+171|M26@wecd714a43aed4|Apricot kernel|这里的杏仁是杏核里的种仁，英文为 apricot kernel。另一项 N182 的学名与它不同。
+172-173|~Liquidambar_orientalis|Styrax|英文列了 Liquidambar 属。可从东方枫香树观察树体，原表把油、提取物各列一项。
+174-175|C75@p94-23|Carob|看一眼细长的褐色豆荚，就不难理解“长角豆”这个名字。两项英文都指向 Ceratonia siliqua。
+176|Quillaja_saponaria|Quillaja bark|原料部位在名称中写得很清楚，是树皮。检索时可以用 Quillaja 找到同名的其他资料。
+177|~C130@w4478f69dcdf9d|Olibanum|乳香是树脂类材料。英文列至乳香属，以印度乳香举例，对照下一项没药。
+178|X33@wdc30ca9ebe14d|Myrrh|没药和乳香都能呈现不规则树脂块。比较两者，建议先核属名，再看外观。
+179|~C8@wa9b60aa80d518|Galangal|原表英文把属名写为 Alpinia。以高良姜举例，厨房里说的“根”在形态上常是带节的地下茎。
+180|C215@w30b22502ae86f|Scots pine|苏格兰松和欧洲赤松是这条记录的两种检索线索。留意松针在一束中有几根。
+181|C86@s3666edc1ab378|Fennel|把小茴香的条棱和孜然、葛缕子的果棱比较。N129 则专门列了甜小茴香油。
+182|~C53@wfe303c567ce9d|Bitter almond|原表用 Prunus amygdalus，与 N171 的 apricot kernel 有别。品种与处理条件不能凭一粒种仁的外观判断。
+183|G34@w4e0b618f505b3|Asafoetida|阿魏的香气来自树脂状材料。与阿魏粉对照时，先分清原料、制品和复配调味料。
+184|C256@i80807432|Cassie absolute|图中金合欢的头状花序像小绒球。另看 N066，同一名称还有浸膏条目。
+185|C96@p22-4|Parsley leaf|从欧芹的叶缘入手辨认。原表的 Petroselinum 与香菜的 Coriandrum 是不同的属。
+186|~Abies_balsamea|Fir needle|中文是松针油，英文括号中却列 Abies，即冷杉属。借一种冷杉观察针叶。
+187|C271@wc59b689912a3a|Boronia|波罗尼花是 Boronia 的译名。留意褐色花被外面与内侧颜色的差别。
+188|Aniba_rosaeodora|Rosewood|“玫瑰木”英文也称 bois de rose。这里的植物来自 Aniba 属，可以和玫瑰、玫瑰草分别查阅。
+189|Cymbopogon_martini|Palmarosa|这是香茅属的草本植物，和上一条的木本植物不同。名字里的“玫瑰”是辨名线索。
+190|~C161@we9947f6d894ec|Citronella|表中列了不止一种香茅。注意 citronella 和 N090 的 lemongrass 虽同属却列为不同香料。
+191|C101@p10-3|Rosemary|迷迭香的叶片狭窄，叶背颜色常比叶面浅。查新旧文献时能见到 Rosmarinus 或 Salvia 两种属名。
+192-193|Abies_balsamea|Balsam fir|同一物种分出油和油树脂两个条目。树上的针叶与黏稠树脂也是两种不同的观察对象。
+194|P33@d0a45d03255216|Carrot seed|胡萝卜籽是地上花序结的果实。餐桌上橙色的根与调香用的“籽”相距很远。
+195-196|C140@we6df881678275|Roman chamomile|英文特别标注 Roman。原植物是罗马洋甘菊，别只凭白花黄心就认作其他种类的洋甘菊。
+197|Frangula_purshiana|Cascara sagrada|原表用 Rhamnus purshiana 这个名称，植物名录中可见移到 Frangula 属后的写法。
+198|C51@w8d44f8437ec50|Cubeb|长尾胡椒的小果有一截像尾巴一样的柄。用 Piper cubeba 区分同样有“山鸡椒”一类俗称的其他香材。
+199|Mentha_pulegium|Pennyroyal|此项明确列出 Mentha pulegium。薄荷属包含多种不同植物，不能由“薄荷”通名判断用途。
+200|C39@w474e88bc1ca9a|Lovage|英文 lovage 与 celery 不是同一个名字。两株都在伞形科，可以比较叶柄和羽状分裂的叶。
+201|C192@o1702d58978b47|Horehound|原表使用 Marrubium vulgare。查资料时加上“欧夏至草”，减少与中文同名植物混淆的机会。
+202|~Yucca_schidigera|Mojave yucca|英文写到丝兰属。用一种莫哈维丝兰观察成丛的剑形叶，和学名中同样带 yucca 的其他条目区分。
+203|~M35@g6469790652|Kelp|这是藻类条目。用昆布的海藻图版看带状藻体，不能把所有叫作海草的生物都归在这里。
+204|C319@g6130160596|Hyssop|原表采用 Hyssopus officinalis。查植物名录还能遇到新组合 Dracocephalum officinale。
+205|C70@p13-13|Dill herb|herb 在这里指莳萝的草本材料。把羽毛状叶片与成熟果实分开看，两者取香不同。
+206|~C200@h1643f770c8205|Peru balsam|秘鲁香脂和吐鲁香脂的名称请分别查找。用香脂树图版观察原植物，不以树形鉴定具体产品。
+207|Ferula_gummosa|Galbanum|原表用 Ferula galbaniflua。还有一种同属香材叫阿魏，不能单靠属名认定两者是同一种树脂。
+208|Amyris_balsamifera|Amyris|这里的脂檀指向 Amyris 属。与 N152 的檀香并排看，名称相近却有不同的学名。
+209|Acacia_dealbata|Mimosa|英文通名是 mimosa，原表另列 Acacia 的名称。观察小球状的花序，不要按字面译成含羞草。
+210|C237@wa66a620bb1b94|Elderflower|英文列出美洲接骨木和西洋接骨木。这里取的是花，成熟后形成的浆果状小果另作观察。
+211|C46@we9e5b34eb0fa7|Sweet marjoram|甘牛至常叫马郁兰。看 Origanum majorana 这个学名，和另一种常见的牛至区分。
+212|C174@wf6c39fcf3a4eb|Gentian root|英文点明根部。植株地上开黄花，原料图应优先找地下根的形状与断面。
+213|C110@w304075807cc9e|Ambrette seed|黄葵也称麝香葵。看果荚裂开后的种子，别把它和厨房里常见的嫩秋葵当作同一个部位。
+214|Prunus_serotina|Wild black cherry bark|这个条目的关键词是 bark。原料是树皮，即使果实也有自己的风味，二者仍需分开记录。
+215|C99@wa2a4052e5d5af|Black pepper|采收与处理会改变胡椒的色泽。对照枝上果穗和干黑果，看外层果皮的皱纹。
+216|C74@w9cb7f0e34bd58|Caraway|葛缕子果实细长弯曲，有浅色纵棱。别把英文 caraway、cumin 和 fennel 当成同一个词。
+217|~Canarium_luzonicum|Elemi|原表以 Canarium 指向橄榄属植物。这里只借树体举例，树脂类香料与压榨果油有不同的原料来源。
+218|~C179@wa62dc32d24e4f|Immortelle|英文常叫 immortelle，干花仍能保留花序轮廓。图中以意大利腊菊作对照，具体名称以原表为准。
+219|C42@wea5cafe122664|Lemon balm|香蜂花和香蜂草都可用 Melissa officinalis 查找。它的叶带柠檬样香气，和柠檬草的狭长叶形相差很大。
+220|~Cinnamomum_camphora|D-camphor|名称中的 d 用来区分旋光性。樟树只作来源背景，单一成分与白樟油不能共用一组成分数据。
+221|~C145@wf17412de481b0|Orange blossom|花朵是这里的观察重点。原表英文列到苦橙，用代代花作同类形态对比。
+222|S11@w78f0d7f8b4619|Naringin|英文名称在此写 naringin，来源线索指向 grapefruit。将它与 N051 的圆柚油分开查找。
+223|Lavandula_latifolia|Spike lavender|查穗薰衣草时可用 Lavandula latifolia。对照 N153 的狭叶薰衣草，两个种名不同。
+224|C245@w547f3107a9185|Genet|原表以 Spartium junceum 定位。金黄色蝶形花是观察线索，不能用豆科植物的通名推定用途。
+225|T148@w360c0aa5bebe2|Daidai peel|与 N082 的玳玳果油相比，此项在名字中进一步指定果皮。找一找外层表面的油点。
+226|X84@wc49423fdfcd34|Cold-pressed sweet orange|与 N131 的名字相近，这里英文多了 cold pressed，标出了冷压这一工艺。检索时保留两个编号。
+227|C20@ocf78a819c69c1|Bush red pepper|英文列出 Capsicum frutescens。市售“小米辣”是商品叫法，名称相同也要另核植物品种。
+228|C103@h91cbf71b3e005|Clove stem|这是丁香的茎油。对照 N001、N003，把同一棵树上的叶、花蕾和茎分别找出来。
+229|C98@w90c06f11ec68a|Anise|这里的英文名写明 Pimpinella anisum，指洋茴香。查八角茴香油，请看 N005。
+230|@L-Asparagine|L-Asparagine|名称以 L 标明构型。在结构图里找找酰胺基，留意它与天冬氨酸在名字上的差别。
+231|C181@wa5f017cf07763|Mate|巴拉圭茶常用的另一个名字是马黛茶。学名中的 Ilex 提醒我们，原料并非山茶科的茶树。
+232|~Carya_tomentosa|Hickory bark|英文列到山核桃属，取材部位写的是树皮。图中只以一种北美山核桃树举例。
+233|C207@g5133664087|Guarana|果皮裂开，深色种子从浅色假种皮中露出。别把瓜拉纳提取物和添加它的饮料当成同一份样本。
+235|Thymus_zygis|White thyme|白百里香油与 N158 的百里香油分别列名，种名也从 vulgaris 换成了 zygis。
+236-237|C99@wa2a4052e5d5af|White pepper|白胡椒和黑胡椒来自同一植物。白胡椒去掉果实外层，和 N215 的黑胡椒对照看。
+238|~S117@w8f9c8bca937cf|White cognac oil|英文标成 white。对照 N017 的 green，可以看到中文简名以外的一层区别。葡萄酒图仅作原料背景。
+239-240|~K163@w28b301def810e|Butter|白脱是 butter 的音译。这里列的是白脱酯或白脱酸，和整块黄油的成分数据不可互换。
+241|C97@i474383699|Allspice berry|众香果就是常说的多香果。尽管名字像一组混合香料，图中是一株植物结出的果实。
+242|Styrax_tonkinensis|Benzoin resin|安息香是树脂类原料。看拉丁属名 Styrax，与英文也常写作 styrax 的苏合香条目对照。
+243|~M87@o2596f2d86af46|Angelica seed|原表英文列到两种 Angelica。这里看籽实，下一项则把取材位置换到地下。
+244|~M87@w0d1cb1d8fa939|Angelica root|英文列有 Angelica archangelica 和 A. sinensis。图中举当归的根为例，各地所说的当归未必指向同一种植物。
+245|C91@wfefa218e5d943|Mace oleoresin|把种仁和包在外面的假种皮分开。原料和 N166 一样称作 mace，成品类别则不同。
+246-247|Pimenta_racemosa|West Indian bay leaf|英文里的 West Indian 不能漏掉。用西印度月桂的叶片对照，和 N020 的 Laurus 并非同属。
+248|@L-Arabinose|L-Arabinose|“阿拉伯糖”指一种单糖。下一项名字只相差一个字的阿拉伯胶，却是复杂的胶质材料。
+249|X231@w4433d431e378a|Gum arabic|阿拉伯胶的英文是 gum arabic。观察浅色到琥珀色的胶块，再看磨成粉后的样子。
+250|C39@w474e88bc1ca9a|Lovage|Lovage 这个名字在 N200 也能找到。原料名称相同，记录分别写作油和提取物。
+251|~C96@p22-4|Parsley oleoresin|原表英文只列至 Petroselinum 属。用欧芹作对照，不能仅凭熟悉的叶形确定提取部位。
+252|@Oleic acid|Oleic acid|在结构示例中找长碳链中间的双键。油酸是一种脂肪酸，植物油则通常含有多种脂肪酸组成的油脂。
+253|~C224@h8a2318d140b6d|Quassia|原表在英文栏列了 Picrasma 和 Quassia 两个属。图中以苏里南苦木为例，不能用苦味辨认植物。
+254|C145@wd630ead64fd69|Bitter orange leaf|对照 N149，两条都出现了橙叶。留意这里写的是 absolute，原名明确为净油。
+255|T148@w360c0aa5bebe2|Bitter orange|英文的 bitter 可以帮忙区分苦橙和甜橙。再看花、果、叶的名称，就能沿着同一棵树找到不同取香材料。
+256|~C141@h7324adbdd96e9|Yellow cinchona bark|原表列至金鸡纳属，关键词是 bark。此项记录树皮，N288 则列出它的提取物。
+257|C0@w59b85185b5fe6|Jambu|金钮扣黄色的头状花序看起来像一枚扣子。原料带来的麻刺感与鼻子闻到的香气是两种感受。
+258|@Quinine hydrochloride|Quinine hydrochloride|盐酸盐和游离的奎宁应分开检索。结构图只供辨认分子和盐型，不能用树皮的成分数据替代。
+260|C65@wb8b881581d457|Onion oleoresin|洋葱切开后气味才明显起来。N074 和这一项都能追到洋葱，表中的制品名称各异。
+261|Melaleuca_alternifolia|Tea tree oil|英文 tea tree 容易让人想到泡茶的茶树。这里的学名是 Melaleuca alternifolia，和 Camellia sinensis 属于不同的科。
+262|C29@w17acfc791203f|Terpeneless lime|原表把 lime、expressed 和 terpeneless 写在一起。对照 N034 与 N035 看名称里多出来的工艺信息。
+263|X84@wc49423fdfcd34|Sweet orange peel|同样写着除萜，这项还特别注明了果皮。与 N132 对读，不合并两个编号。
+265|~C328@o1b1c4ecdaf6ea|Yellow mustard|原表列到 Brassica 属。以黄芥子观察颗粒，名称中的黄色并不能替代对具体种源的核实。
+266|~S158@wb072cd3f197e4|Brown mustard|和上一项对照取名中的颜色。棕芥籽粉只作原料形态参照，不能代指提取物。
+267|#wood|Pyroligneous acid|焦木酸还有木醋液一名。它与用果汁或谷物发酵的食醋来源不同，不能凭一个“酸”字互相代用。
+268|C95@w02f440c6ef9ff|Perilla leaf|英文明确写 leaf oil，也叫 shiso oil。这里看紫苏叶，千万别把紫苏籽油的脂肪酸表搬过来。
+269|S11@w78f0d7f8b4619|Grapefruit terpenes|葡萄柚就是西柚。拆开名字检索时要保留完整的 grapefruit，不能只取 grape。
+270|C99@wa2a4052e5d5af|Black pepper extract|油树脂和提取物在这里并列。把黑胡椒与白胡椒的表面纹理放大，留心外果皮的差异。
+271|~Canarium_luzonicum|Elemi|原名同时写了油、提取物和香树脂。比较 N217，图中仅给出一例原植物。
+272|~M75@w50a72f9508ba5|Beeswax|取香的材料是蜂蜡。蜜蜂可以提供蜂蜜和蜡，蜂蜜的糖分数据描述不了蜡。
+273|~C143@wcd810de764d05|Labdanum absolute|另查赖百当浸膏，可以找到 N063。两个条目中都能看到岩蔷薇属的线索。
+274|C100@w706e285ede878|Sage|用 Salvia 这个属名找近亲。西班牙鼠尾草、香紫苏和这一项分别保留编号。
+275|~C179@wa62dc32d24e4f|Helichrysum|可用 Helichrysum 查找这组菊科香材。对照 N218，净油和提取物的原表名称不同。
+276|S111@w00698b1d258d0|Molasses|糖蜜是制糖过程留下的浓稠糖液。这里记录从中得到的提取物，原糖浆的糖分不能直接沿用。
+277|~C239@w0cfaf2a1c51cc|Santalol|原名同时列了 α 和 β 两种檀香醇。檀香木用于理解气味来源，不用单幅结构图替代两种成分。
+278|Eriodictyon_californicum|Yerba santa|用 Eriodictyon californicum 查找原植物。名称末尾的“流浸膏”描述的是制品形态。
+279|G172@w7ca9498cea6a2|Alfalfa|紫花苜蓿长着三出复叶。观察成熟植株，和厨房里的苜蓿芽放在一起辨认。
+281|C97@i474383699|Allspice extract|众香子、多香果、allspice 可以放在一起检索。N167 取叶，这一项的名字却指向果实。
+282|C110@w304075807cc9e|Ambrette seed absolute|和 N213 同样取籽，所列制品分别是油和净油。先观察成熟蒴果中的种子。
+283|~C200@h1643f770c8205|Peru balsam oil|查原料时可同时对读 N206。图中只是香脂树的参照，不能根据一片叶子判断香脂产地。
+284|C93@w153b7c284dab3|Basil extract|原名与 N004 都能查到罗勒。叶上芳香腺体是观察植物香气的起点。
+285-286|C71@p64-9|Celery seed|两项都取材于芹菜籽。N285 名称里的“固体”描述了形态，N286 的英文把二氧化碳提取单独标了出来。
+287|C41@w8259441526097|German chamomile|种名指向 Matricaria chamomilla。对照 N195 的罗马洋甘菊，不能因为花色相似就认作同种。
+288|~C141@h7324adbdd96e9|Yellow cinchona bark extract|留意 N256 与这里的差异。原树皮和从中得到的提取物各有编号，配图只用于辨认原植物。
+289|C103@w237a6dfb7ac5a|Clove bud oleoresin|花蕾闭合时像小钉子。与 N001 的叶油、N228 的茎油比较，先辨取材位置。
+290|C252@w582fdc29ee12e|Red clover|红车轴草常叫红三叶。辨认叶片之外，也可以观察许多小花聚成的头状花序。
+291|~M74@g6162846936|Dandelion|原表写到蒲公英属。留心“流浸膏”三个字，这里没有像下一项那样把根写进名称。
+292|~M74@g6162846936|Dandelion root|把叶丛下面的根和空心花葶分开看。英文写明 root 和 solid extract，取材与制品形态都可辨认。
+293|Erigeron_canadensis|Canadian fleabane|查原植物可用 Erigeron canadensis。到花期，细小的头状花序聚在枝条上。
+294|Acer_spicatum|Mountain maple|这次槭树写到了具体种名 spicatum。和只列至槭属的枫槭油、浸膏区别开来。
+295|C232@w3825de673939d|Rue|Ruta graveolens 可以把这个“芸香”定位到种。不要由芸香科这个科名推定其他植物的用途。
+296|C100@w706e285ede878|Sage extract|和 N274 的鼠尾草油对读。原料相近，名称里多了 oleoresin 或 extract 的信息。
+297|~C307@g3353727336|Sarsaparilla|原名写至菝葜属。取牙买加菝葜作形态参照，图中的种不能代表整个属。
+298|~C215@w8725a456e3ea2|Steam-distilled turpentine|英文限定为松属与水蒸气蒸馏。原植物仅作辨名示例，不能把工业用松节油视作食品原料。
+299|Valeriana_officinalis|Valerian root extract|与 N145 相同，英文中写明了 root。先认缬草根，再看油和提取物的区别。
+300|~C107@w72acc8aa6da53|Vanilla oleoresin|原表的 Vanilla fragrans 是查阅旧资料的一条线索。观察经调制的香草荚及内部细籽。
+301|C259@we0e52d2638acd|Violet leaf absolute|表中的 N136 也有这个中文名称。核对原表完整名称和编号，避免漏掉并列的制品形态。
+302|X53@wc75b79cae633f|Wormwood|英文写明 Artemisia absinthium。艾属俗名繁多，不能凭一个“艾”字就联想到其他常见食材。
+304|~C28@we3625ce7a46c6|Tangelo|这里的英文是 tangelo。用同类柑橘的果实辅助观察，具体杂交品种需要单独确认。
+305|Polianthes_tuberosa|Tuberose absolute|花材和 N135 同样叫晚香玉。英文 absolute 与 concrete 对应不同的制品名称。
+306|Castanea_dentata|American chestnut leaf|原表英文里的 leaves 指向树上的叶片。看美洲栗的长叶缘，能找到一列列朝向叶尖的锯齿。
+307|~Copaifera_multijuga|Copaiba|看英文中的 Copaifera，它将这一项指向南美洲的香脂树类群。图中举同属的一种。
+308|C297@wa8870511805f7|Damiana|达迷草、达米阿那都能让人找到 Turnera diffusa。查叶片时留意边缘细小的锯齿。
+309|C41@w8259441526097|Hungarian chamomile|对照 N287 与 N357，学名都含有 Matricaria chamomilla。地区名称和制品形式需要分开核对。
+310|~C237@wa66a620bb1b94|Elderflower|这里列出两种接骨木。图中以西洋接骨木为例，N210 还可以找到美洲接骨木作对照。
+311|!X33@hb82dd9f916191|Opoponax|中文写防风根油，英文却列出 Opoponax 和 Commiphora 属。配图只为比较英文线索，不能将本项自动归到中药防风。
+312|C80@w45d080e063f96|Saffron|藏红花、西红花和番红花在这里可以相互检索。原料为红色柱头，和菊科的红花分开看。
+313|~C209@w074adca6257ca|Geranium extract|英文通名是 geranium。以香叶天竺葵作例子，区别于卤味里常见的月桂叶。
+314|C106@w18c3a254fe66e|Fenugreek oleoresin|与 N079 的葫芦巴酊对照，看看同一原料下两种不同的制品名称。
+315|C77@w0d6422829a9dd|Lemon extract|先把果皮、白色中果皮、分瓣果肉分开看。这里的简名没有指明提取了哪一层。
+316|Iris_germanica|Orris resinoid|原表写的是德国鸢尾。回看 N057 与 N058，可以找到不止一种鸢尾作为香材的记录。
+317|C60@wa39ccd27a0b16|Tamarind|罗望子又叫酸角。剥去易碎的外壳，深色果肉包着坚硬的种子。
+318|C11@wfb55eddd84cb9|Horseradish|辣根的根部外皮浅褐，切面发白。它和同属十字花科的芥末都有直冲鼻腔的气味。
+319|C106@w18c3a254fe66e|Fenugreek seed|这次中文名字把“籽”单独写出来。可与同一种植物的叶片对照，种子小而坚硬。
+320|C71@wff6e9988d6c23|Celery leaf|芹菜的叶、花、籽分别有条目。以 N048 和 N049 为参照，把花序和小果的位置找出来。
+321|#wood|Cedarwood terpenes|这项的名称是柏木油中的萜烯部分。表中没有进一步指定树种，不套用某一种柏木的照片。
+322|C91@wb1d687a0f9549|Nutmeg oleoresin|找种仁横断面深浅相间的花纹。它和 N245 的原料长在一起，一项是种仁，一项是包在外面的假种皮。
+324|C79@w799d4db015378|Coriander|这个编号并列油和油树脂。N047 明写芫荽籽，不能把两项都折算成一茶匙干叶。
+326|C5@w9c4a6bef8a177|Leek|韭葱的叶片宽而扁，叶鞘层层抱合。和 N107 的细香葱对照，注意叶片是否中空。
+327|X84@wc49423fdfcd34|Sweet orange peel|原表明确标出果皮。甜橙皮和瓤瓣都带果香，取香部位却应分开记录。
+329|C30@wf22dba203be07|Yuzu peel|香橙有多种叫法。这里英文指向 Citrus junos，也常以日文读音 yuzu 出现。
+330|~M35@g6469790652|Algae|原名只给出海藻这一大类。以一种褐藻举例，不把具体种或藻体部位补作标准要求。
+331|!G157@g6130570202|Mexican oregano|中文里出现了鼠尾草，英文却列 Lippia 属和 oregano。借墨西哥牛至辨名，不把本项归到 Salvia 属。
+332|~M14@w6c2c7138fde05|Ammoniated glycyrrhizin|甘草根和从中得到的甘草酸盐是不同层次。不要把原根的甜味或整份提取物的性质直接套在盐上。
+333|C58@w369710bf53aec|Winter savory|英文 savory 在这里是香草的名字。冬香薄荷又称冬香草，与 N369 的夏香草分开看。
+334|~Liquidambar_orientalis|Styrax balsam|这项保留“苏合香”的原名。另查 N172、N173，可以看到油与提取物的另外两个编号。
+335|G34@w4e0b618f505b3|Asafoetida liquid extract|名称末尾写着液态提取物。对照 N183 和树脂状原料，观察香材在加工中经历的形态变化。
+336|R198@w05349cb126e6d|Peach leaf|桃树叶片细长，叶缘有锯齿。此处取叶，和桃果肉、桃核中的桃仁分别查阅。
+337|X16@w80f7e1d27eed5|Dittany of Crete|英文中的 Crete 对应克里特岛。学名 Origanum dictamnus 可以把它与其他牛至区别开。
+338|C34@i4725726|Hop oil|酒花的雌花序层层相叠，能看到苞片。油、酊和浸膏可分别查 N338、N112 和 N113。
+339|~C143@wcd810de764d05|Labdanum oil|用 labdanum 一起检索赖百当和岩蔷薇。这里记录油，另外还列有净油与浸膏。
+340|~C38@wa9af5720c258d|Lavender absolute|这项写作薰衣草净油。用狭叶薰衣草作对照，和前面的薰衣草油分别检索。
+341|~X33@wdc30ca9ebe14d|Opoponax resinoid|看树脂状材料的形态。以没药属为线索，可以把此处英文的 opoponax 和 N311 放在一起读。
+342|!C108@w0b0eb75867220|Prickly ash bark|中文简名没有写取材部位，英文写有 bark 和 Zanthoxylum。不能直接把它当作厨房所用的干果皮。
+343|~Ricinus_communis|Castor oil|原表的对象是蓖麻油。配图只供认识原植物，不能将原植物或种子当作食材。
+344|C241@w797f1032a18d9|Catechu powder|原表写明是粉。把儿茶块与破碎后的材料放在一起，观察原有的块状断面如何消失。
+345|X53@wc75b79cae633f|Wormwood herb|原表列出 Artemisia absinthium。可与 N302 的油、N348 的提取物分别检索。
+346|~C145@wf17412de481b0|Neroli|Neroli 指向苦橙花。对照 N254 的苦橙叶和 N255 的苦橙油，三条中文名称的区别落在不同部位上。
+347|X232@w04494f4e21452|Gum ghatti|达瓦树胶也称加蒂胶。查原植物时以 Anogeissus latifolia 作线索，别与阿拉伯胶混为一条。
+348|X53@wc75b79cae633f|Wormwood extract|和 N345 的植物材料相比，名字里多了“提取物”。所含成分和浓度需另查具体产品资料。
+349|C36@w3d5863aeaa9a0|Juniper|原表使用 Juniperus communis。与 N046 的杜松籽油对照，刺柏、杜松都是常用检索线索。
+350|C177@wd40a2fb661993|Licorice extract powder|英文把光果甘草写到种。粉末是提取后的成品，不能简单理解为整根甘草研碎。
+351|@Betaine|Betaine|甜菜碱的英文是 betaine。看结构中的正负电荷标记，别把它和甜菜糖归为同一类物质。
+352|~C215@w8725a456e3ea2|Pine tar|以松属的一个物种观察木材来源。此项的焦油和 N298 的水蒸气蒸馏松节油分别列名。
+353|~Evernia_prunastri|Oakmoss|橡苔是一类地衣香材。观察扁平分枝的地衣体，和橡树本身的叶片、树皮分开看。
+354|~C320@g3044894680|Scotch spearmint|此项用 Scotch spearmint 这个名字。借相近薄荷的叶片对照，不能仅按留兰香三个字合并编号。
+355|C319@g6130160596|Hyssop extract|用 Hyssopus officinalis 检索能同时遇到 N204。原料有共同的名称，制品一个是油，一个是提取物。
+356|Angostura_trifoliata|Angostura bark|英文的 Galipea officinalis 还可在植物名录中用 Angostura trifoliata 查找。原名写明取树皮。
+357|C41@w8259441526097|German chamomile extract|这一条用 German，N287 和 N309 用 Hungarian。三项的植物学名都指向 Matricaria chamomilla。
+359|@L-Threonine|L-Threonine|把结构图和 N360 的丝氨酸放在一起，两者都有羟基，苏氨酸侧链上还多出一个甲基。
+360|@L-Serine|L-Serine|从结构图中央的碳原子往外看，能找到氨基、羧基和带羟基的侧链。对照 N359 看差异。
+361|~Viverra_zibetha|Civet|动物来源的香材历史名称。配图只供认识相关动物，这里的列名不等于允许捕猎、交易或取材。
+362|C15@w3ec4b3c1db348|Annatto|胭脂树果实裂开后，能看到一粒粒红色种子。和粉末对照，观察颜色来自哪一层。
+363|~Croton_eluteria|Cascarilla bark extract|原名里写的是皮。可与 N157 的卡黎皮油对读，配图以巴豆属的一种为例。
+364|~C76@w8bbde6b4f5362|Cinnamon bark|原表同时写了油和油树脂。图中只举一种肉桂皮，树皮薄厚与卷层不能证明具体产品的品种。
+365|X233@we31ceb46fe38b|Gum karaya|刺梧桐胶也叫卡拉亚胶。它和琼脂、海藻胶的来源不同，可从原植物的树干和凝固胶块认识它。
+366|C28@we3625ce7a46c6|Mandarin leaf|英文中的 petitgrain 在这里与 mandarin 一起出现。和 N110 对照，留意叶片与果皮的区别。
+367|C213@i90822948|Mountain pine needle|这次英文和中文都把针叶写进了名称。欧洲山松与 N180 的欧洲赤松是两种松树。
+368|~Rosa_multiflora|Rose hip|中文写果籽，英文写 rose hips。留意蔷薇果外面肉质部分和里面许多细小瘦果的区别。
+369|C57@wdddffa385128f|Summer savory|夏香草又称夏香薄荷。把 Satureja hortensis 和冬香薄荷的 S. montana 放在一起读。
+370|Asarum_canadense|Canadian snakeroot|原表的种名是 canadense。不要把具有相似中文名的其他细辛属植物代入这个编号。
+371|@Tannic acid|Tannic acid|单宁酸也写作鞣酸。结构示例能看到多个带羟基的芳香环，不应当成所有单宁的共同分子式。
+372|~X234@wb49830bfa8bfa|Gum tragacanth|黄蓍胶来自黄芪属的若干植物。胶质和日常所说的黄芪根属于不同材料，图中只举一种。
+373|C46@we9e5b34eb0fa7|Marjoram extract|甘牛至也叫马郁兰。结合 N211，看同一种香草在油、油树脂和提取物里怎样命名。
+374|C2@wc28fb9a4842a2|Grains of paradise|英文叫 grains of paradise，中文另有天堂椒。原植物属于姜科，名字里带“椒”不表示它来自胡椒属。
+375|@Hesperetin|Hesperetin|橙皮素和橙皮苷只差一个字。看结构时留意是否连接糖基，两者不能混用同一个分子式。
+377|~S165@wd934277a14391|Sesame CO₂ extract|英文列出二氧化碳提取这一线索。用白芝麻作原料示例，颜色和品种并未在此限定。
+378|~C102@wb01b7d557c16c|Sesame distillate|同样取自芝麻，名称改为蒸馏物。图中以黑芝麻为例，不能借原籽的含油量描述蒸馏物。
+379|L42@w5d75d185e382a|Katsuobushi CO₂ extract|鲣鱼加工成硬而干的节，刨开是薄削片。这里检索的是以干制鲣鱼为原料的提取物。
+380|~S111@w00698b1d258d0|Rum absolute|用糖蜜说明一种常见朗姆酒原料。糖蜜、朗姆酒和朗姆酒净油是三个阶段，不能当成同一种制品。
+381|T60@wbf49e6c661bc8|Douchi oleoresin|豆豉的英文音译是 douchi。和 N045 的豆豉酊对读，先辨发酵原料，再看成品名称。
+382|X151@wd18e09aaa4f9a|Marshmallow root|英文特意写了 root。原名指向药蜀葵的根，和今天英文同名的棉花糖要分开检索。
+383|C42@wea5cafe122664|Balm|香蜂草可用 Melissa officinalis 查找。对应的油还可检索 N219，那里使用香蜂花这个名字。
+384|Melaleuca_cajuputi|Cajeput oil|和 N261 的茶树油都能查到 Melaleuca 这个属名，但原表采用的种名不同。
+388|C51@w8d44f8437ec50|Cubeb|毕澄茄也常写作荜澄茄。查看 N198 与本条，原料和油分别保留原表写法。
+389|~Aloe_vera|Aloe extract|原表标到芦荟属。图中只举一例，不能据此确定提取部位，更不能推及所有芦荟属植物。
+390|~Physeter_macrocephalus|Ambergris|龙涎香与抹香鲸有关。这里只展示相关动物的生物学背景，不能由列名推定来源或交易许可。
+391|C110@w304075807cc9e|Ambrette tincture|这一项保留黄葵酊的名称。要查明确写有黄葵籽的两项，可看 N213 和 N282。
+392|Decalepis_hamiltonii|Swallow root|英文标明 Decalepis hamiltonii。根是辨认名称的线索，不要仅按“燕”字联想到鸟类。
+393|M36@i562341827|Jujube|红枣、大枣和 jujube 都能帮助找到它。与 N053 的枣子酊对读，比较成品的名称。
+394|~K198@we80722f15a55b|Folded apple essence|检索词中的 apple 对应苹果。这里的“高倍”没有直接给出浓缩倍数，不能靠果实照片推算。
+395|@beta-Guaiene|β-Guaiene|按原表给出的双键位置查找结构。希腊字母也要保留，以免把不同异构体的编号混在一起。
+396|~M35@g6469790652|Algin|褐藻是这里的原料线索。原藻体与分离出的胶质形态不同，食材条目的营养数据只描述那份样本。
+397|~Cryptocarya_massoy|Massoia bark|英文里的 bark 指树皮。原表写 Cryptocarya massoio，检索邱园的植物资料时可对照 Cryptocarya massoy。
+398|@Homoeriodictyol sodium salt|Homoeriodictyol sodium salt|这条记录保留钠盐的名称。结构中注意钠离子，和不带钠的游离成分分开查找。
+399|#enzyme|Enzymatically modified isoquercitrin|酶处理是名称的组成部分。未处理的异槲皮苷分子不能替代处理后制品的全部组成。
+400|K210@weee0234d682bf|Grape seed|在浆果内先找种子，这一项取的是葡萄籽。葡萄汁、葡萄籽油和籽提取物各自有独立名称。
+401|C90@w66e1d210aecca|Spearmint extract|留兰香叶有柔和的清凉草本香。与 N122 的留兰香油对照，原料的名字相同，提取物的名称各异。
+402|#distillate|Refined fusel oil|“精制过”这个限定词很重要。杂醇油不是单独一种醇，不能用一张乙醇的结构图代替。
+403|~C298@w6c72f1e6bd47e|Glucosyl steviol glycosides|名字里带有葡萄糖基，不表示原料是葡萄。用甜叶菊看原料背景，叶片、糖苷和加工产物分别记录。
+404|Thaumatococcus_daniellii|Thaumatococcus|学名中的 Thaumatococcus 是这项重要的检索线索。不能因为同叫竹芋，就套用其他竹芋淀粉的资料。

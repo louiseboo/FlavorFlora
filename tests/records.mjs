@@ -8,7 +8,7 @@ try{
   assert.match(url,/^\.\/data\/[a-zA-Z]+\.json$/)
   return new Response(fs.readFileSync('public/'+url.slice(2)),{headers:{'content-type':'application/json'}})
  }
- const {tabs,data,recordHtml,relatedHerb}=await s.ssrLoadModule('/src/atlas.js')
+ const {tabs,data,recordHtml,relatedHerb,collate}=await s.ssrLoadModule('/src/atlas.js')
  const {kitchen,noteReadings}=await s.ssrLoadModule('/src/additives.js')
  const {herbs}=await s.ssrLoadModule('/src/data.js')
  const addons=await data('additives')
@@ -40,6 +40,16 @@ try{
   }
   console.log('Rendered all records',tab,ids.size)
   count+=ids.size
+ }
+ // GB table sequence numbers are not identifiers. N229 must never select N232.
+ const gb=await data('gb')
+ for(const [i,row]of gb.rows.entries()){
+  if(row[2]!=='B.2'&&row[2]!=='B.3')continue
+  assert.deepEqual(collate('gb',gb,row[0]).hits,[i],row[0])
+ }
+ for(const [q,code]of [['n5','N005'],['S91','S0091'],['N229','N229']]){
+  const {hits}=collate('gb',gb,q)
+  assert.deepEqual(hits.map(i=>gb.rows[i][0]),[code])
  }
  let linked=0
  for (const [i,h] of herbs.entries())if(h.example&&!['动物来源','藻菌'].includes(h.kind)){

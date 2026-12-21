@@ -20,6 +20,7 @@
 | `src/content.js`、`src/atlas.js` | 详卡、资料说明和名录视图 |
 | `src/folios.js`、`src/reader.js`、`src/folios.css` | 跨库图文主题、图版与成分样本 |
 | [主题数据说明](scripts/folios/README.md) | 主题编号、图片署名、校验与覆盖统计 |
+| [名录图像与证据](scripts/fieldguide/README.md) | 标本、份量、地区名、风味分子与样本核对 |
 | `src/biology.js`、`src/balance.js`、`src/molecule.js` | 种子、天平和分子 |
 | `src/app.js`、`src/edition.js`、`src/ui.js` | 路由、分享、卷首语与交互 |
 | `src/style.css`、`src/edition.css` | 界面和印刷风格 |
@@ -37,7 +38,7 @@ npm run verify
 npm run verify:a11y
 ```
 
-- 内容校验会遍历八份名录，并检查题库、署名和资源关联。
+- 内容校验遍历 14 个资料库，包括食药物质与香辛料的覆盖、图像包校验和、样本编号、署名、结构图及题库。
 - 构建输出静态目录与独立 HTML。通过 `npm run preview` 预览，另外断网打开 `食趣园.html` 检查图片和字体。
 - 交互测试覆盖桌面和手机，含收藏、检索、直达链接、剪贴板不可用的情况和小游戏。WebKit 触控复核可用 `npx playwright install webkit` 后运行 `ENGINE=webkit npm run verify`。
 - 无障碍测试用 axe 扫描桌面和手机的常用界面。修改布局时也请检查键盘焦点、放大显示和窄屏换行。

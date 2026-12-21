@@ -15,7 +15,7 @@ export function url(file){
  const pos=globalThis.FLORA_INDEX?.[file]
  if(pos){
   const [block,offset,size]=pos
-  return document.getElementById('ff'+block).textContent.slice(offset,offset+size)
+  return (globalThis.FLORA_BIN || document).getElementById('ff'+block).textContent.slice(offset,offset+size)
  }
  return globalThis.FLORA?.[file]||'./'+file
 }
