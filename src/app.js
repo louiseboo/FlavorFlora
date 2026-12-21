@@ -1,5 +1,5 @@
 import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields} from './folios'
-import {folioHtml,ready as foliosReady,loadFolios,viewer,enlarge,sourceAt} from './reader'
+import {folioHtml,ready as foliosReady,loadFolios,viewer,enlarge,sourceAt,createStudy,studyPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
 import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molecule'
@@ -9,6 +9,8 @@ import './style.css'
 import './edition.css'
 import './pantry.css'
 import './folios.css'
+import './shape-room.css'
+import {selectInStudy,nextInStudy} from './shape-room'
 import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
 import {topics,topicFor} from './topics'
 import {guideNotices} from './catalogs'
@@ -213,6 +215,31 @@ function zoomFolio(key,pos){
  if(!zoom.open)zoom.showModal()
  $('.close',zoom).focus({preventScroll:true})
 }
+function paintStudy(target){
+ const state=zoomState.study,at=zoom.scrollTop
+ zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭对照')+studyPage(state)
+ if(!zoom.open)zoom.showModal()
+ const control=target&&$(target,zoom)
+ ;(control||$('.close',zoom)).focus({preventScroll:true})
+ zoom.scrollTop=target?at:0
+}
+function editStudy(action,i,step){
+ const state=zoomState?.study
+ if(!state)return
+ let target='[data-act="'+action+':'+i+'"]'
+ if(action==='studyPick')selectInStudy(state,state.focus,i)
+ if(action==='flipStudy'){
+  nextInStudy(state,i,step)
+  target='[data-act="flipStudy:'+i+':'+step+'"]'
+ }
+ if(action==='studySide')state.focus=i
+ if(action==='studyFocus'){
+  state.solo=state.solo==null?i:null
+  state.focus=i
+ }
+ paintStudy(target)
+ if(action==='studyPick'||action==='studyFocus')zoom.scrollTop=0
+}
 function goView(key,slide){
  const node=$('.folioViews',dialog)
  if(!node||$('.folioSpread',dialog)?.dataset.key!==key)return
@@ -280,7 +307,7 @@ document.addEventListener('click',async e=>{
  }
  if(!el||el.disabled||e.ctrlKey||e.metaKey)return
  e.preventDefault()
- const [act,k,b]=el.dataset.act.split(':'),i=Number(k)
+ const [act,k,b,right]=el.dataset.act.split(':'),i=Number(k)
  switch(act){
  case 'weigh':weigh(k);go('balance');break
  case 'randomBalance':randomBalance();render();$('[data-act="randomBalance"]').focus({preventScroll:true});break
@@ -342,9 +369,24 @@ document.addEventListener('click',async e=>{
  case 'back':openPanel(historyStack.pop(),false);break
  case 'heart':toggle(volume.has(k)?k:i);break
  case 'folio':if(volume.has(k))openPanel({type:'folio',id:k});break
+ case 'material':{
+  const p=volume.get(k), slide=+b
+  if(p&&Number.isInteger(slide)&&slide>=0&&slide<p.count)openPanel({type:'folio',id:k,slide})
+  break
+ }
  case 'retryFolio':if(active)openPanel(active,false);break
  case 'view':goView(k,+b);break
  case 'expandView':zoomFolio(k,+b);break
+ case 'compareViews':{
+  const study=createStudy(k,+b)
+  if(study){
+   if(right!==undefined)selectInStudy(study,1,+right)
+   zoomState={study,trigger:el}
+   paintStudy()
+  }
+  break
+ }
+ case 'flipStudy':case 'studySide':case 'studyFocus':case 'studyPick':editStudy(act,i,+b);break
  case 'copyFolio':if(active&&volume.has(k))await copyPlate({...volume.get(k),id:k},el,recordPath(active));break
  case 'jump':{
   const section=$('#'+k,dialog)
@@ -473,7 +515,19 @@ document.addEventListener('change',({target:{id,value}})=>{
  if(id==='left'||id==='right'){lab[id]=+value;render();$('#'+id).focus({preventScroll:true})}
 })
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.classList.contains('finder')){document.activeElement.blur();scrollExplore()}})
+zoom.addEventListener('change',({target})=>{
+ if(!zoomState?.study||!target.matches('[data-study-selector]'))return
+ const side=Number(target.dataset.studySelector)
+ selectInStudy(zoomState.study,side,Number(target.value))
+ paintStudy('[data-study-selector="'+side+'"]')
+})
 zoom.addEventListener('close',()=>{
+ if(zoomState?.study){
+  const {trigger}=zoomState
+  zoomState=null
+  if(dialog.open)(trigger?.isConnected?trigger:$('.pickStudy',dialog))?.focus({preventScroll:true})
+  return
+ }
  if(zoomState?.key&&dialog.open){
   if(zoomState.key===$('.folioSpread',dialog)?.dataset.key){
    goView(zoomState.key,zoomState.pos)
@@ -489,6 +543,13 @@ zoom.addEventListener('close',()=>{
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 window.addEventListener('keydown',e=>{
  if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
+ if(e.target.tagName==='SELECT'||!zoomState)return
+ if(zoomState.study){
+  const side=Number(e.target.closest('[data-side]')?.dataset.side??zoomState.study.focus)
+  e.preventDefault()
+  editStudy('flipStudy',side,e.key==='ArrowRight'?1:-1)
+  return
+ }
  if(zoomState.key){zoomFolio(zoomState.key,zoomState.pos+(e.key==='ArrowRight'?1:-1));return}
  if(zoomState.print!==undefined){showPrint(movePrint(zoomState.print,e.key==='ArrowRight'?1:-1));return}
  const {id,idx}=zoomState,n=byId(id).gallery.length+1;showZoom(id,(idx+n+(e.key==='ArrowRight'?1:-1))%n);return

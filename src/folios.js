@@ -1,3 +1,4 @@
+import {illustrations} from './studies'
 import list from './folios/index.json'
 import searchIndex from './folios/search.json'
 import concordance from './folios/lookup.json'
@@ -17,6 +18,7 @@ export const savedPlate=id=>numbered.get(id)
 export const folioFromPlate=id=>numbered.get(id)?.key
 export const spiceCount=spices.length
 export const citationCount=folios.reduce((total,p)=>total+p.count,0)
+export const drawingCount=folios.reduce((total,p)=>total+illustrations(p).length,0)
 export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).length,0)
 export const matchesRecord=(key,tab,uid)=>volume.has(key)&&Object.hasOwn(bySource,tab)&&bySource[tab][uid]===key
 export function searchFields(p){
@@ -36,7 +38,7 @@ export const shelfPanel=p=>p.legacy?{type:'item',id:p.id}:{type:'folio',id:p.key
 export const plateLink=p=>{
  const entry=numbered.get(p.id)
  if(!entry)return ''
- return btn('folio:'+entry.key,'<span>形态图版与各地叫法</span><span>'+entry.count+' 幅 '+icon('ArrowRight',16)+'</span>','allViews')
+ return btn('folio:'+entry.key,'<span>形态图版与各地叫法</span><span>'+(entry.count+illustrations(entry).length)+' 幅 '+icon('ArrowRight',16)+'</span>','allViews')
 }
 export const sharedKey='中美对照'
 export const markets=['中美都有记录','中国大陆与美国','台湾地区与美国','三地都有记录']
@@ -72,7 +74,7 @@ export function cardBody(p,lazy,medicine=false){
  const species=p.en||p.sci
  const sub=p.family||p.groups.find(n=>n!=='药食同源')||p.group
  const labels=p.notes.length?p.notes:p.parts.slice(0,3)
- const line=labels.length?labels:[p.count+' 幅图版']
+ const line=labels.length?labels:[(p.count+illustrations(p).length)+' 幅图版']
  return `<button type="button" class="opencard expandedCard" data-act="${attr}" title="查看${esc(title)}">
    <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(p.cover)}"></span>
    <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${esc(sub)}</span>

@@ -1,9 +1,13 @@
+import {materials} from './materials'
+import hkVouchers from './folios/vouchers.json'
 import {volume,picture,sourcePhoto,sourceUid} from './folios'
 import {byId,herbs} from './data'
 import {icon,btn,link,esc} from './ui'
 import {seedPanel} from './biology'
 import {allMolecules} from './molecule'
 import {shareLink} from './edition'
+import {comparisonDeck,choosePair,comparePage} from './shape-room'
+import {illustrations,drawStudy} from './studies'
 
 let book,registry,chemistry
 export const ready=()=>!!book
@@ -28,6 +32,25 @@ const caution={
  class:'这是一个商品类别或通名。配图仅示例，不能单凭名称认定具体物种。',
  archive:'仅作境外名录与植物学对照，请勿据此采食或添加。'
 }
+// Only name a medium when the catalogue, the credit or the caption identifies it.
+// A digitised herbarium sheet and a photo of a standing plant serve different purposes.
+export function medium(id,caption=''){
+ const [title,,,,url]=registry[id]
+ const context=caption+' '+title
+ if(id.startsWith('v'))return '形态示意'
+ if(id.startsWith('s'))return '种检样本'
+ if(id.startsWith('o'))return '论文图'
+ if(id.startsWith('h')||/馆藏标本|腊叶标本|标本馆藏|植物标本|[Hh]erbarium .*sheet/.test(context))return '馆藏标本'
+ if(/植物名实图考|历史图像|[Kk]öhler|illustration|botanical plate|[Ff]lora von [Dd]eutschland/.test(context))return '历史图绘'
+ if(/结构式|分子结构|结构对照|结构示例|示意结构|分子模型|chemical structure|skeletal formula/i.test(context))return '结构图'
+ if(/示意图|绘制|线描|插图|植物图版|绘图/.test(caption))return '图绘'
+ if(id.startsWith('i')||url.includes('inaturalist.org/photos/'))return '观察实拍'
+ if(id.startsWith('g'))return '观察记录'
+ if(/^[dz]/.test(id))return '样品实拍'
+ if(/显微|电镜/.test(caption))return '显微图'
+ if(/^[pwb]/.test(id)&&/对照|未定种|示例/.test(caption))return '对照图'
+ return '资料图'
+}
 export function creditLine(id){
  const [title,author,license,licenseUrl,source]=registry[id]
  return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · 缩放转 WebP</span>`
@@ -43,18 +66,31 @@ export function enlarge(key,pos){
  const i=(pos+photos.length)%photos.length
  const [id,,caption]=photos[i]
  return `<div class="zoomview">${step(key,i,-1,true)}<img alt="${esc(caption)}" src="${picture(id)}">${step(key,i,1,true)}</div>
- <div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${creditLine(id)}</div>`
+ <div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${creditLine(id)}</div>`
+}
+export function createStudy(key,start=0){
+ const d=book[key]
+ const deck=comparisonDeck(key,d.photos,labels,medium)
+ const selected=choosePair(deck,start)
+ if(selected)return {deck,selected,p:volume.get(key),focus:1,solo:null,part:d.part}
+}
+export function studyPage(state){
+ return comparePage(state,creditLine)
 }
 export function viewer(key,pos){
  const pictures=book[key].photos
  const [id,type,caption]=pictures[pos]
  const n=pictures.length
+ const drawings=illustrations(volume.get(key))
+ const extra=drawings.length?`<div class="fieldSketches"><span>形态示意</span><div>${drawings.map((item,j)=>btn('compareViews:'+key+':'+pos+':'+(n+j),drawStudy(item,'hint'+j,true)+'<span>'+item.name+'</span>','studyHint','对照'+item.name+'示意图 · '+item.caption)).join('')}</div></div>`:''
+ const pair=n+drawings.length>1?btn('compareViews:'+key+':'+pos,'形态对照'+icon('ArrowRight',15),'pickStudy'):''
  const description=`${labels[type]||'观察'} · ${caption}`
  return `<div class="viewPage">
-    ${btn('expandView:'+key+':'+pos,`<img alt="${esc(caption)}" src="${picture(id)}"><span>${icon('ZoomIn',16)}</span>`,'viewZoom','放大查看'+caption)}
+    ${btn('expandView:'+key+':'+pos,`<img alt="${esc(caption)}" src="${picture(id)}"><span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
     <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}</span>${step(key,pos,1)}</div>
-    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${labels[kind]||'观察'} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="lazy" src="${picture(path)}" alt=""><span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
-    <details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details>
+    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt=""><span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
+    ${extra}
+    <div class="viewTools">${pair}<details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>
  </div>`
 }
 function nutrition(row){
@@ -64,6 +100,25 @@ function nutrition(row){
 }
 export function sourceAt(key,kind,i){
  return book[key]?.[kind==='sample'?'samples':'references']?.[i]
+}
+function specimens(p){
+ const rows=hkVouchers[p.key]
+ if(!rows)return ''
+ const items=rows.map(([code,name,part,sci,sub,place])=>{
+  const plant=code.startsWith('GB')
+  const route=plant?'plant/plant/0/':'home/medicine/1/'
+  const target='https://www.cmherbarium.gov.hk/#/product_detail/'+route+code
+  return `<li>
+   <div><span>${plant?'腊叶标本':'药材标本'}</span> ${link(target,name+' · '+code)}</div>
+   <em lang="la">${esc(sci)}${sub?' · '+esc(sub):''}</em>
+   <p>${part?esc(part)+'　/　':''}${esc(place)}</p>
+  </li>`
+ }).join('')
+ return `<details class="further hkSpecimens"><summary>香港数码中药标本馆 · ${rows.length} 份标本</summary>
+   <p>点馆藏编号，可联网查看标本原图。下列名称、部位和采集地沿用馆方记录，不同于食品标准的分类。</p>
+   <ul>${items}</ul>
+   <small>资料与知识产权归香港特别行政区政府卫生署所有。${link('https://data.gov.hk/en-data/dataset/hk-dh-dh_gcmti-cmro-collection-for-digital-herbarium-for-cm-cht','资料集')}　${link('https://data.gov.hk/sc/terms-and-conditions','使用条款')}</small>
+ </details>`
 }
 function variants(p,d){
  const notes=d.variants||[]
@@ -158,8 +213,10 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${componentNotes(p.sci)}
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
+  ${materials(p.key,book)}
   ${old?para('生命起点与原料',old.seed)+para('生物形态',old.habit):tab!=='med'&&p.med?para('生物观察',herbs[p.medIndex].nature):''}
   ${tab==='world'||tab==='crops'?'':seedPanel(p.sci)}
+  ${specimens(p)}
   ${variants(p,d)}
   ${body?`<section id="sourceDetails" tabindex="-1" class="sheet folioOriginal"><h3>${esc(source)} · 原始条目</h3>${body}</section>`:''}
   ${sampleGroup(p,d,tab,uid)}

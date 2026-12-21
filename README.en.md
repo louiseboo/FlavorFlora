@@ -25,13 +25,15 @@ The atlas is in **Simplified Chinese**. You can search by an English name or a s
 
 See how [fresh cilantro](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997), [dried coriander leaf](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921) and [coriander seed](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922) share a plant and differ in composition. [Compare names and samples across regions](https://louiseboo.github.io/FlavorFlora/#regions).
 
-The [1,246 illustrated topics](docs/folios.tsv) cover all 1,154 entries in the site's herb and spice selection and all 106 entries on China's food–medicine list. Each topic includes a flavor profile, scientific context and history. Images cover different stages where documented. Some forms still need illustrations. The original 96 interactive plates, 142 short tasting notes and six specimen sets remain available.
+The [1,246 illustrated topics](docs/folios.tsv) cover all 1,154 entries in the site's herb and spice selection and all 106 entries on China's food–medicine list. Each topic includes a flavor profile, scientific context and history. Open **形态对照** on [clove](https://louiseboo.github.io/FlavorFlora/#folio/C103) to compare the flower bud with the dried spice. Explore [the ingredients of curry powder](https://louiseboo.github.io/FlavorFlora/#folio/G74) one at a time.
+
+The albums use 5,407 distinct image IDs in 5,818 placements. A separate set of 1,358 schematic drawings spans 653 topics. Drawings are not to scale. Some comparisons use related species, explicitly labelled 同属对照. Photographs of every form are not available for every ingredient. The original 96 interactive plates, 142 short tasting notes and six specimen sets remain available.
 
 The index includes a further 2,326 credited thumbnails. The lemon cover photograph is by [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg), cropped and resized under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Open each profile for its photo credits. The specimen table uses AI-generated leaf illustrations. This educational collection is unsuitable for wild food identification, medical advice or regulatory decisions.
 
 ## Take it offline
 
-[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 271 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
+[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 308 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
 
 ## Run from source
 

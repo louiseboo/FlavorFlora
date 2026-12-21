@@ -24,7 +24,7 @@ try {
   }
   const { data, recordHtml, recordByUid, recordPath } =
     await server.ssrLoadModule('/src/atlas.js')
-  const { loadFolios, folioHtml, labels, viewer } =
+  const { loadFolios, folioHtml, labels, viewer, medium } =
     await server.ssrLoadModule('/src/reader.js')
   const {
     volume,
@@ -37,6 +37,16 @@ try {
     matchesRecord,
   } = await server.ssrLoadModule('/src/folios.js')
   const { pantryHits } = await server.ssrLoadModule('/src/pantry.js')
+  const { illustrations, references, drawStudy } =
+    await server.ssrLoadModule('/src/studies.js')
+  const { ingredients, materials } =
+    await server.ssrLoadModule('/src/materials.js')
+  const { comparisonDeck, choosePair, selectInStudy, nextInStudy } =
+    await server.ssrLoadModule('/src/shape-room.js')
+  const vouchers = json('src/folios/vouchers.json')
+  const usedStudies = new Set()
+  const withRefs = new Set()
+  let drawings = 0, sampleLinks = 0
   await loadFolios(data)
   assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
   assert.deepEqual(set(Object.keys(search.topics)), set(volume.keys()))
@@ -81,6 +91,51 @@ try {
       web(url)
     }
     const essay = folioHtml(p, { close: '', heart: '' })
+    const plates = illustrations(p)
+    const deck = comparisonDeck(key, item.photos, labels, medium)
+    assert.equal(deck.length, p.count + plates.length, key)
+    assert.ok(deck.length > 1 && essay.includes('compareViews:' + key + ':'), key)
+    if (spices.includes(key) || p.medIndex != null)
+      assert.ok(plates.length, '补充图版缺失 ' + key)
+    if (p.medIndex != null) assert.ok(plates.length, '缺食药物质图示 ' + key)
+    for (let i = 0; i < deck.length; ++i) {
+      const pair = choosePair(deck, i)
+      assert.equal(pair[0], i)
+      assert.ok(pair[0] !== pair[1] && deck[pair[1]], key)
+      const state = { deck, selected: pair }
+      selectInStudy(state, 1, i)
+      assert.equal(pair[1], i)
+      nextInStudy(state, 0, -1)
+      assert.ok(pair[0] !== pair[1] && deck[pair[0]], key)
+    }
+    const drawingKey = p.medIndex == null ? key : 'M' + p.medIndex
+    if (plates.length) usedStudies.add(drawingKey)
+    for (const plate of plates) {
+      assert.ok(plate.caption.length >= 7 && plate.name, key)
+      const svg = drawStudy(plate, 'draw' + drawings++)
+      assert.match(svg, /aria-label="[^"]+形态示意/)
+      assert.doesNotMatch(svg, /NaN|Infinity|undefined|<script|foreignObject|<image|<text/i)
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
+      assert.equal(set(ids).size, ids.length)
+      for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g))
+        assert.ok(ids.includes(id), key + ' ' + id)
+    }
+    for (const [title, url] of references(p)) {
+      assert.ok(title && plates.length, key)
+      web(url)
+      withRefs.add(drawingKey)
+    }
+    for (const { p: dest, role } of ingredients.get(key)?.items || []) {
+      const idx = book[dest.key].photos.findIndex(([, label]) => label === role)
+      assert.ok(idx >= 0, key + ' ' + dest.key + role)
+      const action = 'material:' + dest.key + ':' + idx
+      assert.ok(materials(key, book).includes(action) && essay.includes(action), action)
+      sampleLinks++
+    }
+    for (const [id,, , latin] of vouchers[key] || []) {
+      assert.match(id, /^G[AB][a-zA-Z0-9]+$/)
+      assert.ok(latin && essay.includes('cmherbarium.gov.hk/#/product_detail/') && essay.includes(id), key)
+    }
     for (const name of [
       '香气与味道',
       '风味分子与成分',
@@ -103,6 +158,14 @@ try {
     ])
       assert.equal(bySource[t][uid], key)
   }
+  const rows = fs.readFileSync('src/folios/studies.txt', 'utf8').split('\n')
+    .filter(line => line && !line.startsWith('#'))
+  assert.deepEqual(usedStudies, set(rows.map(line => line.split('|')[0])))
+  assert.deepEqual(withRefs, set(Object.keys(json('src/folios/study-refs.json'))))
+  for (const k of Object.keys(vouchers)) assert.ok(volume.has(k), k)
+  assert.ok(drawings >= 1354 && sampleLinks >= 444)
+  console.log('OK ·', drawings, 'sketches,', sampleLinks, 'material links,',
+    set(Object.values(vouchers).flat().map(([id]) => id)).size, 'herbarium records')
   for (const field of ['history', 'shape', 'chem'])
     assert.equal(
       set(Object.values(book).map((d) => d[field])).size,
