@@ -11,7 +11,14 @@ export const docSources=law.documents.map(({year,doc,link})=>[
 ])
 const match={3:'八角茴香',5:'紫苏 紫苏籽',6:'姜（生姜、干姜）',8:'花椒',11:'肉桂',15:'黑胡椒',16:'小茴香',17:'丁香',19:'姜黄',20:'肉豆蔻',34:'莱菔子',43:'黑芝麻',46:'昆布',47:'莲子 荷叶',48:'枸杞子',54:'西红花',69:'赤小豆',77:'枣（大枣、酸枣、黑枣）',78:'山药',79:'鱼腥草',80:'罗汉果',81:'山楂',82:'甘草',83:'薏苡仁',84:'马齿苋',89:'蜂蜜'}
 const scopes={3:'果实',5:'紫苏、紫苏籽分别列名',6:'生姜、干姜',8:'花椒果皮',11:'树皮',15:'干燥果实',16:'果实，不延伸至苗和叶鞘',17:'干燥花蕾',19:'根茎，仅作香辛料和调味品',20:'种仁，不含肉豆蔻衣',34:'种子，不指萝卜根',43:'黑色种子',46:'昆布，须另核原藻种',47:'莲子与荷叶，不指藕',48:'果实',54:'柱头，仅作香辛料和调味品',69:'赤小豆，按品种和基原核对',77:'此处只关联大枣',78:'根茎类原料，勿扩至珠芽',79:'按原料部位核对',80:'果实，不指提取物',81:'果实',82:'根和根茎，按基原核对',83:'薏苡仁',84:'按原料部位核对',89:'蜂蜜'}
-export const url=file=>globalThis.FLORA?.[file]||'./'+file
+export function url(file){
+ const pos=globalThis.FLORA_INDEX?.[file]
+ if(pos){
+  const [block,offset,size]=pos
+  return document.getElementById('ff'+block).textContent.slice(offset,offset+size)
+ }
+ return globalThis.FLORA?.[file]||'./'+file
+}
 export const plates=source.trim().split('\n').map((line,i)=>{
  const [name,en,alias,group,family,parts,notes,taste,chem,seed,habit,history,kitchen,pairs]=line.split('|')
  const id=i+1, [sci,wiki]=latin[i]

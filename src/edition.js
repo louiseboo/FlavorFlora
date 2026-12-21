@@ -27,14 +27,14 @@ export function foreword(close) {
 
 export const shareLink = (p) =>
   btn(
-    'copyPlate:' + p.id,
+    (p.key ? 'copyFolio:' : 'copyPlate:') + p.id,
     icon('Link2', 16) + '复制链接',
     'shareLink',
     '复制链接 · ' + p.name + '图鉴',
   )
 
-export async function copyPlate(p, button) {
-  const link = website + '#food/' + p.id
+export async function copyPlate(p, button, sample = '') {
+  const link = website + (p.key ? '#folio/' : '#food/') + p.id + sample
   if (button.dataset.copying) return
   button.dataset.copying = 'true'
   const initial = button.innerHTML
@@ -50,13 +50,13 @@ export async function copyPlate(p, button) {
     }, 1800)
   } catch {
     delete button.dataset.copying
-    const host = button.closest('.right')
+    const host = button.closest('.right, .folioSpread')
     if (!host) return
     let input = host.querySelector('.shareAddress')
     if (!input) {
       const label = esc('选择并复制' + p.name + '的图鉴链接')
       host
-        .querySelector('.eyebrow')
+        .querySelector('.eyebrow, .folioTop')
         .insertAdjacentHTML(
           'afterend',
           `<input class="shareAddress" readonly aria-label="${label}" value="${esc(link)}">`,

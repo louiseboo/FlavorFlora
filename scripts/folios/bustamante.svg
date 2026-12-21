@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="900" viewBox="0 0 560 600" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Poliomintha bustamanta • 对生叶与叶腋单生的淡紫花</title>
+  <desc>食趣园编辑绘图。依据 Nuevo León 牛至物种调查的形态描述绘制。局部为放大示意，不按比例。</desc>
+  <defs>
+    <linearGradient id="blade" x2="0.2" y2="1">
+      <stop stop-color="#9daa74"/><stop offset=".58" stop-color="#738652"/><stop offset="1" stop-color="#435936"/>
+    </linearGradient>
+    <linearGradient id="tube" x2=".16" y2="1">
+      <stop stop-color="#edddef"/><stop offset=".39" stop-color="#c597c9"/><stop offset=".75" stop-color="#a275a0"/><stop offset="1" stop-color="#724b72"/>
+    </linearGradient>
+    <pattern id="glands" width="9" height="7" patternUnits="userSpaceOnUse">
+      <circle r=".65" cx="3.2" cy="1.3" fill="#314d38"/><circle r=".6" cx="6" cy="4.5" fill="#e8dc9b"/>
+    </pattern>
+    <path id="outline" d="M13 0 Q25 -6 36 -11 C59 -18 76 -5 90 -5 C73 6 51 19 33 9 Q22 3 13 2 Z"/>
+    <g id="leaf">
+      <path d="M0 2 Q12 2 26 0" stroke="#7e7852" stroke-width="2.6"/>
+      <use xlink:href="#outline" fill="url(#blade)" stroke-width=".85" stroke="#364f35"/>
+      <use xlink:href="#outline" fill="url(#glands)"/>
+      <path d="M1 1 Q40 1 86 -5" stroke="#d2cf99" stroke-width="1.25"/>
+      <path d="M26 0 Q34 -4 40 -10 M35 0 Q45 -4 52 -11 M48 -1 Q57 -4 63 -9 M61 -3 L72 -7 M25 1 Q34 4 39 10 M38 0 Q45 4 51 10 M49 -1 Q56 4 65 5 M61 -2 L73 1" stroke="#cbd19d" stroke-width=".75"/>
+      <path d="M29 -8 L29 -10 M55 11 L55 13 M69 -9 L69 -11 M80 -6 L81 -8" stroke="#5a6c40" stroke-width=".7"/>
+    </g>
+    <g id="bloom" stroke-width=".9">
+      <path d="M61 -3 Q99 -7 124 -17 C136 -23 140 -38 151 -31 Q157 -24 146 -17 C157 -20 166 -11 159 -6 C169 -5 166 7 151 3 Q143 13 135 1 C130 -5 125 -5 117 -3 L64 4 Z" fill="url(#tube)" stroke="#765073"/>
+      <path d="M136 -11 Q146 -19 157 -11 Q161 -8 155 -5 Q151 -6 153 -3 Q158 5 145 3 Q142 9 136 0 L130 -5" fill="#e6c4e3" stroke="#714969"/>
+      <path d="M74 -2 Q124 -10 136 -18 M74 0 Q119 -4 136 -12 M74 2 Q124 -1 133 -8 L144 0 M133 -8 L151 -10 M133 -8 L147 -6" stroke="#865480"/>
+      <path d="M114 -9 Q143 -18 146 -22 M116 -7 Q143 -14 149 -19" stroke="#f2e3cf"/>
+      <path d="M146 -22 l2 -2 M149 -19 l2 -2" stroke-width="2" stroke="#926a32"/>
+      <path d="M0 0 L15 0" stroke-width="2.2" stroke="#758053"/>
+      <path d="M12 0 Q14 -6 21 -6 L71 -7 L82 -5 L71 -3 L84 0 L71 2 L82 5 L71 7 L20 6 Q15 6 12 0Z" fill="url(#blade)" stroke="#3c5437"/>
+      <path d="M14 0 Q27 -2 70 -3 M16 -3 L68 -5 M16 0 L74 0 M14 0 Q28 3 70 3 M17 4 L68 5" stroke="#c1be84" stroke-width=".7"/>
+    </g>
+  </defs>
+  <rect width="560" height="600" fill="#f7f4e9"/>
+  <g stroke="#92753c" stroke-width=".7">
+    <path d="M30 55V30H55 M505 30H530V55 M530 545V570H505 M55 570H30V545"/>
+    <circle cx="427" cy="436" r="76" stroke-dasharray="1 3"/>
+    <path d="M352 434H340 M502 434H514"/>
+  </g>
+  <g>
+    <path d="M220 547 Q242 501 231 440 L254 351 Q265 300 264 244 Q277 173 298 133 M236 436 Q193 409 164 347 L151 293 M253 354 Q294 336 330 295 L356 242" stroke="#5c5135" stroke-width="5.5"/>
+    <path d="M220 547 Q242 501 231 440 L254 351 Q265 300 264 244 Q277 173 298 133 M236 436 Q193 409 164 347 L151 293 M253 354 Q294 336 330 295 L356 242" stroke="#b29664" stroke-width="3.5"/>
+    <path d="M219 545 Q241 502 230 440 L253 351 Q264 300 263 244 Q276 173 297 133 M235 436 Q193 409 164 347 L150 293" stroke="#e3ce95" stroke-width="1.25"/>
+    <use xlink:href="#leaf" transform="translate(231 442) rotate(26) scale(1.2 .85)"/>
+    <use xlink:href="#leaf" transform="translate(231 442) rotate(-17) scale(-1.3 1.1)"/>
+    <use xlink:href="#leaf" transform="translate(253 353) rotate(2) scale(-1.1 1)"/>
+    <use xlink:href="#leaf" transform="translate(253 353) rotate(11) scale(1.1)"/>
+    <use xlink:href="#leaf" transform="translate(164 347) rotate(-32) scale(1 .88)"/>
+    <use xlink:href="#leaf" transform="translate(164 347) rotate(-9) scale(-1.02 1)"/>
+    <use xlink:href="#bloom" transform="translate(164 347) rotate(46) scale(-.83 .9)"/>
+    <use xlink:href="#leaf" transform="translate(151 293) rotate(-28) scale(.85 .71)"/>
+    <use xlink:href="#leaf" transform="translate(151 293) rotate(17) scale(-.78 .72)"/>
+    <use xlink:href="#bloom" transform="translate(151 293) rotate(72) scale(-.95 .92)"/>
+    <use xlink:href="#leaf" transform="translate(329 296) rotate(-2) scale(1.01 .99)"/>
+    <use xlink:href="#leaf" transform="translate(329 296) rotate(56) scale(-.82 .66)"/>
+    <use xlink:href="#bloom" transform="translate(329 296) rotate(-19) scale(1.08 .97)"/>
+    <use xlink:href="#leaf" transform="translate(356 242) rotate(-5) scale(.81 .88)"/>
+    <use xlink:href="#leaf" transform="translate(356 242) rotate(55) scale(-.72 .73)"/>
+    <use xlink:href="#bloom" transform="translate(356 242) rotate(-49)"/>
+    <use xlink:href="#leaf" transform="translate(264 246) rotate(-4) scale(1 .96)"/>
+    <use xlink:href="#leaf" transform="translate(264 246) rotate(21) scale(-1.13 .9)"/>
+    <use xlink:href="#bloom" transform="translate(264 246) rotate(44) scale(-1.08 1.14)"/>
+    <use xlink:href="#leaf" transform="translate(277 182) rotate(5) scale(.86 .8)"/>
+    <use xlink:href="#leaf" transform="translate(277 182) rotate(20) scale(-.96 .81)"/>
+    <use xlink:href="#bloom" transform="translate(277 182) rotate(-34) scale(1.05 1.06)"/>
+    <use xlink:href="#bloom" transform="translate(277 182) rotate(68) scale(-.81 .86)"/>
+    <use xlink:href="#leaf" transform="translate(298 132) rotate(-49) scale(.73 .66)"/>
+    <use xlink:href="#leaf" transform="translate(298 132) rotate(69) scale(-.88 .72)"/>
+    <use xlink:href="#leaf" transform="translate(364 467) rotate(-25) scale(1.55 2.4)"/>
+  </g>
+</svg>

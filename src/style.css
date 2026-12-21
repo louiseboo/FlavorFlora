@@ -1510,7 +1510,7 @@ a.out {
 }
 .eyebrow,
 .sheet > small,
-.record small {
+button.record small {
   font: 500 13px/1.5 var(--sans);
   letter-spacing: 0.05em;
   color: var(--green);
@@ -1955,43 +1955,43 @@ button.record {
   justify-content: flex-start;
 }
 
-.record > span {
+button.record > span {
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
 }
-.record > img {
+button.record > img {
   width: 54px;
   height: 54px;
   object-fit: contain;
 }
-.record span span,
-.record small,
-.record strong {
+button.record span span,
+button.record small,
+button.record strong {
   display: block;
 }
-.record small {
+button.record small {
   font-size: 12px;
   letter-spacing: 0.02em;
 }
-.record strong {
+button.record strong {
   font-size: 17px;
   font-weight: 590;
   line-height: 1.5;
   margin: 5px 0;
 }
-.record span span {
+button.record span span {
   color: var(--muted);
   font-size: 13px;
   font-weight: 400;
 }
-.record .scientific,
+button.record .scientific,
 dd.scientific {
   font-family: Georgia, serif;
   font-style: italic;
   line-height: 1.4;
 }
-.record span span.scientific {
+button.record span span.scientific {
   font-size: 15px;
 }
 .loading {
@@ -2476,10 +2476,10 @@ dd.scientific {
   button.record {
     padding: 15px 0;
   }
-  .record strong {
+  button.record strong {
     font-size: 16px;
   }
-  .record small {
+  button.record small {
     font-size: 12px;
   }
   .insights {

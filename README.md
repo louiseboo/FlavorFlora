@@ -8,6 +8,10 @@
 
 切开一把香菜，有股鲜明的青草气。再把香料罐里的芫荽籽轻轻压碎，闻到的却像橘子皮。它们长在同一株植物上。更有意思的是，厨房里叫作「籽」的那一小颗，其实是[果实](https://louiseboo.github.io/FlavorFlora/#food/1)。
 
+点开同一株香菜的三个样本，先猜猜哪一个每百克的能量最高。
+
+[鲜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997)　·　[干叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)　·　[芫荽籽](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922)
+
 我做食品研发，常常觉得，饭桌上最有意思的就是这种小问题。
 
 我想做一本大人和孩子都能翻的食物图鉴。小朋友可以数一数八角的角，大人也可以试试，能不能把一碗汤里的香气一一说出来。我们每天都要吃饭，都值得认识餐桌上的食物。
@@ -40,17 +44,19 @@
 
 ## 这本图鉴收了多少？
 
-- **96 张食材详卡**，配有 365 张署名照片和图版、142 条风味笔记、45 种代表性分子。
+- **1,246 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
+- **[中美对照](https://louiseboo.github.io/FlavorFlora/#regions)**。322 个主题同时在美国和中国大陆或台湾地区的资料中找到。可查原名、部位、鲜干差别和各自的样本。中国大陆的分类标准不提供营养数值。
+- **[翻阅图版目录](docs/folios.tsv)**。主题图册引用 4,432 个图像编号，合计 4,778 幅次。原植物、籽实、鲜品、干品和粉末按现有资料分别标注，部分形态仍缺可靠图片。初版 96 张互动卡、142 条风味笔记与 45 种代表性分子仍可使用。
 - **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 14 个资料库，共 71,848 条记录。同一物种的叶、果、种子、制品和成分样本可能分别收录，记录数不能当作独立食材数。
 - **[409 则厨房笔记](https://louiseboo.github.io/FlavorFlora/#atlas/guide)**，从中文俗名、物种和部位分辨原料。[香辛料](https://louiseboo.github.io/FlavorFlora/#pantry/spice)有新旧版名称对照，[蛋白来源](https://louiseboo.github.io/FlavorFlora/#pantry/protein)可以按每 100 克可食部分比较成分数据。
 - **[中国食药物质 106 项](https://louiseboo.github.io/FlavorFlora/#atlas/med)** 按四批国家正式文件核对，单独列出用途限制和出处。国家目录动态管理，资料日期和[核对方法](scripts/pantry/README.md)可查。
 - **2,326 张名录缩略图**，另有种子资料链接和部分实测性状。每个条目的资料详略不同。
 
-封面摄影来自 [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩放、裁切。96 种食材的首页照片都能点开查看署名。标本桌的叶片为 AI 示意图。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
+每次打开首页会轮换特写。喜欢最初的柠檬，可以[直接翻到那一页](https://louiseboo.github.io/FlavorFlora/#cover/37)。柠檬封面摄影来自 [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩放、裁切。每篇特写与图文主题都可查看图源。标本桌的叶片为 AI 示意图。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
 
 ## 把它带到没有网络的地方
 
-下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 86 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
+下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 271 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
 
 <details>
 <summary><strong>开发者 · 本地启动、构建与验证</strong></summary>

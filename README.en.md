@@ -23,11 +23,15 @@ The atlas is in **Simplified Chinese**. You can search by an English name or a s
 - [Global index](https://louiseboo.github.io/FlavorFlora/#atlas) · Explore 71,848 records in 14 overlapping catalogs, including 409 kitchen notes. The collection is growing. Records can describe a species, a product, a sample or a regulatory entry.
 - [China’s national food–medicine list](https://louiseboo.github.io/FlavorFlora/#atlas/med) · View all 106 entries from four official documents, with source links and use restrictions. [Download the Chinese CSV](https://louiseboo.github.io/FlavorFlora/data/food-medicine-cn.csv).
 
-The illustrated collection contains 96 ingredient profiles, 365 credited photographs and plates, 142 short tasting notes and six specimen sets. The index includes a further 2,326 credited thumbnails. Cover photograph by [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg), cropped and resized under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Open each profile for its photo credits. The specimen table uses AI-generated leaf illustrations. This educational collection is unsuitable for wild food identification, medical advice or regulatory decisions.
+See how [fresh cilantro](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997), [dried coriander leaf](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921) and [coriander seed](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922) share a plant and differ in composition. [Compare names and samples across regions](https://louiseboo.github.io/FlavorFlora/#regions).
+
+The [1,246 illustrated topics](docs/folios.tsv) cover all 1,154 entries in the site's herb and spice selection and all 106 entries on China's food–medicine list. Each topic includes a flavor profile, scientific context and history. Images cover different stages where documented. Some forms still need illustrations. The original 96 interactive plates, 142 short tasting notes and six specimen sets remain available.
+
+The index includes a further 2,326 credited thumbnails. The lemon cover photograph is by [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg), cropped and resized under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Open each profile for its photo credits. The specimen table uses AI-generated leaf illustrations. This educational collection is unsuitable for wild food identification, medical advice or regulatory decisions.
 
 ## Take it offline
 
-[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 86 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
+[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) (about 271 MiB) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
 
 ## Run from source
 

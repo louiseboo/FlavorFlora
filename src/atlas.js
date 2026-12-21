@@ -1,3 +1,5 @@
+import {sourceUid,fromSource,sourcePhoto,thumbHtml,regionalMatches,picture} from './folios'
+import {ready as hasFolios,folioHtml} from './reader'
 import {guidePlate,extraTitles,extraCounts,hints,descriptions,extraMeta,extraFacets,extraMatch,extraRank,extraDetail} from './catalogs'
 import {topicLinks} from './topics'
 import {medHeader,medFacts,medSearchNote} from './medicine'
@@ -85,14 +87,23 @@ function fieldHtml(sc){
 }
 function itemImage(sc,p){
  const q=assetKey(sc)
+ const supplement=container['fieldMedia']
+ const other=supplement?.plant[sc]||supplement?.seed[sc]?.[0]
+ if(!container.credits?.[q]&&other)return thumbHtml(other)
  return container.credits?.[q]?'<img alt="" class="botany" loading="lazy" src="'+url('botany/'+q+'.webp')+'">':p?image(p):''
 }
 function speciesLinks(sc){
  const [q,file,zh,en]=lookup(sc)
  const id=assetKey(sc)
- if(!id)return ''
+ const media=container['fieldMedia']
+ const extras=[media?.plant[sc]?[media.plant[sc],'植物资料']:null,media?.seed[sc]].filter(Boolean).map(([key,kind])=>{
+  const [title,by,license,terms,source]=container['plateCredits'][key]
+  const label=kind==='植物资料'?kind:kind+' · 种检样本'
+  return `<figure><img loading="lazy" src="${picture(key)}" alt="${esc(sc)} · ${label}"><figcaption><strong>${label}</strong> · ${link(source,title)} · ${esc(by)} · ${link(terms,license)} · 缩放转 WebP</figcaption></figure>`
+ }).join('')
+ if(!id&&!extras)return ''
  const meta=container.credits[id]
- return '<div class="speciesLinks">'+(meta?'<figure><img alt="'+esc(sc)+' 的资料配图" src="'+url('botany/'+id+'.webp')+'"><figcaption>'+link(meta[4],meta[0])+' · '+esc(meta[1]||'Commons')+' · '+link(meta[3],meta[2])+' · 缩放转 WebP</figcaption></figure>':'')+(zh||en?'<p>Wikidata 名称　'+esc(txt(zh,en))+'</p>':'')+(q?link('https://www.wikidata.org/wiki/'+q,'Wikidata · '+q):'')+(file?link('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),'查看 Commons 资料图'):'')+'<p>按学名匹配的参考资料，图中可能是非食用部位。</p></div>'
+ return '<div class="speciesLinks">'+extras+(meta?'<figure><img alt="'+esc(sc)+' 的资料配图" src="'+url('botany/'+id+'.webp')+'"><figcaption>'+link(meta[4],meta[0])+' · '+esc(meta[1]||'Commons')+' · '+link(meta[3],meta[2])+' · 缩放转 WebP</figcaption></figure>':'')+(zh||en?'<p>Wikidata 名称　'+esc(txt(zh,en))+'</p>':'')+(q?link('https://www.wikidata.org/wiki/'+q,'Wikidata · '+q):'')+(file?link('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),'查看 Commons 资料图'):'')+'<p>按学名匹配的参考资料，图中可能是非食用部位。</p></div>'
 }
 const searchKey=(tab,text)=>tab==='additives'?norm(text).replace(/[()]/g,''):['food','forms'].includes(tab)?String(text??'').toLowerCase().normalize('NFKC').replace(/foodon[:_ ]?/g,'foodon').replace(/[·'’]/g,'').replace(/[-_ ]+/g,' ').trim():norm(text)
 const build=(tab,d)=>{
@@ -123,7 +134,7 @@ build('med',container.med)
 export async function data(tab){
  if(container[tab])return container[tab]
  if(!inflight[tab])inflight[tab]=(async()=>{
-  if(['world','crops'].includes(tab))await Promise.all(['wikilinks','credits','botNames','seedlinks','biology'].map(data))
+  if(['world','crops'].includes(tab))await Promise.all(['wikilinks','credits','botNames','seedlinks','biology','fieldMedia','plateCredits'].map(data))
   if(tab==='world')await data('earth')
   const path='data/'+tab+'.json'
   let j
@@ -173,6 +184,16 @@ function fieldTag(sc,name){
  return n?(n.label!==name?n.label+' · ':'')+'风味笔记 · ':''
 }
 function renderRow(d,t,i){
+ const r=d.rows[i],p=fromSource(t,r)
+ let out=recordBody(d,t,i)
+ if(p){
+  const img=thumbHtml(sourcePhoto(t,r,p))
+  out=out.includes('<img')?out.replace(/<img\b[^>]*>/,img):out.replace('><span>','>'+img+'<span>')
+  if(t==='food')out=out.replace('<small>','<small>'+esc(p.name)+' · ')
+ }
+ return out
+}
+function recordBody(d,t,i){
  const r=d.rows[i]
  if(d.meta){
   const m=d.meta[i]
@@ -202,20 +223,20 @@ const quickPriority=['crops','med','additives','local','sea','world','food','for
 export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
  const user=query.trim()
  const term=tab==='food'||tab==='forms'?foodTerm(user):tab==='local'&&Object.hasOwn(localQueries,user)&&!d.idx.some(s=>s.includes(norm(user)))?localQueries[user]:user
- const q=searchKey(tab,term),hits=[]
+ const q=searchKey(tab,term),hits=[],regional=regionalMatches(tab,user)
  const translation=['composition','codex'].includes(tab)?foodTerm(user):''
  const alt=translation&&translation!==user?searchKey(tab,translation):''
  for(let i=0;i<d.rows.length;i++){
   const r=d.rows[i]
   if(d.meta){
    const {cat:group,reg:source}=d.meta[i]
-   if((!cat||cat===group)&&(!reg||reg===source)&&extraMatch(d,i,q,alt))hits.push(i)
+   if((!cat||cat===group)&&(!reg||reg===source)&&(extraMatch(d,i,q,alt)||regional?.has(fromSource(tab,r)?.key)))hits.push(i)
    continue
   }
   if(onlyNotes&&!(tab==='additives'?kitchen.has(r[0]):fieldNotes.has(r[tab==='crops'?0:1])))continue
   if(cat!==''&&(tab==='crops'?!cropTags(r).some(t=>t.split('·')[0]===cat):tab==='world'||tab==='local'?r[2]!==cat:tab==='sea'?r[0]!==cat:tab==='food'?r[2]!==+cat:tab==='med'?r.year!==cat:!r[3].split(/, */).includes(cat)))continue
   if(reg!==''&&(tab==='additives'?kitchen.get(r[0])?.topic!==reg:tab==='crops'?r[1]!==reg:tab==='med'?r.kind!==reg:!r[8][occ].some(x=>d.areas[x][1]===+reg)))continue
-  if(!q||d.idx[i].includes(q))hits.push(i)
+  if(!q||d.idx[i].includes(q)||regional?.has(fromSource(tab,r)?.key))hits.push(i)
  }
  if(q||tab==='crops'||tab==='additives'){
   const rank=i=>{
@@ -280,7 +301,21 @@ export async function atlasResults(facets=false){
  }catch(err){console.error(err);if($('#records')===el)el.innerHTML=empty('名录暂时没有加载成功','请检查文件是否齐全，或稍后再试。',btn('retryAtlas','重新加载','pill'))}
 }
 export async function taxonIndex(p){const d=await data('world');return d.rows.findIndex(r=>r[1]===p.taxon)}
-export function recordHtml(tab,i,back=false){
+export function attachedFolio(tab,i){return fromSource(tab,container[tab]?.rows[i])}
+export function recordPath({type,tab,id}){
+ if(type!=='record')return ''
+ const row=container[tab]?.rows[id]
+ if(!row)return ''
+ return '/'+tab+'/'+encodeURIComponent(sourceUid(tab,row))
+}
+export async function recordByUid(tab,uid){
+ const d=await data(tab)
+ if(!d.sourceIndex)d.sourceIndex=new Map(d.rows.map((r,i)=>[sourceUid(tab,r),i]))
+ const id=d.sourceIndex.get(uid)
+ if(id===undefined)throw Error('未找到原始记录')
+ return {type:'record',tab,id}
+}
+export function recordHtml(tab,i,back=false,slide){
  const d=container[tab],r=d.rows[i]
  let title,sub,content,plate
  if(extraTitles[tab]){
@@ -335,6 +370,8 @@ export function recordHtml(tab,i,back=false){
   content=medFacts(r,shortFact)
   content+='<div class="observed"><h3>'+icon('Sprout',18)+' 生物观察 · '+r.kind+'</h3><p>'+esc(r.nature)+'</p>'+(r.example?'<p class="example">相关生物举例　<em>'+esc(r.example)+'</em></p>':'')+'<p class="meta">观察笔记用于认识原料，示例和分组不代替文件中的基原、品种与部位要求。</p>'+(r.example?'<div class="actions">'+(!['动物来源','藻菌'].includes(r.kind)?btn('medPlant:'+i,'查相关植物 '+icon('ArrowRight',15),'pill'):'')+link('https://www.gbif.org/species/search?q='+encodeURIComponent(r.example),'GBIF · 物种检索')+'</div>':'')+(extra?link(...extra):'')+'</div>'
  }
+ const topic=fromSource(tab,r)
+ if(topic&&hasFolios())return folioHtml(topic,{close,back,slide,record:{tab,row:r,title,sub,body:content,source:tabs[tab],mark:markControl(tab,r)}})
  return '<section class="sheet">'+close+(back?btn('back',icon('ArrowLeft',16)+' 返回上一条','textbutton'):'')+'<div class="sheetLabel"><small>'+tabs[tab]+'</small>'+markControl(tab,r)+'</div><h2 id="dialogTitle">'+esc(title)+'</h2><i>'+esc(sub)+'</i>'+(plate?btn('item:'+plate.id,image(plate)+' 关联详卡 · '+plate.name+icon('ChevronRight',16),'recordLink'):'')+content+'</section>'
 }
 

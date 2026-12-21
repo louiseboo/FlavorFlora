@@ -1,3 +1,5 @@
+import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields} from './folios'
+import {folioHtml,ready as foliosReady,loadFolios,viewer,enlarge,sourceAt} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
 import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molecule'
@@ -6,29 +8,30 @@ import {board,sets,plateFromKey,boardItems,table} from './board'
 import './style.css'
 import './edition.css'
 import './pantry.css'
+import './folios.css'
 import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
 import {topics,topicFor} from './topics'
 import {guideNotices} from './catalogs'
 import {githubLink,foreword,copyPlate,repository} from './edition'
-import {cover,feature,printZoom,movePrint} from './journal'
+import {cover,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issueTitle} from './journal'
 import {plates,byId,unique,norm,herbs,amount} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
-import {data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,nutrientTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,taxonIndex} from './atlas'
+import {data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,nutrientTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,attachedFolio,recordByUid,recordPath,taxonIndex} from './atlas'
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
 const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
-const saved=new Set(read('stars',[]).filter(i=>byId(i)))
+const saved=new Set(read('stars',[]).filter(i=>savedPlate(i)))
 const savedCount=()=>saved.size+markCount()
 const pages={pantry:'食材总索引',home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
-const categories=['全部','香辛料','香草','蔬菜','水果','谷豆','菌藻','饮品','动物食材','辅料','药食同源']
+const categories=['全部','香辛料','香草','蔬菜','水果','谷豆','菌藻','饮品','动物食材','辅料','药食同源',sharedKey]
 const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','动物食材':'肉蛋奶鱼类动物食材','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
-const terms=plates.map(p=>fields(p).map(norm))
+const terms=new Map(folios.map(p=>[p.key,[...fields(p),...p.groups,...searchFields(p)].map(norm)]))
 const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',panel:false,limit:20})
 let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,request=0
 const pageHash=()=>location.hash.slice(1).split(/[/?]/)[0]
 function address(){
- const base=page==='pantry'&&shelf.topic?'pantry/'+shelf.topic:page==='atlas'&&atlas.tab!=='crops'?'atlas/'+atlas.tab:page
+ const base=page==='journal'?issueRoute():page==='pantry'&&shelf.topic?'pantry/'+shelf.topic:page==='atlas'&&atlas.tab!=='crops'?'atlas/'+atlas.tab:page
  const q=page==='pantry'?shelf.query:page==='atlas'?atlas.query:''
  return '#'+base+(q?'?'+new URLSearchParams({q}):'')
 }
@@ -72,7 +75,7 @@ $('footer').innerHTML=`<div class="wrap foot">
   <div class="footTitle">${brand}<span lang="en">FlavorFlora</span></div>
   <div class="footLinks">
     ${btn('letter','写在卷首','textbutton')}
-    ${btn('go:journal','柠檬皮','textbutton')}
+    ${btn('issue:37','柠檬皮','textbutton')}
     <a href="#pantry" data-act="go:pantry" class="textbutton">食材总索引</a>
     ${btn('about','资料来源','textbutton','关于与资料来源')}
     <a href="${repository}/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>
@@ -84,7 +87,7 @@ $('footer').innerHTML=`<div class="wrap foot">
 function home(){
  return cover()+`<section class="wrap explore" id="explore" aria-labelledby="catalogTitle">
    <div class="sectionbar">
-    <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${plates.length}</small></h2>
+    <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${amount(folios.length)}</small></h2>
     <form class="finder" role="search">
       ${icon('Search',20)}
       <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名" value="${esc(f.q)}">
@@ -105,12 +108,19 @@ function home(){
  </section>`
 }
 function getList(){
- const q=norm(f.q),a=plates.filter(p=>(f.group==='全部'||(f.group==='药食同源'?p.med:p.group===f.group))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&(!q||terms[p.id-1].some(t=>t.includes(q))))
- if(q){const rank=p=>p.name===f.q?-1:terms[p.id-1].findIndex(t=>t.includes(q));a.sort((a,b)=>rank(a)-rank(b))}
+ const q=norm(f.q)
+ const a=folios.filter(p=>
+  (f.group==='全部'||(f.group===sharedKey?overlap(p.key,f.market):p.groups.includes(f.group)))&&
+  (!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
+  (!q||terms.get(p.key).some(t=>t.includes(q))))
+ if(q){
+  const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
+  a.sort((a,b)=>rank(a)-rank(b))
+ }else if(f.group==='药食同源')a.sort((a,b)=>a.medIndex-b.medIndex)
  return a
 }
 function filters(){
- const field=(k,items,title)=>select(k,title,unique(plates.flatMap(items)).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
+ const field=(k,items,title)=>select(k,title,unique(folios.flatMap(items)).filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
  const last=$('.categories')?.scrollLeft||0
  $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+categories.map(n=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+n+'</button>').join('')+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
  $('.categories').scrollLeft=last
@@ -123,17 +133,17 @@ function list(){
  const results=has?'<div class="resultsHeading"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+btn('reset','清空条件','textbutton')+'</div>':''
  const expand=f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
- const onward=f.group==='药食同源'?'<div class="insights">本组有 '+plates.filter(p=>p.med).length+' 张关联详卡，目录按官方列名另计。'+btn('tab:med','查中国目录 '+herbs.length+' 项 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">这里仅展示图文详卡。'+btn('topic:'+topic,'在全库查'+topics[topic]+' '+icon('ArrowRight',16),'textbutton')+'</div>':''
- const exact=ps.some(p=>terms[p.id-1].slice(0,5).some(t=>t.includes(norm(f.q))))
+ const onward=f.group===sharedKey?overlapInfo(f.market):f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'香辛料与香草名录归为 '+spiceCount+' 个主题，另列相关食材和辨名资料。':'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
- (ps.length?'<div class="grid">'+cards(ps.slice(0,f.limit),saved)+'</div>'+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
+ (ps.length?'<div class="grid">'+cards(ps.slice(0,f.limit),saved,f.group==='药食同源')+'</div>'+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 中国食药物质 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.length
 }
 function savedScreen(){
- const ps=[...saved].reverse().map(byId)
+ const ps=[...saved].reverse().map(savedPlate)
  const library=markCount()?'<h2>名录记录 <small>'+markCount()+'</small></h2><div class="records" id="savedRecords"><p class="loading">正在打开收藏…</p></div>':''
  const profiles=ps.length?(markCount()?'<h2>食材详卡 <small>'+ps.length+'</small></h2>':'')+'<div class="grid">'+cards(ps,saved)+'</div>':''
  return '<div class="wrap inner saved"><div class="sectionbar"><h1>我的收藏 <small>'+savedCount()+'</small></h1>'+btn('browse','继续逛逛 '+icon('MoveRight',21),'readFeature')+'</div><p class="meta">收藏保存在这个浏览器里。</p>'+(savedCount()?library+profiles:empty('还没有收藏的食材','点图鉴里的小爱心，也能收藏全球名录里的记录。',btn('browse','去看食材图鉴','pill on')))+'</div>'
@@ -150,9 +160,11 @@ function render(){
  if(page==='atlas')atlasResults(true)
  if(page==='pantry'&&shelf.topic)pantryResults()
  if(page==='saved')showMarks()
+ pages.journal=issueTitle()
  document.title=page==='home'?'食趣园 FlavorFlora · 食物的前世今生':(page==='pantry'&&shelf.topic?topics[shelf.topic]+' · ':page==='atlas'?tabs[atlas.tab]+' · ':'')+pages[page]+' · 食趣园 FlavorFlora'
 }
 function go(next,top=true){
+ request++
  if(dialog.open)hide(false)
  page=Object.hasOwn(pages,next)?next:'home'
  writeAddress(address())
@@ -160,21 +172,63 @@ function go(next,top=true){
  if(top){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}
 }
 function openPanel(obj,record=true){
- request++
+ const ticket=++request
  if(!dialog.open){oldFocus=document.activeElement;historyStack=[]}
  if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop})
  active=obj
- dialog.className=obj.type
- dialog.innerHTML=obj.type==='letter'?foreword(close):obj.type==='item'?detail(byId(obj.id),saved,historyStack.length):obj.type==='about'?about():obj.type==='molecule'?moleculeDetail(obj.id,historyStack.length,close):recordHtml(obj.tab,obj.id,historyStack.length)
- // Keep the close control in reach for long profiles and references.
- dialog.prepend($('.close',dialog))
- if(!dialog.open)dialog.showModal()
- document.body.classList.add('locked')
- $('.close',dialog).focus({preventScroll:true})
- dialog.scrollTop=obj.scroll||0
+ const p=obj.type==='folio'?volume.get(obj.id):obj.type==='record'?attachedFolio(obj.tab,obj.id):null
+ function show(html,full=false){
+  if(ticket!==request)return
+  dialog.className=obj.type+(full?' publication':'')
+  dialog.innerHTML=html
+  dialog.prepend($('.close',dialog))
+  if(!dialog.open)dialog.showModal()
+  document.body.classList.add('locked')
+  $('.close',dialog).focus({preventScroll:true})
+  dialog.scrollTop=obj.scroll||0
+ }
+ function paint(){
+  const back=historyStack.length
+  if(obj.type==='folio')show(folioHtml(p,{close,back,heart:heart(p,saved,false),slide:obj.slide}),true)
+  else if(obj.type==='record')show(recordHtml(obj.tab,obj.id,back,obj.slide),!!p&&foliosReady())
+  else if(obj.type==='item')show(detail(byId(obj.id),saved,back))
+  else if(obj.type==='letter')show(foreword(close))
+  else if(obj.type==='molecule')show(moleculeDetail(obj.id,back,close))
+  else show(about())
+ }
+ if(p&&!foliosReady()){
+  show('<section class="sheet">'+close+'<h2 id="dialogTitle">'+esc(p.name)+'</h2><p role="status">正在打开图版…</p></section>')
+  loadFolios(getCatalog).then(()=>{if(ticket===request)paint()},()=>{
+   if(ticket!==request)return
+   if(obj.type==='record')paint()
+   else show('<section class="sheet">'+close+'<h2 id="dialogTitle">'+esc(p.name)+'</h2><p>图版未载入，请检查连接或离线文件。</p>'+btn('retryFolio','重新打开','pill')+'</section>')
+  })
+ }else paint()
+}
+function zoomFolio(key,pos){
+ const count=volume.get(key).count
+ const index=(pos+count)%count
+ zoomState={key,pos:index}
+ zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭大图')+enlarge(key,index)
+ if(!zoom.open)zoom.showModal()
+ $('.close',zoom).focus({preventScroll:true})
+}
+function goView(key,slide){
+ const node=$('.folioViews',dialog)
+ if(!node||$('.folioSpread',dialog)?.dataset.key!==key)return
+ const left=$('.proofStrip',node)?.scrollLeft||0
+ active.slide=slide
+ node.innerHTML=viewer(key,slide)
+ const strip=$('.proofStrip',node)
+ if(strip){
+  strip.scrollLeft=left
+  const target=$('[aria-pressed="true"]',strip)
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
 }
 function hide(restore=true){
- if(restore && ['food','letter'].includes(pageHash()))writeAddress('#'+page,true)
+ if(restore && ['folio','food','letter'].includes(pageHash()))writeAddress('#'+page,true)
  request++;zoom.close();dialog.close();document.body.classList.remove('locked');active=null;historyStack=[]
  if(restore&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true})
 }
@@ -196,12 +250,12 @@ function toggle(id){
  const ok=save('stars',[...saved])
  for(let el of document.querySelectorAll('[data-act="heart:'+id+'"]')){
  const focus=el===document.activeElement,root=el.parentNode
- el.outerHTML=heart(byId(id),saved,el.classList.contains('compact'))
+ el.outerHTML=heart(savedPlate(id),saved,el.classList.contains('compact'))
  if(focus)$('.heart',root).focus({preventScroll:true})
  }
  refreshSaved()
  if(!ok)toast('浏览器禁止存储，本次收藏仅在当前页面有效')
- else if(!dialog.open)toast(saved.has(id)?'已收藏'+byId(id).name:'已取消收藏')
+ else if(!dialog.open)toast(saved.has(id)?'已收藏'+savedPlate(id).name:'已取消收藏')
 }
 function scrollExplore(){$('#explore')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 function search(q){f={...base(),q};$('#search').value=q;filters();list()}
@@ -264,6 +318,13 @@ document.addEventListener('click',async e=>{
   else $('#catalogTitle').focus({preventScroll:true})
   scrollExplore()
   break
+ case 'issue':selectIssue(i);go('journal');break
+ case 'changeIssue':
+  nextIssue()
+  $('.hero').outerHTML=cover()
+  $('.coverLinks .swapCover').focus({preventScroll:true})
+  toast('食材特写 · '+issueTitle())
+  break
  case 'print':showPrint(i);break
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break
  case 'about':openPanel({type:'about'});break
@@ -279,7 +340,29 @@ document.addEventListener('click',async e=>{
  case 'unzoom':zoom.close();break
  case 'close':hide();break
  case 'back':openPanel(historyStack.pop(),false);break
- case 'heart':toggle(i);break
+ case 'heart':toggle(volume.has(k)?k:i);break
+ case 'folio':if(volume.has(k))openPanel({type:'folio',id:k});break
+ case 'retryFolio':if(active)openPanel(active,false);break
+ case 'view':goView(k,+b);break
+ case 'expandView':zoomFolio(k,+b);break
+ case 'copyFolio':if(active&&volume.has(k))await copyPlate({...volume.get(k),id:k},el,recordPath(active));break
+ case 'jump':{
+  const section=$('#'+k,dialog)
+  section?.focus({preventScroll:true})
+  section?.scrollIntoView({block:'start',behavior:'instant'});break
+ }
+ case 'refer':
+ case 'sample':{
+  const record=sourceAt(k,act,+b)
+  if(!record)break
+  const ticket=++request
+  try{
+   const obj=await recordByUid(record[0],record[1])
+   if(ticket===request&&el.isConnected)openPanel(obj)
+  }catch{if(ticket===request)toast('原始条目未能加载，请重试')}
+  break
+ }
+ case 'market':f.market=markets[i];f.limit=20;list();$('[data-act="market:'+k+'"]')?.focus({preventScroll:true});break
  case 'scaleMap':changeSize(el,i);break
  case 'mapToggle':atlas.geo=!atlas.geo;await atlasResults();$('.globeToggle')?.focus({preventScroll:true});break
  case 'occ':atlas.occ=i;atlas.limit=36;atlas.area='';await atlasResults(true);break
@@ -294,9 +377,12 @@ document.addEventListener('click',async e=>{
  case 'exploreEarth':setTab('world');atlas.geo=true;go('atlas');break
  case 'mark':toggleMark(active.tab,active.id);refreshSaved();break
  case 'fetchMarks':showMarks();break
- case 'group':f.group=k;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
+ case 'group':f.group=k;f.market='';f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
  case 'filter':f.panel=!f.panel;filters();break
- case 'random':openPanel({type:'item',id:rnd(getList()).id});break
+ case 'random':{
+  const p=rnd(getList())
+  if(p)openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex}:shelfPanel(p));break
+ }
  case 'more':f.limit+=20;list();break
  case 'reset':search('');break
  case 'compare':compare(i);go('lab');break
@@ -388,6 +474,13 @@ document.addEventListener('change',({target:{id,value}})=>{
 })
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.classList.contains('finder')){document.activeElement.blur();scrollExplore()}})
 zoom.addEventListener('close',()=>{
+ if(zoomState?.key&&dialog.open){
+  if(zoomState.key===$('.folioSpread',dialog)?.dataset.key){
+   goView(zoomState.key,zoomState.pos)
+   $('.viewZoom',dialog)?.focus({preventScroll:true})
+  }
+  zoomState=null;return
+ }
  if(dialog.open&&active?.type==='item'&&zoomState?.id===active.id){
    // The original zoom trigger was replaced when the filmstrip changed.
    $('.gallery .stage',dialog)?.focus({preventScroll:true})
@@ -396,6 +489,7 @@ zoom.addEventListener('close',()=>{
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 window.addEventListener('keydown',e=>{
  if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
+ if(zoomState.key){zoomFolio(zoomState.key,zoomState.pos+(e.key==='ArrowRight'?1:-1));return}
  if(zoomState.print!==undefined){showPrint(movePrint(zoomState.print,e.key==='ArrowRight'?1:-1));return}
  const {id,idx}=zoomState,n=byId(id).gallery.length+1;showZoom(id,(idx+n+(e.key==='ArrowRight'?1:-1))%n);return
  }
@@ -404,13 +498,48 @@ window.addEventListener('keydown',e=>{
  if(page==='quiz'&&/^[1234]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
 })
 // Shared links open inside the atlas, including in the offline file.
+async function openSharedFolio(key,tab,uid){
+ if(!tab)return openPanel({type:'folio',id:key})
+ try{uid=decodeURIComponent(uid)}catch{uid=''}
+ if(!matchesRecord(key,tab,uid)){
+  writeAddress('#folio/'+key,true)
+  openPanel({type:'folio',id:key})
+  toast('该样本未收录，已打开对应食材')
+  return
+ }
+ const ticket=++request
+ try{
+  const obj=await recordByUid(tab,uid)
+  if(ticket===request)openPanel(obj)
+ }catch{
+  if(ticket!==request)return
+  openPanel({type:'folio',id:key})
+  toast('原始样本加载失败，已打开对应食材')
+ }
+}
 function openAddress(event){
  if(event && event.newURL===pendingFragment){pendingFragment='';return}
  if(event && event.newURL!==location.href)return
  // A zoom can be opened directly, without the ingredient dialog beneath it.
  if(zoom.open)zoom.close()
+ request++
  const route=pageHash()
  if(route==='main')return
+ if(route==='regions'){
+  if(dialog.open)hide(false)
+  page='home'
+  f={...base(),group:sharedKey}
+  render()
+  scrollExplore()
+  return
+ }
+ if(route==='journal')selectIssue(location.hash.split('/')[1]||37)
+ if(route==='cover'){
+  selectIssue(location.hash.split('/')[1]||37)
+  if(dialog.open)hide(false)
+  page='home';f=base();render();window.scrollTo({top:0,behavior:'instant'})
+  return
+ }
  if(route==='atlas'||route==='pantry'){
   const [path,params]=location.hash.slice(1).split('?')
   const sub=path.split('/')[1],q=new URLSearchParams(params).get('q')||''
@@ -423,13 +552,15 @@ function openAddress(event){
   page=route;render();window.scrollTo({top:0,behavior:'instant'})
   return
  }
- if(route==='letter'||route==='food'){
+ if(['letter','food','folio'].includes(route)){
   if(dialog.open)hide(false)
   page='home'
   f=base()
   render()
   const id=Number(/^#food\/(\d+)$/.exec(location.hash)?.[1])
-  if(route==='letter')openPanel({type:'letter'})
+  const [,key,tab,uid]=/^#folio\/([A-Z]\d+)(?:\/([a-z]+)\/([^/]+))?$/.exec(location.hash)||[]
+  if(route==='folio'&&key&&volume.has(key))openSharedFolio(key,tab,uid)
+  else if(route==='letter')openPanel({type:'letter'})
   else if(Number.isInteger(id)&&id>0&&byId(id))openPanel({type:'item',id})
   else writeAddress('#home',true)
   return
@@ -437,6 +568,7 @@ function openAddress(event){
  go(route||'home')
 }
 window.addEventListener('hashchange',openAddress)
-window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(byId(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
+window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
+if(!pageHash()||['home','main'].includes(pageHash()))nextIssue()
 if(pageHash()&&pageHash()!=='main')openAddress()
 else render()

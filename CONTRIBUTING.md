@@ -18,6 +18,8 @@
 | --- | --- |
 | `src/entries.txt`、`scripts/taxa.txt`、`src/data.js` | 食材、学名和字段解析。已有编号同时用于收藏与分享链接，请保持稳定。 |
 | `src/content.js`、`src/atlas.js` | 详卡、资料说明和名录视图 |
+| `src/folios.js`、`src/reader.js`、`src/folios.css` | 跨库图文主题、图版与成分样本 |
+| [主题数据说明](scripts/folios/README.md) | 主题编号、图片署名、校验与覆盖统计 |
 | `src/biology.js`、`src/balance.js`、`src/molecule.js` | 种子、天平和分子 |
 | `src/app.js`、`src/edition.js`、`src/ui.js` | 路由、分享、卷首语与交互 |
 | `src/style.css`、`src/edition.css` | 界面和印刷风格 |

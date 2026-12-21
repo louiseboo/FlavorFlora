@@ -1,6 +1,5 @@
 import {build} from 'vite'
 import fs from 'node:fs'
-import path from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {medicineCSV} from '../src/medicine-csv.js'
 
@@ -15,26 +14,47 @@ const file=ext=>{
 const data=(p,type)=>'data:'+type+';base64,'+fs.readFileSync('dist/'+p).toString('base64')
 const css=read(file('.css')).replace(/url\((?:["'])?[^)]*?fonts\/([a-z]+\.woff2)(?:["'])?\)/g,(_,f)=>'url('+data('fonts/'+f,'font/woff2')+')')
 const js=read(file('.js'))
-const images={}
+// Keep bulk media out of the JS parser and avoid constructing one giant string.
+// Each block is inert base64, with file offsets for on-demand access under file://.
+const images={},inline={},chunkSize=512*1024
+let chunk='',ordinal=0
+const html=read('index.html')
+ .replace('./sprout.svg',data('sprout.svg','image/svg+xml'))
+ .replace('./apple-touch-icon.png',data('apple-touch-icon.png','image/png'))
+ .replace(/<script type="module"[^>]*><\/script>/g,'')
+ .replace(/<link rel="stylesheet"[^>]*>/g,()=>'<style>'+css+'</style>')
+if(!html.includes('<style>')||html.includes('src="./assets/')||html.includes('href="./')||/url\([\x22\x27]?(?!data:)[^)]*fonts\//.test(css))throw Error('Unexpected network dependency')
+const [intro,outro]=html.split('</body>')
+const out='食趣园.html'
+fs.writeFileSync(out,intro)
+function flush(){
+ if(!chunk)return
+ fs.appendFileSync(out,'<script type="application/octet-stream" id="ff'+ordinal+'">'+chunk+'</script>\n')
+ chunk='';ordinal++
+}
+function pack(path,uri){
+ if(chunk.length+uri.length>chunkSize)flush()
+ inline[path]=[ordinal,chunk.length,uri.length]
+ chunk+=uri
+}
 const credited=JSON.parse(read('data/credits.json'))
-for(const dir of ['art','photos','journal','structures','botany','licenses','data']){
- // Use the source manifest so sidecar copies made by sync clients cannot be bundled.
+const visual=JSON.parse(read('data/plateCredits.json'))
+for(const dir of ['art','photos','journal','structures','botany','cabinet','licenses','data']){
  const inputs=fs.readdirSync('public/'+dir).sort()
  if(dir==='data')inputs.push('food-medicine-cn.csv')
  for(const f of inputs){
-  if(f.startsWith('.')||dir==='botany'&&!Object.hasOwn(credited,f.split('.')[0]))continue
+  if(f.startsWith('.')||/\s\d+\.\w+$/.test(f))continue
+  const key=f.split('.')[0]
+  if(dir==='botany'&&!Object.hasOwn(credited,key)||dir==='cabinet'&&!Object.hasOwn(visual,key))continue
   const p=dir+'/'+f
-  if(p.endsWith('.json')&&dir==='data'&&f!=='additives.json'){
+  if(dir==='data'&&p.endsWith('.json')&&f!=='additives.json'){
    images[p]='data:application/gzip;base64,'+gzipSync(fs.readFileSync('dist/'+p),{level:9}).toString('base64')
-  }else images[p]=data(p,p.endsWith('.csv')?'text/csv;charset=utf-8':dir==='structures'?'image/svg+xml':dir==='licenses'?'text/plain;charset=utf-8':dir==='data'?'application/json':'image/webp')
+  }else if(['botany','photos','cabinet','journal','art'].includes(dir))pack(p,data(p,'image/webp'))
+  else images[p]=data(p,p.endsWith('.csv')?'text/csv;charset=utf-8':dir==='structures'?'image/svg+xml':dir==='licenses'?'text/plain;charset=utf-8':'application/json')
  }
 }
+flush()
 images['sprout.svg']=data('sprout.svg','image/svg+xml')
-let html=read('index.html').replace('./sprout.svg',images['sprout.svg'])
-.replace('./apple-touch-icon.png',data('apple-touch-icon.png','image/png'))
-.replace(/<script type="module"[^>]*><\/script>/g,'')
-.replace(/<link rel="stylesheet"[^>]*>/g,()=>'<style>'+css+'</style>')
-.replace('</body>',()=>'<script type="module">window.FLORA='+JSON.stringify(images)+';\n'+js.replaceAll('</script','<\\/script')+'</script></body>')
-if(!html.includes('<style>')||!html.includes('window.FLORA=')||html.includes('src="./assets/')||html.includes('href="./')||/url\([\x22\x27]?(?!data:)[^)]*fonts\//.test(css))throw Error('Unexpected build layout')
-fs.writeFileSync('食趣园.html',html)
-console.log('Offline HTML ready, '+(Buffer.byteLength(html)/1024/1024).toFixed(1)+' MiB')
+fs.appendFileSync(out,'<script type="module">window.FLORA='+JSON.stringify(images)+';\nwindow.FLORA_INDEX='+JSON.stringify(inline)+';\n')
+fs.appendFileSync(out,js.replaceAll('</script','<\\/script')+'</script></body>'+outro)
+console.log('Offline HTML ready, '+(fs.statSync(out).size/1024/1024).toFixed(1)+' MiB')

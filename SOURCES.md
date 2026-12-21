@@ -6,8 +6,13 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
-- 首页、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
-- [图鉴封面索引](src/portraits.js) 从每种食材原有的相册中选取一张照片。详情默认展示同一张照片和出处。
+- 首页的柠檬特写、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
+- 首页轮换的十篇[食材特写](src/stories.js)按照片编号对应 [署名表](src/photos.json) 和[柠檬组照](src/journal.js)。首幅为同源大图，缩放、转为 WebP，随版面裁切。
+- 新增[图文主题](public/data/dossiers.json)逐幅链接到[署名表](public/data/plateCredits.json)，含文件或材料名称、作者、许可、许可链接和原始页面。图中可包括同种其他品系、分类学对照或研究样本，见各幅图注。图像按原许可缩放、转为 WebP。研磨、种子和干燥状态分开标注。
+- 原图来源包括 Wikimedia Commons、iNaturalist、各馆藏机构经 GBIF 分发的开放记录、[SeedImages](https://idtools.org/seedimages/index.cfm?pageID=3760)、开放许可论文附图、Mendeley Data 和 Zenodo。检索图源、论文与 DOI 时请按具体记录核对。对照用的[布斯塔曼特牛至示意图](scripts/folios/bustamante.svg)是本项目按文献描述绘制，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- [植物与繁殖体补图](public/data/fieldMedia.json)与原有名录按学名相连。种检材料有时是瘦果、分果、小坚果或小穗。实拍、标本和示意图均不作为物种鉴定、采食或剂量依据。
+- [按部位列出的成分](public/data/phytochem.json)选自 USDA [Dr. Duke’s Phytochemical and Ethnobotanical Databases](https://catalog.data.gov/dataset/dr-dukes-phytochemical-and-ethnobotanical-databases)。保留原始成分名和可用的文献编号，另附中文译名。检出记录本身不能说明香气贡献或适用剂量。其他研究链接见各主题的文献栏。
+- [初版图鉴封面索引](src/portraits.js) 从每种食材原有的相册中选取一张照片。详情默认展示同一张照片和出处。
 
 - [详卡图片索引](src/photos.json) 对应 `public/photos/<编号>.webp`。365 张照片与图版来自 Wikimedia Commons。每行依次为用途、文件名、作者、许可名称、许可链接、原文件页面。
 - [名录图片索引](public/data/credits.json) 对应 `public/botany/<编号>.webp`。共 2,326 张缩略图。每行依次为标题、作者、许可名称、许可链接、原始页面。来自 Wikimedia Commons 及 [GBIF 收录的 iNaturalist 研究级观测](https://doi.org/10.15468/ab3s5x)。观察资料按学名关联，未逐一鉴定。

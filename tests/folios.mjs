@@ -1,0 +1,270 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { createServer } from 'vite'
+import sharp from 'sharp'
+
+const json = (path) => JSON.parse(fs.readFileSync(path, 'utf8'))
+const book = json('public/data/dossiers.json')
+const media = json('public/data/plateCredits.json')
+const slides = json('public/data/fieldMedia.json')
+const records = json('src/folios/lookup.json')
+const search = json('src/folios/search.json')
+const { bySource, spices, common } = records
+const set = (xs) => new Set(xs)
+const web = (s) => assert.equal(new URL(s).protocol, 'https:', s)
+const original = globalThis.fetch
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+})
+try {
+  globalThis.fetch = async (path) => {
+    assert.match(path, /^\.\/data\/[a-zA-Z]+\.json$/)
+    return new Response(fs.readFileSync('public/' + path.slice(2)))
+  }
+  const { data, recordHtml, recordByUid, recordPath } =
+    await server.ssrLoadModule('/src/atlas.js')
+  const { loadFolios, folioHtml, labels, viewer } =
+    await server.ssrLoadModule('/src/reader.js')
+  const {
+    volume,
+    sourceUid,
+    fromSource,
+    picturePath,
+    sourcePhoto,
+    overlapCounts,
+    searchFields,
+    matchesRecord,
+  } = await server.ssrLoadModule('/src/folios.js')
+  const { pantryHits } = await server.ssrLoadModule('/src/pantry.js')
+  await loadFolios(data)
+  assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
+  assert.deepEqual(set(Object.keys(search.topics)), set(volume.keys()))
+  assert.equal(set([...volume.values()].map((p) => p.name)).size, volume.size)
+  assert.ok(volume.size >= 1246)
+  const used = set(
+    Object.values(slides.plant).concat(
+      Object.values(slides.seed).map(([id]) => id),
+    ),
+  )
+  let slots = 0
+  for (const [key, p] of volume) {
+    assert.match(key, /^[A-Z]\d+$/)
+    const item = book[key]
+    for (const field of [
+      'part',
+      'aroma',
+      'taste',
+      'chem',
+      'history',
+      'shape',
+      'literature',
+      'photos',
+    ])
+      assert.ok(item[field]?.length, key + ' ' + field)
+    assert.equal(p.count, item.photos.length, key)
+    assert.equal(p.cover, item.photos[0][0])
+    assert.equal(set(item.photos.map(([id]) => id)).size, p.count)
+    for (const [j, [id, role, caption]] of item.photos.entries()) {
+      assert.ok(
+        media[id] && caption && labels[role],
+        [key, id, role, caption].join(' '),
+      )
+      used.add(id)
+      slots++
+      const html = viewer(key, j)
+      assert.ok(html.includes(picturePath(id)))
+      assert.doesNotMatch(html, /\bundefined\b|<script|\[object Object\]/i)
+    }
+    for (const [title, url] of item.literature) {
+      assert.ok(title)
+      web(url)
+    }
+    const essay = folioHtml(p, { close: '', heart: '' })
+    for (const name of [
+      '香气与味道',
+      '风味分子与成分',
+      '前世今生',
+      '观察形态',
+      '图像来源与许可',
+      '文献与延伸阅读',
+    ])
+      assert.ok(essay.includes(name), key + ' ' + name)
+    assert.doesNotMatch(
+      essay,
+      /\bundefined\b|<script|\[object Object\]|href="javascript:/i,
+      key,
+    )
+    for (const sibling of item.related || [])
+      assert.ok(sibling !== key && book[sibling]?.related?.includes(key))
+    for (const [t, uid] of [
+      ...(item.samples || []),
+      ...(item.references || []),
+    ])
+      assert.equal(bySource[t][uid], key)
+  }
+  for (const field of ['history', 'shape', 'chem'])
+    assert.equal(
+      set(Object.values(book).map((d) => d[field])).size,
+      volume.size,
+      field,
+    )
+  assert.deepEqual(used, set(Object.keys(media)))
+  const cabinet = new Set()
+  for (const [id, row] of Object.entries(media)) {
+    assert.equal(row.length, 5)
+    assert.ok(row.every(Boolean), id)
+    web(row[3])
+    web(row[4])
+    assert.match(row[2], /^(CC BY|CC0|Public domain)/, id)
+    const path = picturePath(id)
+    if (path.startsWith('cabinet/')) cabinet.add(path.split('/')[1])
+    const { width, height, format } = await sharp('public/' + path).metadata()
+    assert.ok(width > 0 && height > 0 && format === 'webp', path)
+  }
+  assert.deepEqual(
+    cabinet,
+    set(fs.readdirSync('public/cabinet').filter((f) => f.endsWith('.webp'))),
+  )
+  console.log(
+    'OK ·',
+    volume.size,
+    'folios,',
+    slots,
+    'illustrations,',
+    used.size,
+    'credited image IDs including field supplements',
+  )
+
+  const { results, errors } = await pantryHits({
+    topic: 'spice',
+    query: '',
+    source: '',
+    section: '',
+    order: '',
+  })
+  assert.deepEqual(errors, [])
+  assert.equal(results.length, 1154)
+  const keys = results.map(({ d, t, i }) => {
+    const p = fromSource(t, d.rows[i])
+    assert.ok(p?.groups.includes('香辛料'), t + ' ' + i)
+    return p.key
+  })
+  assert.deepEqual(set(keys), set(spices))
+  assert.equal(spices.length, 579)
+  const { rows: medicine } = await data('med')
+  assert.equal(set(Object.values(bySource.med)).size, 106)
+  for (const [idx, h] of medicine.entries()) {
+    const p = fromSource('med', h)
+    assert.equal(p.medIndex, idx, h.name)
+    assert.ok(p.groups.includes('药食同源'))
+    const html = recordHtml('med', idx)
+    assert.ok(
+      html.includes(h.name) &&
+        html.includes('文件与适用范围') &&
+        html.includes(h.link),
+      h.name,
+    )
+    if (h.year === '2019') assert.match(html, /仅作为香辛料和调味品/)
+  }
+  console.log(
+    'OK · all',
+    keys.length,
+    'spice records on',
+    spices.length,
+    'subjects and',
+    medicine.length,
+    'separate medicine list entries',
+  )
+
+  let linked = 0
+  const regions = { cn: new Set(), local: new Set(), us: new Set() }
+  for (const [tab, index] of Object.entries(bySource)) {
+    const { rows } = await data(tab)
+    const seen = new Set()
+    for (const [i, row] of rows.entries()) {
+      const uid = sourceUid(tab, row)
+      const key = index[uid]
+      if (!key) continue
+      assert.ok(!seen.has(uid))
+      seen.add(uid)
+      const p = fromSource(tab, row)
+      assert.equal(p?.key, key)
+      assert.ok(matchesRecord(key, tab, uid))
+      assert.ok(
+        book[key].photos.some(([id]) => id === sourcePhoto(tab, row)),
+        tab + ' ' + uid,
+      )
+      const record = await recordByUid(tab, uid)
+      assert.equal(record.id, i)
+      assert.equal(
+        recordPath(record),
+        '/' + tab + '/' + encodeURIComponent(uid),
+      )
+      const bucket =
+        tab === 'food' || (tab === 'composition' && uid.startsWith('F'))
+          ? 'us'
+          : tab
+      regions[bucket]?.add(key)
+      if (['food', 'composition', 'local', 'cn'].includes(tab)) {
+        const sample = book[key].samples.find(
+          ([t, u]) => t === tab && u === uid,
+        )
+        assert.ok(sample)
+        if (tab === 'food') assert.equal(sample[5], row[3])
+        if (tab === 'cn') assert.equal(sample[5], null)
+      }
+      linked++
+    }
+    assert.deepEqual(seen, set(Object.keys(index)), tab)
+  }
+  for (const key of volume.keys()) {
+    const { us, cn, local } = regions
+    const expected =
+      us.has(key) && (cn.has(key) || local.has(key))
+        ? [true, cn.has(key), local.has(key)]
+        : undefined
+    assert.deepEqual(common[key], expected, key)
+  }
+  assert.equal(
+    overlapCounts[0],
+    overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
+  )
+  assert.ok(overlapCounts[0] >= 322)
+  for (const [id, kcal, label] of [
+    ['169997', 23, '鲜香菜叶'],
+    ['170921', 279, '香菜干叶'],
+    ['170922', 298, '芫荽籽'],
+  ]) {
+    assert.equal(bySource.food[id], 'C79')
+    const sample = book.C79.samples.find(([t, u]) => t === 'food' && u === id)
+    assert.equal(sample[2], label)
+    assert.equal(sample[5], kcal)
+    assert.match(
+      recordHtml('food', (await recordByUid('food', id)).id),
+      new RegExp('dialogTitle">' + label),
+    )
+  }
+  assert.match(
+    book.C79.photos.find(([id]) => id === records.thumbnail.food['170921'])[2],
+    /干/,
+  )
+  assert.equal(bySource.local.E4000101, 'C79')
+  assert.ok(
+    searchFields(volume.get('C79')).join('').includes('coriander leaf, dried'),
+  )
+  for (const key of ['L1', 'L6', 'L11', 'L15'])
+    assert.equal(book[key].caution, 'conflict')
+  assert.notEqual(bySource.med['牡蛎'], 'S151')
+  assert.equal(volume.get('S127').sci, '')
+  assert.equal(volume.get('T143').sci, 'Anguilla japonica')
+  console.log(
+    'OK ·',
+    linked,
+    'source entries checked, overlaps (union, mainland, TW, intersection)',
+    overlapCounts,
+  )
+} finally {
+  globalThis.fetch = original
+  await server.close()
+}

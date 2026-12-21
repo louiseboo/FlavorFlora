@@ -1,0 +1,82 @@
+import list from './folios/index.json'
+import searchIndex from './folios/search.json'
+import concordance from './folios/lookup.json'
+import {byId,herbs,norm,url} from './data'
+import {esc,btn,icon} from './ui'
+
+const {bySource,thumbnail,common,spices} = concordance
+// Folio keys survive reordering. Classic plate numbers also remain the saved keys.
+export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,legacy,medIndex,parts,notes],offset)=>{
+ const plate=legacy&&byId(legacy)
+ return {...plate,key,id:legacy||key,number:offset+1,name,en,sci,alias,family,cover,count,legacy,medIndex,
+   med:herbs[medIndex]?.name,group:groups[0],groups,parts,notes}
+})
+export const volume=new Map(folios.map(p=>[p.key,p]))
+const numbered=new Map(folios.map(p=>[p.id,p]))
+export const savedPlate=id=>numbered.get(id)
+export const folioFromPlate=id=>numbered.get(id)?.key
+export const spiceCount=spices.length
+export const citationCount=folios.reduce((total,p)=>total+p.count,0)
+export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).length,0)
+export const matchesRecord=(key,tab,uid)=>volume.has(key)&&Object.hasOwn(bySource,tab)&&bySource[tab][uid]===key
+export function searchFields(p){
+ const [names,chemical,aroma,part,compounds]=searchIndex.topics[p.key]
+ return [names,part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
+}
+export const sourceUid=(tab,row)=>String(tab==='med'?row.name:tab==='sea'?row[5]:row[0])
+export function fromSource(tab,row){
+ if(!row)return
+ return volume.get(bySource[tab]?.[sourceUid(tab,row)])
+}
+export const picturePath=id=>id.startsWith('p')?'photos/'+id.slice(1)+'.webp':id.startsWith('b')?'botany/'+id.slice(1)+'.webp':'cabinet/'+id+'.webp'
+export const picture=id=>url(picturePath(id))
+export const sourcePhoto=(tab,row,p=fromSource(tab,row))=>p&&(thumbnail[tab]?.[sourceUid(tab,row)]||p.cover)
+export const thumbHtml=id=>id?'<img loading="lazy" class="recordPhoto" alt="" src="'+picture(id)+'">':''
+export const shelfPanel=p=>p.legacy?{type:'item',id:p.id}:{type:'folio',id:p.key}
+export const plateLink=p=>{
+ const entry=numbered.get(p.id)
+ if(!entry)return ''
+ return btn('folio:'+entry.key,'<span>形态图版与各地叫法</span><span>'+entry.count+' 幅 '+icon('ArrowRight',16)+'</span>','allViews')
+}
+export const sharedKey='中美对照'
+export const markets=['中美都有记录','中国大陆与美国','台湾地区与美国','三地都有记录']
+export function overlap(key,which=''){
+ const record=common[key]
+ if(!record)return false
+ const [,cn,tw]=record
+ return which===markets[1]?cn:which===markets[2]?tw:which===markets[3]?cn&&tw:true
+}
+export const overlapCounts=markets.map(m=>folios.filter(p=>overlap(p.key,m)).length)
+export function overlapInfo(which){
+ return `<section class="regionIntro"><div><h3>同一种食材，各地叫什么？</h3><p>中国大陆的分类名称和台湾地区的成分表，分别与美国农业部的样本对照。按食材主题合并阅读，保留品种、部位、加工方式和每次测定。国家标准中的分类名称没有热量值。</p></div><div class="regionButtons">${markets.map((m,i)=>`<button class="cat" data-act="market:${i}" aria-pressed="${m===(which||markets[0])}">${m} <b>${overlapCounts[i]}</b></button>`).join('')}</div></section>`
+}
+// Limit the alternate lookup to names. Matching e.g. "garlic" inside a recipe must
+// not turn the recipe into a garlic specimen.
+const nameIndex=new Map()
+for(const p of folios){
+ for(const name of [p.name,p.en,p.sci,...p.alias.split(' ')]){
+  if(!name||(!/[\u3400-\u9fff]/.test(name)&&name!==p.en&&name!==p.sci))continue
+  const q=norm(name)
+  if(!nameIndex.has(q))nameIndex.set(q,new Set())
+  nameIndex.get(q).add(p.key)
+ }
+}
+export function regionalMatches(tab,term){
+ if(!['food','local','cn','composition'].includes(tab))return
+ return nameIndex.get(norm(term))
+}
+export function cardBody(p,lazy,medicine=false){
+ const med=medicine&&p.med
+ const attr=med?'quick:med:'+p.medIndex:'folio:'+p.key
+ const title=med||p.name
+ const species=p.en||p.sci
+ const sub=p.family||p.groups.find(n=>n!=='药食同源')||p.group
+ const labels=p.notes.length?p.notes:p.parts.slice(0,3)
+ const line=labels.length?labels:[p.count+' 幅图版']
+ return `<button type="button" class="opencard expandedCard" data-act="${attr}" title="查看${esc(title)}">
+   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(p.cover)}"></span>
+   <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${esc(sub)}</span>
+   <span class="cardtext"><strong>${esc(title)}</strong>${species?`<span class="en" lang="${p.en?'en':'la'}">${esc(species)}</span>`:''}</span>
+   <span class="tags">${line.map(n=>'<span>'+esc(n)+'</span>').join('')}</span>
+ </button>`
+}

@@ -1,0 +1,153 @@
+/* A plate, a reading column and the original source record share one scroll. */
+.expandedCard .en{font-size:clamp(15px,1.15vw,19px);line-height:1.22;color:var(--muted)}
+.expandedCard .cardId,.expandedCard .cardtext{overflow-wrap:anywhere}
+.expandedCard .cardtext{line-height:1.45;row-gap:5px}
+.expandedCard .cardtext strong{font-size:clamp(22px,1.83vw,32px);line-height:1.32}
+button.record>.recordPhoto{width:68px;height:75px;object-fit:cover;background:var(--sand)}
+.allViews,.folioSample,.folioRef,.folioTop,.folioActions,.folioTrail,.viewCap,.viewArrow,.paperJump,.paperNav,.regionButtons,.folioSpec,.folioTitle,.folioSample .sampleText,.sampleGroup h4,.substances>div{
+ display:flex;align-items:center
+}
+.allViews,.folioSample,.folioRef,.sampleGroup h4,.folioTop{justify-content:space-between}
+.regionButtons,.folioActions,.folioTrail,.paperNav,.folioTitle,.folioSpec,.substances>div{flex-wrap:wrap}
+.allViews{border-block:1px solid var(--divider);width:100%;font-size:15px;padding:15px 0;gap:10px;margin:18px 0}
+.allViews span:last-child{white-space:nowrap}
+.regionIntro{background:var(--sand);margin:12px 0 32px;padding:clamp(16px,2vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.regionIntro h3{font:600 24px/1.55 var(--display);margin:0}
+.regionIntro p{font-size:14px;color:var(--muted);margin:7px 0 0;line-height:1.8}
+.regionButtons{gap:8px 16px}
+.regionButtons .cat{height:auto;min-height:42px;padding:7px 12px;border:1px solid var(--divider);gap:6px}
+.regionButtons .cat[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.regionButtons .cat::after{display:none}
+dialog.publication{width:min(1220px,94%);scroll-padding-block:30px}
+.folioSpread{
+ display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+ grid-template-areas:"top top" "view title" "view text";grid-template-rows:auto auto 1fr;
+ column-gap:clamp(28px,4.2vw,68px);align-items:start;padding:0 clamp(25px,3.5vw,60px) 50px;
+ overflow-wrap:anywhere;font-size:16px;line-height:1.86;position:relative
+}
+.folioSpread>*{min-width:0}
+.folioTop{grid-area:top;margin-bottom:34px;padding:15px 46px 15px 0;min-height:74px;gap:12px;border-bottom:1px solid var(--divider)}
+.folioTrail,.folioActions{gap:7px 19px}
+.folioTrail{font-size:13px;color:var(--muted)}
+.folioTrail>span:first-of-type{font-family:var(--serif);font-variant-numeric:lining-nums;font-size:15px;color:var(--ink);letter-spacing:.07em}
+.folioActions{justify-content:flex-end;flex-shrink:0}
+.folioActions .heart,.folioActions .mark,.folioTop .textbutton,.folioActions .shareLink{background:transparent;color:var(--green);border:0;padding:0;gap:6px;font-size:14px;min-height:38px}
+.folioActions .heart[aria-pressed=true]{color:var(--heart)}
+.folioSpread>.shareAddress{position:absolute;top:64px;right:5%;max-width:90%;z-index:4}
+.folioTitle{grid-area:title;align-items:baseline;gap:7px 18px;padding-top:4px;margin-bottom:13px}
+.folioTitle #dialogTitle{font:600 clamp(31px,3.25vw,54px)/1.3 var(--display);letter-spacing:0;margin:0}
+.folioTitle>span{font:500 clamp(19px,1.6vw,26px)/1.37 var(--roman),var(--serif);color:var(--ink)}
+.folioTitle>small{font-size:13px;color:var(--muted);display:block;flex-basis:100%}
+.folioViews{grid-area:view;position:sticky;top:22px;min-width:0}
+.viewZoom{display:grid;background:var(--sand);height:clamp(240px,46dvh,520px);width:100%;position:relative;padding:0;cursor:zoom-in;place-items:center}
+.viewZoom>img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.viewZoom>span{position:absolute;bottom:10px;right:10px;display:grid;place-items:center;background:var(--paper);width:32px;height:32px;color:var(--ink)}
+.viewCap{gap:10px;justify-content:center;font-size:15px;text-align:center;padding:8px 0;line-height:1.5;min-height:60px}
+.viewCap>span{flex:1}
+.viewCap small{color:var(--muted);font-size:13px;margin-right:14px;white-space:nowrap}
+.viewArrow{width:42px;height:42px;justify-content:center;flex-shrink:0;border:1px solid var(--line);color:var(--ink)}
+.proofStrip{display:flex;gap:10px;padding:4px 0 8px;overflow:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.proofStrip button{padding:0 0 5px;display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;flex:0 0 65px;border-bottom:2px solid transparent;min-width:0;line-height:1.55}
+.proofStrip button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:650}
+.proofStrip button:focus-visible{outline-offset:-1px}
+.proofStrip img{width:65px;height:59px;object-fit:cover;background:var(--sand);display:block}
+.proofLine{display:block;overflow-wrap:anywhere;font-size:12px;color:var(--muted);line-height:1.65}
+.proofLine .out{font-size:inherit;text-align:inherit;display:inline;margin:0;text-decoration:underline;text-underline-offset:2px}
+.viewSource{font-size:13px;color:var(--muted);padding-top:3px}
+.viewSource[open]{max-height:max(7.5dvh,72px);overflow:auto}
+.viewSource summary{font-size:13px;letter-spacing:.02em;line-height:1.75}
+.enlargedFooter .proofLine{margin:7px auto 0;max-width:65ch}
+.folioText{grid-area:text}
+.folioSpec{font-size:15px;gap:3px 0;line-height:1.65;margin-bottom:13px;color:var(--muted)}
+.folioSpec>*+*::before{content:'·';margin:0 10px;font-style:normal}
+.folioSpec em{font:italic 17px/1.5 Georgia,serif}
+.folioSpread h3{font:600 clamp(21px,1.6vw,27px)/1.52 var(--display);margin:0 0 10px}
+.folioSpread p{margin:0}
+.folioSpread .essay,.folioSpread .tasting,.folioSamples,.folioSpread .cousins{margin-block:26px 12px}
+.folioSpread .tasting>div{display:flex;align-items:baseline;gap:16px;margin-top:8px}
+.tasting>div>b{font:600 17px/1.65 var(--display);flex:none;color:var(--muted)}
+.folioSpread .viewEnergy{font:500 25px/1.5 var(--roman),var(--serif);margin:0 0 6px}
+.paperNav{gap:5px 20px}
+.paperJump{color:var(--green);gap:6px;font-size:14px;min-height:37px;padding:2px 0;font-weight:550}
+.folioSpread .folioAlert,.articleLaw{padding:13px 17px;margin-top:15px;font-size:14px;line-height:1.75;background:var(--sand);border-left:2px solid #926b37}
+.articleLaw{background:var(--sage);border-color:var(--deep)}
+.articleLaw .textbutton{font-size:14px;padding:0;text-align:left;min-height:0}
+.articleLaw p{margin-top:3px}
+.folioText .further{border-top:1px solid var(--line);padding:12px 0;color:var(--ink);font-size:15px;line-height:1.72}
+.folioText summary,.viewSource summary{cursor:pointer}
+.folioText .further>summary{font-size:15px;font-weight:570}
+.folioText .further[open]>summary{margin-bottom:14px}
+.substances{margin:14px 0}
+.substances>div{gap:6px}
+.substances span{background:var(--sand);display:inline-block;padding:3px 9px;font-size:14px}
+.substances small{color:var(--muted);font-family:Georgia,serif;font-size:14px}
+.phyto>p,.phyto details p{font-size:14px;line-height:1.8}
+.phyto details p{font-size:13px;margin-block:6px}
+.folioText .seedsInfo{margin:18px 0}
+.formNote{margin:15px 0}
+.formNote p{margin-top:5px}
+.folioSpread .folioOriginal{border-top:1px solid var(--divider);padding:25px 0 4px;margin:18px 0}
+.folioOriginal>h3:first-child{font-size:22px}
+.folioOriginal p,.folioSamples>p{margin:10px 0}
+.folioSamples>p,.folioSpread .folioCaveat{font-size:14px;line-height:1.8;color:var(--muted)}
+.folioSpread .folioCaveat{margin-top:20px}
+.folioSamples{margin-bottom:28px}
+.sampleGroup{margin-top:16px}
+.sampleGroup h4{margin:0;background:var(--sand);padding:7px 12px;font-size:14px;font-weight:550;line-height:1.65}
+.sampleGroup details{margin:6px 0}
+.sampleGroup summary{padding:6px 0;font-size:14px}
+.folioSample,.folioRef{width:100%;font-size:14px;line-height:1.67;gap:9px;padding:11px 5px;border-bottom:1px solid var(--line);text-align:left}
+.folioSample>.sampleText{flex:1;flex-direction:column;align-items:start;min-width:0}
+.folioSample .sampleText>span,.folioRef small{color:var(--muted);font-size:13px}
+.folioSample b{font-size:15px;font-weight:540}
+.folioSample .sampleValue,.folioSample>small{white-space:nowrap;flex:none}
+.folioSample .ic,.folioRef .ic{flex:none}
+.folioSample.currentSource{border-left:2px solid var(--green);padding-left:12px}
+.folioRef small{display:block}
+.folioText .bibliography .out{display:block;font:400 15px/1.6 var(--sans);margin:11px 0;text-decoration:underline;text-underline-offset:3px}
+.folioSpread .cousins .pill{margin:0 7px 8px 0}
+@media(hover:hover){
+ .viewArrow:hover,.folioSample:hover,.folioRef:hover{background:var(--sage)}
+ .paperJump:hover,.allViews:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-height:730px){.folioViews{position:static}}
+@media(max-width:860px){
+ .folioSpread{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "title" "view" "text";grid-template-rows:auto auto auto auto;padding:0 clamp(18px,5vw,46px) 38px}
+ .folioTop{margin-bottom:13px;min-height:60px;padding:12px 38px 12px 0}
+ .folioTitle{padding:0;margin-bottom:17px;gap:5px 11px}
+ .folioTitle #dialogTitle{font-size:clamp(30px,5.8vw,43px)}
+ .folioViews{position:static;margin-bottom:10px}
+ .viewZoom{height:min(42dvh,410px)}
+ .regionIntro{grid-template-columns:1fr;gap:10px}
+ .folioTrail,.folioActions{gap:9px}
+}
+@media(max-width:560px){
+ .folioSpread{font-size:15px}
+ .folioTop{padding-right:31px;gap:4px 9px}
+ .folioTrail{gap:1px 7px;font-size:12px}
+ .folioTrail>span:first-of-type{font-size:13px}
+ .folioActions .shareLink,.folioActions .mark,.folioActions .heart,.folioTop .textbutton{font-size:12px;gap:3px;padding:2px}
+ .folioActions .shareLink,.folioActions .heart{font-size:0;min-width:32px;justify-content:center}
+ .folioActions .heart .ic,.folioActions .shareLink .ic{height:18px;width:18px}
+ .folioTitle>small{font-size:12px}
+ .folioTitle>span{font-size:18px}
+ .viewZoom{height:min(35dvh,81vw)}
+ .viewCap{font-size:14px;gap:4px;min-height:50px;padding:5px 0}
+ .viewCap small{font-size:12px;margin-right:7px}
+ .viewArrow{width:37px;height:37px}
+ .proofStrip button{flex-basis:56px}
+ .proofStrip img{width:56px;height:49px}
+ .expandedCard .cardtext strong{font-size:20px}
+ .expandedCard .cardtext .en{font-size:15px}
+ .folioSpec{font-size:14px;margin-bottom:10px}
+ .folioSpec em{font-size:16px}
+ .paperNav{gap:4px 13px}
+ .paperJump{font-size:13px}
+ .folioSpread .viewEnergy{font-size:22px}
+ .folioSample{gap:6px}
+ .folioText .folioCaveat,.folioSpread .folioAlert,.articleLaw{font-size:13px}
+ .regionIntro h3{font-size:21px}
+ .regionButtons{gap:7px}
+ .regionButtons .cat{font-size:13px;padding:5px 7px;min-height:38px}
+ .folioSpread .essay,.folioSpread .tasting{margin-top:19px}
+}
