@@ -1249,7 +1249,47 @@ export function specimenDrawing(item,prefix,thumbnail=false){
        ['lentil',222,186,30],['lentil',272,225,16],['lentil',329,217,6]]
     return layout.map(([kind,x,y,angle])=>group(x,y,angle,1,1,pieces[kind]())).join('')
   }
+
+  function curculigo(){
+    const outline='M0-93C39-94 65-29 63 14C60 64 33 92 1 92C-43 92-66 49-64 8C-60-45-33-93 0-93Z'
+    const down=loop(thumbnail?24:135,i=>{
+      const a=2*PI*rand(),d=i%3?1:rand()*.9
+      const x=d*(63+sin(a)*8)*cos(a),y=92*d*sin(a)
+      return mark(`M${f(x)} ${f(y)}q${f(2*cos(a))} 2 ${f(5*cos(a)+jig(3))} ${f(5+2*sin(a)+jig(1.2))}`,shade,.9,.64)
+    })
+    const fruit=emboss(outline,0,0,65,93)+mark('M-48-27Q-38-58-19-67',white,5,.77)+down
+    const shown=loop(13,i=>{
+      const angle=i*2.4,x=10*Math.sqrt(i)*cos(angle),y=17*Math.sqrt(i)*sin(angle)
+      return group(x,y,20*i+36,1,1,oval(0,0,6.7,9.8,pith,ink,.75)+mark('M-3-5L-4-2',white,1.3,.63))
+    })
+    const section=path(outline,light,shade,1.45)+group(0,-1,0,.946,.956,path(outline,'#f3e8c8',shade,.75,.82))+stipple(0,0,52,80,85,.6)+shown
+    return group(110,146,19,1.05,1.05,fruit)+group(282,156,-10,1,1,section)
+  }
+
+  // Alternate leaves and the wing visible just below each leaflet.
+  function ichangLemon() {
+    function bough(x,y,a,s) {
+      const wing='M-2 -1Q-20 -17 -18 -27Q-17 -39 0 -33C17 -47 29 -26 2 -1Z'
+      return group(x,y,a,s,s,
+        group(0,-84,0,.53,.63,leaf(1,false,.81))+
+        emboss(wing,1,-20,18,18)+mark('M0 2L0-39',light,1.55)+
+        mark('M-2 -34Q0-33 3-34',ink,1.6))
+    }
+    const skin=ring(244,191,78,79,106,(_,a)=>.013*sin(8*a)+jig(.009)+.088*Math.pow(Math.max(0,sin(a)),88))
+    return bough(154,93,-52,.9)+
+      mark('M63 195Q140 78 217 83','#52452a',6)+
+      mark('M64 193Q140 75 217 81','#ad9a6b',2.2)+
+      bough(115,129,-151,.85)+bough(194,83,-37,.56)+bough(217,83,78,1.05)+
+      mark('M211 83Q235 89 241 119','#544826',5)+
+      mark('M211 82Q235 88 241 119','#8c8c4e',2)+
+      shadow(248,276,59,7)+emboss(skin,244,192,79,79,pith)+
+      clip(skin,stipple(244,191,78,79,370,1.4,'#896532')+
+        stipple(229,174,66,56,135,1.3,white))+
+      path('M225 119L233 113L232 108L240 110L247 106L250 111L259 116L247 116L243 122L236 116Z',colour)
+  }
   const table=[
+    ['株','檬',ichangLemon],
+    ['鲜','茅',curculigo],
     ['源','五饭汤',spiceSamples],
     ['部','瓜',pumpkinSeed],
     ['制','酱丁浆拌馅油汁膏酪',relish],['粉干制','碟撒杂散',mixedSpice],['制','瓶层',bottle],['制粉干','盐晶',crystals],

@@ -27,6 +27,7 @@ const buckets = [
 const rows = (path) => fs.readFileSync(path, 'utf8').trim().split('\n')
   .filter(line => line && !line.startsWith('#')).map(line => line.split('|'))
 const studies = new Map(rows('src/folios/studies.txt').map(([k, ...items]) => [k, items]))
+const focus = new Map(rows('src/folios/study-focus.txt').map(([s]) => s.split(' ')))
 const relations = new Map(rows('src/folios/materials.txt').map(([k, , ids]) => [k, ids.split(' ')]))
 const vouchers = read('src/folios/vouchers.json')
 const refs = read('src/folios/study-refs.json')
@@ -54,6 +55,8 @@ const register = [
     '大陆成分表（外部链接数）',
     '可并排比较的成分样本数',
     '同一学名的其他主题',
+    '取材部位（按图版号）',
+    '资料图另示形态（按图版号）',
     '直达链接',
   ],
 ]
@@ -105,6 +108,14 @@ for (const [key, name, en, sc, , , cover, count, groups, , m] of cards) {
     mainland[key]?.length ?? 0,
     records.length >= 2 ? records.length : 0,
     sameSpecies.join('、'),
+    [
+      ...photos.flatMap(([pid, , , also], i) => also?.includes('部') ? [(pid.startsWith('v')?'示意':'资料')+(i+1)] : []),
+      ...illustrations.flatMap(([role], i) => role === '部' || focus.get(id)?.includes(role) ? ['另绘'+(1+i)] : []),
+    ].join('、'),
+    photos.flatMap(([, , , also], i) => {
+      const other = also?.replace('部','')
+      return other ? [(i+1)+' '+[...other].map(t=>roles[t]||t).join('、')] : []
+    }).join('  '),
     'https://louiseboo.github.io/FlavorFlora/#folio/' + key,
   ])
 }

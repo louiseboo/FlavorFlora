@@ -1,14 +1,50 @@
+import observations from './folios/observations.json'
 import { esc, btn, icon, link } from './ui'
 import { volume, picture } from './folios'
 import { drawStudy, illustrations, references } from './studies'
+
+// Pairs are keyed by credit IDs. The archived IDs, and a drawing's
+// morphology code, remain legible if more photos are inserted later.
+export function observationLink(key,photos) {
+  const guide=observations[key]
+  if(!guide)return ''
+  const [left,right,title]=guide
+  const a=photos.findIndex(row=>row[0]===left)
+  const b=photos.findIndex(row=>row[0]===right)
+  if(a<0||b<0)return ''
+  return btn(`compareViews:${key}:${a}:${b}`,`<small>对读</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,'pairedPlates')
+}
+const panelId=item=>item.sketch
+  ?'s-'+item.role+item.shape+item.skin+(item.inside||'')
+  :item.id
+export function pairQuery({deck,selected}) {
+  return '?pair='+selected.map(index=>encodeURIComponent(panelId(deck[index]))).join('~')
+}
+export function readPair(key,deck,spec,find) {
+  if(!spec||spec.length>128)return
+  const ids=spec==='guide'?observations[key]?.slice(0,2):spec.split('~')
+  if(ids?.length!==2)return
+  const [left,right]=ids.map(id=>{
+    const i=deck.findIndex(item=>panelId(item)===id)
+    return i>=0?i:find?.(key,id)
+  })
+  if(left!==right&&deck[left]&&deck[right])return [left,right]
+}
+function notesFor({p,deck,selected,solo}) {
+  const guide=observations[p.key]
+  if(!guide||solo!==null)return ''
+  const [left,right,title,answer]=guide
+  if(![left,right].every(id=>selected.some(i=>deck[i].id===id)))return ''
+  return `<aside class="studyNote"><strong>${esc(title)}</strong><span>${esc(answer)}</span></aside>`
+}
 
 // Source photographs stay distinct from the atlas's own schematic drawings.
 // Picking a different illustration never changes the active nutrient sample.
 export function comparisonDeck(key, photos, labels, medium) {
   const p=volume.get(key)
   return [
-    ...photos.map(([id,role,caption],i)=>({
-      id, i, role, kind:medium(id,caption), name:labels[role]||'图版', caption, image:picture(id)
+    ...photos.map(([id,role,caption,also=''],i)=>({
+      id, i, role, also, kind:medium(id,caption), name:labels[role]||'图版', caption, image:picture(id)
     })),
     ...illustrations(p).map(s=>({...s, sketch:true, kind:s.relative?'同属示意':'形态示意'}))
   ]
@@ -19,8 +55,11 @@ export function choosePair(deck,start) {
   const priority=role==='干'?'鲜果粉籽叶花株源用':role==='粉'?'干籽鲜果源叶制株':role==='籽'?'株鲜干花果用叶粉':role==='鲜'?'干粉制籽果株花叶用':'鲜干籽制粉果花用叶株源'
   for(const key of priority) {
     if(key===role)continue
-    const other=deck.findIndex(s=>s.role===key)
+    const primary=deck.findIndex((s,i)=>i!==start&&s.role===key&&!s.sketch)
+    const other=primary<0?deck.findIndex((s,i)=>i!==start&&s.also?.includes(key)):primary
     if(other!==-1)return [start,other]
+    const sketch=deck.findIndex((s,i)=>i!==start&&s.role===key&&s.sketch&&!s.relative)
+    if(sketch!==-1)return [start,sketch]
   }
   return [start,(start+1)%deck.length]
 }
@@ -63,8 +102,9 @@ export function comparePage(state,source) {
     <header><div><span class="studyEyebrow">形态对照　/　${deck.length} 幅</span>
     <h2 id="zoomTitle">${esc(p.name)}</h2></div><span class="studyPart">${esc(part)}</span></header>
     <div class="studyPair${solo!==null?' solo':''}">${renderSide(0)}${renderSide(1)}</div>
+    ${notesFor(state)}
     <div class="studyCatalog">
-      <div class="studyTools">${solo===null?`<span>选择要换的图</span>${[0,1].map(side=>`<button type="button" data-act="studySide:${side}" aria-pressed="${side===focus}">${heading(side)}</button>`).join('')}`:btn('studyFocus:'+solo,'返回双图','studyReturn')}<small>${esc(p.sci)}</small></div>
+      <div class="studyTools">${solo===null?`<span>选择要换的图</span>${[0,1].map(side=>`<button type="button" data-act="studySide:${side}" aria-pressed="${side===focus}">${heading(side)}</button>`).join('')}`:btn('studyFocus:'+solo,'返回双图','studyReturn')}<small>${esc(p.sci)}</small>${solo===null?btn('copyStudy',icon('Link2',15)+'复制双图链接','copyStudy','复制双图链接 · '+p.name):''}</div>
       <div class="studyTiles" role="group" aria-label="为${heading(focus)}选图">${grid}</div>
     </div>
   </section>`

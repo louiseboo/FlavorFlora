@@ -1,9 +1,12 @@
 import studyReferences from './folios/study-refs.json'
+import focus from './folios/study-focus.txt?raw'
 import rows from './folios/studies.txt?raw'
 import {esc} from './ui'
 import {specimenDrawing} from './specimen-drawing'
 
 const byIngredient=new Map()
+const selectedParts=new Map(focus.trim().split('\n')
+  .filter(line=>line&&!line.startsWith('#')).map(line=>line.split(' ')))
 // For these uncommon plants the fruit/seed comparison is supported at
 // genus level only. Keep this visible even in the small thumbnail strip.
 const genusComparisons=new Set(['C50','C198','C208','C272','C286','C307','C324'])
@@ -19,7 +22,8 @@ for(const row of rows.trim().split('\n')){
     if(!captions[role]||!shape||!skin||text.length===0)throw Error('形态资料缺失 '+id)
     const name=(role==='芽'&&propagation[shape])||captions[role]
     const relative=genusComparisons.has(id)&&'籽核'.includes(role)
-    return {role,name:relative?'同属对照':name,relative,shape,skin,inside,caption:text.join(' ')}
+    const also=!relative&&selectedParts.get(id)?.includes(role)?'部':''
+    return {role,also,name:relative?'同属对照':name,relative,shape,skin,inside,caption:text.join(' ')}
   }))
 }
 const studyKey=p=>p.medIndex!=null?'M'+p.medIndex:p.key

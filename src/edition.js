@@ -38,25 +38,28 @@ export async function copyPlate(p, button, sample = '') {
   if (button.dataset.copying) return
   button.dataset.copying = 'true'
   const initial = button.innerHTML
+  const aria = button.getAttribute('aria-label')
+  const kind = button.classList.contains('copyStudy') ? '双图' : '图鉴'
   try {
     await navigator.clipboard.writeText(link)
     button.innerHTML = icon('Check', 16) + '已复制'
-    button.setAttribute('aria-label', '已复制 · ' + p.name + '图鉴链接')
-    toast('已复制' + p.name + '的图鉴链接')
+    button.setAttribute('aria-label', '已复制 · ' + p.name + kind + '链接')
+    toast('已复制' + p.name + '的' + kind + '链接')
     setTimeout(() => {
       delete button.dataset.copying
       button.innerHTML = initial
-      button.setAttribute('aria-label', '复制链接 · ' + p.name + '图鉴')
+      if (aria) button.setAttribute('aria-label', aria)
+      else button.removeAttribute('aria-label')
     }, 1800)
   } catch {
     delete button.dataset.copying
-    const host = button.closest('.right, .folioSpread')
+    const host = button.closest('.right, .folioSpread, .studyRoom')
     if (!host) return
     let input = host.querySelector('.shareAddress')
     if (!input) {
-      const label = esc('选择并复制' + p.name + '的图鉴链接')
+      const label = esc('选择并复制' + p.name + '的' + kind + '链接')
       host
-        .querySelector('.eyebrow, .folioTop')
+        .querySelector('.eyebrow, .folioTop, .studyTools')
         .insertAdjacentHTML(
           'afterend',
           `<input class="shareAddress" readonly aria-label="${label}" value="${esc(link)}">`,

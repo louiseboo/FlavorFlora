@@ -9,6 +9,20 @@ const media = json('public/data/plateCredits.json')
 const slides = json('public/data/fieldMedia.json')
 const records = json('src/folios/lookup.json')
 const search = json('src/folios/search.json')
+const seedMounts = json('scripts/folios/seed-mounts.json')
+const dimensions = json('src/folios/seed-size.json')
+assert.ok(Object.keys(seedMounts).length >= 40)
+assert.ok(Object.keys(dimensions).length >= 17)
+for (const [accession, [key, id, length, width]] of Object.entries(dimensions)) {
+  const source = seedMounts[id]
+  assert.equal(accession, source.accession)
+  assert.ok(source.subjects.includes(key) && book[key])
+  assert.deepEqual([length, width], source.mm)
+  assert.ok(width > 0 && length >= width && length <= 8)
+}
+const observations = json('src/folios/observations.json')
+assert.ok(Object.keys(observations).length>=25)
+for (const key of Object.keys(observations)) assert.ok(book[key], key)
 const { bySource, spices, common } = records
 const set = (xs) => new Set(xs)
 const web = (s) => assert.equal(new URL(s).protocol, 'https:', s)
@@ -24,7 +38,7 @@ try {
   }
   const { data, recordHtml, recordByUid, recordPath } =
     await server.ssrLoadModule('/src/atlas.js')
-  const { loadFolios, folioHtml, labels, viewer, medium } =
+  const { loadFolios, folioHtml, labels, viewer, medium, findImage } =
     await server.ssrLoadModule('/src/reader.js')
   const {
     volume,
@@ -43,8 +57,19 @@ try {
     await server.ssrLoadModule('/src/studies.js')
   const { ingredients, materials } =
     await server.ssrLoadModule('/src/materials.js')
-  const { comparisonDeck, choosePair, selectInStudy, nextInStudy } =
+  const { comparisonDeck, choosePair, selectInStudy, nextInStudy, pairQuery, readPair } =
     await server.ssrLoadModule('/src/shape-room.js')
+  const { lenses, matchingPlate, readPlateAddress, plateAddress } =
+    await server.ssrLoadModule('/src/lens.js')
+  const { shown, stopsFor } = await server.ssrLoadModule('/src/sights.js')
+  const marks = fs.readFileSync('src/folios/study-focus.txt', 'utf8')
+    .split('\n').filter(line => line && !line.startsWith('#'))
+  const focus = new Map(marks.map(line => line.split(' ')))
+  assert.equal(marks.length, focus.size)
+  const picturedParts = new Set()
+  const address = '#plates/med/harvest?art=source'
+  assert.equal(plateAddress(readPlateAddress(address)), address)
+  assert.equal(readPlateAddress('#plates/med/unknown'), undefined)
   const vouchers = json('src/folios/vouchers.json')
   const usedStudies = new Set()
   const withRefs = new Set()
@@ -52,8 +77,48 @@ try {
   await loadFolios(data)
   assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
   assert.deepEqual(set(Object.keys(search.topics)), set(volume.keys()))
+  const previous = json('src/folios/retired-images.json')
+  for (const [id, current] of Object.entries(previous)) {
+    assert.ok(!media[id] && media[current], id)
+    const keys = Object.keys(book).filter(k => book[k].photos.some(([pid]) => pid === current))
+    assert.ok(keys.length, current)
+    for (const k of keys) {
+      assert.equal(book[k].photos[findImage(k, id)][0], current)
+    }
+  }
+  assert.equal(findImage('C79', 'i111001922'), undefined)
+  assert.equal(findImage('M90', 'i111001922'), findImage('M90', 'w77797113cd0ab'))
+  // The dataset lists the very same source file under two conflicting labels.
+  for (const entry of Object.values(media)) {
+    assert.doesNotMatch(entry[4], /aad50072-01b4-474b-8f28-9f388d970c62|918e1dcd-ce0f-4b57-a376-5d79a3e7317e/)
+  }
+  assert.match(book.S162.photos[0][2], /加尔各答/)
+  assert.notEqual(slides.seed['Descurainia sophia'][0], slides.seed['Capsella bursa-pastoris'][0])
+  assert.match(slides.seed['Rubus idaeus'][1], /第 3 组/)
   assert.equal(set([...volume.values()].map((p) => p.name)).size, volume.size)
-  assert.ok(volume.size >= 1246)
+  assert.ok(volume.size >= 1320)
+  // Source identifications and the GBIF backbone name can diverge.
+  for (const [name, id] of Object.entries(slides.plant)) {
+    if (media[id][0].includes('GBIF 归并') && name !== 'Psammogeton involucratus') {
+      assert.ok(media[id][0].startsWith(name + ' · '), name)
+    }
+  }
+  assert.match(media[slides.plant['Dioscoreophyllum cumminsii']][0], /cumminsii .*GBIF 归并为 Dioscoreophyllum volkensii/)
+  const shapes = json('src/folios/proteins.json')
+  const traces = { C158: [[111, 111], 4], B108: [[207], 8], B109: [[44, 50], 0], B110: [[53], 4], K356: [[191], 0] }
+  assert.deepEqual(Object.keys(shapes).sort(), Object.keys(traces).sort())
+  for (const [key, [lengths, links]] of Object.entries(traces)) {
+    assert.ok(volume.has(key))
+    const { chains, bridges } = shapes[key]
+    assert.deepEqual(chains.map(chain => chain.length / 3), lengths)
+    assert.equal(bridges.length, links)
+    const all = chains.flat()
+    assert.ok(all.every(Number.isInteger))
+    for (const [a, b] of bridges) {
+      const distance = Math.hypot(...[0, 1, 2].map(i => all[3*a+i] - all[3*b+i])) / 10
+      assert.ok(a !== b && distance > 3 && distance < 7, key)
+    }
+  }
   const used = set(
     Object.values(slides.plant).concat(
       Object.values(slides.seed).map(([id]) => id),
@@ -74,7 +139,10 @@ try {
   let compareCount = 0
   const siblingSets=new Set()
   let slots = 0
+  const shelfNames = set('香辛料 香草 蔬菜 水果 谷豆 菌藻 饮品 动物食材 辅料 药食同源'.split(' '))
   for (const [key, p] of volume) {
+    assert.ok(p.groups.length && p.groups.every(g => shelfNames.has(g)), key + ' ' + p.groups)
+    assert.equal(new Set(p.groups).size, p.groups.length, key)
     assert.match(key, /^[A-Z]\d+$/)
     const item = book[key]
     for (const field of [
@@ -88,10 +156,22 @@ try {
       'photos',
     ])
       assert.ok(item[field]?.length, key + ' ' + field)
+    assert.ok(p.count >= 2, key)
     assert.equal(p.count, item.photos.length, key)
     assert.equal(p.cover, item.photos[0][0])
     assert.equal(set(item.photos.map(([id]) => id)).size, p.count)
+    const stops = stopsFor(item.photos)
+    assert.equal(set(stops.map(s => s.slide)).size, stops.length, key)
+    const actions = new Set()
+    for (const { slide, role } of stops) {
+      const photo = item.photos[slide]
+      assert.ok(!photo[0].startsWith('v') && shown(photo).includes(role), key)
+      if (stops.length > 1) actions.add('stage:' + key + ':' + slide)
+    }
     for (const [j, [id, role, caption]] of item.photos.entries()) {
+      const tags = shown(item.photos[j])
+      assert.equal(set(tags).size, tags.length, key + ' ' + id)
+      for (const tag of tags) assert.ok(labels[tag], key + ' ' + tag)
       assert.ok(
         media[id] && caption && labels[role],
         [key, id, role, caption].join(' '),
@@ -100,6 +180,10 @@ try {
       slots++
       const html = viewer(key, j)
       assert.ok(html.includes(picturePath(id)))
+      if (!j) {
+        const jumps = [...html.matchAll(/data-act="(stage:[^"]+)"/g)].map(m => m[1])
+        assert.deepEqual(set(jumps), actions, key)
+      }
       assert.doesNotMatch(html, /\bundefined\b|<script|\[object Object\]/i)
     }
     for (const [title, url] of item.literature) {
@@ -137,6 +221,15 @@ try {
     const plates = illustrations(p)
     const deck = comparisonDeck(key, item.photos, labels, medium)
     assert.equal(deck.length, p.count + plates.length, key)
+    const guide=readPair(key,deck,'guide')
+    if(observations[key]){
+      const [left,right,prompt,note]=observations[key]
+      assert.deepEqual(guide.map(i=>deck[i].id),[left,right],key)
+      assert.ok(prompt.length>=6 && note.length>=20 && essay.includes(prompt),key)
+      assert.ok(essay.includes(`compareViews:${key}:${guide.join(':')}`),key)
+    }else assert.equal(guide,undefined,key)
+    assert.equal(readPair(key,deck,deck[0].id+'~'+deck[0].id),undefined)
+    assert.equal(readPair(key,deck,'unknown~'+deck[0].id),undefined)
     assert.ok(deck.length > 1 && essay.includes('compareViews:' + key + ':'), key)
     if (spices.includes(key) || p.medIndex != null)
       assert.ok(plates.length, '补充图版缺失 ' + key)
@@ -146,6 +239,8 @@ try {
       assert.equal(pair[0], i)
       assert.ok(pair[0] !== pair[1] && deck[pair[1]], key)
       const state = { deck, selected: pair }
+      const spec=new URLSearchParams(pairQuery(state)).get('pair')
+      assert.deepEqual(readPair(key,deck,spec),pair,key)
       selectInStudy(state, 1, i)
       assert.equal(pair[1], i)
       nextInStudy(state, 0, -1)
@@ -153,6 +248,29 @@ try {
     }
     const drawingKey = p.medIndex == null ? key : 'M' + p.medIndex
     if (plates.length) usedStudies.add(drawingKey)
+    const targets = plates.filter(s => s.also === '部')
+    assert.deepEqual(set(targets.map(s => s.role)), set(focus.get(drawingKey) || ''), key)
+    assert.ok(targets.every(s => !s.relative), key)
+    for (const [look, [, roles]] of Object.entries(lenses)) {
+      const match = (photo) => [...shown(photo)].some(r => roles.includes(r))
+      const source = matchingPlate(p, { look, art: 'source' })
+      const study = matchingPlate(p, { look, art: 'study' })
+      const any = matchingPlate(p, { look, art: 'any' })
+      assert.equal(any?.slide, (source || study)?.slide, key)
+      const eligible = (s) => !s.relative && (roles.includes(s.role) || (s.also && roles.includes(s.also)))
+      assert.equal(!!source, item.photos.some(ph => !ph[0].startsWith('v') && match(ph)), key)
+      assert.equal(!!study, item.photos.some(ph => ph[0].startsWith('v') && match(ph)) || plates.some(eligible), key)
+      if (source) {
+        const photo = item.photos[source.slide]
+        assert.ok(!source.drawing && photo[0] === source.id && match(photo), key)
+        if (look === 'harvest' && p.medIndex != null) picturedParts.add(drawingKey)
+      }
+      if (study) {
+        assert.ok(study.drawing, key)
+        if (study.item) assert.ok(eligible(plates[study.slide - p.count]), key)
+        else assert.ok(match(item.photos[study.slide]) && study.id.startsWith('v'), key)
+      }
+    }
     for (const plate of plates) {
       assert.ok(plate.caption.length >= 7 && plate.name, key)
       const svg = drawStudy(plate, 'draw' + drawings++)
@@ -203,6 +321,9 @@ try {
   }
   const rows = fs.readFileSync('src/folios/studies.txt', 'utf8').split('\n')
     .filter(line => line && !line.startsWith('#'))
+  for (const k of focus.keys()) assert.ok(usedStudies.has(k), k)
+  const unmarked = Array.from({ length: 106 }, (_, i) => 'M' + i).filter(k => !picturedParts.has(k))
+  assert.deepEqual(unmarked, ['M8', 'M80'])
   assert.deepEqual(usedStudies, set(rows.map(line => line.split('|')[0])))
   assert.deepEqual(withRefs, set(Object.keys(json('src/folios/study-refs.json'))))
   for (const k of Object.keys(vouchers)) assert.ok(volume.has(k), k)
@@ -216,13 +337,37 @@ try {
       field,
     )
   assert.deepEqual(used, set(Object.keys(media)))
+  for (const id of Object.keys(seedMounts)) assert.ok(used.has(id), id)
   const cabinet = new Set()
+  const paperURLs = new Set()
   for (const [id, row] of Object.entries(media)) {
     assert.equal(row.length, 5)
     assert.ok(row.every(Boolean), id)
     web(row[3])
     web(row[4])
-    assert.match(row[2], /^(CC BY|CC0|Public domain)/, id)
+    if (id.startsWith('o')) {
+      assert.ok(!paperURLs.has(row[4]), row[4])
+      paperURLs.add(row[4])
+    }
+    if (Object.hasOwn(seedMounts, id)) {
+      const frame = seedMounts[id]
+      assert.ok(['15111059','15111051'].includes(frame.collection))
+      assert.equal(row[1], '한국수목원정원관리원 (KoAGI)')
+      assert.equal(row[2], '韩国公共数据 · 이용허락범위 제한 없음')
+      assert.equal(row[3], `https://www.data.go.kr/data/${frame.collection}/fileData.do`)
+      assert.equal(row[4], row[3])
+      assert.ok(row[0].includes(frame.file) && row[0].includes(frame.name))
+      const stem = frame.collection === '15111059' ? 'km' : 'kx'
+      assert.match(frame.sha256, /^[0-9a-f]{64}$/)
+      assert.equal(id, stem + frame.file.replace(/\D/g, ''))
+      assert.match(frame.accession, /^\d{4}-\d{6}$/)
+      assert.equal(frame.file.split('_')[0], frame.accession.replace('-', ''))
+      assert.deepEqual(set(frame.subjects), set(Object.keys(book).filter(k =>
+        book[k].photos.some(([image]) => image === id))))
+      if (frame.mm) assert.deepEqual(dimensions[frame.accession].slice(2), frame.mm)
+    } else {
+      assert.match(row[2], /^(CC BY|CC0|Public domain)/, id)
+    }
     const path = picturePath(id)
     if (path.startsWith('cabinet/')) cabinet.add(path.split('/')[1])
     const { width, height, format } = await sharp('public/' + path).metadata()
@@ -284,10 +429,10 @@ try {
   )
 
   let linked = 0
-  assert.equal(siblingSets.size,68)
+  assert.equal(siblingSets.size,70)
   assert.equal(Object.keys(china).length,311)
   assert.equal(linkIDs.size,490)
-  assert.ok(compareCount>=567,compareCount)
+  assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
   for (const [tab, index] of Object.entries(bySource)) {
@@ -298,6 +443,12 @@ try {
     for (const [i, row] of rows.entries()) {
       const uid = sourceUid(tab, row)
       const key = index[uid]
+      // Entire USDA Foundation table plus all SR Legacy rows in the
+      // completed chapters. These are sample IDs, not unique ingredients.
+      if ((tab === 'composition' && uid.startsWith('F')) ||
+          (tab === 'food' && [3, 16, 17, 18, 19, 22].includes(row[2]))) {
+        assert.ok(key, `${tab} / ${uid} has no illustrated topic`)
+      }
       if (!key) continue
       assert.ok(!seen.has(uid))
       seen.add(uid)
@@ -325,13 +476,20 @@ try {
         )
         assert.ok(sample)
         if (tab === 'food') assert.equal(sample[5], row[3])
+        if (tab === 'composition') assert.equal(sample[5], row[5][0])
+        if (tab === 'local') assert.equal(sample[5], row[7])
         if (tab === 'cn') assert.equal(sample[5], null)
       }
       linked++
     }
     assert.deepEqual(seen, set(Object.keys(index)), tab)
   }
+  const usTopic = id => (id.startsWith('F') ? bySource.composition : bySource.food)[id]
   for(const [,left,right] of json('src/folios/matched.json')) {
+    const key = usTopic(left[0])
+    assert.ok(key, left[1])
+    assert.equal(key, usTopic(right[0]), right[1])
+    assert.notEqual(left[0], right[0])
     for(const [one,other] of [[left,right],[right,left]]){
       const [tab,id]=partner(one[0])
       assert.equal(id,other[0])
@@ -377,7 +535,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[346,299,290,243,236])
+  assert.deepEqual(overlapCounts,[349,299,293,243,236])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

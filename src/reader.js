@@ -1,7 +1,11 @@
+import {proteinPanel} from './proteins'
+import {seedDimensions} from './seed-size'
+import {stopsFor} from './sights'
 import {compareMeasurements} from './readings'
 import {sameOrigin,peerPlates} from './kinship'
 import {materials} from './materials'
 import aromaIndex from './folios/related-aromas.json'
+import retiredImages from './folios/retired-images.json'
 import hkVouchers from './folios/vouchers.json'
 import {volume,picture,sourcePhoto,sourceUid,mainlandLinks} from './folios'
 import {byId,herbs} from './data'
@@ -10,7 +14,7 @@ import {seedPanel} from './biology'
 import {allMolecules} from './molecule'
 import {folioStructures,plantAssays} from './chemistry'
 import {shareLink} from './edition'
-import {comparisonDeck,choosePair,comparePage} from './shape-room'
+import {comparisonDeck,choosePair,comparePage,observationLink} from './shape-room'
 import {illustrations,drawStudy} from './studies'
 
 let book,registry,chemistry,constituents
@@ -23,12 +27,15 @@ export async function loadFolios(load){
  ;[book,registry,chemistry,constituents]=loaded
 }
 const fmt=n=>String(n).padStart(2,'0')
-export const labels={株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',田:'生境',壳:'果皮与壳'}
+export const labels={部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
 const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
+ protected:'蒙古口蘑列入中国国家二级重点保护野生植物名录。请勿采挖。市售白蘑菇的名称见下方对照。',
+ poison:'有毒性风险。成分表保留原始样本名称，仅供辨名，请勿据图采集、加工或试吃。',
+ tigerFrog:'虎纹蛙是中国国家二级重点保护野生动物。勿捕捉或食用野生个体。其他地区的成分表不能作为来源、许可或食用合规的凭证。',
  wildgame:'仅收录各地原始名称。中国大陆《野生动物保护法》第三十一条禁止食用陆生野生动物。',
  bracken:'蕨菜含原蕨苷，存在潜在致癌风险。请查阅食物安全中心的风险说明，勿凭图采食。',
  hijiki:'羊栖菜可能含有较高水平的无机砷。香港食物安全中心建议避免食用，详见下方资料。',
@@ -43,6 +50,8 @@ const caution={
 export function medium(id,caption=''){
  const [title,,,,url]=registry[id]
  const context=caption+' '+title
+ if(id.startsWith('km'))return '种实显微图'
+ if(id.startsWith('kx'))return '种实 X 光图'
  if(id.startsWith('v'))return '形态示意'
  if(id.startsWith('s'))return '种检样本'
  if(id.startsWith('o'))return '论文图'
@@ -72,7 +81,7 @@ export function enlarge(key,pos){
  const i=(pos+photos.length)%photos.length
  const [id,,caption]=photos[i]
  return `<div class="zoomview">${step(key,i,-1,true)}<img alt="${esc(caption)}" src="${picture(id)}">${step(key,i,1,true)}</div>
- <div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${creditLine(id)}</div>`
+ <div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${seedDimensions(id)}${creditLine(id)}</div>`
 }
 export function createStudy(key,start=0){
  const d=book[key]
@@ -85,20 +94,31 @@ export function studyPage(state){
 }
 // Stable credit IDs survive changes in the number or order of plates.
 export function findImage(key,id){
- const index=book?.[key]?.photos.findIndex(v=>v[0]===id)
+ // Two archives may distribute the same photograph. Only follow a previous
+ // identifier when its replacement is actually present in this folio.
+ const target=Object.hasOwn(retiredImages,id)?retiredImages[id]:id
+ const index=book?.[key]?.photos.findIndex(v=>v[0]===target)
  return index>=0?index:undefined
 }
 function plateIndex(key,pos,photos,studies) {
  const groups=new Map()
- photos.forEach(([id,role,text],i)=>{
+ photos.forEach(([id,role,text,also=''],i)=>{
   const name=labels[role]
   if(!groups.has(name))groups.set(name,[])
-  groups.get(name).push(`<option value="${i}"${i===pos?' selected':''}>${fmt(i+1)}　${medium(id,text)} · ${esc(text)}</option>`)
+  groups.get(name).push(`<option value="${i}"${i===pos?' selected':''}>${fmt(i+1)}　${[...also].map(code=>labels[code]+' · ').join('')}${medium(id,text)} · ${esc(text)}</option>`)
  })
  const items=[...groups].map(([kind,options])=>`<optgroup label="${esc(kind)}">${options.join('')}</optgroup>`).join('')
  const extra=studies.length?`<optgroup label="形态示意">${studies.map((s,i)=>`<option value="${photos.length+i}">${s.name} · ${esc(s.caption)}</option>`).join('')}</optgroup>`:''
  return `<label class="plateDirectory"><select aria-label="按形态选图，${photos.length} 幅资料图${studies.length?"、"+studies.length+" 幅示意图":""}" data-plate-list="${key}" data-start="${pos}">${items}${extra}</select>
   <span>按形态选图 ${icon('ChevronDown',15)}</span></label>`
+}
+function stageLinks(key,photos,pos){
+ const stops=stopsFor(photos)
+ if(stops.length<2)return ''
+ return `<div class="stageLinks" role="group" aria-label="跳转到代表图">${stops.map(({slide,role,name})=>{
+  const label=name+(name===labels[role]?'':'（'+labels[role]+'）')+' · '+photos[slide][2]
+  return `<button type="button" data-act="stage:${key}:${slide}" aria-label="${esc(label)}" aria-pressed="${pos===slide}">${name}</button>`
+ }).join('')}</div>`
 }
 export function viewer(key,pos,reference=-1){
  const pictures=book[key].photos
@@ -107,14 +127,16 @@ export function viewer(key,pos,reference=-1){
  const drawings=illustrations(volume.get(key))
  const extra=drawings.length?`<div class="fieldSketches"><span>形态示意</span><div>${drawings.map((item,j)=>btn('compareViews:'+key+':'+pos+':'+(n+j),drawStudy(item,'hint'+j,true)+'<span>'+item.name+'</span>','studyHint','对照'+item.name+'示意图 · '+item.caption)).join('')}</div></div>`:''
  const pair=n+drawings.length>1?btn('compareViews:'+key+':'+pos,'形态对照'+icon('ArrowRight',15),'pickStudy'):''
- const description=`${labels[type]||'观察'} · ${caption}`
+ const description=`${labels[type]} · ${caption}`
  const changed=reference>=0&&reference!==pos
  const reset=changed?btn('view:'+key+':'+reference,'回到本条配图','returnSample','当前为对照图，回到本条配图'):''
  return `<div class="viewPage" data-image="${esc(id)}" data-initial="${reference}">
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`<img alt="${esc(caption)}" src="${picture(id)}"><span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
-    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${reset}</span>${step(key,pos,1)}</div>
+    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
+    ${stageLinks(key,pictures,pos)}
     ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt=""><span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
+    ${observationLink(key,pictures)}
     ${extra}
     <div class="viewTools"><details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>
  </div>`
@@ -261,6 +283,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   </section>
   ${para('风味分子与成分',d.chem)}
   ${moleculeLinks(p.key)}
+  ${proteinPanel(p.key)}
   ${folioStructures(constituents,p.key)}
   ${componentNotes(p.sci)}
   ${para('前世今生',d.history)}

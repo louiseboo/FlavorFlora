@@ -151,6 +151,24 @@ assert.ok(phyto.parts['Coriandrum sativum'].some(([organ, list]) =>
   organ === '叶' && list.some(([name]) => phyto.compounds[name] === '癸醛')))
 
 const food = read('food').rows
+const sources = load('src/folios/lookup').bySource
+const mappedUS = new Map(Object.entries(sources.food))
+for (const [uid] of read('composition').rows) {
+  const key = sources.composition[uid]
+  if (uid.startsWith('F')) {
+    assert.ok(key && dossiers[key], uid)
+    mappedUS.set(uid, key)
+  }
+}
+for (const [id,, group] of food) {
+  if ([3, 16, 17, 18, 19, 22].includes(group))
+    assert.ok(dossiers[sources.food[id]], id)
+}
+for (const [uid,, group] of read('composition').rows) {
+  if (uid.startsWith('J') && (group <= 8 || group === 16))
+    assert.ok(dossiers[sources.composition[uid]], uid)
+}
+
 const samples = new Map()
 const sampleIDs = new Set()
 const usSamples = food.map(r=>[String(r[0]),r[1],r[3]])
@@ -170,6 +188,13 @@ const grouped=[...samples.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).filter(([ke
 assert.deepEqual(matched,grouped.map(([,records])=>[records[0][1]===records[1][1]?'exact':'similar',...records]))
 const same=matched.filter(([rule])=>rule==='exact')
 assert.equal(matched.length,99)
+for (const [, left, right] of matched) {
+  const key = mappedUS.get(left[0])
+  assert.ok(key, left[0])
+  assert.equal(mappedUS.get(right[0]), key, right[0])
+  const ids = dossiers[key].samples.map(([, id]) => id)
+  assert.ok(ids.includes(left[0]) && ids.includes(right[0]), key)
+}
 assert.equal(sampleIDs.size,8217)
 assert.equal(same.length,95)
 assert.equal(same.filter(([,a,b])=>a[2]!==b[2]).length,76)

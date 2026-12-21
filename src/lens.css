@@ -84,3 +84,11 @@
   #options .categories .cat { padding-inline: 4px; }
   #options .categories { gap: 1px; }
 }
+
+#list .partHelp {
+  margin: -6px 0 21px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}

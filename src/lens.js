@@ -1,3 +1,4 @@
+import { firstPlate } from './sights'
 import { esc, icon, btn } from './ui'
 import { medium, galleryOf, labels } from './reader'
 import { picture } from './folios'
@@ -7,6 +8,7 @@ import { drawStudy, illustrations } from './studies'
 // and a powdered raw material does not imply permission to consume it.
 export const lenses = {
   plant: ['原株', '株'],
+  harvest: ['取用部位', '部'],
   source: ['来源与部位', '源部'],
   seed: ['籽实与核', '籽核'],
   growth: ['芽与孢子', '芽孢'],
@@ -63,23 +65,17 @@ export function matchingPlate(p, state) {
   const photos = galleryOf(p.key)
   if (!photos || !state.look) return
   const [, roles] = lenses[state.look]
-  let diagram
-  for (const role of roles) {
-    const slide = photos.findIndex(([id, type]) => type === role && !id.startsWith('v'))
-    if (slide >= 0 && state.art !== 'study') {
-      const [id, , caption] = photos[slide]
-      return { id, caption, label: labels[role], type: medium(id, caption), slide }
-    }
-    const drawn = photos.findIndex(([id, type]) => type === role && id.startsWith('v'))
-    if (drawn >= 0 && !diagram) {
-      const [id, , caption] = photos[drawn]
-      diagram = { id, caption, label: labels[role], type: '形态示意', slide: drawn, drawing: true }
-    }
+  const origin = state.art !== 'study' && firstPlate(photos, roles)
+  const drawing = !origin && state.art !== 'source' && firstPlate(photos, roles, true)
+  if (origin || drawing) {
+    const { slide, role } = origin || drawing
+    const [id, , caption] = photos[slide]
+    const type = drawing ? '形态示意' : medium(id, caption)
+    return { id, caption, label: labels[role], type, slide, drawing: Boolean(drawing) }
   }
   if (state.art === 'source') return
-  if (diagram) return diagram
   const studies = illustrations(p)
-  const index = studies.findIndex(s => roles.includes(s.role) && !s.relative)
+  const index = studies.findIndex(s => !s.relative && (roles.includes(s.role) || (s.also && roles.includes(s.also))))
   if (index < 0) return
   const item = studies[index]
   return { item, caption: item.caption, label: item.name, type: '形态示意', slide: photos.length + index, drawing: true }
