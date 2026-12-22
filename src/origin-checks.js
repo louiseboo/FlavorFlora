@@ -24,7 +24,37 @@ for (const entry of cases) {
 export const exampleTab = id => byId.get(id)?.tab
 export const exampleSample = id => byId.has(id)
 
-export function sampleNote(tab, id) {
+const sections = new Map()
+cases.forEach(([title,,,,, group], index) => {
+  if (!sections.has(group)) sections.set(group, [])
+  sections.get(group).push([index, title])
+})
+
+function noteFold(entry, volume, current = '', key = '') {
+  const [title, , , rows] = entry
+  return `<details class="reviewFold" data-review="${rows[0][0]}">
+    <summary>${esc(title)}${icon('ChevronDown', 16)}</summary>
+    ${comparison(entry, volume, current, key)}
+  </details>`
+}
+
+// With a source open the selected review sits beside its label. A direct
+// visit to the food itself should also offer the same comparisons.
+export function sampleReviews(volume, key, rows, tab, id) {
+  const active = byId.get(id)
+  const entries = new Set()
+  for (const [source, uid] of rows) {
+    const hit = byId.get(uid)
+    if (hit && hit.tab === source) entries.add(hit.entry)
+  }
+  for (const entry of cases) if (entry[4] === key) entries.add(entry)
+  if (active && active.tab === tab) entries.delete(active.entry)
+  if (!entries.size) return ''
+  return `<div class="sampleReviews"><h4>辨名对照</h4>${[...entries].map(entry =>
+    noteFold(entry, volume, '', key)).join('')}</div>`
+}
+
+export function sampleNote(tab, id, volume, key) {
   const found = byId.get(id)
   if (!found || tab !== found.tab) return ''
   const [, status, text] = found.entry
@@ -32,38 +62,51 @@ export function sampleNote(tab, id) {
   const line = sci ? `原表学名 <i lang="la">${esc(sci)}</i>` : esc(found.raw || '')
   return `<aside class="sourceReview">
     <b>${esc(status)}</b> <span>${line}</span><p>${esc(text)}</p>
+    ${volume ? noteFold(found.entry, volume, id, key) : ''}
   </aside>`
 }
 
-function regionalLink([tab, id, title, raw]) {
+function sampleLink(id, title, description, source, current) {
+  const here = current === id
+  const label = `<b>${esc(title)}</b>${here ? icon('Check', 15) : icon('ArrowRight', 15)}
+      ${description}<small>${source}${here ? ' · 本条' : ''}</small>`
+  return here ? `<div class="checkLink" aria-current="true">${label}</div>`
+    : btn('evidence:' + id, label, 'checkLink')
+}
+
+function regionalLink([tab, id, title, raw], current) {
   if (tab === 'mainland')
     return `<a class="checkLink" target="_blank" rel="noopener noreferrer" href="https://nlc.chinanutri.cn/fq/foodinfo/${id}.html">
       <b>${esc(title)}</b>${icon('ArrowUpRight', 15)}
       <small>中国大陆 · 成分表 ${id} · 联网查看</small></a>`
   const source = tab === 'local' ? '台湾地区' : id.startsWith('J') ? '日本' : '美国'
-  return btn('evidence:' + id, `<b>${esc(title)}</b>${icon('ArrowRight', 15)}
-    ${raw ? '<span>' + esc(raw) + '</span>' : ''}
-    <small>${source} · ${esc(id)}</small>`, 'checkLink')
+  const code = id.startsWith('F') ? 'FDC ' + esc(id.slice(1)) : esc(id)
+  return sampleLink(id, title, raw ? `<span>${esc(raw)}</span>` : '', source + ' · ' + code, current)
 }
 
 export function originExample(index, volume) {
-  const entry = cases[index] || cases[0]
+  return comparison(cases[index] || cases[0], volume)
+}
+
+function comparison(entry, volume, current, key) {
   const [, status, note, rows, peer] = entry
   const samples = rows.map(([id, label, raw]) => {
     const sci = registry.scientific[id]
-    return btn('evidence:' + id, `<b>${esc(label)}</b>${icon('ArrowRight', 15)}
-      <span>${sci ? '<i lang="la">' + esc(sci) + '</i>' : esc(raw)}</span>
-      <small>美国 · FDC ${id} · NDB ${registry.numbers[id]}</small>`, 'checkLink')
+    const name = `<span lang="en">${esc(raw)}</span>` +
+      (sci ? `<i lang="la">${esc(sci)}</i>` : '')
+    return sampleLink(id, label, name, `美国 · FDC ${id} · NDB ${registry.numbers[id]}`, current)
   })
-  if (peer) {
+  if (peer && peer !== key) {
     const p = volume.get(peer)
     samples.push(btn('folio:' + peer, `<b>${esc(p.name)}</b>${icon('ArrowRight', 15)}
-      <span><i lang="la">${esc(p.sci)}</i></span><small>${p.medIndex ? '中国食药物质' : '对照图版'}</small>`, 'checkLink'))
+      ${p.sci ? '<i lang="la">' + esc(p.sci) + '</i>' : ''}
+      <small>${p.medIndex != null ? '中国食药物质' : '对照图版'}</small>`, 'checkLink'))
   }
   const also = samplesFor(entry)
-  return `<p><strong>${esc(status)}</strong>${esc(note)}</p><div class="checkLinks">${samples.join('')}</div>` +
+  const intro = current ? '' : `<p><strong>${esc(status)}</strong>${esc(note)}</p>`
+  return intro + `<div class="checkLinks">${samples.join('')}</div>` +
     (also.length ? `<p class="otherSources">各地原表对照 <small>同名样本可能来自不同物种、部位或配方</small></p>
-      <div class="checkLinks">${also.map(regionalLink).join('')}</div>` : '')
+      <div class="checkLinks">${also.map(row => regionalLink(row, current)).join('')}</div>` : '')
 }
 
 function caseIndex(query) {
@@ -72,7 +115,7 @@ function caseIndex(query) {
   // Prefer an exact local identifier to a mention within a longer number.
   const match = cases.findIndex(row =>
     row[3].some(([id]) => id === q || String(registry.numbers[id]) === q) ||
-    samplesFor(row).some(([,id]) => norm(id) === q))
+    samplesFor(row).some(([,id]) => norm(id) === q || (id[0] === 'F' && id.slice(1) === q)))
   if (match !== -1) return match
   return cases.findIndex(entry => norm(entry[0]).includes(q) ||
     entry[3].some(([id, label, raw]) => [id, label, raw, registry.numbers[id], registry.scientific[id]].some(s => norm(s).includes(q))) ||
@@ -84,7 +127,10 @@ export const hasOriginCase = query => caseIndex(query) >= 0
 export function originGuide(volume, query = '') {
   const hit = caseIndex(query)
   const selected = Math.max(hit, 0)
-  const options = cases.map(([title], i) => `<option value="${i}"${i === selected ? ' selected' : ''}>${esc(title)}</option>`)
+  const options = [...sections].map(([group, list]) =>
+    `<optgroup label="${esc(group)}">${list.map(([i, title]) =>
+      `<option value="${i}"${i === selected ? ' selected' : ''}>${esc(title)}</option>`
+    ).join('')}</optgroup>`)
   return `<details class="originCases"${hit >= 0 ? ' open' : ''}>
     <summary>同名就能合并吗？看 ${cases.length} 组辨名实例</summary>
     <div><label>对照原表与图鉴<select data-check-name>${options.join('')}</select></label>

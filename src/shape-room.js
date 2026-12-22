@@ -1,3 +1,4 @@
+import { microscopeRoles } from './microscope'
 import { detailImage, selectedDetail } from './closeups'
 import observations from './folios/observations.json'
 import additional from './folios/more-observations.json'
@@ -15,8 +16,9 @@ export function observationLink(key,photos) {
     const a=photos.findIndex(row=>row[0]===left)
     const b=photos.findIndex(row=>row[0]===right)
     if(a<0||b<0)return ''
-    const group=index===0?'pairedPlates':frames?'microPair':'extraPair'
-    return btn(`compareViews:${key}:${a}:${b}`,`<small>${frames?'镜下':'对读'}</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,'lessonRow '+group)
+    const microscope=frames&&[left,right].some(id=>microscopeRoles(id))
+    const group=index===0?'pairedPlates':microscope?'microPair':'extraPair'
+    return btn(`compareViews:${key}:${a}:${b}`,`<small>${microscope?'镜下':frames?'细看':'对读'}</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,'lessonRow '+group)
   }).join('')
 }
 const panelId=item=>item.sketch

@@ -817,11 +817,9 @@ input::placeholder {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+/* Keep text at full contrast even in the first frame of a dialog. */
 @keyframes rise {
-  from {
-    transform: translateY(4px);
-    opacity: 0;
-  }
+  from { transform: translateY(4px); }
 }
 @media (hover: hover) {
   .card:hover .art img,

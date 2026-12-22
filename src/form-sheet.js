@@ -18,7 +18,11 @@ const stages = [
 ]
 // Show the plant's different edible parts and make clear which one is
 // ground. A shared ingredient can yield more than one distinct powder.
-const leads = { C79: { 部: 'w2fbbea8c5348f', 粉: 'd807f39ef55242' } }
+const leads = {
+  C79: { 部: 'w2fbbea8c5348f', 粉: 'd807f39ef55242' },
+  C88: { 籽: 'of304dae1444ff' },
+}
+export const preferredPlate = (key, role, id) => !!id && leads[key]?.[role] === id
 const number = n => String(n).padStart(2, '0')
 const drawn = item => item.sketch || item.id?.startsWith('v')
 
@@ -37,8 +41,10 @@ export function arrangeForms(key, deck) {
       // Dedicated photographs take precedence over drawings. Use a second
       // image for a second role when two equally relevant pictures exist.
       const archival = role === '株' && ['馆藏标本', '历史图绘'].includes(item.kind)
-      const pinned = item.id && leads[key]?.[role] === item.id
-      const score = pinned ? -1 : (drawn(item) ? 16 : 0) + (archival ? 8 : 0) + (featured.has(view) ? 4 : 0) +
+      const pinned = preferredPlate(key, role, item.id)
+      // Keep ground samples ahead of microscopic fields when both exist.
+      const micro = role === '粉' && /显微/.test(item.kind)
+      const score = pinned ? -1 : (drawn(item) ? 16 : 0) + (archival || micro ? 8 : 0) + (featured.has(view) ? 4 : 0) +
         (item.role === role ? 0 : 2) + (panel ? 0 : 1)
       options.push({ view, score, i, panel })
     })
@@ -122,7 +128,7 @@ export function referencePages(key, literature) {
   </section>`
 }
 
-export function formSheet({ p, deck, part }, literature, current, chosen, expanded = false) {
+export function formSheet({ p, deck, part }, literature, current, chosen, expanded = false, related = '') {
   const { first, rest } = arrangeForms(p.key, deck)
   // Comparisons use two distinct works, in their original framing. When
   // choosing a pair, don't offer two details of the same source as a pair.
@@ -169,6 +175,7 @@ export function formSheet({ p, deck, part }, literature, current, chosen, expand
       <h2 id="zoomTitle">${esc(p.name)}${p.sci ? ` <i lang="la">${esc(p.sci)}</i>` : ''}</h2>
       <p>${esc(part)}</p>
     </header>
+    ${related}
     <div class="sheetTools">
       <div role="status">${chosen ? chosen.length ? '已选 ' + number(chosen[0]+1) + '，再选一幅' : '依次选两幅图' : '点图放大'}</div>
       ${btn('pairForms',chosen ? '取消对照' : '选两幅对照','sheetCompare')}

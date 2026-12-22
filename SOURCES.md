@@ -50,6 +50,13 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [双图观察](src/folios/observations.json)和[其他对照组](src/folios/more-observations.json)引用相同的署名编号。杏、郁李和桃的种仁样本另见[原始数据与拍摄信息](https://doi.org/10.5281/zenodo.21537568)。原作者的许可与来源随图列出。同一品种的不同批次也会有色泽和外形差异。
 
+## 地区异名和加工样本
+
+- [辨名条目](src/folios/species-cases.json)逐行保留美国原名与 FDC 编号。[地区对照](src/folios/case-links.json)以原表编号连接大陆、台湾地区、日本和美国的相关记录。同一物种的不同部位、同一配方的干样与湿样各自保留。错置条目的[旧链接](src/folios/previous.json)仍指向原始测定记录。
+- 美国 SR Legacy 的 Spices and Herbs 类共 63 行，42 行以 Spices 开头。原表学名与 [邱园的绿豆蔻](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A796556-1)和[肉桂](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A463288-1)对应。通名没有指定物种的产品在原来的通名页查阅。罂粟籽只作境外原始记录保留，遵循[原国家卫计委批复中对罂粟种子的排除](https://www.nhc.gov.cn/sps/c100087/201306/757c0cedc1504f4c924483368e3a1f0d.shtml)。
+- 美国历史表 Baby Foods 类的 345 行按产品、原料与状态分别索引。strained 和 junior 的质地译名参考[国际食品法典 CXS 73](https://www.fao.org/input/download/standards/289/CXS_073e_u.pdf)。旧配方和品牌仅用于辨认历史数据，不能据此选择产品或调配。另见[美国疾控中心的婴幼儿饮食提示](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html)。
+- [原料关系](src/folios/materials.txt)用于展开同类原料和制品的图版。原植物、果实、粉末、显微图等保留原图署名与图注。原料研究只提供风味线索，具体样本的成分表不据此填值。
+
 ## 显微图与历史图绘
 
 - [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。

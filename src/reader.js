@@ -1,5 +1,5 @@
 import {historical,microscopeRoles} from './microscope'
-import {sampleNote} from './origin-checks'
+import {sampleNote,sampleReviews} from './origin-checks'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
@@ -10,6 +10,7 @@ import {detailImage,detailKeys,detailFor,hasDetail} from './closeups'
 import {compareMeasurements,usWords,sampleTerms} from './readings'
 import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
 import {materials} from './materials'
+import {sourceLayers, sourcePlates} from './source-plates'
 import aromaIndex from './folios/related-aromas.json'
 import retiredImages from './folios/retired-images.json'
 import {herbarium,specimenModel} from './herbarium'
@@ -58,6 +59,10 @@ const caution={
  class:'这是一个商品类别或通名。配图仅示例，不能单凭名称认定具体物种。',
  archive:'仅作境外名录与植物学对照，请勿据此采食或添加。',
  animalArchive:'仅供核对动物名称与原始资料。历史记录不代表当地现行许可，请勿据此猎捕或食用野生动物。',
+ babyFood:'美国历史产品样本。细泥型和带颗粒型描述原表质地，不代表适用月龄。图版只作原料和同类制品对照，不能据此选择产品或安排喂养。',
+ babyJuice:'美国历史产品样本，仅供核对原表。美国疾控中心提醒，未满一岁的婴儿不应饮用果汁或蔬菜汁。图版展示同类制品。',
+ babyCereal:'美国历史产品样本，不能用来调配或安排喂养。美国疾控中心提醒，未满一岁不要喂蜂蜜或把牛奶当饮品。图版展示原料和同类制品。',
+ rehydration:'历史成分样本，不能据此自行配制、选用或确定补液量。照片仅作包装对照，具体请咨询医务人员。',
  infant:'仅供阅读成分表，不用于选择产品、调配或确定喂养量。请留意原表中的样品状态和计量单位。',
  supplement:'仅作历史样本和配料对照，不作为疾病饮食、产品选择或用量建议。'
 }
@@ -67,6 +72,7 @@ export function medium(id,caption=''){
  const [title,,,,url]=registry[id]
  const context=caption+' '+title
  if(historical(id))return '显微图绘 · 1904'
+ if(title.includes('Icones Plantarum Asiaticarum'))return '历史图绘'
  if(title.startsWith('CT · '))return 'X 射线断层'
  if(id.startsWith('km'))return '种实显微图'
  if(id.startsWith('kx'))return '种实 X 光图'
@@ -120,8 +126,12 @@ export function findImage(key,id){
  const index=book?.[key]?.photos.findIndex(v=>v[0]===target)
  return index>=0?index:undefined
 }
-export function formsPage({state,current,chosen,expanded}){
- return formSheet(state,book[state.p.key].literature,current,chosen,expanded)
+export function formsPage(sheet){
+ const {state,current,chosen,expanded,sourceStage,sourceOpen}=sheet
+ const key=state.p.key
+ sheet.sources??=sourceLayers(key,book,medium)
+ const related=chosen?'':sourcePlates(key,sheet.sources,sourceStage,sourceOpen)
+ return formSheet(state,book[key].literature,current,chosen,expanded,related)
 }
 function plateIndex(key,pos,photos,studies) {
  const groups=new Map()
@@ -262,18 +272,23 @@ function indexSamples(section){
 }
 export function samplePosition(dialog){
  const input=dialog.querySelector('[data-sample-find]')
- if(!input)return
+ const reviews=[...dialog.querySelectorAll('[data-review][open]')].map(el=>el.dataset.review)
+ if(!input)return reviews.length?{reviews}:undefined
  const groups=[...dialog.querySelectorAll('#regionList .sampleGroup')]
  const index=sampleIndexes.get(dialog.querySelector('#regionList'))
  return {
-  query:input.value,
+  reviews,query:input.value,
   expanded:groups.map((group,i)=>group.hasAttribute('data-filtering')?
    !!index?.[i].expanded:!!group.querySelector('details[open]'))
  }
 }
 export function restoreSamples(dialog,previous){
+ if(!previous)return
+ if(previous.reviews?.length)dialog.querySelectorAll('[data-review]').forEach(el=>{
+  el.open=previous.reviews.includes(el.dataset.review)
+ })
  const input=dialog.querySelector('[data-sample-find]')
- if(!input||!previous)return
+ if(!input||!previous.expanded)return
  dialog.querySelectorAll('#regionList .sampleGroup').forEach((group,i)=>{
   const list=group.querySelector('details')
   if(list)list.open=previous.expanded[i]
@@ -325,7 +340,7 @@ function sampleGroup(p,d,tab,uid){
   const more=rows.length>4?`<details${rows.slice(3).some(s=>s.includes('aria-current="true"'))?' open':''}><summary>另看 ${rows.length-3} 条记录</summary>${rows.slice(3).join('')}</details>`:''
   return `<div class="sampleGroup"><h4>${sources[g]} <span>${rows.length}</span></h4>${rows.slice(0,more?3:4).join('')}${more}</div>`
  }).join('')
- return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。能量按每 100 克可食部分列出。各库样本与算法有别，请先分清鲜、干、生、熟。</p>${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
+ return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。能量按每 100 克可食部分列出。各库样本与算法有别，请先分清鲜、干、生、熟。</p>${sampleReviews(volume,p.key,samples,tab,uid)}${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
 }
 function discover(p,d,tab,uid){
  const refs=(d.references||[]).map(([t,u,title],i)=>tab===t&&u===uid?'':btn('refer:'+p.key+':'+i,`<span><small>${origin[t]||'名录'}</small>${esc(title)}</span>${icon('ChevronRight',16)}`,'folioRef')).filter(Boolean)
@@ -373,7 +388,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?' / 100 g':''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${record?.quantity||''}
-  ${sampleNote(tab,uid)}
+  ${sampleNote(tab,uid,volume,p.key)}
   <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}

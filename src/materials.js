@@ -34,5 +34,6 @@ export function materials(key,book){
  return `<section class="essay pantryIndex">
    <h3>${heading}</h3><p>${esc(group.text)}</p>
    <div class="pantryItems">${choices}</div>
+   ${btn('pantrySheet:'+key,'按形态看相关图版'+icon('ArrowRight',14),'openSources')}
  </section>`
 }

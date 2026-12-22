@@ -30,6 +30,7 @@ import './portion.css'
 import './sections.css'
 import './closeups.css'
 import './form-sheet.css'
+import './source-plates.css'
 import {setDetail,nextDetail} from './closeups'
 import {updatePortion} from './portion'
 import {selectInStudy,nextInStudy,pairQuery,readPair} from './shape-room'
@@ -302,12 +303,12 @@ function openPanel(obj,record=true){
   })
  }else paint()
 }
-function startSheet(key,trigger){
+function startSheet(key,trigger,sourceOpen){
  if($('.folioSpread',dialog)?.dataset.key!==key)return
  const current=Number($('[data-plate-list]',dialog)?.dataset.start)||0
  const state=createStudy(key,current)
  if(!state)return
- paintSheet({state,current,trigger,scroll:0})
+ paintSheet({state,current,trigger,scroll:0,sourceOpen},sourceOpen?'.sourcePlates summary':null)
 }
 function paintSheet(sheet,target){
  zoomState={sheet}
@@ -320,6 +321,8 @@ function paintSheet(sheet,target){
 }
 function keepSheet(sheet){
  sheet.expanded=$('.sheetMore',zoom)?.open
+ const sources=$('.sourcePlates',zoom)
+ if(sources)sheet.sourceOpen=sources.open
  sheet.scroll=zoom.scrollTop
 }
 function toggleSheetPair(){
@@ -650,7 +653,29 @@ document.addEventListener('click',async e=>{
    break
  }
  case 'expandView':zoomFolio(k,+b,el.closest('.viewPage')?.querySelector('.detailKeys')?.dataset.panel);break
+ case 'pantrySheet':startSheet(k,el,true);break
  case 'formSheet':startSheet(k,el);break
+ case 'sourceStage':{
+  const sheet=zoomState?.sheet
+  if(sheet&&!sheet.chosen&&sheet.sources.some(row=>row.id===k)){
+   keepSheet(sheet)
+   sheet.sourceStage=k
+   paintSheet(sheet,'[data-act="sourceStage:'+k+'"]')
+  }
+  break
+ }
+ case 'sourcePrint':{
+  const sheet=zoomState?.sheet
+  if(!sheet||sheet.chosen)break
+  const row=sheet.sources.find(r=>r.id===sheet.sourceStage)||sheet.sources[0]
+  const item=row?.items[i]
+  if(item){
+   keepSheet(sheet)
+   sheet.target='[data-act="sourcePrint:'+i+'"]'
+   zoomFolio(item.key,item.i,item.panel,sheet)
+  }
+  break
+ }
  case 'pairForms':toggleSheetPair();break
  case 'chooseForm':chooseForm(i,el);break
  case 'returnToForms':{
@@ -888,6 +913,8 @@ zoom.addEventListener('close',()=>{
   if(zoomState.owner===active&&zoomState.key===$('.folioSpread',dialog)?.dataset.key){
    goView(zoomState.key,zoomState.pos,'photo',zoomState.panel)
    $('.viewZoom',dialog)?.focus({preventScroll:true})
+  }else if(zoomState.owner===active&&zoomState.backSheet?.trigger?.isConnected){
+   zoomState.backSheet.trigger.focus({preventScroll:true})
   }
   zoomState=null;return
  }

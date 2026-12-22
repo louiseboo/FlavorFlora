@@ -9,7 +9,7 @@ const images = Object.values(book).flatMap(item => item.photos)
 const credits = json('public/data/plateCredits.json')
 let total = 0
 for (const [id, [width, height, parts]] of Object.entries(details)) {
-  assert.match(id, /^[a-z][a-z0-9]+$/)
+  assert.match(id, /^(?:[a-z][a-z0-9]+|p[0-9]+-[a-z0-9]+)$/)
   assert.ok(credits[id], id)
   const refs = images.filter(([path]) => path === id)
   assert.ok(refs.length, 'unattached close-up ' + id)

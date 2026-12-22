@@ -179,7 +179,7 @@
 .originCases label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; }
 .originCases select { max-width: 100%; min-width: 0; min-height: 44px; padding: 5px 28px 5px 10px; font: 16px/1.4 var(--sans); color: var(--ink); border: 1px solid var(--divider); border-radius: 3px; background: white; }
 .originCases .checkExample p, .folioText .sourceReview p { margin: 10px 0 12px; font: 400 15px/1.75 var(--sans); }
-.checkExample strong, .sourceReview b { margin-right: 12px; font-weight: 600; color: var(--deep); }
+.checkExample strong, .reviewFold strong, .sourceReview b { margin-right: 12px; font-weight: 600; color: var(--deep); }
 .checkLinks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)); gap: 9px; }
 .checkLink { display: grid; grid-template-columns: minmax(0,1fr) 16px; align-items: center; gap: 2px 6px; min-width: 0; padding: 10px 12px; text-align: left; white-space: normal; color: var(--deep); border: 1px solid var(--divider); border-radius: 3px; background: var(--paper); font-size: 15px; line-height: 1.5; }
 .checkLink, .sourceReview { overflow-wrap: anywhere; text-decoration: none; }
@@ -189,6 +189,19 @@
 .checkLink span, .checkLink small { grid-column: 1/-1; color: var(--muted); }
 .checkLink small { font: 400 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 .checkLink i, .sourceReview i { font-family: Georgia,serif; }
+.checkLink > i { grid-column: 1/-1; font-size: 15px; color: var(--green); }
+.sampleReviews { margin-block: 18px; }
+.reviewFold { border-top: 1px solid var(--divider); margin-top: 10px; }
+.reviewFold summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding-block: 8px; gap: 14px; font: 600 15px/1.55 var(--sans); color: var(--deep); cursor: pointer; }
+.reviewFold summary::-webkit-details-marker { display: none; }
+.reviewFold summary svg { flex-shrink: 0; }
+.reviewFold[open] summary svg { transform: rotate(180deg); }
+.reviewFold .otherSources { padding-top: 6px; }
+.reviewFold .checkLinks { margin-block: 6px 14px; }
+.reviewFold .checkLink { align-content: start; background: var(--paper); font: 400 14px/1.5 var(--sans); }
+.reviewFold .checkLink b { margin: 0; color: var(--ink); }
+.reviewFold .checkLink[aria-current] { background: #eef1eb; border-color: var(--green); }
+.reviewFold button.checkLink:hover, .reviewFold a.checkLink:hover { border-color: var(--green); background: white; }
 .sourceReview { border-left: 2px solid var(--green); background: var(--sand); margin-block: 14px; padding: 10px 14px; }
 .sourceReview span { color: var(--muted); font-size: 14px; }
 .folioText .sourceReview p { margin: 4px 0 0; }

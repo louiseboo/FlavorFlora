@@ -149,10 +149,53 @@ try {
     }
   }
   assert.equal(exampleTab('constructor'), undefined)
+  const toothfish = originGuide(volume, 'FDC 2747668')
+  for (const id of ['F2747668', 'J0416301', 'J10265'])
+    assert.ok(toothfish.includes('data-act="evidence:' + id + '"'))
+  assert.match(toothfish,/美国 · FDC 2747668/)
   assert.ok(originGuide(volume, 'Spices, coriander leaf, dried').includes('data-act="evidence:170921"'))
   assert.ok(originGuide(volume, '芫荽').includes('data-act="evidence:E4000101"'))
   assert.ok(originGuide(volume, '咖啡沖泡包').includes('data-act="evidence:O0900301"'))
   const us = json('public/data/food.json')
+  const usHerbs = us.rows.filter(row => us.categories[row[2]] === 'Spices and Herbs')
+  assert.equal(usHerbs.length, 63)
+  assert.equal(usHerbs.filter(row => row[1].startsWith('Spices,')).length, 42)
+  for (const [uid] of usHerbs) {
+    assert.ok(seenReviews.has(String(uid)), 'spice comparison ' + uid)
+    // The USDA poppy seed entry is available as an archive record only.
+    assert.equal(spices.includes(bySource.food[uid]), uid !== 171330, 'spice attachment ' + uid)
+    if(uid === 171330) assert.equal(book[bySource.food[uid]].caution, 'archive')
+  }
+  assert.equal(set(reviews.map(r => r[5])).size, 6)
+  assert.ok(reviews.every(r => r[5] && r.length === 6))
+  for (const [term, ids] of [
+    ['粉姜', ['E1900102', 'P0102001', '170926', '172231']],
+    ['NDB 02012', ['170921', '170922']],
+    ['青豆', ['170419', '170010', '169961']],
+    ['香蕉米粉', ['170974', '173534']],
+  ]) for (const uid of ids) {
+    assert.ok(originGuide(volume, term).includes('data-act="evidence:' + uid + '"'), term)
+  }
+  for (const [tab, uid, prev, dest] of [
+    ['food','170919','X62','C85'], ['food','171320','F27','C76'],
+    ['composition','J17091','F54','F50']
+  ]) assert.equal(revisedTopic(prev,tab,uid),dest)
+  const infant = us.rows.filter(row => us.categories[row[2]] === 'Baby Foods')
+  assert.equal(infant.length,345)
+  for(const [uid, title,, kcal] of infant) {
+    const topic=bySource.food[uid], entry=book[topic]
+    assert.ok(entry && entry.photos.length>=2, 'baby food ' + uid)
+    const sample = entry.samples.find(([t,id])=>t==='food' && String(uid)===id)
+    assert.ok(sample && sample[2] && sample[3]===title && sample[4], uid)
+    assert.equal(Number(sample[5]),Number(kcal),uid)
+    if(!['B371','B449'].includes(topic))
+      assert.ok(['babyFood','babyJuice','babyCereal','infant','rehydration'].includes(entry.caution),topic)
+  }
+  assert.equal(book.B686.caution,'rehydration')
+  for (const id of ['B659','B660','B661']) assert.equal(book[id].caution,'babyJuice')
+  for (const id of ['B664','B665','B666']) assert.equal(book[id].caution,'babyCereal')
+  assert.deepEqual(book.B664.samples.slice(0,2).map(r=>[r[1],r[4],r[5]]),
+    [['170974','干样',404],['173534','与全脂奶调制后',86]])
   const beverages = us.rows.filter(row => us.categories[row[2]] === 'Beverages')
   assert.equal(beverages.length, 366)
   for (const [id] of beverages) assert.ok(bySource.food[id], String(id))
@@ -226,6 +269,8 @@ try {
     await server.ssrLoadModule('/src/studies.js')
   const { ingredients, materials } =
     await server.ssrLoadModule('/src/materials.js')
+  const { sourceLayers, sourcePlates } = await server.ssrLoadModule('/src/source-plates.js')
+  const { microscopeRoles } = await server.ssrLoadModule('/src/microscope.js')
   const { comparisonDeck, choosePair, selectInStudy, nextInStudy, pairQuery, readPair } =
     await server.ssrLoadModule('/src/shape-room.js')
   const { lenses, matchingPlate, readPlateAddress, plateAddress } =
@@ -379,7 +424,7 @@ try {
   assert.equal(plateAddress(readPlateAddress('#plates/med/model?art=study')), '#plates/med/model')
   const usedStudies = new Set()
   const withRefs = new Set()
-  let drawings = 0, sampleLinks = 0
+  let drawings = 0, sampleLinks = 0, relatedSheets = 0, relatedViews = 0
   await loadFolios(data)
   assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
   assert.deepEqual(set(Object.keys(search.topics)), set(volume.keys()))
@@ -634,6 +679,36 @@ try {
       web(url)
       withRefs.add(drawingKey)
     }
+    // Source plates stay attached to the original material, including
+    // photographs with several views of an ingredient on the same sheet.
+    const layers = sourceLayers(key, book, medium)
+    if (ingredients.has(key)) {
+      relatedSheets++
+      const items = ingredients.get(key).items
+      const targets = items.map(row => row.p.key)
+      assert.equal(layers[0].id, 'pick')
+      assert.deepEqual(layers[0].items.map(row => row.key), targets)
+      assert.ok(essay.includes('data-act="pantrySheet:' + key + '"'))
+      for (const layer of layers) {
+        const html = sourcePlates(key, layers, layer.id, true)
+        assert.ok(html.includes('class="sourcePlates" open'))
+        assert.equal((html.match(/data-act="sourcePrint:/g) || []).length, layer.items.length)
+        for (const view of layer.items) {
+          const [id, kind, caption, also = ''] = book[view.key].photos[view.i]
+          assert.ok(targets.includes(view.key) && view.key !== key, key)
+          assert.equal(id, view.id)
+          assert.ok(view.caption && view.type && caption)
+          if (layer.id === 'powder') assert.ok((kind + also).includes('粉') && !microscopeRoles(id))
+          if (layer.id === 'lens') assert.ok(microscopeRoles(id))
+          if (view.panel) assert.equal(detailFor(id,
+            layer.id === 'lens' ? '微' : layer.id === 'pick'
+            ? items.find(row => row.p.key === view.key && row.role === kind).role
+            : [...({ plant:'株', bloom:'花果穗', seed:'籽核', fresh:'鲜', dry:'干', powder:'粉' })[layer.id]]
+              .find(c => (kind + also).includes(c)), view.key), view.panel)
+          relatedViews++
+        }
+      }
+    } else assert.equal(layers.length, 0)
     for (const { p: dest, role } of ingredients.get(key)?.items || []) {
       const idx = book[dest.key].photos.findIndex(([, label]) => label === role)
       assert.ok(idx >= 0, key + ' ' + dest.key + role)
@@ -675,7 +750,9 @@ try {
   assert.deepEqual(usedStudies, set(rows.map(line => line.split('|')[0])))
   assert.deepEqual(withRefs, set(Object.keys(json('src/folios/study-refs.json'))))
   for (const k of Object.keys(vouchers)) assert.ok(volume.has(k), k)
-  assert.ok(drawings >= 1354 && sampleLinks >= 444)
+  assert.ok(relatedSheets >= 191 && relatedViews >= 2848)
+  console.log('OK ·', relatedSheets, 'related galleries and', relatedViews, 'linked views')
+  assert.ok(drawings >= 1354 && sampleLinks >= 571)
   console.log('OK ·', drawings, 'sketches,', sampleLinks, 'material links,',
     set(Object.values(vouchers).flat().map(([id]) => id)).size, 'herbarium records')
   for (const field of ['history', 'shape', 'chem'])
@@ -802,7 +879,7 @@ try {
     const row = inlineRecord(foodTable,'food',hits[0])
     for(const label of ['香菜干叶','FDC 170921','Spices, coriander leaf, dried','279 kcal / 100 g'])assert.ok(row.includes(label))
   }
-  for(const term of ['香菜干叶','芫荽籽','豆腐']){
+  for(const term of ['香菜干叶','芫荽籽','豆腐','香蕉米粉','全脂奶香蕉米糊','豌豆泥','绿豆蔻']){
     const [first] = collate('food',foodTable,term).hits
     assert.ok(foodNames[foodTable.rows[first][0]][0].includes(term),term)
   }
@@ -985,7 +1062,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[417,336,343,262,281])
+  assert.deepEqual(overlapCounts,[418,336,345,263,281])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

@@ -1,0 +1,74 @@
+.openSources {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  color: var(--green);
+  font-size: 14px;
+}
+.sourcePlates {
+  border-top: 1px solid var(--rule);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.sourcePlates summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  color: var(--green);
+}
+.sourcePlates summary::-webkit-details-marker { display: none; }
+.sourcePlates summary strong { font: 640 19px/1.5 var(--display); }
+.sourcePlates summary .ic { margin-left: auto; }
+.sourcePlates[open] summary .ic { transform: rotate(180deg); }
+.sourcePlates summary span, .sourceCount, .sourcePrints button > span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.sourcePlates p { font-size: 14px; margin: 0 0 10px; line-height: 1.65; }
+.sourceStages { display: flex; flex-wrap: wrap; gap: 5px; }
+.sourceStages button {
+  min-height: 36px;
+  padding: 2px 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 14px;
+  color: var(--deep);
+}
+.sourceStages button:hover, .sourcePrints button:hover .sheetPhoto { border-color: var(--green); }
+.sourceStages [aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.sourcePrints {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(148px, 100%), 1fr));
+  align-items: start;
+  gap: 10px;
+  margin: 14px 0 9px;
+}
+.sourcePrints button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.sourcePrints strong { font: 600 16px/1.45 var(--display); color: var(--ink); margin-top: 5px; }
+.sourcePrints .sheetPhoto { aspect-ratio: 1.35; }
+.sourceCount { padding-bottom: 3px; }
+@media (max-width: 575px) {
+  .sourcePrints { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .sourcePrints:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sourcePrints .sheetPhoto { aspect-ratio: 1.12; }
+  .sourcePrints strong { font-size: 15px; }
+  .sourcePlates summary strong { font-size: 17px; }
+  .sourceStages button { font-size: 13px; padding-inline: 10px; }
+}
