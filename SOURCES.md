@@ -50,6 +50,12 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [双图观察](src/folios/observations.json)和[其他对照组](src/folios/more-observations.json)引用相同的署名编号。杏、郁李和桃的种仁样本另见[原始数据与拍摄信息](https://doi.org/10.5281/zenodo.21537568)。原作者的许可与来源随图列出。同一品种的不同批次也会有色泽和外形差异。
 
+## 显微图与历史图绘
+
+- [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。
+- Weiwei Wang (2026), [Micro-morphological reference study of modern spices in Southeast Asia](https://doi.org/10.3389/fearc.2026.1961486)，*Frontiers in Environmental Archaeology*，图 1、3 至 7，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原图转存为 WebP，局部取景由网页完成，观察提示由图鉴编写。研究为每种香辛料选取一份商品样本。图 7 的混合粉盲测在七个有明确部位对应的主题中展示。同一张照片里的线索可比较，无法由此推定任意混合粉的配方或鉴别真伪。
+- [显微图定位表](src/folios/micro-fields.json)按图源编号和食材编号指定初始视野。双图对照可以分别定位到两个来源图内部，切回单幅图版可看原图及其许可。不同视野的比例尺可能不同。
+
 ## 种子与果实的断层影像
 
 以下资料按原许可署名。MIT 仅适用于本站代码。图册中的单帧、离线包和 `public/data/scan-*.json` 中的影像沿用各自许可。选帧、灰阶调整、重排、缩放和 WebP 压缩均由本站完成。切面与照片并列时可能来自不同样本。明暗不用于判断风味、营养、霉变或食用安全。

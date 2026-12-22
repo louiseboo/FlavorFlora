@@ -1,3 +1,4 @@
+import {historical,microscopeRoles} from './microscope'
 import {sampleNote} from './origin-checks'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
@@ -32,7 +33,7 @@ export async function loadFolios(load){
  ;[book,registry,chemistry,constituents]=loaded
 }
 const fmt=n=>String(n).padStart(2,'0')
-export const labels={细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
+export const labels={微:'显微镜',谱:'粉末图谱',单:'单品显微',混:'混合粉',细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
 const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
@@ -65,12 +66,14 @@ const caution={
 export function medium(id,caption=''){
  const [title,,,,url]=registry[id]
  const context=caption+' '+title
+ if(historical(id))return '显微图绘 · 1904'
  if(title.startsWith('CT · '))return 'X 射线断层'
  if(id.startsWith('km'))return '种实显微图'
  if(id.startsWith('kx'))return '种实 X 光图'
  if(title.startsWith('DR · '))return 'X 射线透照'
  if(id.startsWith('v'))return '形态示意'
  if(id.startsWith('s'))return '种检样本'
+ if(id.startsWith('o')&&microscopeRoles(id))return '论文显微图'
  if(id.startsWith('o'))return '论文图'
  if(id.startsWith('h')||/馆藏标本|腊叶标本|标本馆藏|植物标本|[Hh]erbarium .*sheet/.test(context))return '馆藏标本'
  if(/植物名实图考|历史图像|早期图版|[Kk]öhler|EB1911 Fruit|Pomological Watercolor|illustration|botanical plate|[Ff]lora von [Dd]eutschland/.test(context))return '历史图绘'

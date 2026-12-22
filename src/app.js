@@ -1,3 +1,4 @@
+import {isMicroscope,microscopeIntro} from './microscope'
 import {originExample,exampleTab,hasOriginCase} from './origin-checks'
 import {readChemistry} from './sample-chemistry'
 import {regionAddress,readRegions,nameMatch,regionRows} from './regional-names'
@@ -126,7 +127,7 @@ function home(){
    </div>
    <div class="indexLine">
      <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(catalogTotal)} 条</small> ${icon('ArrowRight',16)}</a>
-     <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/detail" data-act="visitDetails">局部放大${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/model" data-act="visitModels">3D 标本${icon('ArrowRight',14)}</a></div>
+     <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/detail" data-act="visitDetails">局部放大${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/micro" data-act="visitMicro">显微镜${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/model" data-act="visitModels">3D 标本${icon('ArrowRight',14)}</a></div>
      <a href="#atlas/med" data-act="topic:med">中国食药物质 <small>${herbs.length} 项</small> ${icon('ArrowRight',16)}</a>
    </div>
    <div id="options"></div><div id="list"></div>
@@ -190,8 +191,8 @@ function list(){
   }
  }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
- const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+(['ct','model'].includes(f.look)?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
- const advisory=f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
+ const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
+ const advisory=isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage)+sectionTeaser(ps):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
@@ -614,9 +615,20 @@ document.addEventListener('click',async e=>{
  case 'openForm':openForm(volume.get(k));break
  case 'retryIndex':list();break
  case 'aromaticIndex':switchAtlas('gb','食品用天然香料');break
+ case 'switchLens':
+  if(isMicroscope(k)){
+   setLook(k)
+   $(`[data-act="switchLens:${k}"]`)?.focus({preventScroll:true})
+  }
+  break
+ case 'visitMicro':
  case 'visitModels':
  case 'visitDetails':
- case 'visitScans':f=base();$('#search').value='';setLook(act==='visitModels'?'model':act==='visitDetails'?'detail':'ct');scrollExplore();break
+ case 'visitScans':
+  f=base();$('#search').value=''
+  setLook({visitMicro:'micro',visitModels:'model',visitDetails:'detail',visitScans:'ct'}[act])
+  scrollExplore()
+  break
  case 'clearLook':setLook('');break
  case 'art':if(['any','source','study'].includes(k)){
   f.art=k;f.limit=20;list()

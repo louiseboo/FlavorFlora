@@ -1,3 +1,4 @@
+import { detailImage, selectedDetail } from './closeups'
 import observations from './folios/observations.json'
 import additional from './folios/more-observations.json'
 import { esc, btn, icon, link } from './ui'
@@ -10,11 +11,12 @@ function guides(key) {
   return observations[key] ? [observations[key], ...Object.values(additional[key] || {})] : []
 }
 export function observationLink(key,photos) {
-  return guides(key).map(([left,right,title],index)=>{
+  return guides(key).map(([left,right,title,,frames],index)=>{
     const a=photos.findIndex(row=>row[0]===left)
     const b=photos.findIndex(row=>row[0]===right)
     if(a<0||b<0)return ''
-    return btn(`compareViews:${key}:${a}:${b}`,`<small>对读</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,index===0?'pairedPlates lessonRow':'lessonRow extraPair')
+    const group=index===0?'pairedPlates':frames?'microPair':'extraPair'
+    return btn(`compareViews:${key}:${a}:${b}`,`<small>${frames?'镜下':'对读'}</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,'lessonRow '+group)
   }).join('')
 }
 const panelId=item=>item.sketch
@@ -35,9 +37,11 @@ export function readPair(key,deck,spec,find) {
   })
   if(left!==right&&deck[left]&&deck[right])return [left,right]
 }
-function notesFor({p,deck,selected,solo}) {
-  if(solo!==null)return ''
-  const guide=guides(p.key).find(row=>row.slice(0,2).every(id=>selected.some(i=>deck[i].id===id)))
+function activeGuide({p,deck,selected}) {
+  return guides(p.key).find(row=>row.slice(0,2).every(id=>selected.some(i=>deck[i].id===id)))
+}
+function notesFor(state,guide) {
+  if(state.solo!==null)return ''
   if(!guide)return ''
   const [,,title,answer]=guide
   return `<aside class="studyNote"><strong>${esc(title)}</strong><span>${esc(answer)}</span></aside>`
@@ -72,13 +76,19 @@ const heading=i=>i===0?'左图':'右图'
 const number=i=>String(i+1).padStart(2,'0')
 export function comparePage(state,source) {
   const {p,deck,selected,focus,solo,part}=state
+  const guide=activeGuide(state)
   function renderSide(side) {
     const idx=selected[side]
     const item=deck[idx]
     const name=item.name
     const badge=item.kind+(solo===null?'':' · 返回双图')
     const options=deck.map((opt,i)=>`<option value="${i}"${idx===i?' selected':''}>${number(i)}　${esc(opt.name)} · ${opt.kind} · ${esc(opt.caption)}</option>`).join('')
-    const figure=item.image?`<img src="${item.image}" alt="${esc(item.caption)}">`:drawStudy(item,'shape'+side)
+    // Look up each frame by credit ID, so swapping the two images keeps
+    // each microscope detail with the correct subject and attribution.
+    const frame=guide?.[4]?.[guide.indexOf(item.id)]
+    const view=frame ? selectedDetail(item.id,frame) : null
+    const figure=frame ? detailImage(item.id,item.image,item.caption,frame)
+      :item.image?`<img src="${item.image}" alt="${esc(item.caption)}">`:drawStudy(item,'shape'+side)
     const from=item.sketch
       ?`<span class="proofLine">食趣园绘制 · 示意图不按比例，色彩仅供参考。请结合本条图版与文献阅读。仅供观察，不代表可食用范围。${references(p).map(([name,url])=>link(url,name)).join(' · ')}</span>`
       :source(item.id)
@@ -91,7 +101,7 @@ export function comparePage(state,source) {
         ${btn('flipStudy:'+side+':1',icon('ChevronRight',16),'studyStep',heading(side)+'下一幅')}
       </div>
       ${btn('studyFocus:'+side,figure+`<span class="studyBadge">${badge}${solo===null?' '+icon('ZoomIn',14):''}</span>`,'studyFrame',badge+(solo===null?' · 放大'+heading(side)+'查看':'对照')+' · '+item.caption)}
-      <figcaption aria-live="polite"><span>${esc(item.caption)}</span>
+      <figcaption aria-live="polite"><span>${view ? `<b>${esc(view.title)}</b>　${esc(view.note)}` : esc(item.caption)}</span>
         <details><summary>${item.sketch?'绘图说明':'来源与许可'}</summary>${from}</details>
       </figcaption>
     </figure>`
@@ -107,7 +117,7 @@ export function comparePage(state,source) {
     <header><div><span class="studyEyebrow">形态对照　/　${deck.length} 幅</span>
     <h2 id="zoomTitle">${esc(p.name)}</h2></div><span class="studyPart">${esc(part)}</span></header>
     <div class="studyPair${solo!==null?' solo':''}">${renderSide(0)}${renderSide(1)}</div>
-    ${notesFor(state)}
+    ${notesFor(state,guide)}
     <div class="studyCatalog">
       <div class="studyTools">${solo===null?`<span>选择要换的图</span>${[0,1].map(side=>`<button type="button" data-act="studySide:${side}" aria-pressed="${side===focus}">${heading(side)}</button>`).join('')}`:btn('studyFocus:'+solo,'返回双图','studyReturn')}<small>${esc(p.sci)}</small>${solo===null?btn('copyStudy',icon('Link2',15)+'复制双图链接','copyStudy','复制双图链接 · '+p.name):''}</div>
       <div class="studyTiles" role="group" aria-label="为${heading(focus)}选图">${grid}</div>

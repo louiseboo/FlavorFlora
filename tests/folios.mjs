@@ -788,8 +788,8 @@ try {
 
   let linked = 0
   assert.equal(siblingSets.size,82)
-  assert.equal(Object.keys(china).length,408)
-  assert.equal(linkIDs.size,931)
+  assert.equal(Object.keys(china).length,409)
+  assert.equal(linkIDs.size,932)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }

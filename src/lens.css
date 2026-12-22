@@ -92,3 +92,40 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+
+.microGuide {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 12px 28px;
+  align-items: center;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 14px;
+  margin: -10px 0 18px;
+}
+.microGuide > div { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
+.microGuide button {
+  min-height: 42px;
+  font: 600 15px/1.5 var(--serif);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.microGuide button[aria-pressed=true], .microGuide button:hover {
+  color: var(--deep);
+  border-color: currentColor;
+}
+.microGuide p {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 14px;
+  margin: 0;
+  max-width: 50em;
+  text-wrap: pretty;
+}
+@media (max-width: 830px) {
+  .microGuide { grid-template-columns: 1fr; gap: 8px; padding-block: 3px 13px; }
+}
+@media (max-width: 465px) {
+  .microGuide > div { justify-content: space-between; column-gap: 6px; }
+  .microGuide button { font-size: 14px; }
+}

@@ -26,10 +26,11 @@
 .studyChoice select{cursor:pointer;position:absolute;inset:0;padding:0;height:100%;width:100%;opacity:0;min-width:0;max-width:100%}
 .studyChoice label:focus-within{outline:2px solid var(--deep);outline-offset:-2px}
 .studyStep{height:42px;min-width:42px;display:grid;place-content:center}
-.studyFrame{position:relative;display:grid;width:100%;padding:0;background:var(--sand);cursor:zoom-in}
-.studyFrame>img,.studyFrame>svg{display:block;width:100%;height:clamp(218px,39dvh,470px);object-fit:contain}
+.studyFrame{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:100%;padding:0;background:var(--sand);cursor:zoom-in}
+.studyFrame>img,.studyFrame>svg,.studyFrame>.detailFrame{display:block;width:100%;height:clamp(218px,39dvh,470px);object-fit:contain}
+.studyFrame>.detailFrame{display:grid}
 .studyBadge{font:500 12px/1.4 var(--sans);position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;padding:5px 9px;color:var(--ink);background:var(--paper)}
-.solo .studyFrame>img,.solo .studyFrame>svg{height:55dvh}
+.solo .studyFrame>img,.solo .studyFrame>svg,.solo .studyFrame>.detailFrame{height:55dvh}
 .solo .studyFrame{cursor:zoom-out}
 .studySide figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;line-height:1.6;color:var(--ink);margin-top:10px;font-size:15px}
 .studySide details{font-size:13px;background:none;padding:0;border:none;margin:0}
@@ -59,7 +60,7 @@
  .studyStep{min-width:32px;min-height:40px}
  .studyChoice label>span{font-size:12px;text-align:center;white-space:pre-line;letter-spacing:0}
  .studyChoice label>span .ic{display:none}
- .studyPair:not(.solo) .studyFrame>img,.studyPair:not(.solo) .studyFrame>svg{height:min(54vw,33dvh)}
+ .studyPair:not(.solo) .studyFrame>img,.studyPair:not(.solo) .studyFrame>svg,.studyPair:not(.solo) .studyFrame>.detailFrame{height:min(54vw,33dvh)}
  .studyBadge{right:3px;bottom:3px;padding:3px 4px;font-size:11px}
  .studySide figcaption{font-size:14px;gap:4px;margin-top:7px}
  .studyCatalog{margin-top:10px}

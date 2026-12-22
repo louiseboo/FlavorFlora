@@ -1,3 +1,4 @@
+import { isMicroscope } from './microscope'
 import models from './folios/model-viewers.json'
 import { firstPlate } from './sights'
 import { detailFor, detailImage, detailCount, selectedDetail } from './closeups'
@@ -13,6 +14,10 @@ export const lenses = {
   harvest: ['取用部位', '部'],
   source: ['来源与部位', '源部'],
   seed: ['籽实与核', '籽核'],
+  micro: ['显微镜', '微'],
+  spicescope: ['香辛料显微', '单'],
+  blend: ['混合粉显微', '混'],
+  powders: ['粉末图谱', '谱'],
   ct: ['CT 断层', '层'],
   detail: ['局部放大', '细'],
   growth: ['芽与孢子', '芽孢'],
@@ -64,7 +69,7 @@ export function lensControl(state) {
 
 export function mediumControl(state) {
   if (state.look === 'model') return ''
-  if (['ct','detail'].includes(state.look) && state.art !== 'study') return ''
+  if ((['ct','detail'].includes(state.look) || isMicroscope(state.look)) && state.art !== 'study') return ''
   const items = Object.entries(kinds).map(([key, value]) =>
     `<button data-act="art:${key}" aria-pressed="${state.art === key}">${value}</button>`)
   return `<div class="lensMedia" role="group" aria-label="选择图像类型">${items.join('')}</div>`

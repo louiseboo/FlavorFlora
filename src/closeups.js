@@ -1,3 +1,4 @@
+import {historical, microscopeFocus} from './microscope'
 import plates from './folios/closeups.json'
 import {esc} from './ui'
 
@@ -13,6 +14,10 @@ export function detailCount(id) {
 // suggested focus to the current ingredient while keeping the other views.
 export function detailFor(id, role, subject) {
   if (!hasDetail(id)) return
+  if (['微', '谱', '单', '混'].includes(role)) {
+    if (!historical(id)) return microscopeFocus(id, subject)
+    role = '粉'
+  }
   const parts = Object.entries(plates[id][2]).filter(([, part]) => !part[7] || part[7] === subject)
   return parts.find(([, part]) => part[1].includes(role))?.[0] ||
     (role === '细' ? parts[0]?.[0] : undefined)
@@ -38,6 +43,10 @@ export function detailImage(id, image, caption, token = 'whole', lazy = false) {
 // The address describes two distinct details of the same published figure.
 // It never replaces the author, source caption or original scale bars.
 const naturalPairs = {
+  o6e44607caa1ea: [['root', 'powder'], ['ginger', 'sand'], ['finger', 'galangal']],
+  o579364b66a581: [['true', 'saigon'], ['true-crystal', 'saigon-crystal'], ['true-fibre', 'saigon-fibre'], ['true-cork', 'saigon-cork']],
+  o90bbd4c0bda26: [['cluster', 'free'], ['starch', 'needles']],
+  o93dea1fc14111: [['turmeric', 'ginger'], ['cardamom', 'coriander'], ['group', 'cells']],
   o8dbb243ae87ec: [['inside', 'cross'], ['first', 'late']],
   o2ac4989d1258d: [['long', 'round']],
   o918f7ef340e63: [['husk', 'powder']],
@@ -67,8 +76,10 @@ export function nextDetail(keys, pick) {
   }
   if (pick) return pick
   const options = Object.keys(plates[sheet][2])
-  const preferred = naturalPairs[sheet] || []
-  const start = a === 'whole' ? preferred[0]?.[0] || detailFor(sheet, '细', subject) || options[0] : a
+  const preferred = naturalPairs[sheet] || (historical(sheet) ? [['one', 'two']] : [])
+  const overview = a === 'whole' || (historical(sheet) && a === 'field')
+  const focus = microscopeFocus(sheet, subject)
+  const start = overview ? focus || preferred[0]?.[0] || detailFor(sheet, '细', subject) || options[0] : a
   const neighbour = preferred.find(pair => pair.includes(start))?.find(t => t !== start)
   const owner = plates[sheet][2][start]?.[7]
   const same = options.find(t => t !== start && owner && plates[sheet][2][t][7] === owner)

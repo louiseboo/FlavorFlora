@@ -41,6 +41,54 @@ for (const [id, [width, height, parts]] of Object.entries(details)) {
 }
 assert.ok(Object.keys(details).length >= 90)
 assert.ok(total >= 303)
+
+// A gallery may use the same sheet for several foods. Pin each microscope
+// entry to the right subject and keep the whole-page attribution available.
+const fields = json('src/folios/micro-fields.json')
+assert.ok(Object.keys(fields).length >= 79)
+for (const [id, topics] of Object.entries(fields)) {
+  assert.ok(credits[id] && Object.keys(topics).length, id)
+  for (const [subject, focus] of Object.entries(topics)) {
+    assert.ok(book[subject].photos.some(([photo]) => photo === id), id + subject)
+    if (focus === '') continue
+    const panel = details[id]?.[2]?.[focus]
+    assert.ok(panel && (!panel[7] || panel[7] === subject), id + subject + focus)
+  }
+}
+const papers = Object.keys(details).filter(id => /^y1904p\d+$/.test(id))
+assert.ok(papers.length >= 52)
+const powders = new Set()
+for (const id of papers) {
+  const page = id.slice(6)
+  assert.equal(credits[id][2], 'Public domain')
+  assert.ok(credits[id][4].includes('/page/' + page + '/'), id)
+  const {field, one, two} = details[id][2]
+  assert.ok(one && two, id)
+  for (const [key, {photos}] of Object.entries(book)) {
+    if (!photos.some(([path]) => path === id)) continue
+    powders.add(key)
+    assert.ok(Object.values(details[id][2]).some(p => p[1].includes('粉') &&
+      (field && !p[7] || p[7] === key)), id + key)
+  }
+}
+assert.ok(powders.size >= 54)
+
+const guides = json('src/folios/observations.json')
+const additional = json('src/folios/more-observations.json')
+let pairs = 0
+for (const [subject, main] of Object.entries(guides)) {
+  for (const entry of [main, ...Object.values(additional[subject] || {})]) {
+    if (!entry[4]) continue
+    assert.equal(entry[4].length, 2)
+    for (const [i, focus] of entry[4].entries()) {
+      if (!focus) continue
+      const panel = details[entry[i]]?.[2]?.[focus]
+      assert.ok(panel && (!panel[7] || panel[7] === subject), subject + ' · ' + focus)
+    }
+    pairs++
+  }
+}
+assert.ok(pairs >= 18)
 assert.ok(details.o105eb924ca1e9[2].seed[1].includes('籽'))
 assert.ok(details.oe3fada6fb1241[2].dry[1].includes('干'))
 console.log('OK ·', Object.keys(details).length, 'credited source images ·', total, 'detail views')
