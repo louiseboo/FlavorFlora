@@ -4,6 +4,12 @@
 
 The MIT license covers original software and developer documentation. Data, editorial content, artwork, photographs, fonts and third-party assets are separate. Keep the original credits and applicable licenses when redistributing materials. A work with a ShareAlike license retains its individual license here.
 
+## 形态图册中的外部图版
+
+- 逐页索引收录[香港中药材标准](src/folios/monographs.json)与[中药品质分析](src/folios/microscopy.json)。页码按 PDF 文件顺序，可用浏览器页码框跳转。原页可能同时包含多个物种、炮制品或对照样本。索引指向具体样品的外观、切面和粉末，页内其他材料的身份须另行核对。
+- [武当百草园](src/folios/farm-garden.json)和[其他机构](src/folios/outside-plates.json)按植物、药材或饮片等分列。容易混淆的物种和部位见[图版阅读提示](src/folios/specimen-notes.json)。例如枳椇的果实和膨大果梗要分开观察。
+- 图版索引保存题名、说明和原始网址，读者点击后由来源机构提供网页或 PDF。外部图版未随站点打包，版权及使用条件以原机构为准。外部链接不计入站内图片数量，也不作为中国食品准入依据。
+
 ## 图片与说明
 
 - 首页的柠檬特写、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。

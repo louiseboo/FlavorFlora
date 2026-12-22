@@ -71,7 +71,7 @@ dialog.publication{width:min(1220px,94%);scroll-padding-block:30px}
 .paperJump{color:var(--green);gap:6px;font-size:14px;min-height:37px;padding:2px 0;font-weight:550}
 .folioSpread .folioAlert,.articleLaw{padding:13px 17px;margin-top:15px;font-size:14px;line-height:1.75;background:var(--sand);border-left:2px solid #926b37}
 .articleLaw{background:var(--sage);border-color:var(--deep)}
-.articleLaw .textbutton{font-size:14px;padding:0;text-align:left;min-height:0}
+.articleLaw .textbutton{font-size:14px;padding:0;text-align:left;min-height:0;max-width:100%;white-space:normal;line-height:1.6;overflow-wrap:anywhere}
 .articleLaw p{margin-top:3px}
 .folioText .further{border-top:1px solid var(--line);padding:12px 0;color:var(--ink);font-size:15px;line-height:1.72}
 .folioText summary,.viewSource summary{cursor:pointer}

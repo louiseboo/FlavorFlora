@@ -30,7 +30,13 @@
 
 把[枝头的珠芽和地下的山药段](https://louiseboo.github.io/FlavorFlora/#folio/M5?pair=guide)放在一起看。藤上那些灰褐色的小球叫零余子，能长出新的植株。再去看[一朵槐花开之前的样子](https://louiseboo.github.io/FlavorFlora/#folio/M72?pair=guide)，就知道槐米的「米」从哪里来。
 
-106 项食药物质每项都有一组这样的双图对照。遇到挤在一张图上的小样本，可以点[局部放大](https://louiseboo.github.io/FlavorFlora/#plates/all/detail)。试试先找[益智果里的种子](https://louiseboo.github.io/FlavorFlora/#folio/M56?image=o105eb924ca1e9&panel=seed)，再退回全图，找到它在植株上的位置。90 张资料图标出了 303 处细节，放大同一张图不重复计数。
+106 项食药物质每项都有一组这样的双图对照。遇到挤在一张图上的小样本，可以点[局部放大](https://louiseboo.github.io/FlavorFlora/#plates/all/detail)。试试先找[益智果里的种子](https://louiseboo.github.io/FlavorFlora/#folio/M56?image=o105eb924ca1e9&panel=seed)，再退回全图，找到它在植株上的位置。94 张资料图标出了 312 处细节，放大同一张图不重复计数。
+
+## 从一株植物到一勺粉，中间发生了什么？
+
+打开[香菜的形态图册](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921?forms=1)，找出原株、俗称「籽」的果实、干叶和研磨粉。选两幅并排看，再点进任一幅放大。合上图册，刚才选的干叶样本还在。
+
+再试试[益智仁](https://louiseboo.github.io/FlavorFlora/#folio/M56?forms=1)。往下翻到「图版索引」，可以直接打开种子的显微切面。149 个主题附馆藏和研究机构的原页链接，涵盖 104 项食药物质。书内图版随离线版保存，外部原页需联网。
 
 ## 不切开，能看见里面吗？
 
@@ -60,27 +66,31 @@
 | 哪些分子参与了我们闻到的味道？ | [分子图鉴](https://louiseboo.github.io/FlavorFlora/#molecules) · 看结构和关联食材 |
 | 只看种子，家里谁认得最多？ | [猜猜我是谁](https://louiseboo.github.io/FlavorFlora/#quiz) · 选一种玩法，每轮五题 |
 
+## 同样叫「三合一咖啡」，为什么数字相差这么多？
+
+先看看样品。一个是[瓶装咖啡牛奶](https://louiseboo.github.io/FlavorFlora/#folio/B367/local/O0700401)，一个是[还没加水的冲调粉](https://louiseboo.github.io/FlavorFlora/#folio/B401/local/O0900301)。两项都写着每 100 克，却不能直接用来比较喝一杯摄入的能量。
+
 ## 这本图鉴收了多少？
 
-- **1,574 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
-- **[中美对照](https://louiseboo.github.io/FlavorFlora/#regions)**。379 个主题可以做地区对照。美国资料与大陆资料有 323 个共同主题，与台湾地区有 313 个。三地共有的 257 个只计一次。其中 266 个可对照美国的成分样本和大陆的[食物成分表](https://nlc.chinanutri.cn/fq/)原页。373 个主题还列出了 849 条中国疾控中心食物成分表的样本链接。
+- **1,602 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
+- **[中美对照](https://louiseboo.github.io/FlavorFlora/#regions)**。397 个主题可以做地区对照。美国资料与大陆资料有 327 个共同主题，与台湾地区有 331 个。三地共有的 261 个只计一次。其中 270 个可对照美国的成分样本和大陆的[食物成分表](https://nlc.chinanutri.cn/fq/)原页。375 个主题还列出了 851 条中国疾控中心食物成分表的样本链接。
 - **同一种食物，为什么有两个数？**　美国两份成分表里，有 212 对记录共用食品编号 NDB。其中 95 对英文原名完全一样，但这 95 对里有 76 对每百克能量不同。图鉴把它们放在同一页，分别保留 FDC 编号、单位和加工状态。试试[按食品编号检索](https://louiseboo.github.io/FlavorFlora/#regions/names?q=NDB+11116)。
-- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 7,874 个图像编号，合计 8,923 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。199 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
+- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 7,997 个图像编号，合计 9,126 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。237 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
 - **按形态翻页**　只看[研磨后的香辛料](https://louiseboo.github.io/FlavorFlora/#plates/spices/powder?art=source)，或一起看[食药物质的干品](https://louiseboo.github.io/FlavorFlora/#plates/med/dry)。[同一株莲](https://louiseboo.github.io/FlavorFlora/#folio/T136)的藕与籽，也能沿着部位阅读。
 - **图片怎么读**　有的材料只在特定部位或加工状态下使用。原株、种子、取材部位、鲜干品和粉末按现有证据分开标注，部分形态暂无可靠照片。示意图不按比例，同属对照仅说明近缘植物的结构。初版 96 张互动卡、142 条风味笔记与 45 种代表性分子仍可使用。
 - **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 14 个资料库，共 71,848 条记录。同一物种的叶、果、种子、制品和成分样本可能分别收录，记录数不能当作独立食材数。
 - **[409 则厨房笔记](https://louiseboo.github.io/FlavorFlora/#atlas/guide)**，从中文俗名、物种和部位分辨原料。[香辛料](https://louiseboo.github.io/FlavorFlora/#pantry/spice)有新旧版名称对照，[蛋白来源](https://louiseboo.github.io/FlavorFlora/#pantry/protein)可以按每 100 克可食部分比较成分数据。
 - **[中国食药物质 106 项](https://louiseboo.github.io/FlavorFlora/#atlas/med)** 按四批国家正式文件核对，单独列出用途限制和出处。国家目录动态管理，资料日期和[核对方法](scripts/pantry/README.md)可查。
-- **一把香菜有多重？**　[从干叶开始](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)，选择原表的一茶匙，再比较鲜叶。753 个主题可并排比较样本，305 个美国样本另有份量参考图。
-- **成分细读**　美国、日本和台湾地区的 12,968 份成分记录中，10,141 份已关联图文主题，12,111 份可继续查阅单项成分。这两种覆盖范围分别计算。点开[干香菜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)的「成分细读」，切换到鲜叶或果实，看看原表分别列了哪些糖、氨基酸或脂肪酸。
-- **[香榧](https://louiseboo.github.io/FlavorFlora/#folio/M76)炒过为什么更香？**　1,246 个图文主题附小分子结构。另有 5 个可以转动的蛋白质模型，例如[神秘果](https://louiseboo.github.io/FlavorFlora/#folio/K356)与[翅果竹芋](https://louiseboo.github.io/FlavorFlora/#folio/B108)。还可以从 [N229 大茴香油](https://louiseboo.github.io/FlavorFlora/#atlas/gb?q=N229)开始，看 388 种食品用天然香料的原料与工艺。
+- **一把香菜有多重？**　[从干叶开始](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)，选择原表的一茶匙，再比较鲜叶。781 个主题可并排比较样本，305 个美国样本另有份量参考图。
+- **成分细读**　美国、日本和台湾地区的 12,968 份成分记录中，10,348 份已关联图文主题，12,111 份可继续查阅单项成分。这两种覆盖范围分别计算。点开[干香菜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)的「成分细读」，切换到鲜叶或果实，看看原表分别列了哪些糖、氨基酸或脂肪酸。
+- **[香榧](https://louiseboo.github.io/FlavorFlora/#folio/M76)炒过为什么更香？**　1,265 个图文主题附小分子结构。另有 5 个可以转动的蛋白质模型，例如[神秘果](https://louiseboo.github.io/FlavorFlora/#folio/K356)与[翅果竹芋](https://louiseboo.github.io/FlavorFlora/#folio/B108)。还可以从 [N229 大茴香油](https://louiseboo.github.io/FlavorFlora/#atlas/gb?q=N229)开始，看 388 种食品用天然香料的原料与工艺。
 - 名录有 28,261 个学名条目附参考图，含 97 个属级举例。另有 731 个名称暂缺可靠图片。名录与完整图文主题分开计数，异名不重复算作新食材。
 
 每次打开首页会轮换特写。喜欢最初的柠檬，可以[直接翻到那一页](https://louiseboo.github.io/FlavorFlora/#cover/37)。柠檬封面摄影来自 [Laila Pozzo](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩放、裁切。每篇特写与图文主题都可查看图源。标本桌的叶片为 AI 示意图。名录持续补充。图鉴用于科普，请勿据图采食，也请勿用作医疗或合规判断。[查阅数据、图片与许可](SOURCES.md)
 
 ## 把它带到没有网络的地方
 
-下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 651 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
+下载 [FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)（约 710 MiB），用新版 Chrome、Edge 或 Safari 打开即可。搜索、图片、天平和小游戏都在这一个文件里。站外文献需要联网。无需注册，收藏和答题记录保存在当前浏览器，在线版和本地版分别存储。
 
 <details>
 <summary><strong>开发者 · 本地启动、构建与验证</strong></summary>

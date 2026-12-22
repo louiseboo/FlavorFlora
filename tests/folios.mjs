@@ -105,6 +105,21 @@ try {
   assert.equal(bySource.composition.J14006,'B104')
   assert.equal(bySource.food[String(json('public/data/food.json').rows[2355][0])],'B104')
   assert.equal(bySource.local[String(json('public/data/local.json')[1543][0])],'B104')
+  // A bottle and a dry sachet can both be called 三合一 in the same database.
+  assert.equal(bySource.local.O0700401,'B367')
+  assert.equal(bySource.local.O0900301,'B401')
+  assert.equal(bySource.local.O0700301,'B366')
+  assert.equal(bySource.composition.J13007,'B367')
+  const coffeeHistory = json('src/folios/previous.json')
+  assert.equal(coffeeHistory.B135.composition.J13007,'B367')
+  for (const id of ['171877','171880','174119']) {
+    assert.equal(bySource.food[id], 'B367')
+    assert.equal(coffeeHistory.C78.food[id], 'B367')
+  }
+  for (const id of ['173183','174827']) {
+    assert.equal(bySource.food[id], 'B365')
+    assert.equal(book.B365.samples.filter(r => r[0] === 'food' && r[1] === id).length, 1)
+  }
   const { pantryHits } = await server.ssrLoadModule('/src/pantry.js')
   const { illustrations, references, drawStudy } =
     await server.ssrLoadModule('/src/studies.js')
@@ -116,6 +131,82 @@ try {
     await server.ssrLoadModule('/src/lens.js')
   const { shown, stopsFor } = await server.ssrLoadModule('/src/sights.js')
   const { detailFor } = await server.ssrLoadModule('/src/closeups.js')
+  const { arrangeForms, referencePages } = await server.ssrLoadModule('/src/form-sheet.js')
+  const monographs = json('src/folios/monographs.json')
+  assert.ok(Object.keys(monographs).length >= 69)
+  for (const [key, [title, pages]] of Object.entries(monographs)) {
+    assert.ok(volume.has(key) && title && pages.length, key)
+    const target=book[key].literature.filter(([,url])=>url.startsWith('https://www.cmro.gov.hk/files/hkcmms/'))
+    assert.equal(target.length, 1, key)
+    const links=referencePages(key,book[key].literature)
+    const seen=new Set()
+    for (const [number,type,label] of pages) {
+      assert.ok(Number.isInteger(number) && number > 0 && !seen.has(number),key)
+      seen.add(number)
+      assert.ok(['外观','切面显微','粉末显微'].includes(type) && label, key)
+      assert.ok(links.includes('#page='+number+'"') && links.includes(type),key)
+    }
+  }
+  assert.deepEqual(monographs.M56[1].find(([n])=>n===5),[5,'切面显微','种子'])
+  assert.match(monographs.C312[1][0][2],/爪哇/)
+  assert.ok(!monographs.C261, 'Java cardamom has its own subject')
+  assert.equal(referencePages('M80',[]),'')
+  {
+    // A reference may be a close relative or another processing stage.
+    // A link is supplementary reading. It must never count as a hosted image.
+    const microscopy = json('src/folios/microscopy.json')
+    const garden = json('src/folios/farm-garden.json')
+    const outside = json('src/folios/outside-plates.json')
+    const notes = json('src/folios/specimen-notes.json')
+    const indexedSources = new Set([monographs, microscopy, garden, outside].flatMap(Object.keys))
+    const plateFiles = new Set()
+    const plantPages = new Set()
+    let pageCount = 0, powderPages = 0
+    for (const key of indexedSources) {
+      assert.ok(volume.has(key), key)
+      const links = referencePages(key, book[key].literature)
+      assert.match(links, /联网查看原图/)
+      assert.doesNotMatch(links, /<(?:img|iframe|object|embed|script)\b/i)
+      if (notes[key]) assert.ok(links.includes(notes[key]), key)
+      for (const [id, label, pages] of microscopy[key] || []) {
+        assert.match(id, /^\d{3}(?:-[12])?$/)
+        assert.ok(label && pages.length && !plateFiles.has(id), key)
+        plateFiles.add(id)
+        const seen = new Set()
+        for (const [page, type, name] of pages) {
+          assert.ok(Number.isInteger(page) && page > 0 && !seen.has(page), key)
+          seen.add(page)
+          assert.ok(name && ['外观','切面显微','粉末显微','外观与切面'].includes(type), key)
+          assert.ok(links.includes('https://qatcm.nricm.edu.tw/images/uploads/qatcm/' + id + '.pdf#page=' + page + '"'), key)
+          assert.ok(links.includes(name + ' · p.' + page),key)
+          pageCount++
+          if (type === '粉末显微') powderPages++
+        }
+      }
+      for (const [path, kind, name] of garden[key] || []) {
+        assert.ok(name && (kind === '原植物' || kind === '饮片'))
+        assert.match(path, /^\/\d{4}\/\d{4}\/c224[45]a\d+\/page\.htm$/)
+        assert.ok(path.includes(kind === '原植物' ? 'c2244a' : 'c2245a'))
+        assert.ok(links.includes('https://wdbcy.hbmu.edu.cn' + path + '"'), key)
+        plantPages.add(path)
+      }
+      for (const [kind, caption, url] of outside[key] || []) {
+        assert.ok(kind && caption && url.startsWith('https://') && links.includes(url + '"'), key)
+      }
+    }
+    assert.ok(plateFiles.size >= 64 && pageCount >= 201 && powderPages >= 58)
+    assert.ok(plantPages.size >= 140)
+    assert.deepEqual([...new Set(Object.values(bySource.med))].filter(k => !indexedSources.has(k)).sort(), ['M8','M80'])
+    assert.match(notes.M43, /Hovenia dulcis.*Hovenia acerba/)
+    assert.match(notes.M78, /鲜白茅根/)
+    assert.ok(microscopy.M94[0][2].every(([page]) => ![5,8,10].includes(page)))
+    assert.equal(microscopy.C40[0][0], '313')
+    assert.ok(!microscopy.C51)
+    assert.equal(microscopy.G94[0][0], '076')
+    assert.ok(!microscopy.C328)
+    assert.ok(microscopy.M37[0][2].some(([p,kind,part]) => p===5 && kind==='切面显微' && part==='种子'))
+    for (const key of Object.keys(notes)) assert.ok(indexedSources.has(key), key)
+  }
   const frames = json('src/folios/closeups.json')
   for (const [id, [, , parts]] of Object.entries(frames)) {
     const subjects = new Set(Object.values(parts).map(part => part[7]).filter(Boolean))
@@ -287,6 +378,26 @@ try {
     const plates = illustrations(p)
     const deck = comparisonDeck(key, item.photos, labels, medium)
     assert.equal(deck.length, p.count + plates.length, key)
+    const {first,rest}=arrangeForms(key,deck)
+    const sheet=[...first,...rest]
+    assert.ok(essay.includes('data-act="formSheet:'+key+'"'),key)
+    assert.deepEqual(set(sheet.map(x=>x.i)),set(deck.keys()),key)
+    assert.equal(set(sheet.map(({i,panel})=>i+'/'+(panel||''))).size, sheet.length, key)
+    for (const {i,panel,roles} of sheet) {
+      const entry=deck[i]
+      assert.ok(entry,key)
+      for(const role of roles) {
+        assert.ok(!entry.relative && (entry.role+(entry.also||'')).includes(role),key+' '+role)
+        if(panel) assert.equal(detailFor(entry.id,role,key),panel,key)
+      }
+    }
+    const visible=first.flatMap(r=>r.roles)
+    for (const role of '株源籽核孢芽部鲜干粉制') {
+      const exists=deck.some(e=>!e.relative&&(e.role+(e.also||'')).includes(role))
+      assert.equal(visible.includes(role), exists, key+' '+role)
+    }
+    if(key==='C79')assert.ok(first.some(r=>deck[r.i].id==='d807f39ef55242'&&r.roles.includes('粉')))
+    if(key==='M56')assert.ok(first.some(r=>r.panel==='seed'&&r.roles.includes('籽')))
     const guide=readPair(key,deck,'guide')
     if(observations[key]){
       const [left,right,prompt,note]=observations[key]
@@ -517,9 +628,9 @@ try {
   ]) for (const id of ids) assert.equal(bySource[table][id], key, table + ' ' + id)
 
   let linked = 0
-  assert.equal(siblingSets.size,79)
-  assert.equal(Object.keys(china).length,373)
-  assert.equal(linkIDs.size,849)
+  assert.equal(siblingSets.size,82)
+  assert.equal(Object.keys(china).length,375)
+  assert.equal(linkIDs.size,851)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
@@ -715,7 +826,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[379,323,313,257,266])
+  assert.deepEqual(overlapCounts,[397,327,331,261,270])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

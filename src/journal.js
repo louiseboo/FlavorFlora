@@ -41,25 +41,23 @@ let issue = issues[0];
 export function selectIssue(id) {
   issue = issues.find((s) => s.id === +id) || issues[0];
 }
-export function nextIssue() {
+export function nextIssue(onLoad = false) {
   const recent = read("recentIssues", []);
   let avoid = Array.isArray(recent)
     ? recent.filter((id) => issues.some((s) => s.id === id))
     : [];
+  // A fresh reader starts with lemon. From then on draw without
+  // replacement, including when "换一期" follows a shared cover link.
+  const previous = onLoad ? avoid.at(-1) : issue.id;
+  if (!onLoad && !avoid.includes(previous)) avoid.push(previous);
   let remaining = issues.filter((s) => !avoid.includes(s.id));
   if (!remaining.length) {
-    avoid = avoid.slice(-1);
-    remaining = issues.filter((s) => !avoid.includes(s.id));
+    avoid = [previous];
+    remaining = issues.filter((s) => s.id !== previous);
   }
-  if (
-    remaining.length > 1 &&
-    !avoid.length &&
-    typeof document !== "undefined" &&
-    document.querySelector(".coverSpread")
-  ) {
-    remaining = remaining.filter((s) => s !== issue);
-  }
-  issue = remaining[Math.floor(Math.random() * remaining.length)];
+  issue = onLoad && !avoid.length
+    ? issues[0]
+    : remaining[Math.floor(Math.random() * remaining.length)];
   save("recentIssues", [...avoid, issue.id]);
 }
 export const issueTitle = () => issue.title;

@@ -3,6 +3,7 @@ import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
+import {formSheet} from './form-sheet'
 import {detailImage,detailKeys,detailFor,hasDetail} from './closeups'
 import {compareMeasurements,usWords,sampleTerms} from './readings'
 import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
@@ -110,6 +111,9 @@ export function findImage(key,id){
  const index=book?.[key]?.photos.findIndex(v=>v[0]===target)
  return index>=0?index:undefined
 }
+export function formsPage({state,current,chosen,expanded}){
+ return formSheet(state,book[state.p.key].literature,current,chosen,expanded)
+}
 function plateIndex(key,pos,photos,studies) {
  const groups=new Map()
  photos.forEach(([id,role,text,also=''],i)=>{
@@ -142,7 +146,7 @@ export function viewer(key,pos,reference=-1){
  const changed=reference>=0&&reference!==pos
  const reset=changed?btn('view:'+key+':'+reference,'回到本条配图','returnSample','当前为对照图，回到本条配图'):''
  return `<div class="viewPage" data-image="${esc(id)}" data-initial="${reference}">
-    <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${pair}</div>
+    <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${btn('formSheet:'+key,'形态图册','sheetOpen','形态图册 · '+volume.get(key).name+'，共 '+(n+drawings.length)+' 幅')}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`${detailImage(id,picture(id),caption)}<span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
     <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
     ${detailKeys(id)}

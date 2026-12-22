@@ -6,7 +6,7 @@ import {samplesOf,filterSamples,samplePosition,restoreSamples} from './reader'
 import './readings.css'
 import {observePlates} from './fieldguide'
 import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
-import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage} from './reader'
+import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage,formsPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
 import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molecule'
@@ -27,6 +27,7 @@ import './chemistry.css'
 import './portion.css'
 import './sections.css'
 import './closeups.css'
+import './form-sheet.css'
 import {setDetail} from './closeups'
 import {updatePortion} from './portion'
 import {selectInStudy,nextInStudy,pairQuery,readPair} from './shape-room'
@@ -261,6 +262,11 @@ function openPanel(obj,record=true){
   else if(obj.type==='letter')show(foreword(close))
   else if(obj.type==='molecule')show(moleculeDetail(obj.id,back,close))
   else show(about())
+  if(p&&obj.forms&&foliosReady()&&!obj.pair){
+   delete obj.forms
+   startSheet(p.key,$('.sheetOpen',dialog))
+   return
+  }
   if(p&&obj.scan&&foliosReady()&&!obj.pair)showScan(dialog,obj.scan)
   if(p&&obj.pair&&foliosReady()){
    const study=createStudy(p.key)
@@ -282,18 +288,73 @@ function openPanel(obj,record=true){
   })
  }else paint()
 }
-function zoomFolio(key,pos,panel){
+function startSheet(key,trigger){
+ if($('.folioSpread',dialog)?.dataset.key!==key)return
+ const current=Number($('[data-plate-list]',dialog)?.dataset.start)||0
+ const state=createStudy(key,current)
+ if(!state)return
+ paintSheet({state,current,trigger,scroll:0})
+}
+function paintSheet(sheet,target){
+ zoomState={sheet}
+ zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭形态图册')+formsPage(sheet)
+ zoom.setAttribute('aria-labelledby','zoomTitle')
+ if(!zoom.open)zoom.showModal()
+ const button=target&&$(target,zoom)
+ ;(button||$('.close',zoom)).focus({preventScroll:true})
+ zoom.scrollTop=sheet.scroll
+}
+function keepSheet(sheet){
+ sheet.expanded=$('.sheetMore',zoom)?.open
+ sheet.scroll=zoom.scrollTop
+}
+function toggleSheetPair(){
+ const sheet=zoomState?.sheet
+ if(!sheet)return
+ keepSheet(sheet)
+ sheet.chosen=sheet.chosen?null:[]
+ paintSheet(sheet,'.sheetCompare')
+}
+function chooseForm(i,el){
+ const sheet=zoomState?.sheet
+ if(!sheet)return
+ const {state,chosen,trigger}=sheet
+ const item=state.deck[i]
+ if(!item)return
+ keepSheet(sheet)
+ sheet.target='[data-act="chooseForm:'+i+'"]'+(el.dataset.panel?'[data-panel="'+el.dataset.panel+'"]':'')
+ if(chosen){
+  if(!chosen.length||chosen[0]===i){
+   sheet.chosen=chosen.length?[]:[i]
+   paintSheet(sheet,sheet.target)
+   return
+  }
+  const study={...state,selected:[chosen[0],i]}
+  sheet.chosen=null
+  zoomState={study,trigger,backSheet:sheet}
+  paintStudy()
+ }else if(item.sketch){
+  const study={...state,selected:[state.selected[0],i],solo:1,focus:1}
+  zoomState={study,trigger,backSheet:sheet}
+  paintStudy()
+ }else zoomFolio(state.p.key,i,el.dataset.panel,sheet)
+}
+function sheetReturn(){
+ return zoomState?.backSheet?btn('returnToForms',icon('ArrowLeft',16)+'形态图册','sheetReturn','返回形态图册'):''
+}
+function zoomFolio(key,pos,panel,backSheet=zoom.open?zoomState?.backSheet:null){
  const count=volume.get(key).count
  const index=(pos+count)%count
- zoomState={key,pos:index,panel}
- zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭大图')+enlarge(key,index)
+ zoomState={key,pos:index,panel,backSheet}
+ zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭大图')+sheetReturn()+enlarge(key,index)
+ zoom.scrollTop=0
  if(panel)setDetail(zoom,panel)
  if(!zoom.open)zoom.showModal()
  $('.close',zoom).focus({preventScroll:true})
 }
 function paintStudy(target){
  const state=zoomState.study,at=zoom.scrollTop
- zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭对照')+studyPage(state)
+ zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭对照')+sheetReturn()+studyPage(state)
  if(!zoom.open)zoom.showModal()
  const control=target&&$(target,zoom)
  ;(control||$('.close',zoom)).focus({preventScroll:true})
@@ -538,6 +599,19 @@ document.addEventListener('click',async e=>{
    break
  }
  case 'expandView':zoomFolio(k,+b,el.closest('.viewPage')?.querySelector('.detailKeys')?.dataset.panel);break
+ case 'formSheet':startSheet(k,el);break
+ case 'pairForms':toggleSheetPair();break
+ case 'chooseForm':chooseForm(i,el);break
+ case 'returnToForms':{
+  const sheet=zoomState?.backSheet
+  if(sheet)paintSheet(sheet,sheet.target)
+  break
+ }
+ case 'copyForms':{
+  const p=zoomState?.sheet?.state.p
+  if(p&&active)await copyPlate({...p,id:p.key},el,recordPath(active)+'?forms=1')
+  break
+ }
  case 'compareViews':{
   const study=createStudy(k,+b)
   if(study){
@@ -739,6 +813,13 @@ zoom.addEventListener('change',({target})=>{
 })
 zoom.addEventListener('close',()=>{
  if(zoom.open)return
+ zoom.removeAttribute('aria-labelledby')
+ if(zoomState?.sheet){
+  const {trigger}=zoomState.sheet
+  zoomState=null
+  if(dialog.open&&trigger?.isConnected)trigger.focus({preventScroll:true})
+  return
+ }
  if(zoomState?.study){
   const {trigger}=zoomState
   zoomState=null
@@ -765,7 +846,7 @@ window.addEventListener('keydown',e=>{
   return filterSamples(e.target)
  }
  if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
- if(e.target.tagName==='SELECT'||!zoomState)return
+ if(e.target.tagName==='SELECT'||!zoomState||zoomState.sheet)return
  if(zoomState.study){
   const side=Number(e.target.closest('[data-side]')?.dataset.side??zoomState.study.focus)
   e.preventDefault()
@@ -792,8 +873,9 @@ window.addEventListener('keydown',e=>{
 })
 // Shared links open inside the atlas, including in the offline file.
 async function openSharedFolio(key,tab,uid,spec){
+ const forms=spec.get('forms')==='1'
  const imageKey=spec.get('image'),pair=spec.get('pair'),scan=spec.get('scan'),panel=spec.get('panel')
- if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel})
+ if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel,forms})
  try{uid=decodeURIComponent(uid)}catch{uid=''}
  const revised=revisedTopic(key,tab,uid)
  if(revised){
@@ -809,7 +891,7 @@ async function openSharedFolio(key,tab,uid,spec){
  const ticket=++request
  try{
   const obj=await recordByUid(tab,uid)
-  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel})
+  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel,forms})
  }catch{
   if(ticket!==request)return
   openPanel({type:'folio',id:key})
@@ -878,7 +960,7 @@ function openAddress(event){
 }
 window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
-if(!pageHash()||['home','main'].includes(pageHash()))nextIssue()
+if(!pageHash()||['home','main'].includes(pageHash()))nextIssue(true)
 if(pageHash()&&pageHash()!=='main')openAddress()
 else render()
 observePlates()

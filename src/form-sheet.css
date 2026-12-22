@@ -1,0 +1,230 @@
+/* One reading surface for the whole specimen, with a return to the same
+   place after magnification or comparison. */
+.plateTools .sheetOpen,
+.sheetReturn,
+.sheetTools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 3px 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 580;
+}
+.plateTools .sheetOpen {
+  padding-inline: 12px;
+  border-inline: 1px solid var(--divider);
+  min-height: 24px;
+  position: relative;
+}
+.plateTools .sheetOpen::before { content: ""; position: absolute; inset: -8px 0; }
+.plateTools .sheetOpen:hover, .sheetReturn:hover, .sheetTools button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#zoom:has(.formSheet) {
+  width: min(1010px, 97%);
+  max-height: 94dvh;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 75px 16px;
+  text-align: left;
+}
+#zoom:has(.formSheet) .close { z-index: 3; top: 14px; right: 16px; }
+#zoom:has(.sheetReturn) { padding-top: 0; }
+.sheetReturn { padding-inline: 4px; display: flex; margin: 10px 10px 5px; }
+#zoom:has(.studyRoom) .sheetReturn { margin-left: clamp(14px,3vw,42px); }
+#zoom .sheetReturn + .studyRoom { padding-top: 6px; }
+.formSheet {
+  padding: 26px clamp(17px, 3vw, 42px) 21px;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.formSheet header { padding: 0 40px 15px 0; }
+.sheetRubric { font-size: 13px; letter-spacing: .12em; font-weight: 600; }
+.sheetRubric span { margin-left: 12px; font-size: 12px; font-weight: 480; letter-spacing: .04em; color: var(--muted); }
+.formSheet h2 { margin: 10px 0 5px; font: 630 clamp(26px,3vw,36px)/1.3 var(--display); }
+.formSheet h2 i { font: italic 400 .63em/1.35 Georgia,serif; color: var(--muted); }
+.formSheet header p, .referenceBooks p { margin: 0; color: var(--muted); }
+.sheetTools {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--divider);
+  padding: 2px 0;
+}
+.sheetTools [role=status] { margin-right: auto; color: var(--muted); }
+.sheetGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(10px, 1.8vw, 22px);
+  padding-block: 20px 12px;
+}
+.sheetGrid:has(> :nth-child(7)), .sheetMore .sheetGrid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.sheetGrid:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sheetPrint {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.5;
+  scroll-margin-top: 51px;
+}
+.sheetPhoto {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  flex: none;
+  contain: size;
+  aspect-ratio: 1.52;
+  background: var(--sand);
+  border: 1px solid var(--rule);
+}
+.sheetPhoto > img, .sheetPhoto > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.sheetIndex, .sheetPhoto b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2px 7px;
+  background: var(--paper);
+  color: var(--green);
+  font: 500 13px/1.5 var(--roman);
+}
+.sheetPhoto b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  inset: auto 0 0 auto;
+  color: var(--paper);
+  background: var(--ink);
+  font: 530 13px/1.5 var(--sans);
+}
+.sheetPrint[aria-pressed=true] .sheetPhoto { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sheetPrint[aria-current=true] .sheetIndex { color: var(--paper); background: var(--green); }
+@media(hover:hover){
+  .sheetPrint:hover .sheetPhoto { border-color: var(--green); }
+  .sheetPrint:hover .sheetLegend strong { text-decoration: underline; text-underline-offset: 4px; }
+}
+.sheetLegend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0 6px;
+  padding-top: 4px;
+}
+.sheetLegend strong { font: 630 17px/1.55 var(--display); }
+.sheetLegend span { color: var(--muted); font-size: 12px; }
+.sheetCaption {
+  color: var(--muted);
+  font: 420 13px/1.6 var(--sans);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.referenceBooks, .sheetMore, .formSheet footer {
+  margin-top: 15px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--divider);
+  background: transparent;
+}
+.referenceBooks h3, .sheetMore summary { font: 630 18px/1.6 var(--display); margin: 0; }
+.referenceBooks h3 span, .sheetMore summary span { font: 480 14px/1.6 var(--sans); color: var(--muted); }
+.referenceBooks h3 span { margin-left: 4px; }
+.referenceColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr));
+  gap: 8px 24px;
+  margin: 10px 0;
+}
+.referenceColumns[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.bookIndex { min-width: 0; padding: 9px 0 0; border-top: 1px solid var(--divider); }
+.bookIndex h4 { margin: 0; font: 610 15px/1.6 var(--sans); color: var(--ink); }
+.bookIndex h4 span { margin-left: 4px; font-weight: 450; color: var(--muted); }
+.bookIndex dl { display: block; margin: 4px 0 0; }
+.bookIndex dl > div {
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  align-items: baseline;
+  border: 0;
+  padding: 0;
+}
+.bookIndex dl > div + div { border-top: 1px dotted var(--divider); }
+.bookIndex dt { font: 470 13px/1.6 var(--sans); color: var(--muted); }
+.bookIndex dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 15px; font-size: 14px; }
+.bookIndex dd .out {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 7px;
+  max-width: 100%;
+  font: 520 14px/1.55 var(--sans);
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.bookIndex .out svg { flex: none; }
+.referenceBooks p, .formSheet footer { font-size: 13px; color: var(--muted); }
+.referenceBooks .readingNote { margin-top: 5px; font-size: 14px; color: var(--ink); }
+.sheetMore summary { min-height: 36px; cursor: pointer; }
+.formSheet .shareAddress { margin: 8px 0; }
+@media(max-width:860px){
+  .sheetGrid:has(> :nth-child(7)), .sheetMore .sheetGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:620px){
+  #zoom:has(.formSheet) { width: calc(100% - 12px); max-width: none; }
+  #zoom:has(.formSheet) .close { top: 8px; right: 8px; }
+  .formSheet { padding: 18px 14px 15px; }
+  .formSheet header { padding: 0 0 12px; }
+  .sheetRubric { margin-right: 40px; letter-spacing: .08em; }
+  .sheetRubric span { margin-left: 6px; }
+  .sheetTools { gap: 4px 12px; }
+  .sheetTools, .sheetTools button { font-size: 13px; }
+  .sheetGrid, .sheetGrid:has(> :nth-child(7)), .sheetMore .sheetGrid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px 12px;
+    padding-block: 14px 8px;
+  }
+  .sheetPhoto { aspect-ratio: 1.28; }
+  .sheetLegend strong { font-size: 15px; }
+  .sheetLegend span { font-size: 12px; }
+  .sheetPrint { gap: 2px; }
+  .sheetCaption { font-size: 12.5px; }
+  .bookIndex dl > div { grid-template-columns: 5.4em minmax(0,1fr); font-size: 14px; }
+  .bookIndex dd { gap: 0 10px; }
+  .bookIndex dd .out { font-size: 13px; }
+  .plateTools { gap: 0 6px; }
+  .plateTools .sheetOpen { padding-inline: 10px; font-size: 13px; }
+}
+@media(max-width:370px){
+  .plateTools .sheetOpen { padding-inline: 5px; }
+  .sheetTools { gap: 0 9px; }
+  .sheetTools [role=status] { max-width: 7.3em; }
+}

@@ -39,7 +39,7 @@ export async function copyPlate(p, button, sample = '') {
   button.dataset.copying = 'true'
   const initial = button.innerHTML
   const aria = button.getAttribute('aria-label')
-  const kind = button.classList.contains('copyStudy') ? '双图' : button.dataset.act==='shareScan' ? '切面' : '图鉴'
+  const kind = button.classList.contains('copyForms') ? '形态图册' : button.classList.contains('copyStudy') ? '双图' : button.dataset.act==='shareScan' ? '切面' : '图鉴'
   try {
     await navigator.clipboard.writeText(link)
     button.innerHTML = icon('Check', 16) + '已复制'
@@ -53,13 +53,13 @@ export async function copyPlate(p, button, sample = '') {
     }, 1800)
   } catch {
     delete button.dataset.copying
-    const host = button.closest('.right, .folioSpread, .studyRoom')
+    const host = button.closest('.right, .folioSpread, .studyRoom, .formSheet')
     if (!host) return
     let input = host.querySelector('.shareAddress')
     if (!input) {
       const label = esc('选择并复制' + p.name + '的' + kind + '链接')
       host
-        .querySelector('.eyebrow, .folioTop, .studyTools')
+        .querySelector('.eyebrow, .folioTop, .studyTools, .sheetTools')
         .insertAdjacentHTML(
           'afterend',
           `<input class="shareAddress" readonly aria-label="${label}" value="${esc(link)}">`,
