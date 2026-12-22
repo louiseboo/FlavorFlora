@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import sharp from 'sharp'
+
+const json = name => JSON.parse(fs.readFileSync(name, 'utf8'))
+const details = json('src/folios/closeups.json')
+const book = json('public/data/dossiers.json')
+const images = Object.values(book).flatMap(item => item.photos)
+const credits = json('public/data/plateCredits.json')
+let total = 0
+for (const [id, [width, height, parts]] of Object.entries(details)) {
+  assert.match(id, /^[a-z][a-z0-9]+$/)
+  assert.ok(credits[id], id)
+  const refs = images.filter(([path]) => path === id)
+  assert.ok(refs.length, 'unattached close-up ' + id)
+  const dir = { p: 'photos/', b: 'botany/' }[id[0]]
+  const path = dir ? dir + id.slice(1) : 'cabinet/' + id
+  const meta = await sharp('public/' + path + '.webp').metadata()
+  assert.deepEqual([width, height], [meta.width, meta.height], id)
+  const areas = new Set()
+  const names = new Set()
+  for (const [key, [label, roles, x, y, w, h, note, subject]] of Object.entries(parts)) {
+    const where = id + ' ' + key
+    assert.match(key, /^[a-z][a-z0-9-]+$/)
+    assert.ok(!['whole', 'constructor', 'prototype'].includes(key), where)
+    assert.ok(label.length && !names.has(label), where)
+    names.add(label)
+    assert.ok(note.length >= 9 && !/[<>]/.test(note + label), where)
+    assert.ok([x, y, w, h].every(Number.isInteger), where)
+    assert.ok(x >= 0 && y >= 0 && w >= 40 && h >= 40 && x+w <= width && y+h <= height, where)
+    assert.ok(w*h < width*height, where)
+    const area = [x, y, w, h].join('/')
+    assert.ok(!areas.has(area), where)
+    areas.add(area)
+    const candidates = subject ? book[subject]?.photos.filter(([path]) => path === id) : refs
+    assert.ok(candidates?.some(([, role, , also = '']) =>
+      [...roles].every(code => (role + also).includes(code))), where)
+    total++
+  }
+  assert.ok(areas.size >= 2, id)
+}
+assert.ok(Object.keys(details).length >= 90)
+assert.ok(total >= 303)
+assert.ok(details.o105eb924ca1e9[2].seed[1].includes('籽'))
+assert.ok(details.oe3fada6fb1241[2].dry[1].includes('干'))
+console.log('OK ·', Object.keys(details).length, 'credited source images ·', total, 'detail views')

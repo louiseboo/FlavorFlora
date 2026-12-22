@@ -1,15 +1,17 @@
+import {hasDetail} from './closeups'
+
 // A single image can show several things. A credit still represents one
 // picture, regardless of how many places lead to it. Fourth fields are
 // explicit annotations of the picture, never inferred from the plant name.
-export const shown = ([, role, , also = '']) => role + also
+export const shown = ([id, role, , also = '']) => role + also + (hasDetail(id) ? '细' : '')
 
 // Prefer the plate catalogued for this role. Preserve the order within a
 // role, in particular for sources such as dried cilantro vs coriander fruit.
 export function firstPlate(photos, roles, diagram = false, skip) {
   for (const secondary of [false, true]) {
     for (const role of roles) {
-      const slide = photos.findIndex(([id, primary, , more = ''], i) => !skip?.has(i) &&
-        id.startsWith('v') === diagram && (secondary ? more.includes(role) : role === primary))
+      const slide = photos.findIndex((photo, i) => !skip?.has(i) && photo[0].startsWith('v') === diagram &&
+        (secondary ? shown(photo).slice(1).includes(role) : role === photo[1]))
       if (slide >= 0) return { slide, role }
     }
   }

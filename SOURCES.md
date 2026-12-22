@@ -27,6 +27,12 @@ The MIT license covers original software and developer documentation. Data, edit
 - `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
 - [风味分子](src/molecule.js) 的化合物标识、分子式和结构信息取自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/)，按 CID 链接原条目。二维图由 [RDKit](https://www.rdkit.org/) 绘制。关联举例不代表实测浓度。
 
+## 同一份标本的局部与全图
+
+[局部放大](src/folios/closeups.json)记录图像原有编号、像素尺寸、选区和观察提示。网页在同一张署名图上移动视野，保留原图与图注。选区不单列为照片。研究图如有几种植物同框，选区注明所对应的主题。显微图、干燥实验和原料对照须结合图中标尺和原文阅读。不同照片在屏幕上放到相同大小，不能据此比较标本尺寸。
+
+[双图观察](src/folios/observations.json)和[其他对照组](src/folios/more-observations.json)引用相同的署名编号。杏、郁李和桃的种仁样本另见[原始数据与拍摄信息](https://doi.org/10.5281/zenodo.21537568)。原作者的许可与来源随图列出。同一品种的不同批次也会有色泽和外形差异。
+
 ## 种子与果实的断层影像
 
 以下资料按原许可署名。MIT 仅适用于本站代码。图册中的单帧、离线包和 `public/data/scan-*.json` 中的影像沿用各自许可。选帧、灰阶调整、重排、缩放和 WebP 压缩均由本站完成。切面与照片并列时可能来自不同样本。明暗不用于判断风味、营养、霉变或食用安全。

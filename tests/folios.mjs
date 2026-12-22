@@ -115,6 +115,19 @@ try {
   const { lenses, matchingPlate, readPlateAddress, plateAddress } =
     await server.ssrLoadModule('/src/lens.js')
   const { shown, stopsFor } = await server.ssrLoadModule('/src/sights.js')
+  const { detailFor } = await server.ssrLoadModule('/src/closeups.js')
+  const frames = json('src/folios/closeups.json')
+  for (const [id, [, , parts]] of Object.entries(frames)) {
+    const subjects = new Set(Object.values(parts).map(part => part[7]).filter(Boolean))
+    for (const subject of subjects) {
+      const selected = detailFor(id, '细', subject)
+      assert.equal(parts[selected]?.[7], subject, id)
+    }
+  }
+  const splitPlate = 'o8f16522a44273'
+  assert.equal(detailFor(splitPlate, '果', 'C79'), 'top')
+  assert.equal(detailFor(splitPlate, '果', 'C81'), 'bottom')
+  assert.equal(detailFor(splitPlate, '果', 'C99'), undefined)
   const marks = fs.readFileSync('src/folios/study-focus.txt', 'utf8')
     .split('\n').filter(line => line && !line.startsWith('#'))
   const focus = new Map(marks.map(line => line.split(' ')))
@@ -473,6 +486,7 @@ try {
   for (const [idx, h] of medicine.entries()) {
     const p = fromSource('med', h)
     assert.equal(p.medIndex, idx, h.name)
+    assert.ok(observations[p.key], 'missing visual comparison for ' + h.name)
     assert.ok(p.groups.includes('药食同源'))
     const html = recordHtml('med', idx)
     assert.ok(
@@ -493,10 +507,19 @@ try {
     'separate medicine list entries',
   )
 
+  // Shared meals keep each sample. Similar menu names can refer to different foods.
+  for (const [key, table, ids] of [
+    ['B69','local',['R0200101','R0200201']], ['B69','composition',['F334536','J18057']],
+    ['B69','food',['167668']], ['B72','composition',['F746774','J18047']],
+    ['B72','food',['168082']], ['K257','local',['R6700401']],
+    ['B332','local',['Q1001001']], ['B323','local',['R5500101']],
+    ['B333','food',['170720','172067']],
+  ]) for (const id of ids) assert.equal(bySource[table][id], key, table + ' ' + id)
+
   let linked = 0
-  assert.equal(siblingSets.size,78)
-  assert.equal(Object.keys(china).length,340)
-  assert.equal(linkIDs.size,721)
+  assert.equal(siblingSets.size,79)
+  assert.equal(Object.keys(china).length,373)
+  assert.equal(linkIDs.size,849)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
@@ -692,7 +715,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[367,304,307,244,246])
+  assert.deepEqual(overlapCounts,[379,323,313,257,266])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

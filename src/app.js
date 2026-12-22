@@ -26,6 +26,8 @@ import {lenses,lensControl,matchingPlate,mediumControl,formCard,plateAddress,rea
 import './chemistry.css'
 import './portion.css'
 import './sections.css'
+import './closeups.css'
+import {setDetail} from './closeups'
 import {updatePortion} from './portion'
 import {selectInStudy,nextInStudy,pairQuery,readPair} from './shape-room'
 import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
@@ -122,7 +124,7 @@ function home(){
    </div>
    <div class="indexLine">
      <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(catalogTotal)} 条</small> ${icon('ArrowRight',16)}</a>
-     <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a></div>
+     <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/detail" data-act="visitDetails">局部放大${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a></div>
      <a href="#atlas/med" data-act="topic:med">中国食药物质 <small>${herbs.length} 项</small> ${icon('ArrowRight',16)}</a>
    </div>
    <div id="options"></div><div id="list"></div>
@@ -153,8 +155,8 @@ function openForm(p){
  const chosen=p&&matchingPlate(p,f)
  if(!chosen||!foliosReady())return
  const scan=f.look==='ct'?'1':undefined
- const slide=chosen.item?0:chosen.slide
- openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex,slide,scan}:{type:'folio',id:p.key,slide,scan})
+ const slide=chosen.item?0:chosen.slide,panel=chosen.panel
+ openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex,slide,scan,panel}:{type:'folio',id:p.key,slide,scan,panel})
  if(!chosen.item)return
  const study=createStudy(p.key,0)
  selectInStudy(study,1,chosen.slide)
@@ -186,7 +188,7 @@ function list(){
  }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
  const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+(f.look==='ct'?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,lenses[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
- const advisory=f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
+ const advisory=f.look==='detail'?'<p class="partHelp">点开一张图，选图下的小标题，逐处放大。切回「全图」就能看见每处细节原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage)+sectionTeaser(ps):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
@@ -242,6 +244,7 @@ function openPanel(obj,record=true){
   if(!dialog.open)dialog.showModal()
   document.body.classList.add('locked')
   $('.close',dialog).focus({preventScroll:true})
+  if(full&&obj.panel)setDetail($('.viewPage',dialog),obj.panel)
   if(full)restoreSamples(dialog,obj.samplePosition)
   dialog.scrollTop=obj.scroll||0
  }
@@ -249,6 +252,7 @@ function openPanel(obj,record=true){
   const back=historyStack.length
   if(obj.imageKey&&p&&foliosReady()){
    obj.slide=findImage(p.key,obj.imageKey)
+   if(obj.slide==null)delete obj.panel
    delete obj.imageKey
   }
   if(obj.type==='folio')show(folioHtml(p,{close,back,heart:heart(p,saved,false),slide:obj.slide}),true)
@@ -278,11 +282,12 @@ function openPanel(obj,record=true){
   })
  }else paint()
 }
-function zoomFolio(key,pos){
+function zoomFolio(key,pos,panel){
  const count=volume.get(key).count
  const index=(pos+count)%count
- zoomState={key,pos:index}
+ zoomState={key,pos:index,panel}
  zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭大图')+enlarge(key,index)
+ if(panel)setDetail(zoom,panel)
  if(!zoom.open)zoom.showModal()
  $('.close',zoom).focus({preventScroll:true})
 }
@@ -311,15 +316,17 @@ function editStudy(action,i,step){
  paintStudy(target)
  if(action==='studyPick'||action==='studyFocus')zoom.scrollTop=0
 }
-function goView(key,slide,focus='strip'){
+function goView(key,slide,focus='strip',panel){
  const node=$('.folioViews',dialog)
  if(!node||$('.folioSpread',dialog)?.dataset.key!==key)return
  if(!Number.isInteger(slide)||slide<0||slide>=volume.get(key).count)return
  const left=$('.proofStrip',node)?.scrollLeft||0
  const initial=Number($('.viewPage',node).dataset.initial)
  active.slide=slide
+ active.panel=panel
  $('.shareAddress',dialog)?.remove()
  node.innerHTML=viewer(key,slide,initial)
+ if(panel)setDetail(node,panel)
  const strip=$('.proofStrip',node)
  if(strip){
   strip.scrollLeft=left
@@ -367,8 +374,11 @@ dialog.addEventListener('touchend',e=>{
 },{passive:false})
 function activeImage(){
  const node=$('.viewPage',dialog)
- return node&&active.slide!==undefined&&active.slide!==Number(node.dataset.initial)
-  ?'?image='+encodeURIComponent(node.dataset.image):''
+ if(!node)return ''
+ const panel=$('.detailKeys',node)?.dataset.panel
+ const region=panel&&panel!=='whole'?'&panel='+encodeURIComponent(panel):''
+ return region||active.slide!==undefined&&active.slide!==Number(node.dataset.initial)
+  ?'?image='+encodeURIComponent(node.dataset.image)+region:''
 }
 function hide(restore=true){
  if(restore && ['folio','food','letter'].includes(pageHash()))writeAddress('#'+page,true)
@@ -508,7 +518,8 @@ document.addEventListener('click',async e=>{
  case 'openForm':openForm(volume.get(k));break
  case 'retryIndex':list();break
  case 'aromaticIndex':switchAtlas('gb','食品用天然香料');break
- case 'visitScans':f=base();$('#search').value='';setLook('ct');scrollExplore();break
+ case 'visitDetails':
+ case 'visitScans':f=base();$('#search').value='';setLook(act==='visitDetails'?'detail':'ct');scrollExplore();break
  case 'clearLook':setLook('');break
  case 'art':if(['any','source','study'].includes(k)){
   f.art=k;f.limit=20;list()
@@ -516,8 +527,17 @@ document.addEventListener('click',async e=>{
  }break
  case 'retryFolio':if(active)openPanel(active,false);break
  case 'view':goView(k,+b);break
- case 'stage':goView(k,+b,'stage');break
- case 'expandView':zoomFolio(k,+b);break
+ case 'stage':goView(k,+b,'stage',el.dataset.panel);break
+ case 'inspect':{
+   const root=el.closest('.viewPage, #zoom')
+   if(setDetail(root,k)){
+    if(root===zoom)zoomState.panel=k
+    else active.panel=k
+    $('.shareAddress',dialog)?.remove()
+   }
+   break
+ }
+ case 'expandView':zoomFolio(k,+b,el.closest('.viewPage')?.querySelector('.detailKeys')?.dataset.panel);break
  case 'compareViews':{
   const study=createStudy(k,+b)
   if(study){
@@ -727,7 +747,7 @@ zoom.addEventListener('close',()=>{
  }
  if(zoomState?.key&&dialog.open){
   if(zoomState.key===$('.folioSpread',dialog)?.dataset.key){
-   goView(zoomState.key,zoomState.pos)
+   goView(zoomState.key,zoomState.pos,'photo',zoomState.panel)
    $('.viewZoom',dialog)?.focus({preventScroll:true})
   }
   zoomState=null;return
@@ -772,8 +792,8 @@ window.addEventListener('keydown',e=>{
 })
 // Shared links open inside the atlas, including in the offline file.
 async function openSharedFolio(key,tab,uid,spec){
- const imageKey=spec.get('image'),pair=spec.get('pair'),scan=spec.get('scan')
- if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan})
+ const imageKey=spec.get('image'),pair=spec.get('pair'),scan=spec.get('scan'),panel=spec.get('panel')
+ if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel})
  try{uid=decodeURIComponent(uid)}catch{uid=''}
  const revised=revisedTopic(key,tab,uid)
  if(revised){
@@ -789,7 +809,7 @@ async function openSharedFolio(key,tab,uid,spec){
  const ticket=++request
  try{
   const obj=await recordByUid(tab,uid)
-  if(ticket===request)openPanel({...obj,imageKey,pair,scan})
+  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel})
  }catch{
   if(ticket!==request)return
   openPanel({type:'folio',id:key})

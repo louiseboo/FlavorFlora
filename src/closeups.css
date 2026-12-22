@@ -1,0 +1,106 @@
+/* The complete source and its detail plates share one local <img>. */
+.detailFrame, .viewZoom > .detailFrame {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+  inset: auto;
+  border-radius: 0;
+  container-type: size;
+  background: var(--sand);
+}
+.viewZoom > .detailFrame { position: absolute; inset: 0; }
+.detailCrop {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+}
+.detailCrop img, .card .formCard .art .detailCrop img, .zoomview .detailCrop img {
+  display: block;
+  width: var(--extent);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  position: absolute;
+  left: var(--start-x);
+  top: var(--start-y);
+  transition: none;
+  transform: none;
+  background: transparent;
+}
+.zoomview > .detailFrame {
+  flex: 1;
+  margin: 0 8px;
+  height: min(50dvh, 560px);
+  background: var(--paper);
+}
+.proofStrip button:has(.detailHint) { position: relative; }
+.detailHint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 4px;
+  background: var(--deep);
+  color: white;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.detailKeys {
+  text-align: left;
+  margin: 0 0 12px;
+  padding: 4px 0 9px;
+  border-block: 1px solid var(--divider);
+}
+.detailTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 3px;
+}
+.detailTabs button {
+  color: var(--muted);
+  padding: 6px 9px;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.45;
+  border-bottom: 2px solid transparent;
+}
+.detailTabs button:hover, .detailTabs button[aria-pressed=true] {
+  color: var(--deep);
+  border-bottom-color: var(--green);
+}
+.detailTabs button[aria-pressed=true] { font-weight: 660; }
+.detailKeys p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  min-height: 1.65em;
+  margin: 6px 4px 0;
+}
+#zoom .detailKeys { margin-inline: auto; max-width: 42rem; }
+#zoom .detailTabs { justify-content: center; }
+#zoom .detailKeys p { text-align: center; }
+.folioViews:has(.detailKeys) .viewZoom { height: clamp(193px, 34dvh, 380px); }
+@media (max-width: 600px) {
+  .zoomview > .detailFrame { height: min(42dvh, 390px); }
+  .detailTabs { gap: 0 1px; }
+  .detailTabs button { padding-inline: 7px; min-height: 40px; }
+  .folioViews:has(.detailKeys) .viewZoom { height: min(34dvh, 73vw); }
+}
+@supports not (width: 1cqw) {
+  .detailCrop { width: 100%; height: 100%; }
+  .detailCrop img, .card .formCard .art .detailCrop img, .zoomview .detailCrop img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .detailKeys { display: none; }
+}

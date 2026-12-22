@@ -1,4 +1,5 @@
 import { firstPlate } from './sights'
+import { detailFor, detailImage, detailCount, selectedDetail } from './closeups'
 import { esc, icon, btn } from './ui'
 import { medium, galleryOf, labels } from './reader'
 import { picture } from './folios'
@@ -12,6 +13,7 @@ export const lenses = {
   source: ['来源与部位', '源部'],
   seed: ['籽实与核', '籽核'],
   ct: ['CT 断层', '层'],
+  detail: ['局部放大', '细'],
   growth: ['芽与孢子', '芽孢'],
   flower: ['花序与花', '花穗'],
   leaf: ['茎叶', '叶'],
@@ -57,7 +59,7 @@ export function lensControl(state) {
 }
 
 export function mediumControl(state) {
-  if (state.look === 'ct' && state.art !== 'study') return ''
+  if (['ct','detail'].includes(state.look) && state.art !== 'study') return ''
   const items = Object.entries(kinds).map(([key, value]) =>
     `<button data-act="art:${key}" aria-pressed="${state.art === key}">${value}</button>`)
   return `<div class="lensMedia" role="group" aria-label="选择图像类型">${items.join('')}</div>`
@@ -73,7 +75,7 @@ export function matchingPlate(p, state) {
     const { slide, role } = origin || drawing
     const [id, , caption] = photos[slide]
     const type = drawing ? '形态示意' : medium(id, caption)
-    return { id, caption, label: labels[role], type, slide, drawing: Boolean(drawing) }
+    return { id, caption, panel: detailFor(id, role, p.key), label: labels[role], type, slide, drawing: Boolean(drawing) }
   }
   if (state.art === 'source') return
   const studies = illustrations(p)
@@ -87,11 +89,14 @@ export function formCard(p, view, lazy, medicine) {
   const image = view.item ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(drawStudy(view.item, 'example', true)) : picture(view.id)
   const title = medicine && p.med || p.name
   const plain = view.item ? view.item.name + '示意' : view.caption
-  const caption = plain.length > 32 ? plain.slice(0, 31) + '…' : plain
+  const focus = view.panel && selectedDetail(view.id, view.panel)
+  const text = focus ? focus.note : plain
+  const caption = text.length > 32 ? text.slice(0, 31) + '…' : text
+  const source = view.label === '局部放大' ? detailCount(view.id) + ' 处细节' : view.type
   const number = String(p.number).padStart(2, '0')
   return btn('openForm:' + p.key,
-    `<span class="art"><img alt="${esc(plain)}" src="${esc(image)}" ${lazy ? 'loading="lazy"' : ''}></span>
-     <span class="cardId"><span>${number}</span>${esc(view.type)}</span>
+    `<span class="art">${detailImage(view.id, esc(image), plain, view.panel, lazy)}</span>
+     <span class="cardId"><span>${number}</span>${esc(source)}</span>
      <span class="cardtext"><strong>${esc(title)}</strong></span>
      <span class="formCaption">${esc(view.item ? view.caption : caption)}</span>`,
     'opencard expandedCard formCard' + (view.label === 'CT 断层' ? ' ctCard' : '') + (view.drawing ? ' drawn' : ''))

@@ -3,6 +3,7 @@ import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
+import {detailImage,detailKeys,detailFor,hasDetail} from './closeups'
 import {compareMeasurements,usWords,sampleTerms} from './readings'
 import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
 import {materials} from './materials'
@@ -29,7 +30,7 @@ export async function loadFolios(load){
  ;[book,registry,chemistry,constituents]=loaded
 }
 const fmt=n=>String(n).padStart(2,'0')
-export const labels={层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
+export const labels={细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
 const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
@@ -89,8 +90,8 @@ export function enlarge(key,pos){
  const p=volume.get(key),photos=book[key].photos
  const i=(pos+photos.length)%photos.length
  const [id,,caption]=photos[i]
- return `<div class="zoomview">${step(key,i,-1,true)}<img alt="${esc(caption)}" src="${picture(id)}">${step(key,i,1,true)}</div>
- <div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${seedDimensions(id)}${creditLine(id)}</div>`
+ return `<div class="zoomview">${step(key,i,-1,true)}${detailImage(id,picture(id),caption)}${step(key,i,1,true)}</div>
+ ${detailKeys(id)}<div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${seedDimensions(id)}${creditLine(id)}</div>`
 }
 export function createStudy(key,start=0){
  const d=book[key]
@@ -114,7 +115,7 @@ function plateIndex(key,pos,photos,studies) {
  photos.forEach(([id,role,text,also=''],i)=>{
   const name=labels[role]
   if(!groups.has(name))groups.set(name,[])
-  groups.get(name).push(`<option value="${i}"${i===pos?' selected':''}>${fmt(i+1)}　${[...also].map(code=>labels[code]+' · ').join('')}${medium(id,text)} · ${esc(text)}</option>`)
+  groups.get(name).push(`<option value="${i}"${i===pos?' selected':''}>${fmt(i+1)}　${hasDetail(id)?"可看局部 · ":""}${[...also].map(code=>labels[code]+' · ').join('')}${medium(id,text)} · ${esc(text)}</option>`)
  })
  const items=[...groups].map(([kind,options])=>`<optgroup label="${esc(kind)}">${options.join('')}</optgroup>`).join('')
  const extra=studies.length?`<optgroup label="形态示意">${studies.map((s,i)=>`<option value="${photos.length+i}">${s.name} · ${esc(s.caption)}</option>`).join('')}</optgroup>`:''
@@ -125,8 +126,9 @@ function stageLinks(key,photos,pos){
  const stops=stopsFor(photos)
  if(stops.length<2)return ''
  return `<div class="stageLinks" role="group" aria-label="跳转到代表图">${stops.map(({slide,role,name})=>{
+  const panel=detailFor(photos[slide][0],role,key)
   const label=name+(name===labels[role]?'':'（'+labels[role]+'）')+' · '+photos[slide][2]
-  return `<button type="button" data-act="stage:${key}:${slide}" aria-label="${esc(label)}" aria-pressed="${pos===slide}">${name}</button>`
+  return `<button type="button" data-act="stage:${key}:${slide}"${panel?` data-panel="${panel}"`:''} aria-label="${esc(label)}" aria-pressed="${pos===slide}">${name}</button>`
  }).join('')}</div>`
 }
 export function viewer(key,pos,reference=-1){
@@ -141,11 +143,12 @@ export function viewer(key,pos,reference=-1){
  const reset=changed?btn('view:'+key+':'+reference,'回到本条配图','returnSample','当前为对照图，回到本条配图'):''
  return `<div class="viewPage" data-image="${esc(id)}" data-initial="${reference}">
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${pair}</div>
-    ${btn('expandView:'+key+':'+pos,`<img alt="${esc(caption)}" src="${picture(id)}"><span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
+    ${btn('expandView:'+key+':'+pos,`${detailImage(id,picture(id),caption)}<span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
     <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
+    ${detailKeys(id)}
     ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
-    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt=""><span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
+    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${hasDetail(path)?'细看':''}${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt="">${hasDetail(path)?'<i class="detailHint" aria-hidden="true">细看</i>':''}<span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
     ${observationLink(key,pictures)}
     ${extra}
     <div class="viewTools"><details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>

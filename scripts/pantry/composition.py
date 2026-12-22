@@ -39,6 +39,28 @@ def detail(label, terms):
     return ' · '.join(out)
 
 
+def dish_label(group, label, description):
+    # MEXT group 18 starts with a culinary tradition. Use the dish itself
+    # as the search heading. Preserve preparation, filling and style.
+    parts = description.split(" · ")
+    if group == "18":
+        style = label
+        index = -2 if parts[-1] in {"冷冻", "粉末型", "酱油渍"} else -1
+        label = parts.pop(index)
+        if label in {"豆腐汉堡", "鸡肉汉堡", "混合肉汉堡"}:
+            label += "排"
+        rest = [s for s in parts if s not in {"其他", "油炸用冷冻食品"}]
+        return label, detail(label, [style, *rest])
+    if group == "15" and label == "日式馒头":
+        if parts[0] == "中式包子":
+            return parts[1], " · ".join([parts[0], *parts[2:]])
+        variant = parts[0] if parts[0] != "蒸馒头" else "日式蒸馒头"
+        return variant, " · ".join(["日式点心", *parts[1:]])
+    if group == "15" and label == "粽子":
+        return "日式粽点心", "和菓子"
+    return label, description
+
+
 def en_detail(label, name):
     tokens = [t.strip().lower() for t in name.split(', ')[1:]]
     qualifiers = []
@@ -132,7 +154,8 @@ for r in it:
         terms = ['炒蛋' if t=='炒制' else t for t in terms]
     # Preserve Tr (trace), parentheses (estimates), and '-' as distinct values.
     vals = [v.strip() if isinstance(v,str) else v for v in (r[k] for k in fields)]
-    out.append(["J"+r[1],zh,int(r[0])-1,re.sub(r"\s+"," ",name).strip(),"MEXT",vals,None,detail(zh,terms)])
+    zh, description = dish_label(r[0], zh, detail(zh, terms))
+    out.append(["J"+r[1],zh,int(r[0])-1,re.sub(r"\s+"," ",name).strip(),"MEXT",vals,None,description])
 wb.close()
 assert collections.Counter(r[4] for r in out)=={"MEXT":2538,"USDA":424}
 assert len(set(r[0] for r in out)) == len(out)

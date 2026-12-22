@@ -313,6 +313,21 @@ export function specimenDrawing(item,prefix,thumbnail=false){
     }
     return pod(183,117,-22,.92,false)+pod(209,171,16,1.03,true)
   }
+  function boatFruit(){
+    // One seed at the recurved base of a thin, boat-shaped wing.
+    const wing='M60 200C65 147 99 94 175 77Q254 54 309 49L361 55Q350 68 310 78Q258 100 203 144Q126 203 60 200Z'
+    const rim='M60 200Q175 173 285 90L361 55Q318 97 250 144C188 190 115 224 60 200Z'
+    const veins=loop(thumbnail?4:8,i=>`M64 195Q${89+i*9} ${98+i*12} ${217+i*8} ${64+i*6}T363 54`)
+    const webs=loop(thumbnail?0:42,i=>`M${61+i*7} 56q${jig(12)} 67 -48 157`)
+    const base='M55 193Q63 183 83 194Q104 209 93 229C85 245 58 231 54 218Q49 204 55 193Z'
+    return group(190,143,8,1,1,group(-190,-143,0,1,1,
+      path(wing,colour,shade,1.6)+clip(wing,mark(veins,shade,1.15,.69)+mark(webs,shade,.6,.31)+stipple(181,127,158,86,115))+
+      path(rim,mix(raw,shade,.15),shade,1.2)+mark('M66 201Q166 213 352 62',light,1.5,.73)+
+      mark('M61 198Q38 196 31 174',shade,4)+mark('M61 198Q39 193 31 173',light,1.2)+
+      path(base,pith,ink,1.7)+clip(base,stipple(73,210,26,29,95,1.35,ink))+
+      mark('M59 199C59 211 66 222 79 228',white,2,.5)+mark('M69 195Q70 203 79 212T91 232',ink,.96,.62)+
+      mark('M54 193Q63 189 71 195',shade,5)))
+  }
   function capsule(){
     const long=shape==='荚'
     const pod=(x,y,r,k,open)=>{
@@ -1288,6 +1303,7 @@ export function specimenDrawing(item,prefix,thumbnail=false){
       path('M225 119L233 113L232 108L240 110L247 106L250 111L259 116L247 116L243 122L236 116Z',colour)
   }
   const table=[
+    ['鲜','舟',boatFruit],
     ['株','檬',ichangLemon],
     ['鲜','茅',curculigo],
     ['源','五饭汤',spiceSamples],

@@ -58,7 +58,15 @@
 .card .formCard.ctCard .art,.card .formCard.ctCard .art img{background:#0b100e}
 .hot .linkCT{color:var(--deep);display:inline-flex;align-items:center;gap:4px;font-weight:550;padding:4px 0 4px 12px;min-height:38px;white-space:nowrap}
 .hot .linkCT:hover{text-decoration:underline;text-underline-offset:4px}
-@media(min-width:801px) and (max-width:944px){.hot .linkCT{padding-left:5px}.indexLine .hot{gap:6px}}
+@media(min-width:901px) and (max-width:1080px){
+ .hot .linkCT{padding-left:5px}
+ .indexLine .hot{gap:6px}
+ .indexLine{column-gap:10px}
+}
+@media(min-width:801px) and (max-width:900px){
+ .indexLine .hot :is(span,button){display:none}
+ .indexLine .hot .linkCT{padding-inline:0}
+}
 @media(max-width:800px){
  .indexLine .hot{display:contents}
  .indexLine .hot :is(span,button){display:none}
@@ -66,9 +74,10 @@
  #list .ctHeading.lensHeading > span{flex:1 1 auto}
  #list .ctHeading.lensHeading{display:flex;justify-content:space-between;align-items:center;gap:4px}
 }
-@media(max-width:515px){
+@media(max-width:558px){
  .indexLine svg{display:none}
  .indexLine :is(.hot a,a){font-size:12px}
  .indexLine{gap:3px}
 }
-@media(max-width:359px){.indexLine>a>small{display:none}}
+@media(max-width:402px){.indexLine>a:first-child>small{display:none}}
+@media(max-width:354px){.indexLine>a>small{display:none}}
