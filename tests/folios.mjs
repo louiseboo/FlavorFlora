@@ -106,25 +106,63 @@ try {
   assert.equal(bySource.food[String(json('public/data/food.json').rows[2355][0])],'B104')
   assert.equal(bySource.local[String(json('public/data/local.json')[1543][0])],'B104')
   // Match names in context. A species split must not break a saved sample URL.
-  const { sampleNote, originGuide, originExample, exampleSample } = await server.ssrLoadModule('/src/origin-checks.js')
+  const { sampleNote, originGuide, originExample, exampleSample, exampleTab } = await server.ssrLoadModule('/src/origin-checks.js')
   const reviews = json('src/folios/species-cases.json')
   const seenReviews = new Set()
   for (const [i, [title, type, explanation, rows, other]] of reviews.entries()) {
     assert.ok(title && type && explanation.length > 24)
     const choices = originExample(i, volume)
     if (other) assert.ok(choices.includes('data-act="folio:' + other + '"'))
-    for (const [id, name] of rows) {
+    for (const [id, name, raw] of rows) {
       assert.ok(!seenReviews.has(id), id)
       seenReviews.add(id)
       assert.ok(exampleSample(id))
       const card = book[bySource.food[id]]
-      assert.ok(card.samples.some(([t, uid]) => t === 'food' && uid === id), id)
+      assert.ok(card.samples.some(([t, uid, , text]) => t === 'food' && uid === id && raw === text), id)
       assert.ok(choices.includes('data-act="evidence:' + id + '"') && choices.includes(name))
       assert.ok(sampleNote('food', id).includes(explanation))
       assert.equal(sampleNote('local', id), '')
       assert.ok(originGuide(volume, 'ＦＤＣ：' + id).includes('data-act="evidence:' + id + '"'))
     }
   }
+  const comparisons = json('src/folios/case-links.json')
+  const mainlandNames = new Map(Object.values(json('src/folios/mainland.json')).flat())
+  const indices = new Map(reviews.map((entry, i) => [entry[3][0][0], i]))
+  for (const [first, parallels] of Object.entries(comparisons)) {
+    assert.ok(indices.has(first))
+    const choices = originExample(indices.get(first), volume)
+    for (const [tab, id, title, sourceName] of parallels) {
+      if (tab === 'mainland') {
+        assert.equal(mainlandNames.get(Number(id)), title)
+        assert.ok(choices.includes('/foodinfo/' + id + '.html'))
+        continue
+      }
+      assert.equal(exampleTab(id), tab)
+      assert.equal(sampleNote('food', id), '')
+      const card = book[bySource[tab][id]]
+      const sample = card.samples.find(([t, uid]) => t === tab && uid === id)
+      assert.equal(sample[2], title)
+      if (sourceName) assert.ok(sample[3].includes(sourceName))
+      assert.ok(sampleNote(tab, id).includes(reviews[indices.get(first)][2]))
+      assert.ok(choices.includes('data-act="evidence:' + id + '"'))
+      assert.ok(originGuide(volume, id).includes('data-act="evidence:' + id + '"'))
+    }
+  }
+  assert.equal(exampleTab('constructor'), undefined)
+  assert.ok(originGuide(volume, 'Spices, coriander leaf, dried').includes('data-act="evidence:170921"'))
+  assert.ok(originGuide(volume, '芫荽').includes('data-act="evidence:E4000101"'))
+  assert.ok(originGuide(volume, '咖啡沖泡包').includes('data-act="evidence:O0900301"'))
+  const us = json('public/data/food.json')
+  const beverages = us.rows.filter(row => us.categories[row[2]] === 'Beverages')
+  assert.equal(beverages.length, 366)
+  for (const [id] of beverages) assert.ok(bySource.food[id], String(id))
+  for (const [id, old, now] of [['O0100301','X84','B452'],['O0101001','S7','B450']]) {
+    assert.equal(bySource.local[id], now)
+    assert.equal(revisedTopic(old, 'local', id), now)
+    assert.ok(!book[old].samples.some(([t, uid]) => t === 'local' && uid === id))
+  }
+  assert.deepEqual(mainlandLinks('X84'), [[704, '橙']])
+  for (const id of [1370,1371,1576,1577]) assert.ok(mainlandLinks('B452').some(([i]) => i === id))
   assert.equal(exampleSample('constructor'), false)
   assert.equal(sampleNote('food', 'constructor'), '')
   assert.ok(originGuide(volume, '蒲公英').includes('data-act="evidence:169226"'))
@@ -134,6 +172,8 @@ try {
     ['170186','R262','B464'],['169913','M53','B465'],['169943','R222','B466'],
     ['167640','K212','B467'],['169799','K212','B467'],['170592','R260','B468'],
     ['168195','C28','B469'],
+    ['174122','B134','B400'],['174123','B134','B400'],
+    ['168212','S7','B40'],['169044','X84','B452'],
     ['169088','R215','B470'],['171712','R215','B471'],['171713','R215','B471'],
     ['172445','C87','B478'],['172444','C87','B480'],['174273','C87','B480'],
     ['174274','C87','B480'],['174275','C87','B480']
@@ -709,8 +749,8 @@ try {
 
   let linked = 0
   assert.equal(siblingSets.size,82)
-  assert.equal(Object.keys(china).length,387)
-  assert.equal(linkIDs.size,873)
+  assert.equal(Object.keys(china).length,408)
+  assert.equal(linkIDs.size,931)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
@@ -906,7 +946,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[405,328,338,261,273])
+  assert.deepEqual(overlapCounts,[415,336,341,262,281])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

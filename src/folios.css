@@ -56,6 +56,8 @@ dialog.publication{width:min(1220px,94%);scroll-padding-block:30px}
 .viewSource{font-size:13px;color:var(--muted);padding-top:3px}
 .viewSource[open]{max-height:max(7.5dvh,72px);overflow:auto}
 .viewSource summary{font-size:13px;letter-spacing:.02em;line-height:1.75}
+.enlargedFooter{overflow-wrap:anywhere}
+.plateNumber{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
 .enlargedFooter .proofLine{margin:7px auto 0;max-width:65ch}
 .folioText{grid-area:text}
 .folioSpec{font-size:15px;gap:3px 0;line-height:1.65;margin-bottom:13px;color:var(--muted)}

@@ -1,4 +1,4 @@
-import {originExample,exampleSample} from './origin-checks'
+import {originExample,exampleTab,hasOriginCase} from './origin-checks'
 import {readChemistry} from './sample-chemistry'
 import {regionAddress,readRegions,nameMatch,regionRows} from './regional-names'
 import {spinFrom,updateProtein} from './proteins'
@@ -29,7 +29,7 @@ import './portion.css'
 import './sections.css'
 import './closeups.css'
 import './form-sheet.css'
-import {setDetail} from './closeups'
+import {setDetail,nextDetail} from './closeups'
 import {updatePortion} from './portion'
 import {selectInStudy,nextInStudy,pairQuery,readPair} from './shape-room'
 import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
@@ -190,7 +190,7 @@ function list(){
  }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
  const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+(f.look==='ct'?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,lenses[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
- const advisory=f.look==='detail'?'<p class="partHelp">点开一张图，选图下的小标题，逐处放大。切回「全图」就能看见每处细节原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
+ const advisory=f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage)+sectionTeaser(ps):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
@@ -198,7 +198,7 @@ function list(){
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
- (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
+ (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 中国食药物质 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.length
@@ -247,7 +247,10 @@ function openPanel(obj,record=true){
   document.body.classList.add('locked')
   $('.close',dialog).focus({preventScroll:true})
   if(full&&obj.panel)setDetail($('.viewPage',dialog),obj.panel)
-  if(full)restoreSamples(dialog,obj.samplePosition)
+  if(full){
+   restoreSamples(dialog,obj.samplePosition)
+   revealPlate(dialog)
+  }
   dialog.scrollTop=obj.scroll||0
  }
  function paint(){
@@ -346,7 +349,7 @@ function sheetReturn(){
 function zoomFolio(key,pos,panel,backSheet=zoom.open?zoomState?.backSheet:null){
  const count=volume.get(key).count
  const index=(pos+count)%count
- zoomState={key,pos:index,panel,backSheet}
+ zoomState={key,pos:index,panel,backSheet,owner:active}
  zoom.innerHTML=btn('unzoom',icon('X',22),'circle close','关闭大图')+sheetReturn()+enlarge(key,index)
  zoom.scrollTop=0
  if(panel)setDetail(zoom,panel)
@@ -378,6 +381,33 @@ function editStudy(action,i,step){
  paintStudy(target)
  if(action==='studyPick'||action==='studyFocus')zoom.scrollTop=0
 }
+// Shared links and sample selections may open on the last image. Scroll only
+// the thumbnails so the caption, keyboard focus and reading position stay put.
+function revealPlate(root,left=0){
+ const strip=$('.proofStrip',root)
+ const target=strip&&$('[aria-pressed="true"]',strip)
+ if(!target)return
+ strip.scrollLeft=left
+ const rect=target.getBoundingClientRect()
+ const track=strip.getBoundingClientRect()
+ if(rect.left<track.left)strip.scrollLeft+=Math.floor(rect.left-track.left)
+ else if(rect.right>track.right)strip.scrollLeft+=Math.ceil(rect.right-track.right)
+ return target
+}
+// Phone keyboards and taps can scroll a long caption into view, leaving
+// the very image being compared above the top edge. Keep both in sight.
+function revealDetail(root,control){
+ const box=root.closest('dialog')
+ const frame=$('.detailFrame',root)
+ if(!box?.open||!frame)return
+ const view=box.getBoundingClientRect()
+ const photo=frame.getBoundingClientRect()
+ const tab=control.getBoundingClientRect()
+ const overflow=tab.bottom-view.bottom+8
+ const move=photo.top-view.top-52
+ if(move<0)box.scrollTop+=Math.ceil(Math.max(move,overflow))
+ else if(overflow>0)box.scrollTop+=Math.ceil(overflow)
+}
 function goView(key,slide,focus='strip',panel){
  const node=$('.folioViews',dialog)
  if(!node||$('.folioSpread',dialog)?.dataset.key!==key)return
@@ -389,13 +419,8 @@ function goView(key,slide,focus='strip',panel){
  $('.shareAddress',dialog)?.remove()
  node.innerHTML=viewer(key,slide,initial)
  if(panel)setDetail(node,panel)
- const strip=$('.proofStrip',node)
- if(strip){
-  strip.scrollLeft=left
-  const target=$('[aria-pressed="true"]',strip)
-  const gap=target.getBoundingClientRect().left-strip.getBoundingClientRect().left
-  if(gap<0)strip.scrollLeft+=gap
-  else if(gap+target.offsetWidth>strip.clientWidth)strip.scrollLeft+=gap+target.offsetWidth-strip.clientWidth
+ const target=revealPlate(node,left)
+ if(target){
   const control=focus==='list'?$('[data-plate-list]',node):focus==='photo'?$('.viewZoom',node):focus==='stage'?$('.stageLinks [aria-pressed="true"]',node)||target:target
   control.focus({preventScroll:true})
  }
@@ -590,11 +615,14 @@ document.addEventListener('click',async e=>{
  case 'retryFolio':if(active)openPanel(active,false);break
  case 'view':goView(k,+b);break
  case 'stage':goView(k,+b,'stage',el.dataset.panel);break
+ case 'pairDetail':
  case 'inspect':{
    const root=el.closest('.viewPage, #zoom')
-   if(setDetail(root,k)){
-    if(root===zoom)zoomState.panel=k
-    else active.panel=k
+   const panel=nextDetail(el.closest('.detailKeys'),act==='inspect'?k:null)
+   if(setDetail(root,panel)){
+    if(root===zoom)zoomState.panel=panel
+    else active.panel=panel
+    revealDetail(root,el)
     $('.shareAddress',dialog)?.remove()
    }
    break
@@ -636,10 +664,10 @@ document.addEventListener('click',async e=>{
  }
  case 'evidence':
  case 'namesake':{
-  if(act==='evidence'?!exampleSample(k):!partner(k))break
+  if(act==='evidence'?!exampleTab(k):!partner(k))break
   const ticket=++request
   try{
-   const obj=await recordByUid(k.startsWith('F')?'composition':'food',k)
+   const obj=await recordByUid(act==='evidence'?exampleTab(k):k.startsWith('F')?'composition':'food',k)
    if(ticket===request&&el.isConnected)openPanel(obj)
   }catch{if(ticket===request)toast('未能读取这份样本，请重试')}
   break
@@ -833,7 +861,9 @@ zoom.addEventListener('close',()=>{
   return
  }
  if(zoomState?.key&&dialog.open){
-  if(zoomState.key===$('.folioSpread',dialog)?.dataset.key){
+  // The close event is queued. A new link to the same ingredient may have
+  // opened another copy of its card by the time this callback runs.
+  if(zoomState.owner===active&&zoomState.key===$('.folioSpread',dialog)?.dataset.key){
    goView(zoomState.key,zoomState.pos,'photo',zoomState.panel)
    $('.viewZoom',dialog)?.focus({preventScroll:true})
   }

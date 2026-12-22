@@ -8,6 +8,10 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [辨名实例](src/folios/species-cases.json)以 USDA 食物编号指向原表，依次比对原名、学名、取材部位和加工状态。同一物种的叶、种子或汁液可在一页并读，能量等成分值随所选样本切换。地域俗名不足以认定物种。来源间有矛盾时保留原记录和辨识说明。旧版样本链接按[原主题、资料库与编号](src/folios/previous.json)查找新页。
 
+[各地对照入口](src/folios/case-links.json)用一组美国样本中的第一个 FDC 编号定位实例，再按地区表和样本编号打开原记录。大陆的链接指向中国疾控中心原页，需要联网。对照组也会收入名称相似但物种或配方不同的例子，不能把同组视作成分相同。
+
+[局部对照](src/folios/closeups.json)在同一幅资料图上记录两处矩形范围。原图保留比例尺和字母标记。两处可以有不同的放大倍数，不能用显示尺寸推断实物大小。
+
 ## 形态图册中的外部图版
 
 - 逐页索引收录[香港中药材标准](src/folios/monographs.json)与[中药品质分析](src/folios/microscopy.json)。页码按 PDF 文件顺序，可用浏览器页码框跳转。原页可能同时包含多个物种、炮制品或对照样本。索引指向具体样品的外观、切面和粉末，页内其他材料的身份须另行核对。

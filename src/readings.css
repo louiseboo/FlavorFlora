@@ -182,6 +182,9 @@
 .checkExample strong, .sourceReview b { margin-right: 12px; font-weight: 600; color: var(--deep); }
 .checkLinks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)); gap: 9px; }
 .checkLink { display: grid; grid-template-columns: minmax(0,1fr) 16px; align-items: center; gap: 2px 6px; min-width: 0; padding: 10px 12px; text-align: left; white-space: normal; color: var(--deep); border: 1px solid var(--divider); border-radius: 3px; background: var(--paper); font-size: 15px; line-height: 1.5; }
+.checkLink, .sourceReview { overflow-wrap: anywhere; text-decoration: none; }
+.originCases p.otherSources { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--divider); font-weight: 600; }
+.otherSources small { display: inline-block; color: var(--muted); font-size: 13px; font-weight: 400; }
 .checkLink:hover { border-color: var(--green); background: white; }
 .checkLink span, .checkLink small { grid-column: 1/-1; color: var(--muted); }
 .checkLink small { font: 400 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; }

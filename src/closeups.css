@@ -104,3 +104,85 @@
   }
   .detailKeys { display: none; }
 }
+
+/* Two windows onto the same plate. Preserve the aspect of each region. */
+.detailTabs .pinDetail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--deep);
+  font-weight: 620;
+}
+.pinDetail span {
+  display: block;
+  border: 1px solid;
+  width: 17px;
+  height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.detailTabs [data-slot]::before {
+  content: attr(data-slot);
+  font: 600 13px Georgia, serif;
+  margin-right: 5px;
+  color: var(--deep);
+}
+.pinNote, .pairReading { display: block; }
+.pinNote { padding-block: 3px 6px; }
+.pairReading b { color: var(--deep); font-weight: 600; }
+.pairReading + .pairReading { margin-top: 4px; }
+#zoom .pairReading { text-align: left; }
+
+.detailFrame.detailPair, .viewZoom > .detailFrame.detailPair {
+  display: grid;
+  grid-template: minmax(0,1fr) / repeat(2, minmax(0,1fr));
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 6px;
+  padding: 4px;
+}
+.viewZoom > .detailFrame.detailPair { padding-bottom: 42px; }
+.detailFrame.detailPair.detailRows, .viewZoom > .detailFrame.detailPair.detailRows {
+  grid-template: repeat(2, minmax(0,1fr)) / minmax(0,1fr);
+}
+.platePart {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+  min-width: 0;
+  min-height: 0;
+}
+.detailPair:not(.detailRows) .platePart {
+  align-self: center;
+  height: min(100%, calc(50cqw / var(--pair-ratio) + 40px));
+}
+.plateWindow {
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+}
+.partTitle {
+  padding: 2px 0 4px;
+  font: 600 14px/1.35 var(--serif, Georgia, serif);
+  color: var(--deep);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.folioViews:has(.detailPair) .viewZoom {
+  height: clamp(265px, 41dvh, 455px);
+}
+.zoomview > .detailPair {
+  height: min(60dvh, 580px);
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .zoomview > .detailPair { height: clamp(235px, 44dvh, 390px); margin-inline: 0; }
+  .detailFrame.detailPair, .viewZoom > .detailFrame.detailPair { gap: 3px; }
+  .partTitle { font-size: 13px; }
+  .detailFrame.detailPair.squareParts, .viewZoom > .detailFrame.detailPair.squareParts {
+    grid-template: repeat(2, minmax(0,1fr)) / minmax(0,1fr);
+  }
+  .detailPair.squareParts .platePart { height: 100%; }
+}

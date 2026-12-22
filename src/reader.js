@@ -38,6 +38,7 @@ const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品�
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
+ apricotDrink:'未处理的苦杏仁有中毒风险。请勿凭图采食、试尝或自制饮料。食品标签上的原料名称和来源请分开核对。',
  soymeal:'食用大豆粕和饲用原料应分开。成分表里的生样只作数据对照，不表示可以直接食用。',
  locust:'洋槐花来自刺槐。食药目录里的槐花和槐米另有图版。刺槐的叶、树皮和种子有毒性风险，请勿据图采食。',
  energy:'能量饮料可能含较多咖啡因，不适合儿童和青少年。一罐的摄入量还取决于容量。',
@@ -97,7 +98,7 @@ export function enlarge(key,pos){
  const i=(pos+photos.length)%photos.length
  const [id,,caption]=photos[i]
  return `<div class="zoomview">${step(key,i,-1,true)}${detailImage(id,picture(id),caption)}${step(key,i,1,true)}</div>
- ${detailKeys(id)}<div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong>　${i+1} / ${photos.length}${seedDimensions(id)}${creditLine(id)}</div>`
+ ${detailKeys(id,key)}<div class="enlargedFooter"><strong id="zoomTitle">${esc(p.name)} · ${medium(id,caption)} · ${esc(caption)}</strong> <span class="plateNumber">${i+1} / ${photos.length}</span>${seedDimensions(id)}${creditLine(id)}</div>`
 }
 export function createStudy(key,start=0){
  const d=book[key]
@@ -154,10 +155,10 @@ export function viewer(key,pos,reference=-1){
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${btn('formSheet:'+key,'形态图册','sheetOpen','形态图册 · '+volume.get(key).name+'，共 '+(n+drawings.length)+' 幅')}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`${detailImage(id,picture(id),caption)}<span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
     <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
-    ${detailKeys(id)}
+    ${detailKeys(id,key)}
     ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
-    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${hasDetail(path)?'细看':''}${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt="">${hasDetail(path)?'<i class="detailHint" aria-hidden="true">细看</i>':''}<span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
+    ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${hasDetail(path)?'细看':''}${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7||i===pos?'eager':'lazy'}" src="${picture(path)}" alt="">${hasDetail(path)?'<i class="detailHint" aria-hidden="true">细看</i>':''}<span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
     ${observationLink(key,pictures)}
     ${extra}
     <div class="viewTools"><details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>
