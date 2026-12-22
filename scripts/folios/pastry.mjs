@@ -244,7 +244,100 @@ function waterroll() {
     move(296,172,-13,unit('whole',false),1.18)+move(548,330,8,unit('part',true),1.19)
 }
 
-const plates = {uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll}
+// Pressed rice flour with fragments of shiso. A shallow cherry-blossom
+// impression is one regional variation, not a mould used by every maker.
+function shiogama(){
+  const crown='M-166 -31L116 -74Q127 -75 134 -68L180 10Q184 18 175 20L-109 68Q-118 70 -124 63L-171 -21Q-175 -29 -166 -31Z'
+  const front='M-172 -23L-122 58L182 12L182 49Q182 56 174 57L-107 109Q-121 111 -124 101L-169 22Q-172 15 -172 7Z'
+  const scatter=(n,w,h)=>{
+    return speckle(n,0,8,w,h,['#ebdab8','#eff6db','#9f8f6b','#fff'],1.3,.71)+
+      speckle(n*.085,0,10,w,h,['#394324','#627045','#69783a','#8e8949'],3.3,.9)
+  }
+  function pressed(id,blossom) {
+    const flower=repeat(8,i=>{
+      const leaf='M0 0C-18 -10 -29 -42 -10 -55L0 -48L9 -56C34 -46 19 -8 0 0Z'
+      return move(0,0,i*45,paint(leaf,'none','#d0c4a2',3.7)+move(1,3,0,paint(leaf,'none','#fffef3',2.9)))
+    })
+    return paint(front,'rice','#826948',1.6)+
+      clip(id+'Edge',front,scatter(1530,225,129)+hatch(155,-200,-8,460,150,-10,'#706147'))+
+      paint(crown,'sugar','#a08e72',1.25)+
+      clip(id+'Face',crown,scatter(1650,227,90)+
+        (blossom?move(1,-3,-8,flower+dot(0,0,7,7,'rice'),1,.64):''))+
+      paint('M-116 69L-115 105','none','#917850',1.2)
+  }
+  return shadow(328,225,204,53)+move(310,162,-12,pressed('shiob',true),1.2)+
+    shadow(551,396,218,51)+move(555,319,16,pressed('shioa',false),1.19)+
+    speckle(140,300,394,94,48,['#7f9054','#b09165','#ad9164','#8d9f66','#e5dabe'],2.6,.8)
+}
+
+// Show the roasted core of a single coated seed. The green beans below
+// get their colour from aonori on the surface.
+function mishima(){
+  const skin='M0 -45C22 -49 47 -30 51 -7C59 30 31 51 -4 48C-29 48 -55 33 -52 2Q-50 -40 0 -45Z'
+  function pearl(id,green=false,cutaway=false){
+    const c=green?'tea':'sugar'
+    const fill=green?['#607045','#eff0bb','#364b38','#787b35']:['#beaa90','#fbf9ed','#e9dec9','#967e6b']
+    const inner='M-3 -34C27 -39 43 -11 38 11C34 29 11 39 -8 36C-34 32 -44 10 -37 -10Q-29 -35 -3 -34Z'
+    return shadow(0,39,47,17)+paint(skin,c,'#856d4a',1.35)+
+      clip('shm'+id,skin,speckle(420,2,1,64,58,fill,green?2.5:1.45,green?.78:.56)+
+        (cutaway?paint(inner,'soy','#9b6e32',3)+
+          paint('M-33 4Q-13 -10 7 -2T38 -3','none','#866037',2)+
+          move(-8,3,3,dot(0,0,13,3.5,'#f3dfab')):''))
+  }
+  const row=[[244,119],[340,119],[490,122],[592,147],[177,206],[289,190],[392,187],[518,201],[645,226],
+    [274,273],[386,270],[444,326],[603,314],[704,356],[181,375],[312,400],[516,420]]
+  return row.map(([x,y],i)=>move(x,y,random()*28-14,pearl(i,[2,4,10].includes(i),i===16),[.92,1.09,1.02,1.11][i%4])).join('')
+}
+
+// Cross-section through a rice-coated peanut, not a scaled section.
+function onoroke(){
+  const outer='M10 -123Q72 -132 116 -79C148 -30 149 29 107 84Q55 145 -11 127C-104 125 -163 50 -137 -29C-119 -91 -68 -126 10 -123Z'
+  function ball(id,open){
+    const inner='M-94 -31Q-86 -69 -37 -61Q6 -59 47 -64C83 -62 113 -31 108 -1C106 48 70 68 38 62Q7 54 -22 66C-72 73 -115 33 -94 -31Z'
+    return shadow(0,114,127,30)+paint(outer,'roast','#915c2d',2)+
+      clip('nut'+id,outer,speckle(1550,0,0,151,159,['#fce3b4','#824216','#fffad0','#4a220f'],1.78,.65)+
+      (open?
+        dot(-2,-6,124,110,'rice',1,-5)+speckle(1290,0,-6,116,103,['#ad7745','#f4ce86','#fff'],2.4,.52)+
+        move(-4,-10,-22,paint(inner,'rice','#85411d',4)+
+          paint(inner,'#e5b056','none',0,.37)+paint('M-92 2Q-70 -18 -25 -10Q15 -4 71 -13Q96 -15 105 -6','none','#896136',3)+
+          paint('M-88 0Q-61 9 -56 30C-36 21 -17 13 -14 -3Z','rice','#b9996a',1.6)+
+          speckle(630,2,0,105,54,['#7d5431','#ffe3c8','#ccb168'],1.4,.28)):
+        hatch(130,3,-68,165,165,41,'#a04818')))
+  }
+  return move(269,216,-7,ball('left',false),1.04)+move(565,297,14,ball('right',true),1.18)
+}
+
+// Thin regional matsukaze and its plain reverse.
+function matsukaze(){
+  const face='M-188 -41L80 -103L186 32L-93 103Z'
+  const piece=(id,seeds)=>{
+    const grains=seeds ? repeat(380,()=>{
+      const x=random()*370-184,y=random()*201-101,a=random()*180
+      return move(x,y,a,dot(0,0,3.9,2.9,'#583f2a',.92)+dot(-.8,-.7,2.7,1.9,'#b1a893',.85))
+    }):''
+    return shadow(0,78,158,34)+move(0,9,0,paint(face,'#783d1b',ink,1.5))+
+      move(0,5,0,paint(face,'#d29345'))+paint(face,'roast','#854820',2)+
+      clip(id,face,speckle(3110,3,-2,223,131,['#713b1c','#f6d380','#fff0bf'],1.2,.53)+grains)
+  }
+  return move(311,176,-8,piece('mat1',false),1.18)+move(527,342,3,piece('mat2',true),1.24)
+}
+
+function maki(){
+  const tube='M-197 -39L168 -56Q216 -56 224 -7Q226 27 193 46L-162 65Q-225 44 -197 -39Z'
+  const wrap=(id,core)=>{
+    const sugar=paint('M-196 -8L-180 -24L-163 -18L-151 -3L-149 29L-165 51L-190 43L-199 22Z','#dbac4e','#7e5426',1.3)+paint('M-196 -8L-176 -22L-160 -14L-188 26Z','#fff4c9','none',0,.7)+paint('M-179 42L-162 6L-157 24Z','#fff9cc','none',0,.78)
+    return paint(tube,'roast',ink,1.5)+clip(id,tube,
+      speckle(2440,0,0,271,76,['#ffc56c','#84381e','#f7dda0'],1.8,.45)+
+      paint('M-174 44L212 24','none','#693920',3)+paint('M-174 47L212 26','none','#f8da8f',2))+
+      dot(-173,12,42,56,'#693920')+dot(-173,12,40,54,'rice')+dot(-174,13,30,45,'#8d582a')+
+      (core?sugar:dot(-174,13,24,39,'#573821'))+
+      paint('M-190 -29C-135 -45 -137 54 -172 56 C-212 63 -230 -2 -196 -38','none','#cc853e',3)
+  }
+  return shadow(348,240,237,26)+move(346,175,-10,wrap('rolled1',false),1.18)+
+    shadow(495,422,259,33)+move(500,344,-3,wrap('rolled2',true),1.25)
+}
+
+const plates = {uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll,shiogama,mishima,onoroke,matsukaze,maki}
 for (const [name,draw] of Object.entries(plates)) {
   seed = Array.from(name).reduce((s,l) => s * 31 + l.charCodeAt(0), 410)
   const scene=draw()

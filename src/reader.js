@@ -3,6 +3,7 @@ import {sampleNote,sampleReviews} from './origin-checks'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
+import {nutletJump,nutletEntry} from './nutlets'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
 import {formSheet,linkedPlates} from './form-sheet'
@@ -402,7 +403,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?' / 100 g':''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${record?.quantity||''}
   ${sampleNote(tab,uid,volume,p.key)}
-  <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
+  <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${nutletJump(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
   ${note&&!headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}
@@ -418,6 +419,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${sampleChemistry(d.samples,tab,uid)}
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
+  ${nutletEntry(p.key)}
   ${sectionChapter(p.key)}
   ${materials(p.key,book)}
   ${naturalMaterials(p.key)}

@@ -39,7 +39,7 @@ export async function copyPlate(p, button, sample = '') {
   button.dataset.copying = 'true'
   const initial = button.innerHTML
   const aria = button.getAttribute('aria-label')
-  const kind = button.classList.contains('copyForms') ? '形态图册' : button.classList.contains('copyStudy') ? '双图' : button.dataset.act==='shareScan' ? '切面' : '图鉴'
+  const kind = button.classList.contains('copyForms') ? '形态图册' : button.classList.contains('copyStudy') ? '双图' : button.dataset.act==='shareScan' ? '切面' : button.classList.contains('nutShare') ? '小坚果对照' : '图鉴'
   try {
     await navigator.clipboard.writeText(link)
     button.innerHTML = icon('Check', 16) + '已复制'

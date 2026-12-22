@@ -1,0 +1,109 @@
+.nutChapter,.nutCatalog {
+  color:var(--ink);
+  border-block:1px solid var(--line);
+  margin:20px 0;
+  padding:18px 0;
+  scroll-margin-top:56px;
+  min-width:0;
+}
+.nutCatalog {
+  background:#f3f1ea;
+  border:1px solid var(--line);
+  padding:10px clamp(10px,1.6vw,24px);
+  margin:0 0 18px;
+}
+.nutCatalog>summary,.nutFoot summary {
+  color:var(--deep);
+  cursor:pointer;
+  font-weight:600;
+  padding:7px 0;
+  line-height:1.5;
+}
+.nutCatalog>summary span {
+  font-size:13px;
+  font-weight:400;
+  color:var(--muted);
+  margin-left:8px;
+}
+.nutBench {max-width:620px;margin-inline:auto;min-width:0;font-variant-numeric:tabular-nums}
+.nutBench .nutIntro,.nutBench .nutFinding {margin:8px 0 14px;line-height:1.75;font-size:15px}
+.nutLayout {display:flex;flex-direction:column;gap:12px}
+.nutBench .nutControls,.nutNumbers,.nutNotes,.nutSwitch {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.nutControls label,.nutSpec,.nutNumbers>div {min-width:0}
+.nutControls label>span {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.nutControls select {
+  display:block;
+  appearance:auto;
+  background:white;
+  width:100%;
+  margin:0;
+  min-width:0;
+  min-height:44px;
+  padding:4px;
+  border:1px solid #9fa99d;
+  border-radius:3px;
+  font:inherit;
+  font-size:16px;
+  color:var(--ink);
+}
+.nutSwitch {gap:0;border:1px solid var(--green);border-radius:3px}
+.nutSwitch button {
+  border-radius:0;
+  min-height:40px;
+  font-size:14px;
+  color:var(--deep);
+  padding:4px 2px;
+}
+.nutSwitch button[aria-pressed=true] {color:white;background:var(--green)}
+.nutControls select:focus-visible,.nutSwitch button:focus-visible {outline-offset:2px;outline:3px solid #9b5612}
+.nutPrint {
+  background:linear-gradient(110deg,#f5f1e6,#faf8ef 55%,#f3eee1);
+  text-align:center;
+  padding:14px 0 12px;
+  border:1px solid #d6cbb6;
+  color:#3e4e44;
+}
+.nutPrint>span {font-size:13px;letter-spacing:.09em}
+.nutDrawing {display:block;width:100%;height:auto;overflow:visible}
+.nutNumbers {gap:0;line-height:1.5;font-size:14px}
+.nutNumbers span {display:inline-block;white-space:nowrap;margin:0 4px}
+.nutBench .nutFinding {margin:10px 0 13px;color:var(--ink)}
+.nutFinding b {white-space:nowrap}
+.nutNotes {margin:9px 0 6px}
+.nutSpec {border-top:1px solid #b4ac98;padding:12px 1px 0;overflow-wrap:anywhere;font-size:14px}
+.nutSpec strong {font-size:16px;font-weight:600}
+.nutSpec i {display:block;font:italic 15px/1.3 Georgia,serif;margin-top:3px;color:#495648}
+.nutBench .nutSpec p {font-size:14px;line-height:1.6;margin:9px 0}
+.nutSpec .out {color:var(--green);display:inline;line-height:1.8;text-decoration:underline;text-underline-offset:3px}
+.nutSpec>span {display:block;color:var(--muted);font-size:13px;line-height:1.5;margin:5px 0}
+.nutSpec .paperJump {display:inline-flex;align-items:center;justify-content:flex-start;text-align:left;font-size:14px;line-height:1.5}
+.nutSpec .paperJump svg {flex:none}
+.nutBench .nutFoot {border-top:1px solid var(--line);font-size:14px}
+.nutFoot summary {padding-block:11px}
+.nutBench .nutFoot p {font-size:14px;line-height:1.7;margin:4px 0 12px;overflow-wrap:anywhere}
+.nutBench .nutShare {font-size:14px;display:inline-flex;align-items:center;min-height:40px;gap:6px}
+@media (max-width:380px) {
+  .nutBench .nutControls,.nutNotes {gap:9px}
+  .nutSpec .out,.nutSwitch button {font-size:13px}
+}
+
+.nutLayout .nutIntro {margin:5px 0 1px}
+.nutBar {display:flex;flex-flow:row wrap;align-items:center;gap:0 14px;margin-top:6px}
+.nutBar button.paperJump {
+  display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 0;
+  min-height:42px;font-size:14px;background:transparent;border:0;color:var(--deep);
+}
+.nutBar .nutReset:disabled {color:var(--muted);opacity:.9;cursor:default}
+.nutBar .nutShare {margin-left:auto}
+.nutControls label {overflow-wrap:anywhere}
+.nutSpec a.out {min-height:30px;display:inline-flex;flex-wrap:wrap;align-items:center}
+.nutStage {min-width:0}

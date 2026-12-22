@@ -154,6 +154,14 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [Wikidata 标签](https://www.wikidata.org/wiki/Wikidata:Licensing) 为 CC0。[iNaturalist 俗名索引](https://www.inaturalist.org/taxa/inaturalist-taxonomy.dwca.zip) 用于辅助检索。保留各来源的分类差异。
 
+## 标本毫米尺
+
+[薄荷和紫苏的小坚果](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106)可以在相同比例下读数。两个放大图各自适配画面，不能靠放大后的面积判断实物大小。轮廓和纹样都是为阅读重绘的示意图。原始照片保留在各馆的网页，不随站点再分发。
+
+- [唇形科的九条记录](src/folios/nutlets.json)来自韩国国立生物资源馆 2019 年种子图册第一卷。编号为跨页图版左页页码，长宽和误差依照[读图说明](https://www.nibr.go.kr/aiibook/access/ecatalogt.jsp?Dir=993&start=12)抄录。薄荷保留图册原学名，另附[邱园异名依据](https://powo.science.kew.org/taxon/77283045-1)。
+- [其余 180 条测量记录](src/folios/measurements.json)按格罗宁根大学与德国考古研究院的 [Digital Plant Atlas](https://p-atlas.app.rug.nl/) 图版号和 MI 馆藏编号定位。保留原页拉丁名、器官名称和毫米数。读[荜茇的单果](https://p-atlas.app.rug.nl/item/Photo/84327)时可和[整个果穗](https://p-atlas.app.rug.nl/item/Photo/81405)对照。每个读数只描述相应材料，不作为整个物种、产区或市售商品的平均值。
+- 样本描述与“种子”这一商品名分开。果皮包裹着种子时，按实际测量的果实、分果或果核标注。没有同时给出长和宽的图版只附参考链接。
+
 ## 种子、植物性状与分布
 
 - Roeland Kindt（2025）整理的 [Seed Information Database 名录](https://doi.org/10.5281/zenodo.15055069)，CC BY 4.0。按唯一同名记录建立 9,956 条链接。

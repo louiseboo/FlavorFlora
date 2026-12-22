@@ -208,6 +208,9 @@ try {
   }
   assert.equal(bySource.composition.J06132, 'T135')
   for (const [term, ids] of [
+    ['Egg roll', ['167667','172103','172104','172105','Q4100401','R3000201','J18056']],
+    ['Rice cake', ['170250','167557','168107','Q0100101','Q0100201','J15043']],
+    ['Rice crackers', ['173161','167966','Q4300101','J15057','J15058','J15059','J15060']],
     ['Turnip cake', ['170465', '170081', 'Q0100401', 'Q0500601']],
     ['鬆餅', ['175009', '175039', 'Q0700501', 'J15083', 'J15084']],
     ['闪电泡芙', ['167534', '174986', 'Q0700201', 'J15073']]
@@ -348,6 +351,69 @@ try {
   const { shown, stopsFor } = await server.ssrLoadModule('/src/sights.js')
   const { detailFor } = await server.ssrLoadModule('/src/closeups.js')
   const { arrangeForms, referencePages, linkedPlates } = await server.ssrLoadModule('/src/form-sheet.js')
+  // Book spreads and accession photographs have independent measurements.
+  const { nutletEntry, nutletCatalog } = await server.ssrLoadModule('/src/nutlets.js')
+  const { silhouettes } = await server.ssrLoadModule('/src/nutlet-drawing.js')
+  const seeds = json('src/folios/nutlets.json')
+  assert.deepEqual(seeds[92].slice(3,7), [0.92,0.69,'0.011','0.011'])
+  assert.deepEqual(seeds[110].slice(3,5), [1.73,1.77])
+  assert.equal(nutletEntry('M8'), '')
+  assert.match(nutletEntry('C79'), /芫荽果·丽江/)
+  assert.match(nutletEntry('C52'), /31\.6 mm/)
+  assert.match(nutletEntry('M43'), /Hovenia dulcis/)
+  assert.match(nutletCatalog([volume.get('C52')]), /31\.6 mm/)
+  assert.equal(nutletCatalog([volume.get('M5')]), '')
+  assert.match(nutletEntry('T122'), /紫苏籽/)
+  assert.ok(Object.keys(seeds).length >= 9)
+  for (const [id, [k, label, sci, length, width]] of Object.entries(seeds)) {
+    assert.ok(label && sci && length>0 && length<=2 && width>0 && width<=2 && volume.has(k), id)
+    assert.ok(nutletEntry(k).includes('value="'+id+'"'), k)
+    assert.ok(linkedPlates(k,book[k].literature).includes('Dir=993&amp;start='+id+'"'),k)
+    for (const next of Object.keys(seeds)) {
+      if (id===next) continue
+      for (const close of [false,true]) {
+        const drawing = silhouettes('pair',[id,next],[seeds[id],seeds[next]],close)
+        assert.doesNotMatch(drawing,/undefined|NaN|Infinity|<image/i,id)
+        assert.equal(drawing.includes('>mm<'),!close)
+        assert.equal(new Set(Array.from(drawing.matchAll(/ id="([^"]+)"/g), m=>m[1])).size,4)
+        if (!close) assert.ok(drawing.includes('scale('+width*86/100+' '+length*86/100+')'),id)
+      }
+    }
+  }
+  const specimens = json('src/folios/measurements.json')
+  const scales = {...seeds,...specimens}
+  assert.ok(Object.keys(specimens).length>=130)
+  assert.deepEqual(specimens[81405].slice(2,6),['Piper longum',34,7.4,'Compound fruit'])
+  assert.deepEqual(specimens[84327].slice(2,6),['Piper longum',2.4,1.7,'Fruit'])
+  assert.deepEqual(specimens[84198].slice(2,7),['Hovenia dulcis',5,4.7,'Seed','MI_09502'])
+  assert.deepEqual(specimens[82215].slice(2,5),['Coriandrum sativum',3.2,2.7])
+  const codes=new Set()
+  for(const [id,row] of Object.entries(specimens)){
+    const [k,label,sci,len,wid,part,plate,note,shape,peer]=row
+    assert.match(id,/^\d{5}$/)
+    assert.ok(volume.has(k) && label && sci && note.length>10 && part && shape,id)
+    assert.ok(len>0 && wid>0 && Math.max(len,wid)<=100,id)
+    assert.match(plate,/^MI_\d{5}[a-z]?$/)
+    assert.ok(!codes.has(plate) && scales[peer] && id!==peer,id)
+    codes.add(plate)
+    const links=linkedPlates(k,book[k].literature)
+    assert.ok(links.includes('https://p-atlas.app.rug.nl/item/Photo/'+id+'"') && links.includes(plate),id)
+    for(const close of [true,false]) {
+      const drawing=silhouettes('card',[id,peer],[row,scales[peer]],close)
+      assert.doesNotMatch(drawing,/NaN|undefined|Infinity|<image/i,id)
+      assert.equal(drawing.includes('>mm<'),!close,id)
+      const dims=[...drawing.matchAll(/<g data-print="\d+" transform="translate\(([^)]+)\) scale\(([^)]+)\)"/g)]
+      assert.equal(dims.length,2,id)
+      const [first,second]=dims.map(([,pos,scale],i)=>{
+        const [x,y]=pos.split(' ').map(Number), [w,h]=scale.split(' ').map(Number)
+        assert.ok(w>0&&h>0 && x>0&&y>0 && x+w*100<=440&&y+h*100<=196,id)
+        const entry=i?scales[peer]:row
+        assert.ok(Math.abs(h/entry[3] - w/entry[4])<1e-8,id)
+        return h/entry[3]
+      })
+      if(!close) assert.ok(Math.abs(first-second)<1e-8,id)
+    }
+  }
   const monographs = json('src/folios/monographs.json')
   assert.ok(Object.keys(monographs).length >= 69)
   for (const [key, [title, pages]] of Object.entries(monographs)) {
@@ -1154,7 +1220,13 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[421,336,348,263,281])
+  assert.deepEqual(overlapCounts,[422,336,349,263,281])
+  assert.equal(bySource.food['173161'], 'B843')
+  assert.equal(bySource.local.Q4300101, 'B843')
+  assert.equal(bySource.food['167667'], 'B319')
+  assert.equal(bySource.local.Q4100401, 'B838')
+  assert.equal(bySource.food['170250'], 'B844')
+  assert.equal(bySource.local.Q0100101, 'B811')
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

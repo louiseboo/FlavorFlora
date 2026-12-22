@@ -23,6 +23,7 @@ import './fieldguide.css'
 import './aromatics.css'
 import './lens.css'
 import {sectionTeaser,showScan,loadScan,pickSlice,moveSlice,scanPath} from './sections'
+import {nutletCatalog,changeNutlet,restoreNutlets,currentNutlets} from './nutlets'
 import {seedRuler,measureSeed} from './seed-size'
 import {plateChoices,lensControl,matchingPlate,mediumControl,formCard,plateAddress,readPlateAddress} from './lens'
 import './chemistry.css'
@@ -194,7 +195,9 @@ function list(){
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
  const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
  const advisory=isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
- const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage)+sectionTeaser(ps):''
+ const rule=f.look==='seed'?
+  (f.art==='study'?'':seedRuler(ps,findImage)+sectionTeaser(ps))+
+  (f.art==='source'?'':nutletCatalog(ps)):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
  const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
@@ -238,7 +241,7 @@ function go(next,top=true){
 function openPanel(obj,record=true){
  const ticket=++request
  if(!dialog.open){oldFocus=document.activeElement;historyStack=[]}
- if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop,samplePosition:samplePosition(dialog)})
+ if(active&&record)historyStack.push({...active,nutlets:currentNutlets(dialog),scroll:dialog.scrollTop,samplePosition:samplePosition(dialog)})
  active=obj
  const p=obj.type==='folio'?volume.get(obj.id):obj.type==='record'?attachedFolio(obj.tab,obj.id):null
  function show(html,full=false){
@@ -255,6 +258,7 @@ function openPanel(obj,record=true){
    revealPlate(dialog)
   }
   dialog.scrollTop=obj.scroll||0
+  if(full&&obj.nutlets&&!obj.pair&&!obj.forms&&!obj.scan&&!obj.panel)restoreNutlets(dialog,obj.nutlets,obj.scroll==null)
   if(full&&obj.model&&!obj.scroll){
    const target=$('.museumModel a',dialog)
    if(target){
@@ -544,6 +548,12 @@ document.addEventListener('click',async e=>{
  case 'retryScan':loadScan(el.closest('[data-scan]'),getCatalog);break
  case 'scanStep':case 'scanAxis':case 'scanCenter':case 'scanLine':moveSlice(el,act,k);break
  case 'readScan':if(volume.has(k))openPanel({type:'folio',id:k,scan:'1'});break
+ case 'nutMode':changeNutlet(el,k);break
+ case 'shareNuts':{
+  const spec=currentNutlets(dialog)
+  if(active&&spec&&volume.has(k))await copyPlate({...volume.get(k),id:k},el,recordPath(active)+'?nutlets='+spec)
+  break
+ }
  case 'shareScan':{
    const id=el.closest('[data-scan]').dataset.scan
    await copyPlate({...volume.get(id),id},el,recordPath(active)+scanPath(el))
@@ -857,6 +867,7 @@ dialog.addEventListener('toggle',({target})=>{
  if(target.matches('[data-measure-pair]')&&target.open)compareSamples(target)
 },true)
 document.addEventListener('change',({target})=>{
+ if(target.matches('[data-nut-choice]'))return changeNutlet(target)
  if(target.matches('[data-seed-lot]'))return measureSeed(target,findImage)
  if(target.matches('[data-chem-source]'))return readChemistry(target.closest('[data-sample-chem]'),getCatalog)
  if(target.matches('[data-pair-side]'))return compareSamples(target.closest('[data-measure-pair]'))
@@ -958,9 +969,9 @@ window.addEventListener('keydown',e=>{
 })
 // Shared links open inside the atlas, including in the offline file.
 async function openSharedFolio(key,tab,uid,spec){
- const forms=spec.get('forms')==='1'
+ const forms=spec.get('forms')==='1',nutlets=spec.get('nutlets')
  const imageKey=spec.get('image'),pair=spec.get('pair'),scan=spec.get('scan'),panel=spec.get('panel')
- if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel,forms})
+ if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel,forms,nutlets})
  try{uid=decodeURIComponent(uid)}catch{uid=''}
  const revised=revisedTopic(key,tab,uid)
  if(revised){
@@ -976,7 +987,7 @@ async function openSharedFolio(key,tab,uid,spec){
  const ticket=++request
  try{
   const obj=await recordByUid(tab,uid)
-  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel,forms})
+  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel,forms,nutlets})
  }catch{
   if(ticket!==request)return
   openPanel({type:'folio',id:key})
