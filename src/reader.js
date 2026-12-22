@@ -40,7 +40,15 @@ const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品�
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
- puffer:'河鲀有致命中毒风险，普通烹调不能可靠去毒。请勿自行鉴别、加工或试吃。日本成分表收录样本不代表中国允许经营。',
+ whelk:'部分峨螺的唾液腺含有四甲基铵，普通烹煮不能去毒，还可能进入肉和汤汁。请勿自行采集、处理或试吃。',
+ mudSnail:'部分海域的泥螺曾检出麻痹性贝类毒素。请关注产地风险通告，不采食来源不明的螺类，也不要生食。食用后若出现口唇麻木等不适，应尽快就医并告知饮食史。',
+ snail:'生食或食用未熟的螺肉有感染寄生虫的风险。成分表的「生」指检测时的样品状态。',
+ husk:'中国大陆公告的使用范围不包括婴幼儿食品。子壳吸水后会膨胀，勿直接干吞，应按产品标示配足量水。吞咽困难或对车前子过敏者勿食。',
+ sting:'这种鱼的硬棘可能造成毒刺伤。请勿徒手接触或自行处理，样本仅供识别和资料对照。',
+ ciguatera:'部分热带海域的这类鱼有雪卡毒素中毒记录。外观、气味和肉质无法辨毒，高温烹煮也不能可靠破坏毒素。请勿自行采食。',
+ oilfish:'这种鱼的脂质含有难以消化的蜡酯，食用后可能排油、腹泻。请勿当作鳕鱼食用。这里只记录物种、样本与风险。',
+ fishArchive:'原始鱼类资料注明有毒性。这里只记录名称、形态和样本数据，请勿据此采捕、食用或试味。',
+ puffer:'河鲀有致命中毒风险，普通烹调不能可靠去毒。请勿自行鉴别、加工或试吃。成分表收录样本不代表中国大陆允许经营。',
  apricotDrink:'未处理的苦杏仁有中毒风险。请勿凭图采食、试尝或自制饮料。食品标签上的原料名称和来源请分开核对。',
  soymeal:'食用大豆粕和饲用原料应分开。成分表里的生样只作数据对照，不表示可以直接食用。',
  locust:'洋槐花来自刺槐。食药目录里的槐花和槐米另有图版。刺槐的叶、树皮和种子有毒性风险，请勿据图采食。',
@@ -80,6 +88,7 @@ export function medium(id,caption=''){
  if(title.startsWith('DR · '))return 'X 射线透照'
  if(id.startsWith('v'))return '形态示意'
  if(id.startsWith('s'))return '种检样本'
+ if(/HMS Challenger \(1880\)| · 1867 · 1992-0035/.test(title))return '历史图绘'
  if(id.startsWith('o')&&microscopeRoles(id))return '论文显微图'
  if(id.startsWith('o'))return '论文图'
  if(id.startsWith('h')||/馆藏标本|腊叶标本|标本馆藏|植物标本|[Hh]erbarium .*sheet/.test(context))return '馆藏标本'
@@ -95,7 +104,7 @@ export function medium(id,caption=''){
 }
 export function creditLine(id){
  const [title,author,license,licenseUrl,source]=registry[id]
- return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · ${title.startsWith('CT · ')?'选层、调整灰阶、转 WebP':'缩放转 WebP'}</span>`
+ return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · ${title.startsWith('CT · ')?'选层、调整灰阶、转 WebP':title.includes('HMS Challenger (1880)')?'旋转至正向、缩放转 WebP':'缩放转 WebP'}</span>`
 }
 function step(key,pos,dir,zoom=false){
  const n=book[key].photos.length
@@ -374,8 +383,8 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const puffer=d.caution==='puffer'
- const naturalHistory=puffer || (d.caution==='animalArchive'&&p.parts.includes('原动物'))
+ const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive'].includes(d.caution)
+ const naturalHistory=['puffer','ciguatera','oilfish','fishArchive'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
  const note=d.caution?caution[d.caution]:d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -385,7 +394,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  </div>
  <div class="folioTitle"><h2 id="dialogTitle">${esc(name)}</h2>${subtitle&&subtitle!==name?`<span>${esc(subtitle)}</span>`:''}
  ${sub?`<small>${esc(sub)}</small>`:''}
- ${puffer?`<p class="folioAlert">${esc(note)}</p>`:''}</div>
+ ${headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}</div>
  <div class="folioViews">${viewer(p.key,initial,record?base:-1)}</div>
  <div class="folioText">
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
@@ -395,7 +404,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
-  ${note&&!puffer?`<p class="folioAlert">${esc(note)}</p>`:''}
+  ${note&&!headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}
   <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':'香气与味道'}</h3>
   ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
   ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}

@@ -61,7 +61,15 @@ The MIT license covers original software and developer documentation. Data, edit
 
 - 日本文部科学省食品数据库的[榛子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05029_7)、[夏威夷果](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05031_7)、[生松子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=05_05032_6)、[牙鲆](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10234_7)及[生鹌鹑蛋](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=12_12002_7)的网页学名栏与品名有出入。以成分表食品编号和原始品名定位样本，参照同部公布的[原料物种对照表](https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu3/008/shiryo/__icsFiles/afieldfile/2015/02/24/1355447_3.pdf)。纠正显示名时保留原文、形态、数值和原表标识。
 - 「まあじ」和[「にしまあじ」](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10008_7)分别归到日本竹荚鱼和大西洋竹荚鱼。美国表罐装沥干样品 [FDC 175121](https://fdc.nal.usda.gov/food-details/175121/nutrients)按该表物种字段归到太平洋竹荚鱼。Pacific and jack 两份混合样仍在鲭类卡。
-- 两个河鲀条目只展示自然史和境外成分表的原始记录，列明中毒风险。境外取样与中国食品经营许可分开看。
+- 三个河鲀条目只展示自然史和境外成分表的原始记录，列明中毒风险。境外取样与中国食品经营许可分开看。
+
+### 部位、商品名和图像来源
+
+- 台湾地区成分表 J0702101 的中文名与英文部位不符。依据[食农教育资料](https://fae.moa.gov.tw/theme_data.php?id=4540&sub_theme=knowledge&theme=topics)说明乌鱼膘与鱼鳔的区别，保留原文和检测值。[水产试验所关于珠贝的说明](https://www.tfrin.gov.tw/theme_data.php?id=981&sub_theme=fishery&theme=qa)列出多种可能来源。样品没有原物种鉴定时，在图注中注明参照物种。
+- 圆苞车前子壳依据[2014 年第 10 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/xspylsp_225/201405/t20140530_1266.html)及[公告附件](https://www.nhc.gov.cn/bgt/2014dlq/201409/2f655512fe1a4b8f96322873c2f403fd/files/1745204497109_89643.pdf#page=4)单列新食品原料。该公告对应人工种植圆苞车前的种子外壳，使用范围不包括婴幼儿食品。此项不计入食药物质目录。
+- 山药种子参见[加拿大食品检验局](https://inspection.canada.ca/en/plant-health/seeds/seed-testing-and-grading/seeds-identification/dioscorea-polystachya)。桑属种子图像包括[美国陆军工程兵团植物名录](https://wetland-plants.usace.army.mil/plant/MOAL/)收录的 USDA ARS 摄影及 USDA 林务局 2008 年《[Woody Plant Seed Manual](https://rngr.net/publications/wpsm/genera/m/at_download/file#page=41)》中的桑属图版。联邦作者作品的使用说明见[林务局作者指南](https://research.fs.usda.gov/sites/default/files/2024-04/srs-authorsguide-2024.pdf#page=5)。[香薷属原研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC9848970/)的扫描电镜图保留左右两列，右列为本条的石香薷，放大位置和说明另记。
+- 大眼鲬的历史图版出自 1880 年[挑战者号考察报告](https://archive.org/details/reportonscientif16grea/page/n150/mode/1up)，取自史密森尼图书馆藏本，顺时针转向后转为 WebP。银狮鲳的历史图绘出自[新西兰国家博物馆藏品](https://collections.tepapa.govt.nz/object/1244791)。两件公版作品的作者、页码或馆藏编号随图列出。
+- `scripts/folios/coast.mjs` 与 `scripts/folios/littoral.mjs` 生成的鱼体、鳍条、耳石和加工示意按 CC BY 4.0 授权。示意只说明文献提到的形态，不能据图鉴毒。只提供站外链接的资料保留在原发布机构网站。
 
 ## 显微图与历史图绘
 

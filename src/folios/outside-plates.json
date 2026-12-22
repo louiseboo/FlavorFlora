@@ -55,7 +55,7 @@
   "C155": [["种子", "香港种子形态数据库 · 黄牛木", "https://hk-seedimagedb-cfddwp.vercel.app/?query=Cratoxylum+cochinchinense"]],
   "C22": [["种子", "香港种子形态数据库 · 印度尼西亚肉桂", "https://hk-seedimagedb-cfddwp.vercel.app/?query=Cinnamomum+burmannii"]],
   "B471": [["种实结构", "俄勒冈州立大学 · Boysen · 第 8 页", "https://www.ars.usda.gov/ARSUserFiles/20721500/Reed/Wadaetal2010handbook.pdf#page=8"]],
-  "M35": [["游孢子", "北海道大学 · 第 20 页图 3 · 游孢子萌发", "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47108/BM53-5_409-416.pdf#page=20"], ["幼孢子体", "《渔业科学进展》· 图 1 · 苗绳上的海带幼孢子体", "https://yykxjz.ijournals.cn/yykxjz/article/html/20260207"]],
+  "M35": [["游孢子", "北海道大学 · 第 20 页图 3 · 游孢子萌发", "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47108/BM53-5_409-416.pdf#page=20"], ["幼孢子体", "《渔业科学进展》· 图 1 · 苗绳上的海带幼孢子体", "https://yykxjz.ijournals.cn/yykxjz/article/html/20260207"], ["配子体", "BMC Genomics · 第 3 页图 1 · 海带游孢子萌发后的配子体", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11849318/pdf/#page=3"]],
   "C8": [["花与果序", "《中国植物志》· 图版 33 · 图 4、5", "https://www.iplant.cn/frps/pdf/16%282%29/100.pdf#page=2"]],
   "C37": [["萌芽与根茎", "《香辛料与芳香作物杂志》· 第 6 页图 1", "https://updatepublishing.com/journal/index.php/josac/article/download/4404/3903#page=6"]],
   "M4": [["瘦果与冠毛", "Plantarium · 成熟的刺儿菜果序", "https://www.plantarium.ru/page/image/id/704007.html"], ["开花标本", "河北科技师范学院生物标本馆 · 小蓟", "https://bhm.hevttc.edu.cn/info/1660/2026.htm"]],
@@ -101,5 +101,16 @@
   "M105": [["果皮", "台湾《简明中药鉴别手册》· 第 120 页 · 化橘红和橘红", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=120"]],
   "X84": [["果皮", "台湾《简明中药鉴别手册》· 第 121 页 · 柳橙皮和陈皮", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=121"]],
   "C108": [["果实", "台湾《简明中药鉴别手册》· 第 126 页 · 手册所称青椒（Zanthoxylum schinifolium）与花椒的果皮", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=126"], ["种子和果皮", "台湾《简明中药鉴别手册》· 第 127 页 · 两种花椒中果皮和种子的差别", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=127"]],
-  "M43": [["种子与果梗", "台湾《简明中药鉴别手册》· 第 128 页 · 同属对照 · Hovenia acerba 的种子与带果梗的果实", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=128"], ["同属种子", "香港卫生署 · Hovenia acerba 的成熟种子 · GA0000695a00", "https://www.cmherbarium.gov.hk/#/product_detail/medicine/medicine/1/GA0000695a00"]]
+  "M43": [["种子与果梗", "台湾《简明中药鉴别手册》· 第 128 页 · 同属对照 · Hovenia acerba 的种子与带果梗的果实", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=128"], ["同属种子", "香港卫生署 · Hovenia acerba 的成熟种子 · GA0000695a00", "https://www.cmherbarium.gov.hk/#/product_detail/medicine/medicine/1/GA0000695a00"]],
+  "B645": [["馆藏标本", "鹿儿岛大学综合研究博物馆 · 第 183 页 · 大眼鲬的三个角度", "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2018_03_Uchinoura_lowres.pdf#page=183"]],
+  "B691": [["鲜品", "北海道大学综合博物馆 · 半带水珍鱼 HUMZ 208788 生鲜标本", "https://minna-museum.jp/data/1020"], ["X光片", "中央研究院生物多样性中心 · 蔡正一摄 · ASIZP0057311", "https://brmas.openmuseum.tw/specimen_fish/ASIZP0057311"], ["鱼丸汤", "日本农林水产省 · 石川县菜单示例（图文配料可能不同）", "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/megisunodangojiru_ishikawa.html"]],
+  "B692": [["原鱼", "新西兰渔业识别手册 · 第 156 页 · 背鳍、下颌与体长", "https://fs.fish.govt.nz/Doc/25767/AEBR-333-2024-New-Zealand-fishes-field-guide-to-common-species-for-New-Zealand-fishers.pdf.ashx#page=156"], ["耳石", "Leguá 等 · 第 5 页图 3 · 南美洲两海区样本，非日本表的取样个体", "https://www.scielo.cl/pdf/lajar/v41n3/art11.pdf#page=5"]],
+  "B647": [["原鱼", "新西兰渔业档案 · 第 1 页 · 银狮鲳与分布图", "https://fs.fish.govt.nz/Doc/25493/82%20SWA%202023.pdf.ashx#page=1"]],
+  "B705": [["肉色", "美国阿拉斯加州渔猎局 · 同一种帝王鲑的白肉与红肉实拍", "https://www.adfg.alaska.gov/index.cfm?adfg=wildlifenews.view_article&articles_id=738"]],
+  "B714": [["馆藏记录", "海洋生物博物馆 · 东港的深海鳞角鱼实物档案", "https://helloocean.nmmba.gov.tw/nmmba_front/SpecimenDetail.aspx?id=37990"]],
+  "B733": [["图版", "联合国粮农组织 · 第 9 页的成鱼轮廓与唇形", "https://www.fao.org/4/ad468e/AD468eHF.pdf#page=9"], ["馆藏图录", "澳大利亚鱼类志 · 叶唇笛鲷", "https://fishesofaustralia.net.au/Home/species/546"]],
+  "B736": [["标本照片", "水产试验所 · 陈郁凯摄 · 网纹龙占鱼馆藏全鱼", "https://www.tfrin.gov.tw/theme_data.php?id=1528&sub_theme=kuroshio&theme=collection"], ["图版", "联合国粮农组织 · 第 5 页的斑纹记录", "https://www.fao.org/4/ad468e/AD468eFX.pdf#page=5"]],
+  "B738": [["分类研究", "日本国立科学博物馆 · 牙鲷属的形态和分类图版", "https://www.kahaku.go.jp/albums/abm.php?d=1285&f=abm00001671.pdf&n=1-02.pdf#page=3"], ["种名档案", "台湾数位典藏 · 阿部牙鲷", "https://catalog.digitalarchives.tw/item/00/42/72/08.html"]],
+  "B741": [["标本照片", "水产试验所 · 吴全橙摄 · 黄姑鱼全鱼", "https://www.tfrin.gov.tw/theme_data.php?id=6560&sub_theme=offshore&theme=collection"], ["图版", "联合国粮农组织 · 第 11 页的侧面图与菱形尾", "https://www.fao.org/4/e9163e/E9163e3n.pdf#page=11"]],
+  "B767": [["馆藏实物", "日本国立科学博物馆 · 三重县材料，仅供观察", "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/tetraodontidae/09.html"], ["对照图版", "食品药物管理部门 · 图鉴内页 45 至 46 页，近似种并列，仅供资料查阅", "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639038971848631813#page=31"]]
 }

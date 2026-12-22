@@ -75,6 +75,18 @@ assert.ok(powders.size >= 54)
 
 const guides = json('src/folios/observations.json')
 const additional = json('src/folios/more-observations.json')
+// A caption or a substitute of the wrong plant part must not satisfy these views.
+for (const [key,slug,expected] of [
+  ['M5','seeds','center'], ['M50','fruit','scar'], ['M36','stone','chambers'],
+  ['M9','pit','kernel'], ['M53','inside','coat'], ['B781','grind','pile']
+]) {
+  const entry = additional[key][slug]
+  assert.equal(entry[4][1],expected)
+  assert.ok(book[key].photos.some(row=>row[0]===entry[1]))
+  assert.ok(credits[entry[1]])
+}
+assert.match(book.M5.photos.find(row=>row[0]===additional.M5.seeds[1])[2],/种子.*翅/)
+assert.match(book.M50.photos.find(row=>row[0]===additional.M50.fruit[0])[2],/右列/)
 let pairs = 0
 for (const [subject, main] of Object.entries(guides)) {
   for (const entry of [main, ...Object.values(additional[subject] || {})]) {

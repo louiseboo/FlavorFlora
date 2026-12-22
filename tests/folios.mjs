@@ -124,7 +124,33 @@ try {
     const row = book[key].samples.find(([tab, ref]) => tab === 'composition' && ref === id)
     assert.deepEqual(row.slice(2,4), [name,raw], key + ' ' + id)
   }
-  for (const key of ['B627','B628']) {
+  // Keep the two source tables independent. Meat, roe, and milt are separate samples.
+  const twSea = json('public/data/local.json').filter(row => row[2] === '鱼贝类')
+  const jpSea = japaneseRows.filter(row => row[2] === 9)
+  assert.equal(twSea.length,336)
+  assert.equal(jpSea.length,471)
+  for (const [tab, rows] of [['local',twSea], ['composition',jpSea]]) {
+    for (const [id, label] of rows) {
+      const key = bySource[tab][id]
+      const card = book[key]
+      assert.ok(card?.photos.length >= 2, tab + '/' + id)
+      assert.equal(card.samples.find(s => s[0] === tab && s[1] === id)[2], label)
+    }
+  }
+  for (const [uid,key] of Object.entries({
+    J0702101:'T36',J0700401:'S133', R7500801:'S133', J0600201:'S129',
+    J0413601:'B761',J0413701:'B761',J0600101:'B77',J0412501:'B750',
+    J3200202:'B777',J3200201:'S141',J3501101:'B779',J3501501:'B559'
+  })) assert.equal(bySource.local[uid],key,uid)
+  assert.match(book.T36.part,/Mullet swim bladder.*冲突/)
+  assert.ok(nameMatch(volume.get('T36'),book.T36.samples,'鱼鳔'))
+  assert.equal(book.B761.caution,'oilfish')
+  assert.equal(book.B778.caution,'mudSnail')
+  assert.equal(book.B779.caution,'snail')
+  assert.equal(book.B781.caution,'husk')
+  assert.ok(book.B781.literature.some(([,url])=>url.includes('nhc.gov.cn/')))
+  assert.ok(!volume.get('B781').groups.includes('药食同源'))
+  for (const key of ['B627','B628','B767']) {
     assert.equal(book[key].caution, 'puffer')
     assert.match(book[key].chem, /河鲀毒素/)
   }
@@ -194,6 +220,10 @@ try {
   assert.equal(set(reviews.map(r => r[5])).size, 6)
   assert.ok(reviews.every(r => r[5] && r.length === 6))
   for (const [term, ids] of [
+    ['乌鱼膘', ['175123','J0702101','R7500801','J10250']],
+    ['赤笔仔', ['173698','J0408301','J0408401','J0408501','J0408601','J0408701']],
+    ['潮鲷', ['175176','J0600201','J10212']],
+    ['珠贝', ['174220','J3200202','J10298']],
     ['粉姜', ['E1900102', 'P0102001', '170926', '172231']],
     ['NDB 02012', ['170921', '170922']],
     ['青豆', ['170419', '170010', '169961']],
@@ -397,13 +427,14 @@ try {
         assert.ok(links.includes(type === 1 ? '原植物' : '药材标本'), key)
       }
       for (const [kind, caption, url] of outside[key] || []) {
-        assert.ok(kind && caption && url.startsWith('https://') && links.includes(url + '"'), key)
+        assert.ok(kind && caption && url.startsWith('https://') && links.includes(`href="${url.replaceAll('&', '&amp;')}"`), key)
       }
     }
     assert.ok(plateFiles.size >= 64 && pageCount >= 201 && powderPages >= 58)
     assert.ok(plantPages.size >= 140)
     assert.ok(njPages.size >= 137)
     assert.ok(confirmed.size >= 143)
+    assert.ok(outside.B705.some(([kind,,url]) => kind === '肉色' && new URL(url).searchParams.get('articles_id') === '738'))
     assert.ok(outside.M43.some(([type,,url]) => type === '同属种子' && url.endsWith('/GA0000695a00')))
     assert.ok(outside.M10.some(([,label,url]) => label.includes('手册') && url.includes('#page=')))
     assert.ok(outside.M35.some(([kind,,url]) => kind === '游孢子' && url.endsWith('#page=20')))
@@ -895,7 +926,7 @@ try {
   ]) for (const id of ids) assert.equal(bySource[table][id], key, table + ' ' + id)
 
   let linked = 0
-  assert.equal(siblingSets.size,82)
+  assert.equal(siblingSets.size,83)
   assert.equal(Object.keys(china).length,409)
   assert.equal(linkIDs.size,932)
   assert.ok(compareCount>=603,compareCount)
@@ -1093,7 +1124,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[418,336,345,263,281])
+  assert.deepEqual(overlapCounts,[419,336,346,263,281])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],
