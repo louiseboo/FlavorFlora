@@ -90,15 +90,19 @@ function volume(source, title, base, pages, legacy = false) {
   </div>`
 }
 
-export function referencePages(key, literature) {
+function referenceAlbums(key, literature) {
   const record = monographs[key]
   const books = []
   const hk = record && literature.find(([, url]) => url.startsWith('https://www.cmro.gov.hk/files/hkcmms/'))
-  if (hk) books.push(volume('香港中药材标准', record[0], hk[1].split('#')[0], record[1], true))
+  if (hk) books.push(['香港中药材标准', record[0], hk[1].split('#')[0], record[1], true])
   for (const [code, title, pages] of microscopy[key] || []) {
     const base = `https://qatcm.nricm.edu.tw/images/uploads/qatcm/${code}.pdf`
-    books.push(volume('台湾地区 · 中药品质分析', title, base, pages))
+    books.push(['台湾地区 · 中药品质分析', title, base, pages])
   }
+  return books
+}
+
+function referenceGardens(key) {
   const gardens = (farmGarden[key] || []).map(([path, kind, name]) => [
     kind, link('https://wdbcy.hbmu.edu.cn' + path, '武当百草园 · ' + name),
   ])
@@ -112,6 +116,40 @@ export function referencePages(key, literature) {
     const note = key === 'B475' ? '（地上部对照）' : ''
     gardens.push([label, link(url, '香港卫生署 · ' + name + note + ' · ' + code)])
   }
+  return gardens
+}
+
+// Make a linked seed plate or microscopic view findable beside the local
+// gallery. Only explicit links leave the atlas, even in the single-file build.
+export function linkedPlates(key, literature) {
+  const books = referenceAlbums(key, literature)
+  const gardens = referenceGardens(key)
+  if (!gardens.length && !books.length) return ''
+  const special = (outsidePlates[key] || []).map(([kind]) => kind)
+  const rows = gardens.slice()
+  const kinds = new Set()
+  for (const [source, title, base, pages] of books) {
+    for (const [page, kind, name] of pages) {
+      kinds.add(kind)
+      rows.push([kind, link(base + '#page=' + page, `${title} · ${name} · ${source} p.${page}`)])
+    }
+  }
+  const powder = kinds.has('粉末显微') ? ['粉末显微'] : []
+  const headings = [...new Set([...special, ...powder, ...kinds, ...gardens.map(([kind]) => kind)])]
+  const lead = headings.filter(kind => /种子|种实|坚果|粉末|瘦果/.test(kind))
+  const firstKinds = [...new Set([...lead, ...headings])]
+  const preview = firstKinds.slice(0, 2).join('、')
+  rows.sort(([a], [b]) => firstKinds.indexOf(a) - firstKinds.indexOf(b))
+  return `<details class="linkedPlates">
+    <summary><span>馆藏与文献</span><b>${esc(preview)} · ${rows.length} 项</b>${icon('ChevronDown', 15)}</summary>
+    <p>联网查看馆藏与原图。${books.length ? 'PDF 页码从文件首页算起。' : ''}${esc(specimenNotes[key] || '')}</p>
+    <dl>${indexRows(rows)}</dl>
+  </details>`
+}
+
+export function referencePages(key, literature) {
+  const books = referenceAlbums(key, literature).map(args => volume(...args))
+  const gardens = referenceGardens(key)
   if (!books.length && !gardens.length) return ''
   const sources = books.length + (gardens.length ? 1 : 0)
   return `<section class="referenceBooks">

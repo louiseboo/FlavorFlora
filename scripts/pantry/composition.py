@@ -133,6 +133,11 @@ for r in it:
         stem = re.sub(r"^[＜（［][^＞）］]+[＞）］]\s*", "", stem)
     key = stem.strip().split()[0]
     zh = ja[r[0],key]
+    if key == "だいこん" and "葉" in stem.split()[1:]:
+        zh = "萝卜叶"
+    # タルト names a filled sponge roll in the wagashi section and a tart in pastries.
+    if key == "タルト" and "（和菓子）" in name:
+        zh = "日式豆沙蛋糕卷"
     # The last level is 加工品 for unrelated groups. Resolve the original
     # parent before stripping it, including squid, crab and shrimp products.
     if key == "加工品" and r[0] == "10":

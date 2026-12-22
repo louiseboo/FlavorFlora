@@ -9,7 +9,7 @@
   "M50": [["小坚果", "《Taiwania》扫描电镜图 10、11 · 第 4 页", "https://taiwania.ntu.edu.tw/download/tai.1999.44.72.pdf/128/abstract#page=4"]],
   "M87": [["果实与种子", "《植物研究》图 1 · 当归果翅与种子", "https://bbr.nefu.edu.cn/CN/abstract/abstract4026.shtml"], ["双悬果", "南京中医药大学药用植物园 · 当归与欧当归的双悬果、解剖图和幼苗", "https://zwy.njucm.edu.cn/2025/0519/c4872a155754/page.htm"]],
   "M102": [["种子", "韩国药用作物学会 · 图 1 · 第 3 页", "https://medicinalcrop.org/xml/33589/33589.pdf#page=3"], ["鲜根", "熊本大学药用植物园 · 起土后根部的粗细和着生位置", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003383.php"], ["成批种子", "韩国药用作物学会 · 左图原株、花和种子，右边图 1 展示种皮", "https://medcrop.or.kr/file/download/2272?view=1#page=1"]],
-  "M82": [["果实", "美国原生植物信托 · 康涅狄格大学馆藏", "https://gobotany.nativeplanttrust.org/species/mentha/canadensis/"], ["叶与花", "熊本大学药用植物园 · 观察紧靠叶腋的一圈小花", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003415.php"]],
+  "M82": [["果实", "美国原生植物信托 · 康涅狄格大学馆藏", "https://gobotany.nativeplanttrust.org/species/mentha/canadensis/"], ["叶与花", "熊本大学药用植物园 · 观察紧靠叶腋的一圈小花", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003415.php"], ["小坚果", "冈山大学野生植物种子图像库 · 薄荷（ハッカ）", "https://ousar.lib.okayama-u.ac.jp/59466"]],
   "M85": [["采收期", "南京中医药大学 · 花蕾到果实成熟", "https://zwy.njucm.edu.cn/2021/0414/c4725a72949/page.htm"], ["种子剖面", "掌叶覆盆子果实 · 图 2 · 第 6 页", "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.706667/pdf#page=6"]],
   "M99": [["果核", "《Steciana》图 7、8 · 第 7 页", "https://bibliotekanauki.pl/articles/790553.pdf#page=7"], ["花与果", "熊本大学药用植物园 · 春季的黄花和后来的红果", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003381.php"], ["果肉与核", "台湾《简明中药鉴别手册》· 第 125 页 · 山茱萸去核前后", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=125"]],
   "M40": [["干果与果核", "《Frontiers in Pharmacology》图 1 · 青果", "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2023.1275113/full#F1"], ["种实图版", "香港种子形态数据库 · 橄榄", "https://hk-seedimagedb-cfddwp.vercel.app/?query=Canarium%20album"]],
@@ -28,7 +28,7 @@
   "M16": [["种子与树形", "熊本大学药用植物园 · 树上未脱去外种皮的白果与秋季树形", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003573.php"]],
   "C67": [["花序", "熊本大学药用植物园 · 细看大蒜抽薹后的花序", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003538.php"]],
   "C73": [["果实", "熊本大学药用植物园 · 黄、绿、红果与枝叶", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003518.php"]],
-  "C45": [["花序与叶", "熊本大学药用植物园 · 看白花如何排成小伞", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003507.php"]],
+  "C45": [["花序与叶", "熊本大学药用植物园 · 看白花如何排成小伞", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003507.php"], ["果实图档", "冈山大学野生植物种子图像库 · 水芹（セリ）", "https://ousar.lib.okayama-u.ac.jp/59405"]],
   "C80": [["球茎与花", "熊本大学药用植物园 · 沿着花筒向下找到球茎", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003494.php"], ["花部", "台湾《简明中药鉴别手册》· 第 114 页 · 番红花和红花的花部", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=114"]],
   "G24": [["果皮与种子", "熊本大学药用植物园 · 观察开裂果实内成群的红色籽粒", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003492.php"]],
   "M13": [["花与茎叶", "熊本大学药用植物园 · 白色的小花悬在叶片下方", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003454.php"]],
@@ -81,7 +81,7 @@
   "M5": [["干片", "台湾《简明中药鉴别手册》· 第 15 页 · 山药和木薯", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=15"]],
   "K152": [["切片", "台湾《简明中药鉴别手册》· 第 15 页 · 木薯与山药", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=15"]],
   "R218": [["干果", "台湾《简明中药鉴别手册》· 第 19 页 · 北五味子与南五味子", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=19"]],
-  "M78": [["根茎对照", "台湾《简明中药鉴别手册》· 第 27 页 · 白茅与白草的根茎样本", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=27"]],
+  "M78": [["根茎对照", "台湾《简明中药鉴别手册》· 第 27 页 · 白茅与白草的根茎样本", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=27"], ["籽实图档", "冈山大学野生植物种子图像库 · 白茅（馆藏标为变种 koenigii）", "https://ousar.lib.okayama-u.ac.jp/59750"]],
   "M94": [["茎切面", "台湾《简明中药鉴别手册》· 第 33 页 · 荒漠肉苁蓉与管花肉苁蓉", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=33"]],
   "M20": [["种子", "台湾《简明中药鉴别手册》· 第 36 页 · 决明和小决明", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=36"]],
   "C261": [["果实对照", "台湾《简明中药鉴别手册》· 第 43 页 · 豆蔻和草豆蔻", "https://www.mohw.gov.tw/dl-42988-7cf85c91-c9b4-4ce6-bd17-08750ee2dee8.html#page=43"]],
@@ -112,5 +112,8 @@
   "B736": [["标本照片", "水产试验所 · 陈郁凯摄 · 网纹龙占鱼馆藏全鱼", "https://www.tfrin.gov.tw/theme_data.php?id=1528&sub_theme=kuroshio&theme=collection"], ["图版", "联合国粮农组织 · 第 5 页的斑纹记录", "https://www.fao.org/4/ad468e/AD468eFX.pdf#page=5"]],
   "B738": [["分类研究", "日本国立科学博物馆 · 牙鲷属的形态和分类图版", "https://www.kahaku.go.jp/albums/abm.php?d=1285&f=abm00001671.pdf&n=1-02.pdf#page=3"], ["种名档案", "台湾数位典藏 · 阿部牙鲷", "https://catalog.digitalarchives.tw/item/00/42/72/08.html"]],
   "B741": [["标本照片", "水产试验所 · 吴全橙摄 · 黄姑鱼全鱼", "https://www.tfrin.gov.tw/theme_data.php?id=6560&sub_theme=offshore&theme=collection"], ["图版", "联合国粮农组织 · 第 11 页的侧面图与菱形尾", "https://www.fao.org/4/e9163e/E9163e3n.pdf#page=11"]],
-  "B767": [["馆藏实物", "日本国立科学博物馆 · 三重县材料，仅供观察", "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/tetraodontidae/09.html"], ["对照图版", "食品药物管理部门 · 图鉴内页 45 至 46 页，近似种并列，仅供资料查阅", "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639038971848631813#page=31"]]
+  "B767": [["馆藏实物", "日本国立科学博物馆 · 三重县材料，仅供观察", "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/tetraodontidae/09.html"], ["对照图版", "食品药物管理部门 · 图鉴内页 45 至 46 页，近似种并列，仅供资料查阅", "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639038971848631813#page=31"]],
+  "M84": [["种子图档", "冈山大学野生植物种子图像库 · 小根蒜（ノビル）", "https://ousar.lib.okayama-u.ac.jp/59599"]],
+  "C157": [["果实图档", "冈山大学野生植物种子图像库 · 鸭儿芹（ミツバ，馆藏按日本亚种收录）", "https://ousar.lib.okayama-u.ac.jp/59401"]],
+  "M21": [["种子实拍", "《兴大园艺》43 卷 1 期 · 金门野百合种子（印刷页 88，图 1）", "https://hort.nchu.edu.tw/var/file/1/1001/img/30/777152093.pdf#page=90"], ["小鳞茎切片", "《兴大园艺》· 金门野百合小鳞茎的切片（印刷页 89，图 2）", "https://hort.nchu.edu.tw/var/file/1/1001/img/30/777152093.pdf#page=91"], ["同属种子", "六种百合的种子对照 · a 是细叶百合，d 是卷丹，均与本卡主图的野百合分开看", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12764975/figure/Fig7/"]]
 }

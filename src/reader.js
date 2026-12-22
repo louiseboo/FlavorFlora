@@ -5,7 +5,7 @@ import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
-import {formSheet} from './form-sheet'
+import {formSheet,linkedPlates} from './form-sheet'
 import {detailImage,detailKeys,detailFor,hasDetail} from './closeups'
 import {compareMeasurements,usWords,sampleTerms} from './readings'
 import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
@@ -185,6 +185,7 @@ export function viewer(key,pos,reference=-1){
     ${observationLink(key,pictures)}
     ${specimenModel(key)}
     ${extra}
+    ${linkedPlates(key,book[key].literature)}
     <div class="viewTools"><details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>
  </div>`
 }

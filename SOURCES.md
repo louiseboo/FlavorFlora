@@ -12,6 +12,13 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [局部对照](src/folios/closeups.json)在同一幅资料图上记录两处矩形范围。原图保留比例尺和字母标记。两处可以有不同的放大倍数，不能用显示尺寸推断实物大小。
 
+## 图版中的细节与食材的形态
+
+- [芦苇的籽实与绵毛](https://doi.org/10.1002/pei3.70091)和[蒙古黄芪粉的显微观察](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140279/)保留了原图编号。局部放大与对照均指回同一份原图。黄芪样本的发酵条件随图说明。
+- [金门野百合的种子与小鳞茎](https://hort.nchu.edu.tw/var/file/1/1001/img/30/777152093.pdf#page=90)见国立中兴大学存档的 PDF 第 90、91 页。馆藏页和外部图档只在点击时打开。
+- [吉备团子](https://commons.wikimedia.org/wiki/File:Kibidango01.JPG)由 Setouchi 拍摄，[笹团子](https://commons.wikimedia.org/wiki/File:Sasadango2.jpg)由 Siriusplot 拍摄，均依 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 使用。各图的原始文件、署名与许可见[图像表](public/data/plateCredits.json)。另有八幅[点心结构示意](scripts/folios/pastry.mjs)由食趣园绘制，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- [白萝卜泥的辛味实验](https://www.jstage.jst.go.jp/article/jhej1951/33/10/33_10_513/_article/-char/en)记录了研磨后生成的反式异硫氰酸酯。结构图采用 [PubChem CID 5368086](https://pubchem.ncbi.nlm.nih.gov/compound/5368086)。熟红豆的香气可查[日本农艺化学会志](https://www.jstage.jst.go.jp/article/nogeikagaku1924/62/1/62_1_17/_article/-char/en)。原料研究只用来解释气味线索，成品营养值仍按各自样本列出。
+
 ## 形态图册中的外部图版
 
 - 逐页索引收录[香港中药材标准](src/folios/monographs.json)与[中药品质分析](src/folios/microscopy.json)。页码按 PDF 文件顺序，可用浏览器页码框跳转。原页可能同时包含多个物种、炮制品或对照样本。索引指向具体样品的外观、切面和粉末，页内其他材料的身份须另行核对。

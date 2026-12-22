@@ -200,6 +200,21 @@ try {
     }
   }
   assert.equal(exampleTab('constructor'), undefined)
+  for (const id of ['J06130', 'J06131']) {
+    assert.equal(bySource.composition[id], 'T141')
+    assert.equal(revisedTopic('T135', 'composition', id), 'T141')
+    assert.ok(book.T141.samples.some(([,uid,title,raw]) => uid === id && title === '萝卜叶' && raw.includes(' 葉 ')))
+    assert.ok(!book.T135.samples.some(([,uid]) => uid === id))
+  }
+  assert.equal(bySource.composition.J06132, 'T135')
+  for (const [term, ids] of [
+    ['Turnip cake', ['170465', '170081', 'Q0100401', 'Q0500601']],
+    ['鬆餅', ['175009', '175039', 'Q0700501', 'J15083', 'J15084']],
+    ['闪电泡芙', ['167534', '174986', 'Q0700201', 'J15073']]
+  ]) {
+    const guide = originGuide(volume,term)
+    for (const id of ids) assert.ok(guide.includes('data-act="evidence:' + id + '"'), term + ' ' + id)
+  }
   const toothfish = originGuide(volume, 'FDC 2747668')
   for (const id of ['F2747668', 'J0416301', 'J10265'])
     assert.ok(toothfish.includes('data-act="evidence:' + id + '"'))
@@ -332,7 +347,7 @@ try {
     await server.ssrLoadModule('/src/lens.js')
   const { shown, stopsFor } = await server.ssrLoadModule('/src/sights.js')
   const { detailFor } = await server.ssrLoadModule('/src/closeups.js')
-  const { arrangeForms, referencePages } = await server.ssrLoadModule('/src/form-sheet.js')
+  const { arrangeForms, referencePages, linkedPlates } = await server.ssrLoadModule('/src/form-sheet.js')
   const monographs = json('src/folios/monographs.json')
   assert.ok(Object.keys(monographs).length >= 69)
   for (const [key, [title, pages]] of Object.entries(monographs)) {
@@ -352,6 +367,21 @@ try {
   assert.match(monographs.C312[1][0][2],/爪哇/)
   assert.ok(!monographs.C261, 'Java cardamom has its own subject')
   assert.equal(referencePages('M80',[]),'')
+  const { specimenModel } = await server.ssrLoadModule('/src/herbarium.js')
+  // The small shelf beside the specimen must offer every external view
+  // in the larger form sheet, without initiating a third-party request.
+  const external = html => [...html.matchAll(/href="(https:[^"]+)"/g)].map(m => m[1]).sort()
+  for (const [key, {literature}] of Object.entries(book)) {
+    const links = external(referencePages(key,literature))
+    const shelf = linkedPlates(key,literature)
+    assert.deepEqual(external(shelf + specimenModel(key)),links,key)
+    if (specimenModel(key)) assert.ok(!shelf.includes(specimenModel(key)),key)
+    assert.equal(Boolean(shelf),links.length > 0,key)
+    assert.doesNotMatch(shelf,/<(?:object|iframe|img|script)\b/i,key)
+  }
+  const lilyShelf = linkedPlates('M21',book.M21.literature)
+  assert.match(lilyShelf,/金门野百合/)
+  for (const n of [90,91]) assert.ok(lilyShelf.includes('777152093.pdf#page='+n+'"'))
   {
     // A reference may be a close relative or another processing stage.
     // A link is supplementary reading. It must never count as a hosted image.
@@ -1124,7 +1154,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[419,336,346,263,281])
+  assert.deepEqual(overlapCounts,[421,336,348,263,281])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],
