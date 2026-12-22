@@ -4,10 +4,16 @@
 
 The MIT license covers original software and developer documentation. Data, editorial content, artwork, photographs, fonts and third-party assets are separate. Keep the original credits and applicable licenses when redistributing materials. A work with a ShareAlike license retains its individual license here.
 
+## 跨地区名称与样本
+
+[辨名实例](src/folios/species-cases.json)以 USDA 食物编号指向原表，依次比对原名、学名、取材部位和加工状态。同一物种的叶、种子或汁液可在一页并读，能量等成分值随所选样本切换。地域俗名不足以认定物种。来源间有矛盾时保留原记录和辨识说明。旧版样本链接按[原主题、资料库与编号](src/folios/previous.json)查找新页。
+
 ## 形态图册中的外部图版
 
 - 逐页索引收录[香港中药材标准](src/folios/monographs.json)与[中药品质分析](src/folios/microscopy.json)。页码按 PDF 文件顺序，可用浏览器页码框跳转。原页可能同时包含多个物种、炮制品或对照样本。索引指向具体样品的外观、切面和粉末，页内其他材料的身份须另行核对。
 - [武当百草园](src/folios/farm-garden.json)和[其他机构](src/folios/outside-plates.json)按植物、药材或饮片等分列。容易混淆的物种和部位见[图版阅读提示](src/folios/specimen-notes.json)。例如枳椇的果实和膨大果梗要分开观察。
+- [南京中医药大学](src/folios/nanjing.json)按原植物、药材标本两类记录来源页。学校原图有时呈现的是干制标本，请结合档案中的食用部位和状态阅读。
+- 部分原图来自熊本大学药用植物园、香港种子图像数据库和期刊论文。按图号区分同页的不同物种。海带的游孢子、山柰的根茎和白芷的播种材料在各自页面注明观察部位。
 - 图版索引保存题名、说明和原始网址，读者点击后由来源机构提供网页或 PDF。外部图版未随站点打包，版权及使用条件以原机构为准。外部链接不计入站内图片数量，也不作为中国食品准入依据。
 
 ## 图片与说明

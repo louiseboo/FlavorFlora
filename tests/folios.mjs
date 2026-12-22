@@ -105,6 +105,67 @@ try {
   assert.equal(bySource.composition.J14006,'B104')
   assert.equal(bySource.food[String(json('public/data/food.json').rows[2355][0])],'B104')
   assert.equal(bySource.local[String(json('public/data/local.json')[1543][0])],'B104')
+  // Match names in context. A species split must not break a saved sample URL.
+  const { sampleNote, originGuide, originExample, exampleSample } = await server.ssrLoadModule('/src/origin-checks.js')
+  const reviews = json('src/folios/species-cases.json')
+  const seenReviews = new Set()
+  for (const [i, [title, type, explanation, rows, other]] of reviews.entries()) {
+    assert.ok(title && type && explanation.length > 24)
+    const choices = originExample(i, volume)
+    if (other) assert.ok(choices.includes('data-act="folio:' + other + '"'))
+    for (const [id, name] of rows) {
+      assert.ok(!seenReviews.has(id), id)
+      seenReviews.add(id)
+      assert.ok(exampleSample(id))
+      const card = book[bySource.food[id]]
+      assert.ok(card.samples.some(([t, uid]) => t === 'food' && uid === id), id)
+      assert.ok(choices.includes('data-act="evidence:' + id + '"') && choices.includes(name))
+      assert.ok(sampleNote('food', id).includes(explanation))
+      assert.equal(sampleNote('local', id), '')
+      assert.ok(originGuide(volume, 'ＦＤＣ：' + id).includes('data-act="evidence:' + id + '"'))
+    }
+  }
+  assert.equal(exampleSample('constructor'), false)
+  assert.equal(sampleNote('food', 'constructor'), '')
+  assert.ok(originGuide(volume, '蒲公英').includes('data-act="evidence:169226"'))
+  for (const [id, old, current] of [
+    ['169226','M74','B463'],['169227','M74','B463'],['169351','M74','B463'],
+    ['170497','C73','C20'],['170006','C66','C65'],['168155','C29','C315'],
+    ['170186','R262','B464'],['169913','M53','B465'],['169943','R222','B466'],
+    ['167640','K212','B467'],['169799','K212','B467'],['170592','R260','B468'],
+    ['168195','C28','B469'],
+    ['169088','R215','B470'],['171712','R215','B471'],['171713','R215','B471'],
+    ['172445','C87','B478'],['172444','C87','B480'],['174273','C87','B480'],
+    ['174274','C87','B480'],['174275','C87','B480']
+  ]) {
+    assert.equal(bySource.food[id], current)
+    assert.equal(revisedTopic(old, 'food', id), current)
+    assert.ok(!book[old].samples?.some(([t, uid]) => t === 'food' && uid === id))
+    assert.equal(book[current].samples.filter(([t, uid]) => t === 'food' && uid === id).length, 1)
+  }
+  assert.equal(book.B480.samples.length, 14)
+  for (const [tab, ids] of Object.entries({
+    local: ['H1120101', 'H1120102'],
+    composition: ['F1104705','F1104766','J04082','J04096','J04029','J04030','J04109','J04110']
+  })) {
+    for (const id of ids) {
+      assert.equal(bySource[tab][id], 'B480')
+      assert.equal(revisedTopic('C87', tab, id), 'B480')
+      assert.ok(!book.C87.samples.some(([t, uid]) => t === tab && uid === id))
+      assert.equal(book.B480.samples.filter(([t, uid]) => t === tab && uid === id).length, 1)
+    }
+  }
+  assert.equal(book.C228.caution, 'locust')
+  const jelly = 'o5ebfccf5540d9'
+  const [, , zooms] = json('src/folios/closeups.json')[jelly]
+  for (const [id, focus] of [['B472','leaf'],['B481','seed']]) {
+    assert.ok(book[id].photos.some(([image]) => image === jelly))
+    assert.equal(zooms[focus].at(-1), id)
+  }
+  assert.equal(volume.get('B463').medIndex, null)
+  assert.equal(volume.get('B465').medIndex, null)
+  assert.equal(bySource.food['169808'], 'B467')
+  assert.ok(sampleNote('food', '168572').includes('样本物种待核'))
   // A bottle and a dry sachet can both be called 三合一 in the same database.
   assert.equal(bySource.local.O0700401,'B367')
   assert.equal(bySource.local.O0900301,'B401')
@@ -156,9 +217,11 @@ try {
     // A link is supplementary reading. It must never count as a hosted image.
     const microscopy = json('src/folios/microscopy.json')
     const garden = json('src/folios/farm-garden.json')
+    const nj = json('src/folios/nanjing.json')
+    const njPages = new Set()
     const outside = json('src/folios/outside-plates.json')
     const notes = json('src/folios/specimen-notes.json')
-    const indexedSources = new Set([monographs, microscopy, garden, outside].flatMap(Object.keys))
+    const indexedSources = new Set([monographs, microscopy, garden, nj, outside].flatMap(Object.keys))
     const plateFiles = new Set()
     const plantPages = new Set()
     let pageCount = 0, powderPages = 0
@@ -190,12 +253,29 @@ try {
         assert.ok(links.includes('https://wdbcy.hbmu.edu.cn' + path + '"'), key)
         plantPages.add(path)
       }
+      const njSeen = new Set()
+      for (const [id, type, name] of nj[key] || []) {
+        assert.ok(Number.isInteger(id) && id > 0 && [1,2].includes(type) && name, key)
+        const page = `https://zybb.njucm.edu.cn/yaocai_pic_list.asp?ycid=${id}&amp;leibie=${type}`
+        assert.ok(!njSeen.has(page), key)
+        njSeen.add(page)
+        njPages.add(page)
+        assert.ok(links.includes(`href="${page}"`) && links.includes('南京中医药大学 · ' + name), key)
+        assert.ok(links.includes(type === 1 ? '原植物' : '药材标本'), key)
+      }
       for (const [kind, caption, url] of outside[key] || []) {
         assert.ok(kind && caption && url.startsWith('https://') && links.includes(url + '"'), key)
       }
     }
     assert.ok(plateFiles.size >= 64 && pageCount >= 201 && powderPages >= 58)
     assert.ok(plantPages.size >= 140)
+    assert.ok(njPages.size >= 137)
+    assert.ok(outside.M35.some(([kind,,url]) => kind === '游孢子' && url.endsWith('#page=20')))
+    assert.ok(outside.M15.some(([kind,,url]) => kind === '播种材料' && url.endsWith('#page=3')))
+    assert.ok(outside.C52.some(([kind,,url]) => kind === '种皮与果皮' && url.endsWith('#page=6')))
+    assert.deepEqual(nj.M72.map(([id,type])=>[id,type]), [[138,1],[138,2],[430,2]])
+    assert.deepEqual(nj.M15, [[25,1,'白芷'],[25,2,'白芷与切片']])
+    assert.equal(nj.M78[0][2], '白茅根干品对照')
     assert.deepEqual([...new Set(Object.values(bySource.med))].filter(k => !indexedSources.has(k)).sort(), ['M8','M80'])
     assert.match(notes.M43, /Hovenia dulcis.*Hovenia acerba/)
     assert.match(notes.M78, /鲜白茅根/)
@@ -629,8 +709,8 @@ try {
 
   let linked = 0
   assert.equal(siblingSets.size,82)
-  assert.equal(Object.keys(china).length,375)
-  assert.equal(linkIDs.size,851)
+  assert.equal(Object.keys(china).length,387)
+  assert.equal(linkIDs.size,873)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
@@ -826,7 +906,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[397,327,331,261,270])
+  assert.deepEqual(overlapCounts,[405,328,338,261,273])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

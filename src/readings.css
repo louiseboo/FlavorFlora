@@ -170,3 +170,22 @@
 .usIdentity b { color: var(--green); font-variant-numeric: tabular-nums; }
 .usIdentity i { font-family: Georgia, serif; font-size: 1.08em; }
 .usIdentity span:last-child { color: var(--muted); font-size: 13px; }
+
+/* A specimen label beside the original sample. */
+.originCases, .sourceReview { font: 400 15px/1.65 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.originCases { grid-column: 1/-1; border-top: 1px solid var(--divider); padding-top: 8px; }
+.originCases summary { cursor: pointer; padding-block: 9px; color: var(--deep); font-weight: 600; }
+.originCases > div { max-width: 900px; padding-block: 5px 12px; }
+.originCases label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; }
+.originCases select { max-width: 100%; min-width: 0; min-height: 44px; padding: 5px 28px 5px 10px; font: 16px/1.4 var(--sans); color: var(--ink); border: 1px solid var(--divider); border-radius: 3px; background: white; }
+.originCases .checkExample p, .folioText .sourceReview p { margin: 10px 0 12px; font: 400 15px/1.75 var(--sans); }
+.checkExample strong, .sourceReview b { margin-right: 12px; font-weight: 600; color: var(--deep); }
+.checkLinks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)); gap: 9px; }
+.checkLink { display: grid; grid-template-columns: minmax(0,1fr) 16px; align-items: center; gap: 2px 6px; min-width: 0; padding: 10px 12px; text-align: left; white-space: normal; color: var(--deep); border: 1px solid var(--divider); border-radius: 3px; background: var(--paper); font-size: 15px; line-height: 1.5; }
+.checkLink:hover { border-color: var(--green); background: white; }
+.checkLink span, .checkLink small { grid-column: 1/-1; color: var(--muted); }
+.checkLink small { font: 400 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.checkLink i, .sourceReview i { font-family: Georgia,serif; }
+.sourceReview { border-left: 2px solid var(--green); background: var(--sand); margin-block: 14px; padding: 10px 14px; }
+.sourceReview span { color: var(--muted); font-size: 14px; }
+.folioText .sourceReview p { margin: 4px 0 0; }

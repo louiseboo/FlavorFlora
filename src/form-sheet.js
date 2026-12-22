@@ -1,6 +1,7 @@
 import monographs from './folios/monographs.json'
 import microscopy from './folios/microscopy.json'
 import farmGarden from './folios/farm-garden.json'
+import nanjing from './folios/nanjing.json'
 import outsidePlates from './folios/outside-plates.json'
 import specimenNotes from './folios/specimen-notes.json'
 import { btn, esc, icon, link } from './ui'
@@ -94,6 +95,10 @@ export function referencePages(key, literature) {
   const gardens = (farmGarden[key] || []).map(([path, kind, name]) => [
     kind, link('https://wdbcy.hbmu.edu.cn' + path, '武当百草园 · ' + name),
   ])
+  for (const [id, type, caption] of nanjing[key] || []) {
+    const url = `https://zybb.njucm.edu.cn/yaocai_pic_list.asp?ycid=${id}&leibie=${type}`
+    gardens.push([type === 1 ? '原植物' : '药材标本', link(url, '南京中医药大学 · ' + caption)])
+  }
   for (const [kind, caption, url] of outsidePlates[key] || []) gardens.push([kind, link(url, caption)])
   if (!books.length && !gardens.length) return ''
   const sources = books.length + (gardens.length ? 1 : 0)

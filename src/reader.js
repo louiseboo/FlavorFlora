@@ -1,3 +1,4 @@
+import {sampleNote} from './origin-checks'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
@@ -37,6 +38,10 @@ const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品�
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
+ soymeal:'食用大豆粕和饲用原料应分开。成分表里的生样只作数据对照，不表示可以直接食用。',
+ locust:'洋槐花来自刺槐。食药目录里的槐花和槐米另有图版。刺槐的叶、树皮和种子有毒性风险，请勿据图采食。',
+ energy:'能量饮料可能含较多咖啡因，不适合儿童和青少年。一罐的摄入量还取决于容量。',
+ alcohol:'仅作食品文化和原表样本对照。儿童青少年、孕妇和乳母不应饮酒。',
  mercury:'美国 FDA 与 EPA 的鱼类消费建议将此类鱼列入高汞组，建议备孕、孕期及哺乳期人群和儿童避免食用。见下方资料。',
  botanical:'仅供核对植物基原和历史资料，请勿据图采集、试吃或添加。',
  protected:'蒙古口蘑列入中国国家二级重点保护野生植物名录。请勿采挖。市售白蘑菇的名称见下方对照。',
@@ -67,7 +72,7 @@ export function medium(id,caption=''){
  if(id.startsWith('s'))return '种检样本'
  if(id.startsWith('o'))return '论文图'
  if(id.startsWith('h')||/馆藏标本|腊叶标本|标本馆藏|植物标本|[Hh]erbarium .*sheet/.test(context))return '馆藏标本'
- if(/植物名实图考|历史图像|[Kk]öhler|illustration|botanical plate|[Ff]lora von [Dd]eutschland/.test(context))return '历史图绘'
+ if(/植物名实图考|历史图像|早期图版|[Kk]öhler|EB1911 Fruit|Pomological Watercolor|illustration|botanical plate|[Ff]lora von [Dd]eutschland/.test(context))return '历史图绘'
  if(/结构式|分子结构|结构对照|结构示例|示意结构|分子模型|chemical structure|skeletal formula/i.test(context))return '结构图'
  if(/示意图|绘制|线描|插图|植物图版|绘图/.test(caption))return '图绘'
  if(id.startsWith('i')||url.includes('inaturalist.org/photos/'))return '观察实拍'
@@ -364,6 +369,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?' / 100 g':''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${record?.quantity||''}
+  ${sampleNote(tab,uid)}
   <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}

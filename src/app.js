@@ -1,3 +1,4 @@
+import {originExample,exampleSample} from './origin-checks'
 import {readChemistry} from './sample-chemistry'
 import {regionAddress,readRegions,nameMatch,regionRows} from './regional-names'
 import {spinFrom,updateProtein} from './proteins'
@@ -193,7 +194,7 @@ function list(){
  const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage)+sectionTeaser(ps):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
- const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
@@ -633,8 +634,9 @@ document.addEventListener('click',async e=>{
   section?.focus({preventScroll:true})
   section?.scrollIntoView({block:'start',behavior:'instant'});break
  }
+ case 'evidence':
  case 'namesake':{
-  if(!partner(k))break
+  if(act==='evidence'?!exampleSample(k):!partner(k))break
   const ticket=++request
   try{
    const obj=await recordByUid(k.startsWith('F')?'composition':'food',k)
@@ -783,6 +785,10 @@ document.addEventListener('change',({target})=>{
  if(target.matches('[data-seed-lot]'))return measureSeed(target,findImage)
  if(target.matches('[data-chem-source]'))return readChemistry(target.closest('[data-sample-chem]'),getCatalog)
  if(target.matches('[data-pair-side]'))return compareSamples(target.closest('[data-measure-pair]'))
+ if(target.matches('[data-check-name]')){
+  target.closest('.originCases').querySelector('.checkExample').innerHTML=originExample(Number(target.value),volume)
+  return
+ }
  if(target.matches('[data-us-names]')){
   target.closest('.usCases').querySelector('.matchExample').innerHTML=auditExample(Number(target.value))
   return
