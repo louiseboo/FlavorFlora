@@ -1,3 +1,4 @@
+import models from './folios/model-viewers.json'
 import { firstPlate } from './sights'
 import { detailFor, detailImage, detailCount, selectedDetail } from './closeups'
 import { esc, icon, btn } from './ui'
@@ -24,6 +25,9 @@ export const lenses = {
   prepared: ['加工品', '制'],
   kitchen: ['厨房应用', '用'],
 }
+// Models open on the museum site, with one credited local preview per card.
+// Keep them separate from the roles of photos that travel in the offline book.
+export const plateChoices = { ...lenses, model: ['3D 标本'] }
 const kinds = { any: '全部图像', source: '资料图', study: '示意图' }
 const groups = {
   all: '全部', spices: '香辛料', herbs: '香草', vegetables: '蔬菜', fruits: '水果', grains: '谷豆',
@@ -43,22 +47,23 @@ export function readPlateAddress(hash) {
   const [path, search] = hash.split('?')
   const [, group, look] = path.split('/')
   const q = new URLSearchParams(search)
-  if (!Object.hasOwn(groups, group) || !Object.hasOwn(lenses, look)) return
-  const art = Object.hasOwn(kinds, q.get('art')) ? q.get('art') : 'any'
+  if (!Object.hasOwn(groups, group) || !Object.hasOwn(plateChoices, look)) return
+  const art = look !== 'model' && Object.hasOwn(kinds, q.get('art')) ? q.get('art') : 'any'
   const state = { group: groups[group], look, art }
   for (const k of ['q', 'flavor', 'part', 'family', 'market']) state[k] = q.get(k) || ''
   return state
 }
 
 export function lensControl(state) {
-  const options = Object.entries(lenses).map(([key, [title]]) =>
+  const options = Object.entries(plateChoices).map(([key, [title]]) =>
     `<option value="${key}"${key === state.look ? ' selected' : ''}>${title}</option>`).join('')
-  const title = lenses[state.look]?.[0] || '看形态'
+  const title = plateChoices[state.look]?.[0] || '看形态'
   return `<label class="lensChoice${state.look ? ' looking' : ''}"><span>${title}</span>${icon('ChevronDown', 14)}
     <select id="look" aria-label="${title}，按图像形态浏览"><option value="">默认图版</option>${options}</select></label>`
 }
 
 export function mediumControl(state) {
+  if (state.look === 'model') return ''
   if (['ct','detail'].includes(state.look) && state.art !== 'study') return ''
   const items = Object.entries(kinds).map(([key, value]) =>
     `<button data-act="art:${key}" aria-pressed="${state.art === key}">${value}</button>`)
@@ -68,6 +73,14 @@ export function mediumControl(state) {
 export function matchingPlate(p, state) {
   const photos = galleryOf(p.key)
   if (!photos || !state.look) return
+  if (state.look === 'model') {
+    const model = models[p.key]
+    if (!model || state.art === 'study') return
+    const slide = photos.findIndex(([id]) => id === model[2])
+    if (slide < 0) return
+    const [id,,caption] = photos[slide]
+    return { id, caption, label: '3D 标本', type: '3D · 联网', slide, drawing: false }
+  }
   const [, roles] = lenses[state.look]
   const origin = state.art !== 'study' && firstPlate(photos, roles)
   const drawing = !origin && state.art !== 'source' && firstPlate(photos, roles, true)

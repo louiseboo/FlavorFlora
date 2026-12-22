@@ -261,7 +261,12 @@ try {
     const njPages = new Set()
     const outside = json('src/folios/outside-plates.json')
     const notes = json('src/folios/specimen-notes.json')
-    const indexedSources = new Set([monographs, microscopy, garden, nj, outside].flatMap(Object.keys))
+    const records = json('src/folios/vouchers.json')
+    const models = json('src/folios/model-viewers.json')
+    assert.ok(Object.keys(records).length >= 85)
+    assert.ok(Object.keys(models).length >= 21 && models.M102 && models.M105)
+    const confirmed = new Set()
+    const indexedSources = new Set([monographs, microscopy, garden, nj, outside, records, models].flatMap(Object.keys))
     const plateFiles = new Set()
     const plantPages = new Set()
     let pageCount = 0, powderPages = 0
@@ -271,6 +276,24 @@ try {
       assert.match(links, /联网查看原图/)
       assert.doesNotMatch(links, /<(?:img|iframe|object|embed|script)\b/i)
       if (notes[key]) assert.ok(links.includes(notes[key]), key)
+      for (const [code] of records[key] || []) {
+        if (code === 'GB0000049a00') {
+          assert.ok(!links.includes(code))
+          continue
+        }
+        confirmed.add(code)
+        assert.ok(links.includes('/'+code+'"'), key)
+        assert.equal(links.split('/'+code+'"').length, 2)
+      }
+      if (models[key]) {
+        const [name, file] = models[key]
+        assert.ok(Number.isSafeInteger(file) && file > 0 && records[key])
+        const path = encodeURIComponent('/api/public/file/download.zip?fileId=' + file + '&documentType=3DModel')
+        const target = 'https://www.cmherbarium.gov.hk/#/3d_cmm_newpage?url=' + path
+        assert.ok(links.includes('href="' + target + '"') && links.includes('旋转看' + name), key)
+        assert.ok(links.includes('href="https://www.cmherbarium.gov.hk/#/3d_cmm"'))
+        assert.doesNotMatch(links, /(?:src|poster)=["']https:/)
+      }
       for (const [id, label, pages] of microscopy[key] || []) {
         assert.match(id, /^\d{3}(?:-[12])?$/)
         assert.ok(label && pages.length && !plateFiles.has(id), key)
@@ -310,6 +333,9 @@ try {
     assert.ok(plateFiles.size >= 64 && pageCount >= 201 && powderPages >= 58)
     assert.ok(plantPages.size >= 140)
     assert.ok(njPages.size >= 137)
+    assert.ok(confirmed.size >= 143)
+    assert.ok(outside.M43.some(([type,,url]) => type === '同属种子' && url.endsWith('/GA0000695a00')))
+    assert.ok(outside.M10.some(([,label,url]) => label.includes('手册') && url.includes('#page=')))
     assert.ok(outside.M35.some(([kind,,url]) => kind === '游孢子' && url.endsWith('#page=20')))
     assert.ok(outside.M15.some(([kind,,url]) => kind === '播种材料' && url.endsWith('#page=3')))
     assert.ok(outside.C52.some(([kind,,url]) => kind === '种皮与果皮' && url.endsWith('#page=6')))
@@ -348,6 +374,9 @@ try {
   assert.equal(plateAddress(readPlateAddress(address)), address)
   assert.equal(readPlateAddress('#plates/med/unknown'), undefined)
   const vouchers = json('src/folios/vouchers.json')
+  const jsonModels = json('src/folios/model-viewers.json')
+  assert.equal(plateAddress(readPlateAddress('#plates/all/model')), '#plates/all/model')
+  assert.equal(plateAddress(readPlateAddress('#plates/med/model?art=study')), '#plates/med/model')
   const usedStudies = new Set()
   const withRefs = new Set()
   let drawings = 0, sampleLinks = 0
@@ -560,6 +589,16 @@ try {
     const targets = plates.filter(s => s.also === '部')
     assert.deepEqual(set(targets.map(s => s.role)), set(focus.get(drawingKey) || ''), key)
     assert.ok(targets.every(s => !s.relative), key)
+    const model = jsonModels[key]
+    const preview = matchingPlate(p, {look: 'model', art: 'any'})
+    assert.equal(!!preview, !!model)
+    assert.equal(matchingPlate(p, {look: 'model', art: 'study'}), undefined)
+    if (model) {
+      assert.equal(preview.id, model[2])
+      assert.ok(!preview.drawing && item.photos[preview.slide][0] === model[2])
+      assert.equal(matchingPlate(p, {look: 'model', art: 'source'}).slide, preview.slide)
+      assert.ok(essay.includes('旋转看' + model[0]))
+    }
     for (const [look, [, roles]] of Object.entries(lenses)) {
       const match = (photo) => [...shown(photo)].some(r => roles.includes(r))
       const source = matchingPlate(p, { look, art: 'source' })
@@ -946,7 +985,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[415,336,341,262,281])
+  assert.deepEqual(overlapCounts,[417,336,343,262,281])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

@@ -3,6 +3,7 @@ import microscopy from './folios/microscopy.json'
 import farmGarden from './folios/farm-garden.json'
 import nanjing from './folios/nanjing.json'
 import outsidePlates from './folios/outside-plates.json'
+import { herbarium, specimenModel } from './herbarium'
 import specimenNotes from './folios/specimen-notes.json'
 import { btn, esc, icon, link } from './ui'
 import { drawStudy } from './studies'
@@ -100,11 +101,17 @@ export function referencePages(key, literature) {
     gardens.push([type === 1 ? '原植物' : '药材标本', link(url, '南京中医药大学 · ' + caption)])
   }
   for (const [kind, caption, url] of outsidePlates[key] || []) gardens.push([kind, link(url, caption)])
+  for (const {code, label, name, url, catalogOnly} of herbarium(key)) {
+    if (catalogOnly) continue
+    const note = key === 'B475' ? '（地上部对照）' : ''
+    gardens.push([label, link(url, '香港卫生署 · ' + name + note + ' · ' + code)])
+  }
   if (!books.length && !gardens.length) return ''
   const sources = books.length + (gardens.length ? 1 : 0)
   return `<section class="referenceBooks">
     <h3>图版索引 <span>联网查看原图</span></h3>
     ${specimenNotes[key] ? `<p class="readingNote">${esc(specimenNotes[key])}</p>` : ''}
+    ${specimenModel(key)}
     <div class="referenceColumns" data-count="${sources}">
       ${gardens.length ? `<div class="bookIndex gardenIndex">
         <h4>对照标本</h4><dl>${indexRows(gardens)}</dl>

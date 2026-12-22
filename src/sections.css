@@ -63,7 +63,7 @@
  .indexLine .hot{gap:6px}
  .indexLine{column-gap:10px}
 }
-@media(min-width:801px) and (max-width:900px){
+@media(min-width:801px) and (max-width:1130px){
  .indexLine .hot :is(span,button){display:none}
  .indexLine .hot .linkCT{padding-inline:0}
 }
@@ -79,5 +79,13 @@
  .indexLine :is(.hot a,a){font-size:12px}
  .indexLine{gap:3px}
 }
-@media(max-width:402px){.indexLine>a:first-child>small{display:none}}
-@media(max-width:354px){.indexLine>a>small{display:none}}
+@media(max-width:465px){.indexLine>a:first-child>small{display:none}}
+@media(max-width:407px){.indexLine>a>small{display:none}}
+@media(max-width:365px){
+ .indexLine { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; }
+ .indexLine > a { grid-column:span 3; }
+ .indexLine > a:last-child { grid-area:1/4/2/7; }
+ .indexLine .hot a { grid-column:span 2; }
+ .indexLine .hot a:nth-last-child(2) { justify-self:center; }
+ .indexLine .hot a:last-child { justify-self:end; }
+}

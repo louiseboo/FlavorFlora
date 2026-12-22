@@ -11,7 +11,7 @@ import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
 import {materials} from './materials'
 import aromaIndex from './folios/related-aromas.json'
 import retiredImages from './folios/retired-images.json'
-import hkVouchers from './folios/vouchers.json'
+import {herbarium,specimenModel} from './herbarium'
 import {volume,picture,sourcePhoto,sourceUid,mainlandLinks} from './folios'
 import {byId,herbs,norm} from './data'
 import {icon,btn,link,esc} from './ui'
@@ -160,6 +160,7 @@ export function viewer(key,pos,reference=-1){
     ${stageLinks(key,pictures,pos)}
     ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${hasDetail(path)?'细看':''}${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7||i===pos?'eager':'lazy'}" src="${picture(path)}" alt="">${hasDetail(path)?'<i class="detailHint" aria-hidden="true">细看</i>':''}<span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
     ${observationLink(key,pictures)}
+    ${specimenModel(key)}
     ${extra}
     <div class="viewTools"><details class="viewSource"><summary>图像来源与许可</summary>${creditLine(id)}</details></div>
  </div>`
@@ -173,21 +174,20 @@ export function sourceAt(key,kind,i){
  return book[key]?.[kind==='sample'?'samples':'references']?.[i]
 }
 function specimens(p){
- const rows=hkVouchers[p.key]
- if(!rows)return ''
- const items=rows.map(([code,name,part,sci,sub,place])=>{
-  const plant=code.startsWith('GB')
-  const route=plant?'plant/plant/0/':'medicine/medicine/1/'
-  const target='https://www.cmherbarium.gov.hk/#/product_detail/'+route+code
+ const rows=herbarium(p.key)
+ if(!rows.length)return ''
+ const items=rows.map(({code,name,part,sci,sub,place,url,label,catalogOnly})=>{
   return `<li>
-   <div><span>${plant?'腊叶标本':'药材标本'}</span> ${link(target,name+' · '+code)}</div>
+   <div><span>${label}</span> ${link(url,name+' · '+code)}</div>
+   ${catalogOnly?'<p>馆方列有编号，暂未见在线标本图。</p>':''}
    <em lang="la">${esc(sci)}${sub?' · '+esc(sub):''}</em>
    <p>${part?esc(part)+'　/　':''}${esc(place)}</p>
   </li>`
  }).join('')
  return `<details class="further hkSpecimens"><summary>香港数码中药标本馆 · ${rows.length} 份标本</summary>
-   <p>点馆藏编号，可联网查看标本原图。下列名称、部位和采集地沿用馆方记录，不同于食品标准的分类。</p>
+   <p>点编号前往馆方页面。下列名称、部位和采集地沿用馆方记录，不同于食品标准的分类。</p>
    ${p.key==='C76'?'<p>馆方采用《中国植物志》英文版中肉桂的用名。此处只核对肉桂树皮与原植物，同名拉丁组合在不同分类系统里的指向有差异。</p>':''}
+   ${p.key==='B475'?'<p>这里对照的是毛叶地瓜儿苗变种的地上部。地笋取自地下根茎。</p>':''}
    <ul>${items}</ul>
    <small>资料与知识产权归香港特别行政区政府卫生署所有。${link('https://data.gov.hk/en-data/dataset/hk-dh-dh_gcmti-cmro-collection-for-digital-herbarium-for-cm-cht','资料集')}　${link('https://data.gov.hk/sc/terms-and-conditions','使用条款')}</small>
  </details>`

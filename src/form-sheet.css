@@ -160,6 +160,22 @@
 .referenceBooks h3, .sheetMore summary { font: 630 18px/1.6 var(--display); margin: 0; }
 .referenceBooks h3 span, .sheetMore summary span { font: 480 14px/1.6 var(--sans); color: var(--muted); }
 .referenceBooks h3 span { margin-left: 4px; }
+.museumModel {
+  margin: 12px 0;
+  padding: 11px 0 9px;
+  border-block: 1px solid var(--divider);
+  font: 460 14px/1.7 var(--sans);
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.museumModel > div { display: flex; align-items: baseline; gap: 3px 12px; flex-wrap: wrap; }
+.museumModel > div span { font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.museumModel > div a.out { font-size: 16px; font-weight: 620; }
+.museumModel p, .referenceBooks .museumModel p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.museumModel p a.out { display: inline; padding: 0; font-size: inherit; }
+.museumModel p a.out svg { vertical-align: -.15em; }
+.museumModel a.out { color: var(--deep); text-decoration: underline; text-underline-offset: .2em; }
 .referenceColumns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr));
