@@ -1,9 +1,11 @@
+import {readChemistry} from './sample-chemistry'
+import {regionAddress,readRegions,nameMatch,regionRows} from './regional-names'
 import {spinFrom,updateProtein} from './proteins'
 import {auditExample,showPair,partner} from './readings'
-import {samplesOf} from './reader'
+import {samplesOf,filterSamples,samplePosition,restoreSamples} from './reader'
 import './readings.css'
 import {observePlates} from './fieldguide'
-import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields} from './folios'
+import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
 import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
@@ -47,6 +49,7 @@ let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,req
 const pageHash=()=>location.hash.slice(1).split(/[/?]/)[0]
 function address(){
  if(page==='home'&&f.look)return plateAddress(f)
+ if(page==='home'&&f.group===sharedKey)return regionAddress(f)
  const base=page==='journal'?issueRoute():page==='pantry'&&shelf.topic?'pantry/'+shelf.topic:page==='atlas'&&atlas.tab!=='crops'?'atlas/'+atlas.tab:page
  const q=page==='pantry'?shelf.query:page==='atlas'?atlas.query:''
  return '#'+base+(q?'?'+new URLSearchParams({q}):'')
@@ -123,12 +126,13 @@ function home(){
    <div id="options"></div><div id="list"></div>
  </section>`
 }
+const namesView=()=>f.group===sharedKey&&f.names&&!f.look
 function getList(){
  const q=norm(f.q)
  const a=folios.filter(p=>
   (f.group==='全部'||(f.group===sharedKey?overlap(p.key,f.market):p.groups.includes(f.group)))&&
   (!f.look||matchingPlate(p,f))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
-  (!q||terms.get(p.key).some(t=>t.includes(q))))
+  (!q||terms.get(p.key).some(t=>t.includes(q))||(namesView()&&nameMatch(p,samplesOf(p.key),f.q))))
  if(q){
   const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
   a.sort((a,b)=>rank(a)-rank(b))
@@ -162,32 +166,32 @@ function homeCards(rows){
 }
 function list(){
  clearTimeout(searchWait)
- if(f.look){
-  const hash=plateAddress(f)
+ if(f.look||namesView()){
+  const hash=f.look?plateAddress(f):regionAddress(f)
   if(location.hash!==hash)writeAddress(hash,true)
   if(!foliosReady()){
    const target=$('#list')
    target.innerHTML='<p role="status">正在核对图版…</p>'
    $('.random').disabled=true
    loadFolios(getCatalog).then(()=>{
-    if(target.isConnected&&f.look)list()
+    if(target.isConnected&&(f.look||namesView()))list()
    },()=>{
     if(target.isConnected&&f.look)target.innerHTML=empty('形态图版加载失败','请检查网络。',btn('retryIndex','重新加载','textbutton'))
    })
    return
   }
- }else if(pageHash()==='plates')writeAddress(f.group===sharedKey?'#regions':'#home',true)
+ }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
  const results=has?'<div class="resultsHeading'+(f.look?' lensHeading':'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,lenses[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
  const advisory=f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'&&f.art!=='study'?seedRuler(ps,findImage):''
- const expand=!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
+ const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
- const onward=f.group===sharedKey?overlapInfo(f.market):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
- (ps.length?'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>'+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
+ (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 中国食药物质 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.length
@@ -224,7 +228,7 @@ function go(next,top=true){
 function openPanel(obj,record=true){
  const ticket=++request
  if(!dialog.open){oldFocus=document.activeElement;historyStack=[]}
- if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop})
+ if(active&&record)historyStack.push({...active,scroll:dialog.scrollTop,samplePosition:samplePosition(dialog)})
  active=obj
  const p=obj.type==='folio'?volume.get(obj.id):obj.type==='record'?attachedFolio(obj.tab,obj.id):null
  function show(html,full=false){
@@ -235,6 +239,7 @@ function openPanel(obj,record=true){
   if(!dialog.open)dialog.showModal()
   document.body.classList.add('locked')
   $('.close',dialog).focus({preventScroll:true})
+  if(full)restoreSamples(dialog,obj.samplePosition)
   dialog.scrollTop=obj.scroll||0
  }
  function paint(){
@@ -539,6 +544,17 @@ document.addEventListener('click',async e=>{
   }catch{if(ticket===request)toast('原始条目未能加载，请重试')}
   break
  }
+ case 'regionNames':{
+  f.names=!f.names;f.limit=20
+  const trigger=el
+  if(f.names&&!foliosReady()){
+   trigger.disabled=true
+   try{await loadFolios(getCatalog)}
+   catch{trigger.disabled=false;f.names=false;toast('暂时无法读取地区名称，请再试一次');break}
+  }
+  if(trigger.isConnected){list();$('.nameSwitch')?.focus({preventScroll:true})}
+  break
+ }
  case 'market':f.market=markets[i];f.limit=20;list();$('[data-act="market:'+k+'"]')?.focus({preventScroll:true});break
  case 'scaleMap':changeSize(el,i);break
  case 'mapToggle':atlas.geo=!atlas.geo;await atlasResults();$('.globeToggle')?.focus({preventScroll:true});break
@@ -554,7 +570,7 @@ document.addEventListener('click',async e=>{
  case 'exploreEarth':setTab('world');atlas.geo=true;go('atlas');break
  case 'mark':toggleMark(active.tab,active.id);refreshSaved();break
  case 'fetchMarks':showMarks();break
- case 'group':f.group=k;f.market='';f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
+ case 'group':f.group=k;f.market='';f.names=false;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
  case 'filter':f.panel=!f.panel;filters();break
  case 'random':{
   const p=rnd(getList())
@@ -631,6 +647,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('pointerover',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target)})
 document.addEventListener('pointerout',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target,true)})
 document.addEventListener('input',e=>{
+ if(e.target.matches('[data-sample-find]'))return filterSamples(e.target)
  if(e.target.matches('input[data-axis]'))return updateProtein(e.target.closest('[data-macromolecule]'))
  if(e.target.matches('[data-mass]'))return updatePortion(e.target)
  if(e.target.id==='chemSearch'){chemState.q=e.target.value;$('#chemResults').innerHTML=chemResults()}
@@ -648,10 +665,12 @@ function compareSamples(panel){
 dialog.addEventListener('pointerdown',spinFrom)
 dialog.addEventListener('toggle',({target})=>{
  if(target.matches('[data-macromolecule]')&&target.open)updateProtein(target)
+ if(target.matches('[data-sample-chem]')&&target.open)readChemistry(target,getCatalog)
  if(target.matches('[data-measure-pair]')&&target.open)compareSamples(target)
 },true)
 document.addEventListener('change',({target})=>{
  if(target.matches('[data-seed-lot]'))return measureSeed(target,findImage)
+ if(target.matches('[data-chem-source]'))return readChemistry(target.closest('[data-sample-chem]'),getCatalog)
  if(target.matches('[data-pair-side]'))return compareSamples(target.closest('[data-measure-pair]'))
  if(target.matches('[data-us-names]')){
   target.closest('.usCases').querySelector('.matchExample').innerHTML=auditExample(Number(target.value))
@@ -703,6 +722,11 @@ zoom.addEventListener('close',()=>{
 })
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&e.target.matches?.('[data-sample-find]')&&e.target.value&&!e.isComposing){
+  e.preventDefault()
+  e.target.value=''
+  return filterSamples(e.target)
+ }
  if(zoom.open&&['ArrowRight','ArrowLeft'].includes(e.key)){
  if(e.target.tagName==='SELECT'||!zoomState)return
  if(zoomState.study){
@@ -734,6 +758,11 @@ async function openSharedFolio(key,tab,uid,spec){
  const imageKey=spec.get('image'),pair=spec.get('pair')
  if(!tab)return openPanel({type:'folio',id:key,imageKey,pair})
  try{uid=decodeURIComponent(uid)}catch{uid=''}
+ const revised=revisedTopic(key,tab,uid)
+ if(revised){
+  key=revised
+  writeAddress('#folio/'+key+'/'+tab+'/'+encodeURIComponent(uid)+(spec.size?'?'+spec:''),true)
+ }
  if(!matchesRecord(key,tab,uid)){
   writeAddress('#folio/'+key,true)
   openPanel({type:'folio',id:key})
@@ -770,7 +799,7 @@ function openAddress(event){
  if(route==='regions'){
   if(dialog.open)hide(false)
   page='home'
-  f={...base(),group:sharedKey}
+  f={...base(),group:sharedKey,...readRegions(location.hash)}
   render()
   scrollExplore()
   return

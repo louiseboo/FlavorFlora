@@ -1,3 +1,4 @@
+import nameNotes from './folios/names.txt?raw'
 import notes from './folios/kinship.txt?raw'
 import { volume, picture } from './folios'
 import { esc, btn, icon } from './ui'
@@ -38,5 +39,29 @@ export function sameOrigin(p, book) {
     <h3>${esc(family.title)}</h3><p>${esc(family.note)}</p>
     <div class="originList">${items.slice(0,3).join('')}${rest}</div>
     <p class="originNote">按图版列举的学名关联。品种、取材部位和适用范围请逐项核对。</p>
+  </section>`
+}
+
+// An English trade name may point to several species or parts.
+// These groups are editorial comparisons. They never join source records.
+export const nameNotesByKey=new Map()
+for(const line of nameNotes.trim().split('\n')){
+  const [keys,name,title,body]=line.split('|')
+  const topics=keys.split(' ').map(key=>volume.get(key))
+  if(!name||!title||!body||topics.length<2||topics.some(p=>!p))throw new Error('核对同名对照 '+keys)
+  for(const p of topics){
+    if(nameNotesByKey.has(p.key))throw new Error('重复的辨名注 '+p.key)
+    nameNotesByKey.set(p.key,{name,title,body,topics})
+  }
+}
+export function nameContrast(p,book){
+  const note=nameNotesByKey.get(p.key)
+  if(!note)return ''
+  const peers=note.topics.filter(t=>t!==p).map(t=>btn('folio:'+t.key,`<img loading="lazy" alt="" width="74" height="68" src="${picture(t.cover)}">
+    <span><b>${esc(t.name)}</b><small>${t.sci?'<i lang="la">'+esc(t.sci)+'</i> · ':''}${esc(book[t.key].part)}</small></span>${icon('ArrowRight',16)}`,'originPlate'))
+  return `<section class="essay originGroup nameContrast">
+    <div class="originLine"><span>辨名</span> <span>${esc(note.name)}</span></div>
+    <h3>${esc(note.title)}</h3><p>${esc(note.body)}</p>
+    <div class="originList">${peers.join('')}</div>
   </section>`
 }

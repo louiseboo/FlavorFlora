@@ -21,6 +21,9 @@ for (const [accession, [key, id, length, width]] of Object.entries(dimensions)) 
   assert.ok(width > 0 && length >= width && length <= 8)
 }
 const observations = json('src/folios/observations.json')
+const moreObservations = json('src/folios/more-observations.json')
+for(const key of Object.keys(moreObservations)) assert.ok(observations[key],key)
+assert.ok(moreObservations.C88.harvest && moreObservations.C79.grind)
 assert.ok(Object.keys(observations).length>=25)
 for (const key of Object.keys(observations)) assert.ok(book[key], key)
 const { bySource, spices, common } = records
@@ -36,7 +39,7 @@ try {
     assert.match(path, /^\.\/data\/[a-zA-Z]+\.json$/)
     return new Response(fs.readFileSync('public/' + path.slice(2)))
   }
-  const { data, recordHtml, recordByUid, recordPath } =
+  const { data, recordHtml, recordByUid, recordPath, collate, inlineRecord } =
     await server.ssrLoadModule('/src/atlas.js')
   const { loadFolios, folioHtml, labels, viewer, medium, findImage } =
     await server.ssrLoadModule('/src/reader.js')
@@ -48,10 +51,60 @@ try {
     sourcePhoto,
     overlapCounts, markets, overlap, mainlandLinks, regionalMatches,
     searchFields,
-    matchesRecord,
+    matchesRecord, revisedTopic,
   } = await server.ssrLoadModule('/src/folios.js')
-  const { startingPair, readingTable, partner, sameTitle } = await server.ssrLoadModule('/src/readings.js')
-  const {peerPlates} = await server.ssrLoadModule('/src/kinship.js')
+  const { startingPair, readingTable, partner, sameTitle, compareValues } = await server.ssrLoadModule('/src/readings.js')
+  assert.deepEqual(compareValues(
+    [0, 1.2, '-', 'Tr', '(0)', '—', null, '', 3, 1],
+    ['0', '1.20', 0, 'Tr', 0, null, null, '', 3.001, '2']
+  ),['same','same','unknown','unknown','unknown','unknown','unknown','unknown','different','different'])
+  const {peerPlates,nameNotesByKey,nameContrast} = await server.ssrLoadModule('/src/kinship.js')
+  const {nameMatch,regionRows,readRegions,regionAddress} = await server.ssrLoadModule('/src/regional-names.js')
+  const previousTopics = json('src/folios/previous.json')
+  for(const [key,sets] of Object.entries(previousTopics)){
+    assert.ok(volume.has(key))
+    for(const [tab,rows] of Object.entries(sets))for(const [uid,current] of Object.entries(rows)){
+      assert.equal(revisedTopic(key,tab,uid),current)
+      assert.ok(!matchesRecord(key,tab,uid))
+      assert.ok(matchesRecord(current,tab,uid))
+    }
+  }
+  assert.equal(revisedTopic('C79','food','171034'),null)
+  const enTitles=new Map(), zhTitles=new Map()
+  for (const p of volume.values()) {
+    assert.ok(!zhTitles.has(p.name),'duplicate heading '+p.name)
+    zhTitles.set(p.name,p)
+    if (!p.en) continue
+    const title=p.en.normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,'')
+    if(enTitles.has(title)){
+      const other=enTitles.get(title)
+      assert.ok(nameNotesByKey.get(p.key)?.topics.includes(other),`review both English names ${other.key} / ${p.key} · ${title}`)
+    }
+    enTitles.set(title,p)
+  }
+  for (const [id,{topics}] of nameNotesByKey) {
+    const html=nameContrast(volume.get(id),book)
+    for(const t of topics)assert.equal(html.includes('data-act="folio:'+t.key+'"'),t.key!==id)
+  }
+  assert.ok(nameNotesByKey.size>=30)
+  const state=readRegions('#regions/names?q=FDC+170921')
+  assert.equal(regionAddress(state),'#regions/names?q=FDC+170921')
+  assert.equal(readRegions('#regions/names?market=unlisted').market,'')
+  assert.ok(nameMatch(volume.get('C79'),book.C79.samples,state.q))
+  assert.ok(nameMatch(volume.get('C79'),book.C79.samples,'美国 coriander dried'))
+  assert.ok(!nameMatch(volume.get('C79'),book.C79.samples,'美国 芫荽籽 dried'))
+  for (const p of volume.values()) if(overlap(p.key)){
+    const html=regionRows([p],key=>book[key].samples,'')
+    assert.ok(html.includes('FDC '),p.key)
+    for(const [j,[t,id]] of book[p.key].samples.entries()){
+      if(t==='composition'&&id.startsWith('J'))continue
+      assert.ok(html.includes('data-act="sample:'+p.key+':'+j+'"'),p.key+' '+t+' '+id)
+    }
+    for (const [id] of mainlandLinks(p.key))assert.ok(html.includes('/foodinfo/'+id+'.html'))
+  }
+  assert.equal(bySource.composition.J14006,'B104')
+  assert.equal(bySource.food[String(json('public/data/food.json').rows[2355][0])],'B104')
+  assert.equal(bySource.local[String(json('public/data/local.json')[1543][0])],'B104')
   const { pantryHits } = await server.ssrLoadModule('/src/pantry.js')
   const { illustrations, references, drawStudy } =
     await server.ssrLoadModule('/src/studies.js')
@@ -227,6 +280,18 @@ try {
       assert.deepEqual(guide.map(i=>deck[i].id),[left,right],key)
       assert.ok(prompt.length>=6 && note.length>=20 && essay.includes(prompt),key)
       assert.ok(essay.includes(`compareViews:${key}:${guide.join(':')}`),key)
+      const used = new Set([[left,right].sort().join('~')])
+      for(const [slug,[a,b,question,explanation]] of Object.entries(moreObservations[key]||{})){
+        assert.match(slug,/^[a-z-]+$/)
+        assert.notEqual(slug,'guide')
+        const pair=readPair(key,deck,slug)
+        assert.deepEqual(pair?.map(i=>deck[i].id),[a,b],key)
+        assert.ok(question.length>=6 && explanation.length>=20 && essay.includes(question),key)
+        assert.ok(essay.includes(`compareViews:${key}:${pair.join(':')}`),key)
+        const id=[a,b].sort().join('~')
+        assert.ok(!used.has(id))
+        used.add(id)
+      }
     }else assert.equal(guide,undefined,key)
     assert.equal(readPair(key,deck,deck[0].id+'~'+deck[0].id),undefined)
     assert.equal(readPair(key,deck,'unknown~'+deck[0].id),undefined)
@@ -429,12 +494,25 @@ try {
   )
 
   let linked = 0
-  assert.equal(siblingSets.size,70)
+  assert.equal(siblingSets.size,78)
   assert.equal(Object.keys(china).length,311)
   assert.equal(linkIDs.size,490)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
+  const foodNames = json('public/data/foodLabels.json')
+  const foodTable = await data('food')
+  assert.deepEqual(set(Object.keys(foodNames)),set(Object.keys(bySource.food)))
+  for(const term of ['FDC 170921','170921','ＦＤＣ：１７０９２１','FDC ID: 170921']){
+    const {hits} = collate('food',foodTable,term)
+    assert.deepEqual(hits.map(i=>foodTable.rows[i][0]),[170921])
+    const row = inlineRecord(foodTable,'food',hits[0])
+    for(const label of ['香菜干叶','FDC 170921','Spices, coriander leaf, dried','279 kcal / 100 g'])assert.ok(row.includes(label))
+  }
+  for(const term of ['香菜干叶','芫荽籽','豆腐']){
+    const [first] = collate('food',foodTable,term).hits
+    assert.ok(foodNames[foodTable.rows[first][0]][0].includes(term),term)
+  }
   for (const [tab, index] of Object.entries(bySource)) {
     const { rows } = await data(tab)
     if(['food','local','composition'].includes(tab))
@@ -446,7 +524,9 @@ try {
       // Entire USDA Foundation table plus all SR Legacy rows in the
       // completed chapters. These are sample IDs, not unique ingredients.
       if ((tab === 'composition' && uid.startsWith('F')) ||
-          (tab === 'food' && [3, 16, 17, 18, 19, 22].includes(row[2]))) {
+          (tab === 'food' && [3,7,8,9,11,12,14,16,17,18,19,22,24].includes(row[2])) ||
+          (tab === 'composition' && [0,1,2,3,4,5,6,7,8,10,11,12,13,16].includes(row[2])) ||
+          (tab === 'local' && ['乳品类','坚果及种子类','水果类','油脂类','淀粉类','糖类','肉类','蛋类','调味料及香辛料类','谷物类','豆类'].includes(row[2]))) {
         assert.ok(key, `${tab} / ${uid} has no illustrated topic`)
       }
       if (!key) continue
@@ -475,7 +555,12 @@ try {
           ([t, u]) => t === tab && u === uid,
         )
         assert.ok(sample)
-        if (tab === 'food') assert.equal(sample[5], row[3])
+        if (tab === 'food') {
+          assert.equal(sample[5], row[3])
+          assert.equal(sample[3], row[1])
+          assert.match(sample[2], /\p{Script=Han}/u, uid)
+          assert.deepEqual(foodNames[uid], [sample[2],sample[4]])
+        }
         if (tab === 'composition') assert.equal(sample[5], row[5][0])
         if (tab === 'local') assert.equal(sample[5], row[7])
         if (tab === 'cn') assert.equal(sample[5], null)
@@ -484,7 +569,79 @@ try {
     }
     assert.deepEqual(seen, set(Object.keys(index)), tab)
   }
+  // Reconcile the four supplementary files by source ID, including the
+  // negative index. Missing values, trace, estimates and assumed zeros differ.
+  const missing = json('src/folios/chemistry-missing.json')
+  const methods = new Set()
+  let columnValues=0,withBreakdown=0
+  for (const [bank,tab,prefix,count] of [
+    ['legacy','food','',7363],['foundation','composition','F',280],
+    ['taiwan','local','',2208],['japan','composition','J',2260]
+  ]) {
+    const db = json('public/data/chemistry-'+bank+'.json')
+    const known = [...rawTables.get(tab).keys()].filter(id=>id.startsWith(prefix))
+    assert.equal(Object.keys(db.samples).length,count)
+    assert.deepEqual([...Object.keys(db.samples),...missing[bank]].sort(),known.sort())
+    withBreakdown+=count
+    for(const [id,row] of Object.entries(db.samples)){
+      assert.ok(row.length && row.length%3===0)
+      let prev=-1
+      for(let j=0;j<row.length;j+=3){
+        const i=row[j],raw=row[j+1],how=row[j+2]
+        assert.ok(Number.isInteger(i)&&i>prev)
+        prev=i
+        const [group,name,unit,code]=db.columns[i]
+        assert.ok(db.categories[group] && name && code)
+        assert.ok(['g','mg','µg'].includes(unit))
+        assert.match(raw,/^(?:\d+(?:\.\d+)?|Tr|\((?:\d+(?:\.\d+)?|Tr)\))†?$/)
+        if(how)assert.ok(db.methods[how])
+        if(how==='Z')assert.equal(Number(raw),0)
+        methods.add(how)
+        if(bank!=='japan')assert.ok(!/[Tr()†]/.test(raw),id)
+        columnValues++
+      }
+    }
+  }
+  assert.deepEqual([withBreakdown,columnValues],[12111,332503])
+  assert.ok(['Z','A','BNA','AS',''].every(m=>methods.has(m)))
   const usTopic = id => (id.startsWith('F') ? bySource.composition : bySource.food)[id]
+  const {numbers,scientific,shared} = json('src/folios/us-reference.json')
+  assert.equal(Object.keys(scientific).length,759)
+  assert.equal(scientific['170921'],'Coriandrum sativum')
+  assert.equal(numbers['170921'],'2012')
+  assert.deepEqual(
+    set(Object.keys(numbers)),
+    set([...rawTables.get('food').keys(), ...[...rawTables.get('composition').keys()].filter(id=>id.startsWith('F'))])
+  )
+  assert.equal(shared.length,212)
+  const checkedNumbers = new Set()
+  for(const [before,after] of shared){
+    assert.equal(numbers[before[0]],numbers[after[0]])
+    checkedNumbers.add(numbers[before[0]])
+    const key=usTopic(before[0])
+    assert.ok(key,before[1])
+    assert.equal(key,usTopic(after[0]),before[1])
+    for(const [tab,entry,other] of [['food',before,after],['composition',after,before]]){
+      const [id,title,kcal]=entry
+      const raw=rawTables.get(tab).get(id)
+      assert.equal(title,tab==='food'?raw[1]:raw[3])
+      assert.equal(kcal,tab==='food'?raw[3]:raw[5][0])
+      const detail=sameTitle(tab,raw)
+      assert.ok(detail.includes('NDB '+numbers[id]),id)
+      assert.ok(detail.includes('data-act="namesake:'+other[0]+'"'),id)
+      const rows=book[key].samples
+      const chosen=startingPair(rows,tab,id)
+      assert.deepEqual(chosen.map(i=>rows[i][1]),[id,other[0]])
+    }
+  }
+  assert.equal(checkedNumbers.size,212)
+  for(const [tab,query,expected] of [
+    ['food','NDB 02012','170921'],['food','NDB 11116','170390'],
+    ['composition','NDB11116','F2685572'],['composition','FDC 2258588','F2258588']
+  ]){
+    const table=await data(tab)
+    assert.deepEqual(collate(tab,table,query).hits.map(i=>String(table.rows[i][0])),[expected])
+  }
   for(const [,left,right] of json('src/folios/matched.json')) {
     const key = usTopic(left[0])
     assert.ok(key, left[1])
@@ -535,7 +692,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[349,299,293,243,236])
+  assert.deepEqual(overlapCounts,[364,298,307,241,235])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

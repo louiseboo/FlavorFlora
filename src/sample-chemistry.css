@@ -1,0 +1,43 @@
+.sampleChem{
+  margin:22px 0;
+  padding:0;
+  border-block:1px solid var(--divider);
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.sampleChem summary{cursor:pointer;color:var(--green);min-height:42px;padding:9px 0}
+.sampleChem>summary{padding:14px 0;font-size:17px;font-weight:600}
+.sampleChem>summary span{display:inline-block;font-weight:400;font-size:14px;margin-left:12px;color:var(--muted)}
+.sampleChem label{display:block;font-size:14px;color:var(--muted)}
+.sampleChem select{
+  display:block;min-width:0;max-width:100%;width:100%;height:46px;margin:5px 0 0;
+  color:var(--ink);border:1px solid var(--divider);border-radius:4px;
+  text-overflow:ellipsis;background-color:#fff;padding:0 8px;font:inherit;font-size:16px
+}
+.sampleChem .chemProgress{font-size:13px;color:var(--green);line-height:1.6;margin:10px 0 4px}
+.sampleChem .chemSpecimen{font-weight:540;line-height:1.6}
+.sampleChem .chemReport{padding-bottom:15px}
+.sampleChem .chemReport p{margin:6px 0 12px;padding:0;font-size:14px;color:var(--muted);line-height:1.7}
+.sampleChem .chemGroup{margin:18px 0 0;padding:0;border:0}
+.sampleChem .chemGroup h4{margin:0 0 5px;font:700 18px/1.5 var(--serif);color:var(--ink)}
+.sampleChem .chemGroup dl{display:block;margin:0;padding:0;border:0}
+.sampleChem .chemDatum{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  column-gap:10px;border-top:1px solid var(--line);padding:8px 0;line-height:1.5
+}
+.sampleChem .chemDatum :is(dt,dd){margin:0;padding:0;font-size:15px;background:none;border:0;color:var(--ink);text-align:left}
+.sampleChem .chemDatum dd{font-weight:550;text-align:right}
+.sampleChem .chemDatum .chemMethod{grid-column:1/-1;font-size:13px;font-weight:400;color:var(--muted)}
+.sampleChem .chemDatum .chemGauge{grid-column:1/-1;margin-top:6px;background:#eceae0;height:3px}
+.chemGauge span{display:block;background:var(--green);height:100%}
+.chemGroup summary,.chemProvenance summary{font-size:14px}
+.chemProvenance{border-top:1px solid var(--line)}
+.sampleChem .out{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:680px){
+  .sampleChem .chemDatum{grid-template-columns:minmax(0,1fr) auto minmax(100px,35%)}
+  .sampleChem .chemDatum .chemMethod{grid-column:3}
+}

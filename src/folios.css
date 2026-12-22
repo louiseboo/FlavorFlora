@@ -92,7 +92,16 @@ dialog.publication{width:min(1220px,94%);scroll-padding-block:30px}
 .folioSamples>p,.folioSpread .folioCaveat{font-size:14px;line-height:1.8;color:var(--muted)}
 .folioSpread .folioCaveat{margin-top:20px}
 .folioSamples{margin-bottom:28px}
+.sampleFilter{display:grid;grid-template-columns:auto auto;align-items:center;gap:6px 10px;font-size:14px;margin:20px 0 8px}
+.sampleFilter label{font-weight:560}
+.sampleFilter [role=status]{text-align:right;font-size:13px;color:var(--muted)}
+.sampleFilter>div{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0;padding:0 12px;border:1px solid var(--divider);background:#fff;border-radius:4px;color:var(--muted)}
+.sampleFilter>div:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.sampleFilter input{flex:1;min-width:0;width:0;min-height:44px;font:inherit;font-size:16px;color:var(--ink);border:0;background:none;outline:none}
+.sampleFilter input::placeholder{font-size:14px;color:var(--muted);opacity:1}
 .sampleGroup{margin-top:16px}
+#regional [hidden],.sampleGroup[data-filtering] details>summary{display:none}
+.sampleGroup[data-filtering] details{margin:0;padding:0;background:none;border:0}
 .sampleGroup h4{margin:0;background:var(--sand);padding:7px 12px;font-size:14px;font-weight:550;line-height:1.65}
 .sampleGroup details{margin:6px 0}
 .mainlandSources p{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}

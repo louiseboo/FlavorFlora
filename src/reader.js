@@ -1,14 +1,15 @@
+import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
-import {compareMeasurements} from './readings'
-import {sameOrigin,peerPlates} from './kinship'
+import {compareMeasurements,usWords,sampleTerms} from './readings'
+import {sameOrigin,peerPlates,nameContrast,nameNotesByKey} from './kinship'
 import {materials} from './materials'
 import aromaIndex from './folios/related-aromas.json'
 import retiredImages from './folios/retired-images.json'
 import hkVouchers from './folios/vouchers.json'
 import {volume,picture,sourcePhoto,sourceUid,mainlandLinks} from './folios'
-import {byId,herbs} from './data'
+import {byId,herbs,norm} from './data'
 import {icon,btn,link,esc} from './ui'
 import {seedPanel} from './biology'
 import {allMolecules} from './molecule'
@@ -43,7 +44,10 @@ const caution={
  conflict:'这条记录的中英文或俗名指向不同原料。保留原始名称与测定值，图版用于辨名，不把数据归到任何一种植物。',
  names:'这个名称可能指不同原料。请结合品种、产地和部位核对。',
  class:'这是一个商品类别或通名。配图仅示例，不能单凭名称认定具体物种。',
- archive:'仅作境外名录与植物学对照，请勿据此采食或添加。'
+ archive:'仅作境外名录与植物学对照，请勿据此采食或添加。',
+ animalArchive:'仅供核对动物名称与原始资料。历史记录不代表当地现行许可，请勿据此猎捕或食用野生动物。',
+ infant:'仅供阅读成分表，不用于选择产品、调配或确定喂养量。请留意原表中的样品状态和计量单位。',
+ supplement:'仅作历史样本和配料对照，不作为疾病饮食、产品选择或用量建议。'
 }
 // Only name a medium when the catalogue, the credit or the caption identifies it.
 // A digitised herbarium sheet and a photo of a standing plant serve different purposes.
@@ -154,7 +158,7 @@ function specimens(p){
  if(!rows)return ''
  const items=rows.map(([code,name,part,sci,sub,place])=>{
   const plant=code.startsWith('GB')
-  const route=plant?'plant/plant/0/':'home/medicine/1/'
+  const route=plant?'plant/plant/0/':'medicine/medicine/1/'
   const target='https://www.cmherbarium.gov.hk/#/product_detail/'+route+code
   return `<li>
    <div><span>${plant?'腊叶标本':'药材标本'}</span> ${link(target,name+' · '+code)}</div>
@@ -164,6 +168,7 @@ function specimens(p){
  }).join('')
  return `<details class="further hkSpecimens"><summary>香港数码中药标本馆 · ${rows.length} 份标本</summary>
    <p>点馆藏编号，可联网查看标本原图。下列名称、部位和采集地沿用馆方记录，不同于食品标准的分类。</p>
+   ${p.key==='C76'?'<p>馆方采用《中国植物志》英文版中肉桂的用名。此处只核对肉桂树皮与原植物，同名拉丁组合在不同分类系统里的指向有差异。</p>':''}
    <ul>${items}</ul>
    <small>资料与知识产权归香港特别行政区政府卫生署所有。${link('https://data.gov.hk/en-data/dataset/hk-dh-dh_gcmti-cmro-collection-for-digital-herbarium-for-cm-cht','资料集')}　${link('https://data.gov.hk/sc/terms-and-conditions','使用条款')}</small>
  </details>`
@@ -210,6 +215,78 @@ function mainlandSources(key){
    <div>${entries.map(([id,name])=>link('https://nlc.chinanutri.cn/fq/foodinfo/'+id+'.html',name)).join('')}</div>
  </div>`
 }
+// Keep the source row indices stable while the reader narrows a large archive.
+function sampleFinder(size){
+ if(size<8)return ''
+ return `<div class="sampleFilter">
+  <label for="sampleFind">在样本中查找</label><span role="status" aria-atomic="true">共 ${size} 条</span>
+  <div>${icon('Search',17)}<input id="sampleFind" data-sample-find type="search" autocomplete="off" enterkeyhint="search" placeholder="地区、部位、形态或编号" aria-controls="regionList"></div>
+ </div>`
+}
+const sampleIndexes=new WeakMap()
+function indexSamples(section){
+ return [...section.querySelectorAll('.sampleGroup')].map(group=>{
+  const details=group.querySelector('details')
+  const count=group.querySelector('h4 span')
+  const area=group.querySelector('h4').firstChild.textContent
+  const items=[...group.querySelectorAll('.folioSample, a.out')].map(item=>{
+   const text=item.querySelector('.sampleText')
+   const id=text?.dataset.uid||item.href?.match(/(\d+)\.html$/)?.[1]||''
+   const code=/^F?\d+$/.test(id)&&area.includes('USDA')?usWords(id).join(' '):id
+   return {item,key:norm([area,text?.textContent||item.textContent,code,id].join(' '))}
+  })
+  return {group,details,count,items}
+ })
+}
+export function samplePosition(dialog){
+ const input=dialog.querySelector('[data-sample-find]')
+ if(!input)return
+ const groups=[...dialog.querySelectorAll('#regionList .sampleGroup')]
+ const index=sampleIndexes.get(dialog.querySelector('#regionList'))
+ return {
+  query:input.value,
+  expanded:groups.map((group,i)=>group.hasAttribute('data-filtering')?
+   !!index?.[i].expanded:!!group.querySelector('details[open]'))
+ }
+}
+export function restoreSamples(dialog,previous){
+ const input=dialog.querySelector('[data-sample-find]')
+ if(!input||!previous)return
+ dialog.querySelectorAll('#regionList .sampleGroup').forEach((group,i)=>{
+  const list=group.querySelector('details')
+  if(list)list.open=previous.expanded[i]
+ })
+ if(previous.query){
+  input.value=previous.query
+  filterSamples(input)
+ }
+}
+export function filterSamples(input){
+ const field=input.closest('.sampleFilter'),section=field.nextElementSibling
+ if(!sampleIndexes.has(section))sampleIndexes.set(section,indexSamples(section))
+ const groups=sampleIndexes.get(section)
+ const words=sampleTerms(input.value.trim()).split(/\s+/).map(norm).filter(Boolean)
+ const filtering=words.length>0
+ let matches=0,total=0
+ for(const entry of groups){
+  const {group,items,count,details}=entry
+  let shown=0
+  for(const {item,key} of items){
+   item.hidden=!words.every(word=>key.includes(word))
+   if(!item.hidden)shown++
+  }
+  if(details){
+   if(filtering&&!group.hasAttribute('data-filtering'))entry.expanded=details.open
+   if(filtering||group.hasAttribute('data-filtering'))details.open=filtering||entry.expanded
+  }
+  group.toggleAttribute('data-filtering',filtering)
+  group.hidden=!shown
+  count.textContent=String(shown)
+  matches+=shown
+  total+=items.length
+ }
+ field.querySelector('[role=status]').textContent=filtering?matches?`${matches} / ${total} 条`:'没有匹配的样本':`共 ${total} 条`
+}
 function sampleGroup(p,d,tab,uid){
  const china=mainlandSources(p.key)
  const samples=d.samples||[]
@@ -219,19 +296,19 @@ function sampleGroup(p,d,tab,uid){
    if(g!==region(r))return ''
    const [t,u,zh,original,form]=r
    const active=tab===t&&u===uid
-   const text=`<span class="sampleText"><b>${esc(zh||original)}</b>${zh&&original?'<span>'+esc(original)+'</span>':''}${form?'<span>'+esc(form)+'</span>':''}</span>${nutrition(r)}`
+   const text=`<span class="sampleText" data-uid="${esc(u)}"><b>${esc(zh||original)}</b>${zh&&original?'<span>'+esc(original)+'</span>':''}${form?'<span>'+esc(form)+'</span>':''}</span>${nutrition(r)}`
    return active?`<div class="folioSample currentSource" aria-current="true">${text}<small>本条</small></div>`:btn('sample:'+p.key+':'+i,text+icon('ChevronRight',15),'folioSample')
   }).filter(Boolean)
   if(!rows.length)return ''
   const more=rows.length>4?`<details${rows.slice(3).some(s=>s.includes('aria-current="true"'))?' open':''}><summary>另看 ${rows.length-3} 条记录</summary>${rows.slice(3).join('')}</details>`:''
   return `<div class="sampleGroup"><h4>${sources[g]} <span>${rows.length}</span></h4>${rows.slice(0,more?3:4).join('')}${more}</div>`
  }).join('')
- return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。能量按每 100 克可食部分列出。各库样本与算法有别，请先分清鲜、干、生、熟。</p>${compareMeasurements(p.key,samples,tab,uid)}${china}${output}</section>`
+ return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。能量按每 100 克可食部分列出。各库样本与算法有别，请先分清鲜、干、生、熟。</p>${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
 }
 function discover(p,d,tab,uid){
  const refs=(d.references||[]).map(([t,u,title],i)=>tab===t&&u===uid?'':btn('refer:'+p.key+':'+i,`<span><small>${origin[t]||'名录'}</small>${esc(title)}</span>${icon('ChevronRight',16)}`,'folioRef')).filter(Boolean)
  const citations=d.literature||[]
- const shown=new Set(peerPlates(p))
+ const shown=new Set([...peerPlates(p),...(nameNotesByKey.get(p.key)?.topics||[])])
  const siblings=(d.related||[]).map(key=>volume.get(key)).filter(other=>other&&!shown.has(other))
  return `${siblings.length?`<section class="cousins"><h3>相关食材与制品</h3>${siblings.map(c=>btn('folio:'+c.key,esc(c.name)+icon('ArrowRight',15),'pill')).join('')}</section>`:''}
  ${refs.length?`<details class="further"><summary>对照原始名录 · ${refs.length}</summary>${refs.join('')}</details>`:''}
@@ -259,6 +336,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
+ const naturalHistory=d.caution==='animalArchive'&&p.parts.includes('原动物')
  const note=d.caution?caution[d.caution]:d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -277,15 +355,16 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
   ${note?`<p class="folioAlert">${esc(note)}</p>`:''}
-  <section class="tasting"><h3>香气与味道</h3>
-  ${d.aroma?`<div>${d.taste?'<b>闻</b>':''}<p>${esc(d.aroma)}</p></div>`:''}
-  ${d.taste?`<div><b>味</b><p>${esc(d.taste)}</p></div>`:''}
+  <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':'香气与味道'}</h3>
+  ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
+  ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}
   </section>
   ${para('风味分子与成分',d.chem)}
   ${moleculeLinks(p.key)}
   ${proteinPanel(p.key)}
   ${folioStructures(constituents,p.key)}
   ${componentNotes(p.sci)}
+  ${sampleChemistry(d.samples,tab,uid)}
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
   ${materials(p.key,book)}
@@ -294,6 +373,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${tab==='world'||tab==='crops'?'':seedPanel(p.sci)}
   ${specimens(p)}
   ${variants(p,d)}
+  ${nameContrast(p,book)}
   ${sameOrigin(p,book)}
   ${body?`<section id="sourceDetails" tabindex="-1" class="sheet folioOriginal"><h3>${esc(source)} · 原始条目</h3>${body}</section>`:''}
   ${waterNames(p,d,tab)}

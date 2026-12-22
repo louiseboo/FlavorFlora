@@ -4,6 +4,10 @@ const read = (path) => JSON.parse(fs.readFileSync(path, 'utf8'))
 const cards = read('src/folios/index.json')
 const { spices, common, bySource } = read('src/folios/lookup.json')
 const dossiers = read('public/data/dossiers.json')
+// A small companion index keeps the US catalogue searchable before loading the illustrated book.
+const foodLabels = Object.fromEntries(Object.values(dossiers).flatMap(({ samples = [] }) =>
+  samples.filter(([tab,,label]) => tab === 'food' && label).map(([,id,label,,state]) => [id,[label,state]])))
+fs.writeFileSync('public/data/foodLabels.json', JSON.stringify(foodLabels)+'\n')
 const media = read('public/data/plateCredits.json')
 const med = read('src/regulations.json').entries
 const mainland = read('src/folios/mainland.json')

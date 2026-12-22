@@ -192,7 +192,7 @@
 .viewCap>span{text-wrap:pretty}
 
 /* Short observation prompts link to two particular plates. */
-.pairedPlates{
+.lessonRow{
   display:grid;
   grid-template-columns:auto 1fr auto;
   gap:10px;
@@ -207,15 +207,16 @@
   line-height:1.5;
   text-align:left
 }
-.pairedPlates small{font-size:12px;letter-spacing:.1em;color:var(--muted)}
-.pairedPlates + .fieldSketches,.pairedPlates + .viewTools{border-top:none;margin-top:2px}
+.lessonRow + .lessonRow{margin-top:0;border-top:0}
+.lessonRow small{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lessonRow + .fieldSketches,.lessonRow + .viewTools{border-top:none;margin-top:2px}
 .studyNote{margin:14px 0;color:var(--ink);line-height:1.75;padding-left:16px;border-left:2px solid var(--deep)}
 .studyNote strong{display:block;font-size:17px;font-family:var(--serif);font-weight:650}
 .studyNote span{font-size:15px}
 .studyTools .copyStudy{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--deep)}
 .studyCatalog>.shareAddress{width:100%;margin:0 0 12px}
 @media(hover:hover){
-  .pairedPlates:hover span,.copyStudy:hover{text-decoration:underline;text-underline-offset:4px}
+  .lessonRow:hover span,.copyStudy:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-width:600px){
   .studyTools .copyStudy{padding-inline:0;margin-left:auto}

@@ -39,3 +39,23 @@ python scripts/pantry/cxa.py .cache/sources/CXA_004e.pdf
 - [厨房笔记](../../public/data/guide.json)每行按标识、分组、题名、检索词、关联学名、形态、观察排列。印度香料局和中国调味名称按各自来源索引。调味商品对照不改变中国食药物质名单。分项参考见 [guide-sources.json](../../src/guide-sources.json)，三列依次为以空格分隔的笔记标识、来源链接、阅读标题。未单列的沿用相应类别的主题阅读。
 
 完整许可和来源见 [SOURCES.md](../../SOURCES.md)。每次变更后依次运行 `npm test`、`npm run build`、`npm run verify`、`npm run verify:a11y`。
+
+## 按样本重建成分细读
+
+把下面七个原始文件放入同一目录。从项目根目录运行 `python scripts/pantry/molecules.py .cache/sources/chemistry`，最后的参数按下载位置调整。需要 Python 3.12 和 openpyxl。脚本先校验 SHA-256，再与站内食品编号、原文品名逐项比对。遇到已更新的源文件要先核查版本、列名和单位，再更新散列与对应测试。
+
+| 保存名 | 原件 |
+| --- | --- |
+| `sr_legacy_food_json_2018-04.zip` | [USDA SR Legacy 2018](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip) |
+| `foundation_food_json_2026-10-29.zip` | [USDA Foundation Foods 2026-10-29](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip) |
+| `tw.csv` | [食品營養成分資料集](https://data.gov.tw/dataset/8543)的原始 ZIP 文件，内部为 `20_2.csv`。沿用项目原有文件名，请勿先解压 |
+| `04.xlsx` | [氨基酸成分表第 1 表](https://www.mext.go.jp/content/20260327-mxt_kagsei-mext-000029402_04.xlsx) |
+| `09.xlsx` | [脂肪酸成分表第 1 表](https://www.mext.go.jp/content/20260327-mxt_kagsei-mext-000029402_09.xlsx) |
+| `13.xlsx` | [碳水化合物成分表](https://www.mext.go.jp/content/20260327-mxt_kagsei-mext-000029402_13.xlsx) |
+| `15.xlsx` | [有机酸成分表](https://www.mext.go.jp/content/20260327-mxt_kagsei-mext-000029402_15.xlsx) |
+
+[日本食品標準成分表（八訂）増補2023年から引用](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)。氨基酸表中的 05038、05039、09048 不在主表中，不向近似食品移植数值。台湾地区资料按整合编号和原始样品名称核对。美方原始表的 FDC ID 指一份记录，NDB 指食品，历史库与基础库共 212 组同号记录。两份表的分析项、单位或采样方式可能有变化。详见 [USDA 说明](https://fdc.nal.usda.gov/help/)。
+
+脚本更新 `public/data/chemistry-*.json`、`src/folios/chemistry-missing.json` 和 `src/folios/us-reference.json`。四份报告均以每 100 克为基准。美国旧库、美国基础库、台湾地区、日本分别有 7,363、280、2,208、2,260 个样本列出所选成分，共 332,503 个值。列定义含分组、名称、单位和原表字段。每个样本按“列号、数值原文、推算标记”连续存放。美国有些 0 值为假定值或推算值，保留方法说明。空项不补零，微量、括号估计值和实列的 0 分别显示。糖酸组成和氨基酸总量不作为感官打分。
+
+`node scripts/folios/coverage.mjs` 同时生成 `public/data/foodLabels.json`。中文短名和状态取自已经核对的图文主题样本。尚未整理的行显示原表名称。使用 `npm test` 验证样本编号和图文关联，`npm run verify` 另测联网与离线版中的选择、原表检索及缺项表现。

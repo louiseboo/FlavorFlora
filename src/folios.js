@@ -3,6 +3,7 @@ import {illustrations} from './studies'
 import list from './folios/index.json'
 import searchIndex from './folios/search.json'
 import mainland from './folios/mainland.json'
+import previous from './folios/previous.json'
 import concordance from './folios/lookup.json'
 import {byId,herbs,norm,url} from './data'
 import {esc,btn,icon} from './ui'
@@ -34,6 +35,12 @@ export const citationCount=folios.reduce((total,p)=>total+p.count,0)
 export const drawingCount=folios.reduce((total,p)=>total+illustrations(p).length,0)
 export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).length,0)
 export const matchesRecord=(key,tab,uid)=>volume.has(key)&&Object.hasOwn(bySource,tab)&&bySource[tab][uid]===key
+// Only redirect previously published deep links when the original source
+// identifier was deliberately reassigned to a more specific topic.
+export function revisedTopic(key,tab,uid){
+ const proposed=previous[key]?.[tab]?.[uid]
+ return typeof proposed==='string'&&matchesRecord(proposed,tab,uid)?proposed:null
+}
 export function searchFields(p){
  const [names,chemical,aroma,part,compounds]=searchIndex.topics[p.key]
  return [names,...(sampleNames.get(p.key)||[]),part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
@@ -63,8 +70,8 @@ export function overlap(key,which=''){
  return which===markets[1]?cn:which===markets[2]?tw:which===markets[3]?cn&&tw:true
 }
 export const overlapCounts=markets.map(m=>folios.filter(p=>overlap(p.key,m)).length)
-export function overlapInfo(which){
- return `<section class="regionIntro"><div><h3>同一种食材，各地叫什么？</h3><p>对照美国农业部的样本，看中国大陆和台湾地区怎样称呼同一种食材。每种食材只计一次，鲜干、生熟与不同部位分列。大陆记录含国标分类名和中国疾控中心的成分表链接，选择「大陆和美国都有成分表」可排除只有分类名的条目。</p></div><div class="regionButtons">${markets.map((m,i)=>`<button class="cat" data-act="market:${i}" aria-pressed="${m===(which||markets[0])}">${m} <b>${overlapCounts[i]}</b></button>`).join('')}</div>${auditOverview()}</section>`
+export function overlapInfo(which,names=false,canSwitch=true){
+ return `<section class="regionIntro"><div><h3>同一种食材，各地叫什么？</h3><p>对照美国农业部的样本，看中国大陆和台湾地区怎样称呼同一种食材。同一图鉴主题只计一次，鲜干、生熟与不同部位分列。大陆记录含国标分类名和中国疾控中心的成分表链接，选择「大陆和美国都有成分表」可排除只有分类名的条目。</p>${canSwitch?`<button type="button" class="nameSwitch" data-act="regionNames" aria-pressed="${!!names}">地区名称表 ${icon(names?'Check':'ArrowRight',16)}</button>`:''}</div><div class="regionButtons">${markets.map((m,i)=>`<button class="cat" data-act="market:${i}" aria-pressed="${m===(which||markets[0])}">${m} <b>${overlapCounts[i]}</b></button>`).join('')}</div>${auditOverview()}</section>`
 }
 // Limit the alternate lookup to names. Matching e.g. "garlic" inside a recipe must
 // not turn the recipe into a garlic specimen.

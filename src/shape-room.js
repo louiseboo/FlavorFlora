@@ -1,18 +1,21 @@
 import observations from './folios/observations.json'
+import additional from './folios/more-observations.json'
 import { esc, btn, icon, link } from './ui'
 import { volume, picture } from './folios'
 import { drawStudy, illustrations, references } from './studies'
 
 // Pairs are keyed by credit IDs. The archived IDs, and a drawing's
 // morphology code, remain legible if more photos are inserted later.
+function guides(key) {
+  return observations[key] ? [observations[key], ...Object.values(additional[key] || {})] : []
+}
 export function observationLink(key,photos) {
-  const guide=observations[key]
-  if(!guide)return ''
-  const [left,right,title]=guide
-  const a=photos.findIndex(row=>row[0]===left)
-  const b=photos.findIndex(row=>row[0]===right)
-  if(a<0||b<0)return ''
-  return btn(`compareViews:${key}:${a}:${b}`,`<small>对读</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,'pairedPlates')
+  return guides(key).map(([left,right,title],index)=>{
+    const a=photos.findIndex(row=>row[0]===left)
+    const b=photos.findIndex(row=>row[0]===right)
+    if(a<0||b<0)return ''
+    return btn(`compareViews:${key}:${a}:${b}`,`<small>对读</small><span>${esc(title)}</span>${icon('ArrowRight',15)}`,index===0?'pairedPlates lessonRow':'lessonRow extraPair')
+  }).join('')
 }
 const panelId=item=>item.sketch
   ?'s-'+item.role+item.shape+item.skin+(item.inside||'')
@@ -22,7 +25,9 @@ export function pairQuery({deck,selected}) {
 }
 export function readPair(key,deck,spec,find) {
   if(!spec||spec.length>128)return
-  const ids=spec==='guide'?observations[key]?.slice(0,2):spec.split('~')
+  const chapter=spec==='guide' ? observations[key] :
+    Object.hasOwn(additional[key] || {},spec) ? additional[key][spec] : null
+  const ids=chapter ? chapter.slice(0,2) : spec.split('~')
   if(ids?.length!==2)return
   const [left,right]=ids.map(id=>{
     const i=deck.findIndex(item=>panelId(item)===id)
@@ -31,10 +36,10 @@ export function readPair(key,deck,spec,find) {
   if(left!==right&&deck[left]&&deck[right])return [left,right]
 }
 function notesFor({p,deck,selected,solo}) {
-  const guide=observations[p.key]
-  if(!guide||solo!==null)return ''
-  const [left,right,title,answer]=guide
-  if(![left,right].every(id=>selected.some(i=>deck[i].id===id)))return ''
+  if(solo!==null)return ''
+  const guide=guides(p.key).find(row=>row.slice(0,2).every(id=>selected.some(i=>deck[i].id===id)))
+  if(!guide)return ''
+  const [,,title,answer]=guide
   return `<aside class="studyNote"><strong>${esc(title)}</strong><span>${esc(answer)}</span></aside>`
 }
 

@@ -9,6 +9,9 @@ assert source["count"] == len(source["data"])
 # A herbarium name can differ from the current accepted name. Retain its spelling
 # and original organ. Never match material by a common name or a genus alone.
 also = {
+    # Local herbarium usage for Rougui follows the Flora of China treatment.
+    # Do not transfer this local equivalence to taxonomic or scientific search.
+    "C76": "Cinnamomum cassia", "G61": "Alpinia katsumadai",
     "M5": "Dioscorea opposita", "M55": "Platycodon grandiflorum",
     "M63": "Chrysanthemum morifolium", "M90": "Amomum tsao-ko",
     "C62": "Amomum villosum", "C312": "Amomum compactum",
@@ -24,7 +27,7 @@ C162=691 R44=694 M51=704 M24=707 C106=708 M4=724 M44=733 M15=735,769
 C218=737 M104=738 M39=744 M81=748 C91=749 C99=750 C328=755 X160=784
 C82=3433 C254=3479 M77=3491 C238=3561,3562 N3=3565 M56=3587 M85=3601
 M98=4208 M13=6702 C206=177 M105=303 M90=326 C312=335 M55=396 C303=400
-M5=729 M63=736 C62=753"""
+M5=729 M63=736 C62=753 C76=3449 G61=3591 B25=687,688"""
 allowed = {k: list(map(int, values.split(","))) for k, values in (item.split("=") for item in materials.split())}
 output = {}
 for k, label, en, sci, *others in cards:

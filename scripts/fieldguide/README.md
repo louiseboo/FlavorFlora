@@ -33,7 +33,7 @@ node tests/fieldguide.mjs
 ## 样本与份量
 
 - `portions.py SR.zip` 使用 USDA 原始 SR Legacy JSON 压缩包，以 FDC ID 核对原名和每 100 g 水分，并提取原文单位、数量、克重。没有称量记录时不推算体积或件数。ASA24 图像以 FNDDS 对应版本的单一原料为线索，展示参考份量。图中食物与实验室检验批次分别标注。
-- `samples.py` 对比 SR Legacy 和 Foundation Foods，分开标记英文名称完全相同及仅标点或大小写差异的记录。任一名称匹配都不替代 FDC ID。大陆原站样品链接见 `src/folios/mainland.json`。主题、监管分类与检验样品分开计数。
+- `samples.py` 对比 SR Legacy 和 Foundation Foods，分开标记英文名称完全相同及仅标点或大小写差异的记录。任一名称匹配都不替代 FDC ID。再以 [USDA 食品编号 NDB](../pantry/README.md#按样本重建成分细读) 比较，查出名称写法不同或改名的同号记录。同号样本在同一主题内可切换，仍分别显示两份结果。大陆原站样品链接见 `src/folios/mainland.json`。主题、监管分类与检验样品分开计数。
 - 核对时可打开[干香菜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)，按 100 克与鲜叶比较，再分别看一茶匙干叶和四分之一杯鲜叶的原表克重。[地区对照](https://louiseboo.github.io/FlavorFlora/#regions)能检索内地、台湾地区和美国的样本原名。
 
 ## 成分与结构
