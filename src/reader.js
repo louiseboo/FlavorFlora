@@ -40,6 +40,7 @@ const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品�
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
+ puffer:'河鲀有致命中毒风险，普通烹调不能可靠去毒。请勿自行鉴别、加工或试吃。日本成分表收录样本不代表中国允许经营。',
  apricotDrink:'未处理的苦杏仁有中毒风险。请勿凭图采食、试尝或自制饮料。食品标签上的原料名称和来源请分开核对。',
  soymeal:'食用大豆粕和饲用原料应分开。成分表里的生样只作数据对照，不表示可以直接食用。',
  locust:'洋槐花来自刺槐。食药目录里的槐花和槐米另有图版。刺槐的叶、树皮和种子有毒性风险，请勿据图采食。',
@@ -373,7 +374,8 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const naturalHistory=d.caution==='animalArchive'&&p.parts.includes('原动物')
+ const puffer=d.caution==='puffer'
+ const naturalHistory=puffer || (d.caution==='animalArchive'&&p.parts.includes('原动物'))
  const note=d.caution?caution[d.caution]:d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -382,7 +384,8 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="folioActions">${record?mark:heart}${shareLink({...p,id:p.key})}</div>
  </div>
  <div class="folioTitle"><h2 id="dialogTitle">${esc(name)}</h2>${subtitle&&subtitle!==name?`<span>${esc(subtitle)}</span>`:''}
- ${sub?`<small>${esc(sub)}</small>`:''}</div>
+ ${sub?`<small>${esc(sub)}</small>`:''}
+ ${puffer?`<p class="folioAlert">${esc(note)}</p>`:''}</div>
  <div class="folioViews">${viewer(p.key,initial,record?base:-1)}</div>
  <div class="folioText">
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
@@ -392,7 +395,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
-  ${note?`<p class="folioAlert">${esc(note)}</p>`:''}
+  ${note&&!puffer?`<p class="folioAlert">${esc(note)}</p>`:''}
   <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':'香气与味道'}</h3>
   ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
   ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}

@@ -133,8 +133,17 @@ for r in it:
         stem = re.sub(r"^[＜（［][^＞）］]+[＞）］]\s*", "", stem)
     key = stem.strip().split()[0]
     zh = ja[r[0],key]
-    if key == "加工品" and "かつお" in name:
-        zh = "鲣鱼制品"
+    # The last level is 加工品 for unrelated groups. Resolve the original
+    # parent before stripping it, including squid, crab and shrimp products.
+    if key == "加工品" and r[0] == "10":
+        for group, product in [("かつお","鲣鱼制品"),("（さば類）","鲭鱼制品"),
+                               ("（たら類）","鳕鱼制品"),("（えび類）","虾制品"),
+                               ("（かに類）","蟹制品"),("（いか類）","鱿鱼制品")]:
+            if group in name:
+                zh = product
+                break
+        else:
+            raise ValueError(f"Check seafood product {r[1]} {name}")
     if key == "加工品" and "トマト" in name:
         zh = "番茄制品"
     for token, word in [("小麦たんぱく","小麦蛋白"),("大豆たんぱく","大豆蛋白"),("分離大豆たんぱく","分离大豆蛋白"),

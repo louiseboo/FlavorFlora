@@ -103,6 +103,31 @@ try {
     for (const [id] of mainlandLinks(p.key))assert.ok(html.includes('/foodinfo/'+id+'.html'))
   }
   assert.equal(bySource.composition.J14006,'B104')
+  // Distinct catches, preserved samples. Older links retain the exact source row.
+  for (const [key, tab, id, next] of [
+    ['K381','food','175121','B641'], ['K94','food','170079','R170'],
+    ...['J10008','J10009','J10010','J10457','J10458'].map(id => ['S153','composition',id,'B642'])
+  ]) {
+    assert.equal(bySource[tab][id], next)
+    assert.equal(revisedTopic(key, tab, id), next)
+  }
+  assert.equal(bySource.composition.J10003,'S153')
+  assert.equal(bySource.food['173672'],'K381')
+  assert.equal(bySource.food['171994'],'K381')
+  const japaneseRows = json('public/data/composition.json').rows.filter(row => row[0].startsWith('J'))
+  const productLabels = {鲭鱼制品:3, 鳕鱼制品:2, 虾制品:2, 蟹制品:1, 鱿鱼制品:7}
+  for (const [name, count] of Object.entries(productLabels))
+    assert.equal(japaneseRows.filter(row => row[1] === name).length, count, name)
+  for (const [id, name, , raw] of japaneseRows) {
+    const key = bySource.composition[id]
+    if (!key) continue
+    const row = book[key].samples.find(([tab, ref]) => tab === 'composition' && ref === id)
+    assert.deepEqual(row.slice(2,4), [name,raw], key + ' ' + id)
+  }
+  for (const key of ['B627','B628']) {
+    assert.equal(book[key].caution, 'puffer')
+    assert.match(book[key].chem, /河鲀毒素/)
+  }
   assert.equal(bySource.food[String(json('public/data/food.json').rows[2355][0])],'B104')
   assert.equal(bySource.local[String(json('public/data/local.json')[1543][0])],'B104')
   // Match names in context. A species split must not break a saved sample URL.
@@ -110,7 +135,7 @@ try {
   const reviews = json('src/folios/species-cases.json')
   const seenReviews = new Set()
   for (const [i, [title, type, explanation, rows, other]] of reviews.entries()) {
-    assert.ok(title && type && explanation.length > 24)
+    assert.ok(title && type && explanation.length > 24 && reviews[i][5]?.trim())
     const choices = originExample(i, volume)
     if (other) assert.ok(choices.includes('data-act="folio:' + other + '"'))
     for (const [id, name, raw] of rows) {
@@ -539,6 +564,7 @@ try {
     }
     for (const [title, url] of item.literature) {
       assert.ok(title)
+      assert.doesNotMatch(title, /^(.{3,} · )\1/u, key + ' · overlapping citation labels')
       web(url)
     }
     const essay = folioHtml(p, { close: '', heart: '' })
@@ -828,6 +854,11 @@ try {
   })
   assert.deepEqual(set(keys), set(spices))
   assert.equal(spices.length, 579)
+  const priority = set([...spices, ...Object.values(bySource.med)])
+  assert.equal(priority.size, 641)
+  for (const key of priority) {
+    assert.ok(observations[key], 'missing visual comparison for ' + key)
+  }
   const { rows: medicine } = await data('med')
   assert.equal(set(Object.values(bySource.med)).size, 106)
   for (const [idx, h] of medicine.entries()) {

@@ -57,6 +57,12 @@ The MIT license covers original software and developer documentation. Data, edit
 - 美国历史表 Baby Foods 类的 345 行按产品、原料与状态分别索引。strained 和 junior 的质地译名参考[国际食品法典 CXS 73](https://www.fao.org/input/download/standards/289/CXS_073e_u.pdf)。旧配方和品牌仅用于辨认历史数据，不能据此选择产品或调配。另见[美国疾控中心的婴幼儿饮食提示](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html)。
 - [原料关系](src/folios/materials.txt)用于展开同类原料和制品的图版。原植物、果实、粉末、显微图等保留原图署名与图注。原料研究只提供风味线索，具体样本的成分表不据此填值。
 
+### 同一行里，学名和食品名也可能不一致
+
+- 日本文部科学省食品数据库的[榛子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05029_7)、[夏威夷果](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05031_7)、[生松子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=05_05032_6)、[牙鲆](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10234_7)及[生鹌鹑蛋](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=12_12002_7)的网页学名栏与品名有出入。以成分表食品编号和原始品名定位样本，参照同部公布的[原料物种对照表](https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu3/008/shiryo/__icsFiles/afieldfile/2015/02/24/1355447_3.pdf)。纠正显示名时保留原文、形态、数值和原表标识。
+- 「まあじ」和[「にしまあじ」](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10008_7)分别归到日本竹荚鱼和大西洋竹荚鱼。美国表罐装沥干样品 [FDC 175121](https://fdc.nal.usda.gov/food-details/175121/nutrients)按该表物种字段归到太平洋竹荚鱼。Pacific and jack 两份混合样仍在鲭类卡。
+- 两个河鲀条目只展示自然史和境外成分表的原始记录，列明中毒风险。境外取样与中国食品经营许可分开看。
+
 ## 显微图与历史图绘
 
 - [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。
