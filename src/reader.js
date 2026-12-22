@@ -1,5 +1,6 @@
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
+import {sectionButton,sectionChapter} from './sections'
 import {seedDimensions} from './seed-size'
 import {stopsFor} from './sights'
 import {compareMeasurements,usWords,sampleTerms} from './readings'
@@ -28,12 +29,14 @@ export async function loadFolios(load){
  ;[book,registry,chemistry,constituents]=loaded
 }
 const fmt=n=>String(n).padStart(2,'0')
-export const labels={部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
+export const labels={层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
 const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
+ mercury:'美国 FDA 与 EPA 的鱼类消费建议将此类鱼列入高汞组，建议备孕、孕期及哺乳期人群和儿童避免食用。见下方资料。',
+ botanical:'仅供核对植物基原和历史资料，请勿据图采集、试吃或添加。',
  protected:'蒙古口蘑列入中国国家二级重点保护野生植物名录。请勿采挖。市售白蘑菇的名称见下方对照。',
  poison:'有毒性风险。成分表保留原始样本名称，仅供辨名，请勿据图采集、加工或试吃。',
  tigerFrog:'虎纹蛙是中国国家二级重点保护野生动物。勿捕捉或食用野生个体。其他地区的成分表不能作为来源、许可或食用合规的凭证。',
@@ -54,8 +57,10 @@ const caution={
 export function medium(id,caption=''){
  const [title,,,,url]=registry[id]
  const context=caption+' '+title
+ if(title.startsWith('CT · '))return 'X 射线断层'
  if(id.startsWith('km'))return '种实显微图'
  if(id.startsWith('kx'))return '种实 X 光图'
+ if(title.startsWith('DR · '))return 'X 射线透照'
  if(id.startsWith('v'))return '形态示意'
  if(id.startsWith('s'))return '种检样本'
  if(id.startsWith('o'))return '论文图'
@@ -72,7 +77,7 @@ export function medium(id,caption=''){
 }
 export function creditLine(id){
  const [title,author,license,licenseUrl,source]=registry[id]
- return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · 缩放转 WebP</span>`
+ return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · ${title.startsWith('CT · ')?'选层、调整灰阶、转 WebP':'缩放转 WebP'}</span>`
 }
 function step(key,pos,dir,zoom=false){
  const n=book[key].photos.length
@@ -138,6 +143,7 @@ export function viewer(key,pos,reference=-1){
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`<img alt="${esc(caption)}" src="${picture(id)}"><span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
     <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
+    ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
     ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7?'eager':'lazy'}" src="${picture(path)}" alt=""><span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
     ${observationLink(key,pictures)}
@@ -351,7 +357,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?' / 100 g':''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${record?.quantity||''}
-  <div class="paperNav">${rowBtn}${samplesBtn}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
+  <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
   ${note?`<p class="folioAlert">${esc(note)}</p>`:''}
@@ -367,6 +373,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${sampleChemistry(d.samples,tab,uid)}
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
+  ${sectionChapter(p.key)}
   ${materials(p.key,book)}
   ${naturalMaterials(p.key)}
   ${old?para('生命起点与原料',old.seed)+para('生物形态',old.habit):tab!=='med'&&p.med?para('生物观察',herbs[p.medIndex].nature):''}

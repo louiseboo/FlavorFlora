@@ -495,8 +495,8 @@ try {
 
   let linked = 0
   assert.equal(siblingSets.size,78)
-  assert.equal(Object.keys(china).length,311)
-  assert.equal(linkIDs.size,490)
+  assert.equal(Object.keys(china).length,340)
+  assert.equal(linkIDs.size,721)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
   const regions = { cn: new Set(), local: new Set(), us: new Set() }
@@ -692,7 +692,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[364,298,307,241,235])
+  assert.deepEqual(overlapCounts,[367,304,307,244,246])
   for (const [id, kcal, label] of [
     ['169997', 23, '鲜香菜叶'],
     ['170921', 279, '香菜干叶'],

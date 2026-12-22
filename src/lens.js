@@ -11,6 +11,7 @@ export const lenses = {
   harvest: ['取用部位', '部'],
   source: ['来源与部位', '源部'],
   seed: ['籽实与核', '籽核'],
+  ct: ['CT 断层', '层'],
   growth: ['芽与孢子', '芽孢'],
   flower: ['花序与花', '花穗'],
   leaf: ['茎叶', '叶'],
@@ -56,6 +57,7 @@ export function lensControl(state) {
 }
 
 export function mediumControl(state) {
+  if (state.look === 'ct' && state.art !== 'study') return ''
   const items = Object.entries(kinds).map(([key, value]) =>
     `<button data-act="art:${key}" aria-pressed="${state.art === key}">${value}</button>`)
   return `<div class="lensMedia" role="group" aria-label="选择图像类型">${items.join('')}</div>`
@@ -92,5 +94,5 @@ export function formCard(p, view, lazy, medicine) {
      <span class="cardId"><span>${number}</span>${esc(view.type)}</span>
      <span class="cardtext"><strong>${esc(title)}</strong></span>
      <span class="formCaption">${esc(view.item ? view.caption : caption)}</span>`,
-    'opencard expandedCard formCard' + (view.drawing ? ' drawn' : ''))
+    'opencard expandedCard formCard' + (view.label === 'CT 断层' ? ' ctCard' : '') + (view.drawing ? ' drawn' : ''))
 }

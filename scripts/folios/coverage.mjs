@@ -26,6 +26,7 @@ const buckets = [
   ['干品', '干'],
   ['粉与碎粒', '粉'],
   ['原料与加工', '源制用'],
+  ['CT 断层', '层'],
   ['其他图版', '图'],
 ]
 const rows = (path) => fs.readFileSync(path, 'utf8').trim().split('\n')

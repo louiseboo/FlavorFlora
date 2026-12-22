@@ -27,6 +27,17 @@ The MIT license covers original software and developer documentation. Data, edit
 - `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
 - [风味分子](src/molecule.js) 的化合物标识、分子式和结构信息取自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/)，按 CID 链接原条目。二维图由 [RDKit](https://www.rdkit.org/) 绘制。关联举例不代表实测浓度。
 
+## 种子与果实的断层影像
+
+以下资料按原许可署名。MIT 仅适用于本站代码。图册中的单帧、离线包和 `public/data/scan-*.json` 中的影像沿用各自许可。选帧、灰阶调整、重排、缩放和 WebP 压缩均由本站完成。切面与照片并列时可能来自不同样本。明暗不用于判断风味、营养、霉变或食用安全。
+
+- [火麻籽 CS_12](https://doi.org/10.5281/zenodo.19205658)，Laura Gargiulo、Sabrina Maria Marsala、Giacomo Mele。取自 568 层，保留 104 幅三个方向的切片。衍生影像及该组数据按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。
+- [番茄籽 Versa 1000](https://doi.org/10.5281/zenodo.14993402)，Evelien Zwanenburg、Jason Warnett，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。取自 999 层重建图，保留 97 幅。标尺根据文件头的体素间距估算。两组三向切片的生成方法见 [sections.py](scripts/fieldguide/sections.py)。
+- [X-ray CT Botanical Images - Set 1](https://doi.org/10.5281/zenodo.15684909)，Dan Chitwood、Michelle Quigley、Margaret Frank，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。其余 11 个主题取自 209 幅 Y 方向切片。文件名和散列见[选图清单](scripts/folios/ct-slices.json)，处理方法见 [serial.py](scripts/fieldguide/serial.py)。各组按固定窗口显示，层距不一，不插值，不附实物标尺。
+- [茶籽与栗子数字 X 射线透照](https://doi.org/10.17632/d46fcs2787.2)，Menglong Ma，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按研究样品标签选取 6 幅，转为 WebP。透照呈现投影，CT 呈现选定的切面。
+
+[蔬菜种子](https://doi.org/10.17632/dtpzbwwpm7.1)、[西红花](https://doi.org/10.17632/hm6jfgvwsm.3)、[西爪哇茶叶](https://doi.org/10.17632/23tn65xm7f.1)、[芫荽粉](https://doi.org/10.17632/spv86p66vx.1)、[小茴香粉](https://doi.org/10.17632/23ck4m43wx.1)及 [NIKOM 根与根茎标本](https://doi.org/10.5281/zenodo.23913572)取自开放数据，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。缩放和转码后的逐幅图名、作者与许可见[图版署名表](public/data/plateCredits.json)。粉末照片选取研究中的未掺入对照样，不用颜色判断纯度。
+
 ## 标本、学名和地区名
 
 - [图像索引](public/data/portraits.json)按学名指向一幅参考图，另列馆藏或文献入口。参考图可复用其他图册中的署名编号。`media` 每行依次为包名、偏移、字节数、来源类型、题名、作者或收藏机构、原许可、许可链接、原始记录。`record` 和 `existing` 表示名录配图，`synonym` 保留图源使用的不同学名，`group` 只展示该属的一个例种。杂交种缺图时列出已知亲本供对照。均不据此认定产地、可食部位或合法用途。

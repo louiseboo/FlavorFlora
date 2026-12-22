@@ -1,11 +1,11 @@
 {
   "name": "flavorflora",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "食趣园 · FlavorFlora | 食物的前世今生",
   "homepage": "https://louiseboo.github.io/FlavorFlora/",
   "repository": "github:louiseboo/FlavorFlora",
   "scripts": {
-    "test": "node tests/content.mjs && node tests/records.mjs && node tests/coverage.mjs && node tests/folios.mjs && node tests/fieldguide.mjs",
+    "test": "node tests/content.mjs && node tests/records.mjs && node tests/coverage.mjs && node tests/folios.mjs && node tests/fieldguide.mjs && node tests/sections.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/build.mjs",
     "verify": "node tests/smoke.mjs",

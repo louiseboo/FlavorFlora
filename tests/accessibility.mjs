@@ -232,6 +232,18 @@ try{
   await click('art:source')
   await t.locator('.formCard:not(.drawn)').first().waitFor()
   await test('powder-reference-index')
+  await t.goto(url+'#plates/all/ct')
+  await t.locator('.ctCard').first().waitFor()
+  await test('ct-index')
+  await click('openForm:R140')
+  await t.locator('.seriesFigure img').evaluate(im=>im.decode())
+  await test('ct-selected-y')
+  await click('close')
+  await click('openForm:K233')
+  await t.locator('.sliceLarge .sliceImage:not([hidden]) img').evaluate(im=>im.decode())
+  await click('scanAxis:1')
+  await test('ct-volume')
+  await click('close')
   for(const [tab,q,title,content] of [
    ['gb','N229','大茴香油','.extractVisual'],
    ['gb','N106','香附子油','.extractHint'],

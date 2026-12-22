@@ -1,0 +1,993 @@
+{
+  "R113": {
+    "sample": "Bell pepper",
+    "window": [
+      15800,
+      52000
+    ],
+    "start": 156,
+    "archives": [
+      "Bell Pepper Y Slices-20250430T172420Z-1-002.zip"
+    ],
+    "files": [
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0052.tif",
+        "e773d3e801089fe97b0e1ef04072492e3f3df889b8b56a331954db68fe32370d"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0061.tif",
+        "51f72f42ad3c3a8aa5f0da64be62abbaca6f920d1928312213e340126811504b"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0071.tif",
+        "aaa52aa9c304553a27c82ce227b2fdd5bfcd56015f2ce166cf62d06392258205"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0080.tif",
+        "c6bd9ad6c5d3c18e14b21228efa18ecea26f691168dcebce55e0be2db0b89e01"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0090.tif",
+        "2d5ca0e8352becb4d2a141b4f8b289dbf1bc30142367d674af20454d442d8fd7"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0099.tif",
+        "58ce23a0dabe3c0ec0a7fca1e30b79e423029886aa04435c01ccf8220c00bd90"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0109.tif",
+        "0d6742c1e587235fab54329a4e06fd9de504495a9050f8e87aef7728969d39df"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0119.tif",
+        "62c15e94ac7f6ff78c608e2f039d27f8fab0e9639fbaa90e6023ebb957d4b431"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0128.tif",
+        "c777634abdac558cab1dfe701f0371875cfa663d31ece687f6b8bb880cbb59f3"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0138.tif",
+        "0dba331bea078ce19ce161fd7269c23ab6fcc22e662e875746aba9a49eae139f"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0147.tif",
+        "7d496444587c6936eac1c25e7a38cff3402a905c78eef27a501b75bf2616ee96"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0156.tif",
+        "c8c42e8819bfa5cd40917776f8e6274957b342fd1702e43bec8953824e9b4ce2"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0167.tif",
+        "cab0877200e281091546fb3a56833de66f0d5c59d80bc24c10bb6258ae0a95d9"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0176.tif",
+        "3f74240063a423090266551ea0f84519062979bddebee04431c713edea4d442f"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0188.tif",
+        "6129e66ecdf75c951e64693e00b9bb9855feec0c9326a752c377df62b5a1efc4"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0206.tif",
+        "fe061dafd1cf80c72e4681b50886ff3bfb9af6852b74a3872c8094fa366c553a"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0223.tif",
+        "765da9d20f0c9e12539221e358c85547e8f77ef898da52d634b0d8f96eba1385"
+      ],
+      [
+        "Bell Pepper Y Slices/Bell Pepper Y_0364.tif",
+        "a4d0368db62b0eab52d4a7e806251533135f5f29718ba6838b91b8b8d00f1fd3"
+      ]
+    ]
+  },
+  "C301": {
+    "sample": "Ichang papeda · CRC 2327",
+    "window": [
+      62,
+      184
+    ],
+    "start": 614,
+    "archives": [
+      "Citrus Ichangenisis Y Slices-20250501T175649Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0117.tif",
+        "2f1bbc206c6561ddcf6ccc5ec1b5fa40b0ef92617e5bf8451a73efd9d7fa0f7c"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0172.tif",
+        "83945f18f18073a264d723b1d2692e05f491d49e9ce253e87069d909b20f88d7"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0227.tif",
+        "7c031a91f205aad80627f5647c157c4a513007cc44b7291dc512c9c8b9394978"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0283.tif",
+        "85723f96cf5eef6ac9b5e77d78c179d238c0c9ac56e0503f9a81d96c0f927eaf"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0338.tif",
+        "5dec56966367649d982cb359d1bf2d87fae7dd9cdcf101cbc8e3676efdcc887f"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0393.tif",
+        "c14e582a8d7d67eaab0f83623662bcb6b282b3ee9452a96374e9707d86eb0408"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0449.tif",
+        "556a157b637adab46069719a7da905e737017a68f44f04a2e6efdadce9b15f0b"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0504.tif",
+        "30b9cca8046b4f71c2ccc390b94d46ed6501d99641d290178421113a0fd19d83"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0559.tif",
+        "6ab6fb2fe676eaab54d3d6c0be77bdf75b500fd976cbeada4312d7766c7c3a81"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0614.tif",
+        "4876af4e642b8449f023c4e2aec8d847aac344b030889a80ef06a2446beb70e3"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0670.tif",
+        "b9b41d8ca517dac3a1a643fa18f078b80894347376584f1a218499992dc39be6"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0725.tif",
+        "2a08c8f3d0e089feb0ffb7357d3c581c5e4e3d0be6fbc4a894012a681808cfb3"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0780.tif",
+        "d37ca098204c2ac400d14d18430c970bd95f78fe481f1c9ff234383d41c3244d"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0836.tif",
+        "ef5bf2bbf562496bbb5b9b820d1c0d79e08ed2531e43bd28b1f6dbbe9709f17b"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0891.tif",
+        "0214c462a98b39f344e178b2f97ac4879efe1fa396c9cc12de9b07c505697887"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_0946.tif",
+        "f9e2018804006ae0c3a5c4b8f3ab55651e19a276ce0008eaad931e833612dcae"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_1002.tif",
+        "2aa90b32cce405ebe0eeafa5e058e50a0057a9b6bcd86963a6df32181a33a3c7"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_1057.tif",
+        "b750007e73ffa9ea1f2a77607690f556c97bf664aa9f234c9b7efb51029428d3"
+      ],
+      [
+        "Citrus Ichangenisis Y Slices/WR07_CRC2327_18B-9-5_beam Y_1112.tif",
+        "cfa514e3cf891d6112159597d94fef45f71e2c62be74503fe12658666ce369f0"
+      ]
+    ]
+  },
+  "R140": {
+    "sample": "Artichoke",
+    "window": [
+      15100,
+      46900
+    ],
+    "start": 737,
+    "archives": [
+      "artichoke Y Slices-20250501T175647Z-1-002.zip",
+      "artichoke Y Slices-20250501T175647Z-1-003.zip",
+      "artichoke Y Slices-20250501T175647Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "artichoke Y Slices/artichoke Y_0118.tif",
+        "01b95a9546322026d57e357604432b929aecfdb989e95123d1a25714627da3ed"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0180.tif",
+        "8ce508faa546b92030246b31a3e8bb25c732698258f0a77304c7fcb1c46f589c"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0242.tif",
+        "e140d74f65124b59f6b3606021a855d8a25c8822ae6755953987592c847f770f"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0304.tif",
+        "917a9b6791d958ea4e93af4c0a115bdcee875d2e601de1398eb7404cc596bd19"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0366.tif",
+        "4aebd39c427b30d57636862029ef2c14bdb970d63040812cae849f9b05eabaec"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0427.tif",
+        "b4efaf82540c58da4b0d30e5fa63c7b612745c81bb8c3a8c118099fc538d714b"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0489.tif",
+        "225748094c0ddcd88e1357c6ed0d0dc1854ffc761fcccc2524b8d5eb669f9fa3"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0551.tif",
+        "465293ce25e5369b30ecb2e3bb2d0acaa7fe89ee0dec2e4481dbcc4185935ba0"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0613.tif",
+        "b68703c60a036f50c60517d5a87f8969534a010f9e9230830fb5bbe3da9a842d"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0675.tif",
+        "54a9361bc6f5ddb70687dd61dfe1d7b866ed5f9a735128ec3135b94f7f84187b"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0737.tif",
+        "2dd1de14ee8ff49544e1f1a311b7c38da9c0fcc943146ec8a48d06ba96e3ae92"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0799.tif",
+        "05ac2d6e3beca00c6ab4cda00c959acce9c44c93b6e39303e4e8bcdc23a01599"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0861.tif",
+        "23422612e024d9f279a541517dc5b30884288315987e3321b6aa27d752382dd9"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0923.tif",
+        "72f0b1d70187f025f3adf5b2ffe43ac7238be8c08f41a88ebbf92c627c611ffb"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_0985.tif",
+        "5a6ca33e60946ad2b73a02a45dec1e1380ff52a9f9c0a63b7cb2d8cb32fb1c9b"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1047.tif",
+        "ee0ead5d752578384600a9b880821fa1d633703ca712648c7c21972f882ea9be"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1108.tif",
+        "4d7b812272aa32e91fad977dce003b8b32ced4aca25157171e1903c336907dcd"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1170.tif",
+        "27a86b68e005723e4aac12b440f90feb1bc90f7f7a90755657c6be1940f3d107"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1232.tif",
+        "73ad998a36f18191be4a36b3ec25e841a87bfcdbb92f27f51d85d29d57474d6b"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1294.tif",
+        "a6732efaa900ec832a0282feb4cf5a9779c02580ffdef6ad1365ffbaf4f9a9eb"
+      ],
+      [
+        "artichoke Y Slices/artichoke Y_1356.tif",
+        "fe7eb5d78cdd9dc86b5357527697a16f2aae55e76034838356a95213cb1dfb2c"
+      ]
+    ]
+  },
+  "K198": {
+    "sample": "Apple",
+    "window": [
+      0,
+      65535
+    ],
+    "start": 794,
+    "archives": [
+      "apple Y Slices-20250430T172416Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "apple Y Slices/apple Y_0147.tif",
+        "85c39b71bc3e28f25628969027c5ca04daa9ea93a7822dbc9ac8e59e33962818"
+      ],
+      [
+        "apple Y Slices/apple Y_0206.tif",
+        "84574554dbc7fd38ffc1a163d04fcd42ef7d6e0871e56bd1bf41a596f0eb1bb5"
+      ],
+      [
+        "apple Y Slices/apple Y_0265.tif",
+        "155c59d61a73ade65ec6fae5393d045386f281fa787dea92d105ccabe5b02f37"
+      ],
+      [
+        "apple Y Slices/apple Y_0323.tif",
+        "460d2174127354488114551ca1a7aa77aed7b3fa76cceea04d75689f909344d0"
+      ],
+      [
+        "apple Y Slices/apple Y_0382.tif",
+        "6ca9fe696bbfb7e58578a56a88425d041fa3eba1d63f36e5afce37e86f3c3dd5"
+      ],
+      [
+        "apple Y Slices/apple Y_0441.tif",
+        "b457c0d889bd5c001cd24f58873ec08f48272ef17edb125c1eea383f93db6cd6"
+      ],
+      [
+        "apple Y Slices/apple Y_0500.tif",
+        "2f272d0ae944f2f221cd86ffc9478779080ebeb236a6e4c6cc6c19fda193a1bc"
+      ],
+      [
+        "apple Y Slices/apple Y_0559.tif",
+        "42d47d670f277d6fc06e1173f22e8c1b92903e4d7d9246c99a5fd793d5e9f650"
+      ],
+      [
+        "apple Y Slices/apple Y_0617.tif",
+        "97a8af75c70cd92233482e2a4ffc68145788a618d4c29ff6281c2b99ac341350"
+      ],
+      [
+        "apple Y Slices/apple Y_0676.tif",
+        "99d35960dead0c244dd28144769a514a8d3d63c8584f915a31bec9f3637d09aa"
+      ],
+      [
+        "apple Y Slices/apple Y_0735.tif",
+        "ead4425b85ad6c26182f6c584e48f68c9c3da6ec902eae9a61d7321ae960256e"
+      ],
+      [
+        "apple Y Slices/apple Y_0794.tif",
+        "6ab7b08b1858950566ceb9cb9464174f2d97f56b623927009581a512f02ee487"
+      ],
+      [
+        "apple Y Slices/apple Y_0853.tif",
+        "a6c88727d928ede19c2d027d54ff3f6ce7d65f40401e29070daad81c9b930d9d"
+      ],
+      [
+        "apple Y Slices/apple Y_0911.tif",
+        "caf080a8ce784d509c70834853b206165c8e3b7c91537652bdb46430d602a2cb"
+      ],
+      [
+        "apple Y Slices/apple Y_0970.tif",
+        "c81f2e449d57474ef160b7dcca7f9feebc24b6f01590eb813b780839d9495b68"
+      ],
+      [
+        "apple Y Slices/apple Y_1029.tif",
+        "743a8ca88019ba19ed784adae7d6d9703aea4b9ecfd0840bb40b769d7b379fd6"
+      ],
+      [
+        "apple Y Slices/apple Y_1088.tif",
+        "622408b7f45a0e3bc90f98d13306e918e7d4139defe4ba150c4d247d93d0c132"
+      ],
+      [
+        "apple Y Slices/apple Y_1147.tif",
+        "3845326995fe631aed04e7e14970ac1128f30582ca731a9be0ce5465c2ed1fbb"
+      ],
+      [
+        "apple Y Slices/apple Y_1205.tif",
+        "72da6e71b2f3cfea4fb2b911987415a36939230d41a8d5168a64053f11defcb8"
+      ],
+      [
+        "apple Y Slices/apple Y_1264.tif",
+        "12fd2c6b362d6f77ed3d494f1776e2f94b8ac101b6903a9703bbacb3cbb932b5"
+      ]
+    ]
+  },
+  "X84": {
+    "sample": "Cutter Valencia · CRC 3030",
+    "window": [
+      126,
+      210
+    ],
+    "start": 456,
+    "archives": [
+      "Cutter Valencia Sweet Orange Y Slices-20250430T172423Z-1-001.zip",
+      "Cutter Valencia Sweet Orange Y Slices-20250430T172423Z-1-002.zip"
+    ],
+    "files": [
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0091.tif",
+        "e0192e6bd15537a3b3747c9dd57e0069867e66822bb760d1e7336b9f537ce239"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0128.tif",
+        "d95c22992a82e5be3450990815dd3e34e9b1fe93389a018e98befb040f646b3c"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0164.tif",
+        "291f3cf15cdbc24eff6e59ede5aa3bf1528cbb69b16d56b1b2d29a84fb4cc508"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0201.tif",
+        "b457575793b9ae4e1ca84b83e0c8a69ff1bfe4a37c77afee8228dd31b27d3cfb"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0237.tif",
+        "541d1c59f14e248ad732d6deb1e20f76e5b1b1404c6c0886190794d87291c91c"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0274.tif",
+        "e328f24bc0b881aa89f1b7c602135ea9d327301a96546e978770776411ace43d"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0310.tif",
+        "c83cd935f839a8cc4db843d746d917176d5ffff853e0176ac71da564dd1dfa01"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0347.tif",
+        "9d6e41672eb0f5eaf739a1a1f61404ded67931af5e6799cc1c399c0e1bf2fbc8"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0383.tif",
+        "27968d2933114d60bf0fc6ce70f000d9cc3ba6a0351a22097e88cc32f7364e17"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0420.tif",
+        "b5296dc4eb211ccb58195d02de0f5ebec8c548badb60dafccdb403c45fb57426"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0456.tif",
+        "1e4092ec3bf754fbb558a35e7a096731f27330c29e2512118c95bd474bc516f5"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0492.tif",
+        "57caccae1a57a18d3b838cb56337351717ee766b5c70923fbbdf9b4ccb1d0caf"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0529.tif",
+        "6c3230868b7b013aca030db63bfcec4a4e7a30ea7baa3bfe4f588f1355fc2096"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0565.tif",
+        "a6b4a96340aef7feb25980b3befc65fdaca99209e046d15a6c99a1cc6c90a4d7"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0602.tif",
+        "a7f0757ecda5ad7ab9aef41b74c1336e57da1f424be4dea6edb6aa8ec4910e95"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0638.tif",
+        "72936c9dcd07222154f36069e23f78ef33507be4a0fe0aee832c4ffeed677f7b"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0675.tif",
+        "ecb204b51745ebf901bab555e8d2da341745de4aa729d37f7f3eee990254b6b7"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0711.tif",
+        "9348b48dedff2baa396379123051554b4f61370ab7d467be70ebc0f6d9a768e7"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0748.tif",
+        "d0202f6c3f6bd7fa27aa156d4039b0ea1955e38603cb4061181b2e01c7c53477"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0784.tif",
+        "21c3ee1d6557eb059cc495536b5e38d7afc6c9dbf0f25a86986d74062bf9f034"
+      ],
+      [
+        "Cutter Valencia Sweet Orange Y Slices/SW01_CRC3030_12B-8-5_beam Y_0821.tif",
+        "32cf05f32315d6dfd38c8d9f7d7361cb2b0af15ce38d0f5f2502255f462a19ca"
+      ]
+    ]
+  },
+  "C28": {
+    "sample": "Tangerine",
+    "window": [
+      13800,
+      33800
+    ],
+    "start": 650,
+    "archives": [
+      "Tangerine Y Slices-20250501T175656Z-1-002.zip",
+      "Tangerine Y Slices-20250501T175656Z-1-003.zip",
+      "Tangerine Y Slices-20250501T175656Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "Tangerine Y Slices/Tangerine Y_0065.tif",
+        "5a31ea2caa39f8f35514b7e65441ac1489f045dde059b33f276ebcaca0f06eaf"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0124.tif",
+        "f067a31247a47370fdace87c58ec0fb854e9c69bdd6b4a2258ba962d1baca285"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0182.tif",
+        "eb1248c0277b1e0240bf3ee38c673273e92ed95c19c975955b9b5a741747ab8c"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0240.tif",
+        "865d8f924ca19c3716e62284f4660e8fa36fd292aeb9a599f4286fdc9f3ab0ab"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0299.tif",
+        "1eac9564ae4c129e371f1cd4ec172b6ee5bc49e9011673dea1ac97add5cc7da8"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0357.tif",
+        "527e0cee5caef2e1974a4038b8ed1e922efad8ee1f1f669f16baa7e168909758"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0416.tif",
+        "839311fca087f806fb67208599a274e414abf3af558dd867f27888041d4c8959"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0474.tif",
+        "f8b436cf6449af9e0a47bae30fe42bc6bbce764c192298dec27a93997f186d8b"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0533.tif",
+        "0ecdb87a64ec2d7ca42e0e3f6cb37fc86228fd3daa991b27fac840c90b6f6bf3"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0592.tif",
+        "830fc2d4ac9e283769c63f39f9439b4b793f2a7a3ca4114e72117bcb55730f9a"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0650.tif",
+        "59a01bc3fbf838353e7a42c9b6a746eaafd479882cee70ba2cfda98951fb6003"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0708.tif",
+        "86c6f6915a08798bcdb5c358024d52ba2aa0f7f663475050c06d683fdd139419"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0767.tif",
+        "339e089837fac5b33c030d936c2f20fb9eb56d57d0da74283ff15813a49d3c16"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0826.tif",
+        "4325ef4b73bf789cefa65214e0215a4f766db5fcd791c468b512ed8998e1b707"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0884.tif",
+        "53216ad0c8c988f934f4ce588ad144395313fb8367b638084e848d838f3993a9"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_0942.tif",
+        "be89b0fd679827e72731531a9ff0877fb1bc86ef6d1107dbd7fd6135a049aac7"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_1001.tif",
+        "6429fb87318ed93d0f50c76cbe78056d941d16737d67fc3b92f56f1c292c735a"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_1060.tif",
+        "f3c0e3399057e51cb0cbab7dab376b523b5b339fd6a86e9fb1c59a09c6994b8d"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_1118.tif",
+        "a0463baa532e6fe72e37b4de9088b51a682f30c5d6b170e773daf125dc4a5a03"
+      ],
+      [
+        "Tangerine Y Slices/Tangerine Y_1176.tif",
+        "84edeee7a30cbfb448bdf0fa7050e3a75e5cc0744443e41b04d69a0394d7fa2e"
+      ]
+    ]
+  },
+  "R262": {
+    "sample": "Walnuts",
+    "window": [
+      4800,
+      25400
+    ],
+    "start": 744,
+    "archives": [
+      "Walnuts Y Slices-20250430T212308Z-1-004.zip",
+      "Walnuts Y Slices-20250430T212308Z-1-005.zip",
+      "Walnuts Y Slices-20250430T212308Z-1-001.zip",
+      "Walnuts Y Slices-20250430T212308Z-1-003.zip",
+      "Walnuts Y Slices-20250430T212308Z-1-002.zip"
+    ],
+    "files": [
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0149.tif",
+        "e5882f929668824326309c49c2e884ad252c0932b814cbb3f86ac5e9b4797e9a"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0208.tif",
+        "78189afc8944b2de98a214a7fc626944d220f70596e1f07b6390d5c0113d3f77"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0268.tif",
+        "7d737b0febeca0b656917ce0649675f96a12f5d47fd16204c3ec4e1c7745391b"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0327.tif",
+        "0119d6b0a27d18465b8b3233f1ab860a552957acc77d598d1c8b1788d14f1da0"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0387.tif",
+        "5607ee408a40f25dff6e12e2037ac92fd4eddf2352c4799bc3d7a94766b03547"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0446.tif",
+        "a5fb37b66facab2495b7f71923d3e9e5653448b73dfe04d0f78099110addc1b6"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0506.tif",
+        "bf820885933b201940c22dcd6328fd0270da19eda8ab19efb7e6a5ac095d5696"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0565.tif",
+        "16e9a38f508869b709177ccee9436567d6e29e7e86bcbcc7f59b1f509d385579"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0625.tif",
+        "f4baa4364324c86d07ad0daa0c2b39abda2651031b4baa618deaaeb1c6fb80ed"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0684.tif",
+        "9b869e9d47c26283326b8364675d0ffdc29babe92f601fe64e2a85f9530b8bf4"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0744.tif",
+        "060510227f3e33b8eb094df3f9dd2e67f7dd381d6ca0a1caedb9690f62c24532"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0804.tif",
+        "6ea2820392f1f3f826ced1b0a5ef98746e2070a02bf28a01d11d2b2d38fa53c9"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0863.tif",
+        "c3c6827665cf0b0011669388bdc5614f9e258b4e8de93b370eb81b13bf799c10"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0923.tif",
+        "263179c0a6923cc707da3d8961b04f1247be70db915868b6e593cfdc6b05784d"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_0982.tif",
+        "eb5ad5ddec87168f32c046618fbd0e69540666b576f84fb49f5d0646e7bbcc70"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1042.tif",
+        "2addb6afa89d6200bdf582e1cacb3dbb7c36b72b8060e0191784d82c1179818a"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1101.tif",
+        "ad066a23a2586e8d1dc3c72a9e149dbc2e9a08eb205609eaf975afd3ffd82806"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1161.tif",
+        "83d91ab62a8994036a7c4ba2963bbe799d4eb4253d7b0a6ea5d2f305c5d22473"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1220.tif",
+        "944176d4ae2eea234823d796c9617f514875b26e39295458b8643bb8156aead7"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1280.tif",
+        "27f6cdc9799c547b17d04a91881562fd51a7f528b8fdb0fe73c45a482e96906d"
+      ],
+      [
+        "Walnuts Y Slices/2014SBa_R4_T17 Y_1339.tif",
+        "27a4e155ae15ee86e0d9253fc23142305b44b19c448bec3c229247839351b300"
+      ]
+    ]
+  },
+  "S5": {
+    "sample": "Cherimoya",
+    "window": [
+      6900,
+      52200
+    ],
+    "start": 491,
+    "archives": [
+      "cherimoya Y Slices-20250430T194430Z-1-002.zip",
+      "cherimoya Y Slices-20250430T194430Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "cherimoya Y Slices/cherimoya Y_0146.tif",
+        "d89cfd5c037f9d1b5c6108e4d023d40d9a3e183fb93fb446a9273459837bd704"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0203.tif",
+        "f1031a8db45f75bc70859278ce22ab8eb3072a209693fdf9d2b9e0890e8f047b"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0261.tif",
+        "ba203d34b477af74729232078276a89a7ee37d3768142fdd59a604a6a3c3deb1"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0318.tif",
+        "23cc95c78815badd91c412838c3bd044f97894c35207755dd7477134e104113d"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0376.tif",
+        "7849f15aa150ea370b737e142317385fd29592e1206ea5bf1f2186817691e9ab"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0433.tif",
+        "a822681a19764bec9c40eefef622f0751a1c7d534ee2637487e6bb53ed54166b"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0491.tif",
+        "bb74703cbae8e586f864a4082c2721d6f195b340341e6fdfb86a0d741af175a7"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0548.tif",
+        "56ffc3e305874aaecd72c0f453fe69ef9e75b85785acb5b7ea862916e31686d4"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0606.tif",
+        "6b509da65fa203c3c9f5ca286d8496bd712e5cace69539c7e63c34436a870f0c"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0663.tif",
+        "56e967922771d528c67b2c932d3dca2ff90163b4402c00cba0b7c12db987a6bd"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0720.tif",
+        "7a863578ac13de738db7c28dbfc30fc35e447e13d7a9df56ef8017291452fa79"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0778.tif",
+        "dfd4161ac009ef9d5f25839f6ba46e67fa368c5faf1373e3adb590c3269f1bd5"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0835.tif",
+        "19f1c61b57ea0b1ec047b9fde6200e3f531184722011152ce77136f0b769717d"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0893.tif",
+        "24caf45a7b74a71b388143211bdca551b06fae3eaa00b5d12eb2b2dc675a1a56"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_0950.tif",
+        "24552737ec8f20a66ba88cde271b0213e431034ec84cd7930c4ed4ad0213f916"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_1008.tif",
+        "1207410b34790de2cb34bfd9226391dd8937b7923e5073e4abeab5428404a455"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_1065.tif",
+        "a607de3e3d664df8d0bb0956a300b1d64621ca5ba8b04afa2b069442446e1104"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_1123.tif",
+        "96ae6206bfc183da2980d5b6adbc39a8fb24ddac579e977ff9e4650c9be85061"
+      ],
+      [
+        "cherimoya Y Slices/cherimoya Y_1180.tif",
+        "dc5bd9802aa4047316a2e70c0fe3aeb52739f2fd640597f146f331fa13813ba4"
+      ]
+    ]
+  },
+  "C77": {
+    "sample": "Volkamer lemon · CRC 3050",
+    "window": [
+      126,
+      220
+    ],
+    "start": 430,
+    "archives": [
+      "Volckamer Lemon Y Slices-20250430T194440Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0095.tif",
+        "e7d7a455459e5aa34edb440c68e938e0039f58c0fc1df6142a4c63fc0e7a76a3"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0132.tif",
+        "34d07ea8b0eeb42f50bc3b6e1b47bd24c23551b2592db033c4d3f0f02fb39f0e"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0169.tif",
+        "dcc8d023cd129e4089c3cc9b95888e33c230d4a9788d1b4ea59a8b7646f875fb"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0206.tif",
+        "50ca901bd673e84f069532b054e222f09eab49d5bb0043ef684381befce18c26"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0244.tif",
+        "d5008e9d6889157a4ab7de8a9fb64c933bc867c1cbf6730ee2fd501ccffb6f7c"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0281.tif",
+        "196b923ae6bb2ba78dffe90c34560fcb6099524b8a6b3ef776b941724ac0b246"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0318.tif",
+        "3b3f850ce3bff461cbc3895595ae0884a03b948b3e602bea5369c2f6fd9f29cd"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0355.tif",
+        "b31b28a36a8e933beac5c851e5677f810f5a5d2bb8866c531e093115e3bc18ff"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0393.tif",
+        "b2af1ecafc7efe93ec56831abb58a2755ccbf32709eb154539a86fcab97cdb0b"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0430.tif",
+        "8c51cd4f540f2d05fb6ef46e283aa4d2af91465eac98525c1e8210e1eab1efa4"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0467.tif",
+        "5aec6c0d47e9f6211fcb7936d8d1fc37da575787f9ac41337f3492b10cdabf5e"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0505.tif",
+        "7478027d3949e535ea381acdf0ddc3f93fb45e620b4cbd1cc2a6f7fbf5d2a7eb"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0542.tif",
+        "01a8d07b2a42b18f560a252c194df8386e6c64782a6fb903368e228901eee5da"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0579.tif",
+        "a648d63dd384c84f3a24359e611f54a1d61fe89cfba7092ca5f799be6bd2ed3c"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0616.tif",
+        "507a464d07d74caf1b2b748f128cf998298c4033494c296e453a91fd95e26987"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0654.tif",
+        "499e34619bf636343c08639432bdea6aaaea2b80c00d7037e8834755fd6bf512"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0691.tif",
+        "8a3669fd5e03cea5af45e75ac8c9830c4a235be43c8f2723db780dbefbc8eee3"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0728.tif",
+        "b798c48fc59c960be8c6f48966de8e893c988d639b1833ff05de22147e904ee1"
+      ],
+      [
+        "Volckamer Lemon Y Slices/C05_CRC3050_18B-29-1_beam Y_0765.tif",
+        "caaa56536006b7d8219cdbba0473eb91e0cd704e6b2f422d729320f5a474269a"
+      ]
+    ]
+  },
+  "B279": {
+    "sample": "Sweet lime · CRC 1482",
+    "window": [
+      124,
+      221
+    ],
+    "start": 313,
+    "archives": [
+      "Palastine Sweet Lime Y Slices-20250501T185043Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0093.tif",
+        "277372e5c9a0744919d9a48b51aa4f67a4f416457e017ce4903f0d1fb85f3419"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0130.tif",
+        "acbb70911195f32b07d7a8560ec1cff05c98d552f89f4a95025da7a05f811ae6"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0167.tif",
+        "9714931bfb9fbceab44f3817e3da82d2c4b16474bcb32b77b7aafadf7e41d838"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0203.tif",
+        "021cf8cd13e58ce854dced72a5a0d8781dc1826cfc6fbf1858237dca1d046ffd"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0240.tif",
+        "95ec4dd47875846c08745e85cb9ebd6102176a08aced9d1cbfabb16515692a3d"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0277.tif",
+        "553a5fae8d8d63dc9930e3449eb0cf47c53f070ba75c7dca663bc356f56b6c8f"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0313.tif",
+        "a64d09173b2c1da83f7c4c3866bbed982d2b1e46ddb83113af2337645bd57778"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0350.tif",
+        "93643f59d228c3e8a955c7db7be8ba008895eeba5c5c2287f13204698a0e4594"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0387.tif",
+        "76ed131c516b6bf1befba51096aba866305e2e0cef9222e4bb03dc0fe74fa886"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0424.tif",
+        "3de1c3339b8ad7d5beb9af5cdef08fd8835d42564dd0ee500010eca94ed473ef"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0460.tif",
+        "4044a57a5e5e5643196d2ea5eed72b7c312e2aa4ec9c62fbe8b7bd5b6a3c2aa3"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0497.tif",
+        "2cc81f8436c1ec54c6b29b5277b336af0e762c2b076590ace3b306baf700d04a"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0534.tif",
+        "62e2e8ec2870717299c84b604da1f637224e52bc2825ada8c162f5a1355b57c7"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0570.tif",
+        "7521a91f9c5afb13fe51717cd98e5a3c81b384626f5e8de2f6b627b3f6d1acff"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0607.tif",
+        "e5c0a77e65f46a1b127fdca912be2ac1b20852dee460ac7d718388a16ae3685d"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0644.tif",
+        "3cadacbfb47409de60676089d83112e40c71fde7c5fc66c3e842f52082675710"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0680.tif",
+        "cd684772e6784238dea7acec69ace17f7ad459d776b269a0239a44c4f3115227"
+      ],
+      [
+        "Palastine Sweet Lime Y Slices/C06_CRC1482_18B-27-7_beam Y_0717.tif",
+        "4c58c788958a622ca047b9a709718a5b49036906a300b578f3121857108541ce"
+      ]
+    ]
+  },
+  "K97": {
+    "sample": "Sunflower",
+    "window": [
+      11500,
+      51000
+    ],
+    "start": 685,
+    "archives": [
+      "Sunflower Y Slices-20250430T194438Z-1-002.zip",
+      "Sunflower Y Slices-20250430T194438Z-1-003.zip",
+      "Sunflower Y Slices-20250430T194438Z-1-001.zip"
+    ],
+    "files": [
+      [
+        "Sunflower Y Slices/Sunflower Y_0329.tif",
+        "c646907a5238323282a2f38a53c9f05a1953b5a713f31373430a69d642cb3029"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0388.tif",
+        "058799c721ea6ed8070e7467268545820717599c1411aa5434a13b8dc1092767"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0448.tif",
+        "54592568a487cb6efdb523d25baa92579a4c1b208a2d06b5c8876b731876cf35"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0507.tif",
+        "8c62019088e5c591cb3ed96671377b19ecd13f57b80bbfc2498f0cf4583164a4"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0566.tif",
+        "2e65b70e72f4aa37db0f025defe36b7499090c8c7682f921acb8461edaa2d27f"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0626.tif",
+        "b20a812970ffcb467470a5e3b199b8c420712abced52f154e02180ac86998bd3"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0685.tif",
+        "6d4c6a26298096b9a8f72dc3efd954df75d7bec0a854e6e6ffd7d2e6c458a654"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0744.tif",
+        "1981cd706405b523c9b1870c9e3e66d91cd1559a7b0457cef2c837009c3fc7ad"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0804.tif",
+        "4d03e7973e95b8def3e8959f062ebd9cde50f8bf2c7b2bfec5bf66befd93c056"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0863.tif",
+        "ed3a51ecaf7661b1e052d31fafae2b887a331f7e24cef8764f073f572c92d5a7"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0922.tif",
+        "7a882c7ffd8c32a774837fdb222c2ebbfec4f6a808026fe2de8480aef527e54f"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_0982.tif",
+        "d8c96f2072f76f842411f4e2c2bde51d5c0ceb56b02d96f892ce679b255eecbe"
+      ],
+      [
+        "Sunflower Y Slices/Sunflower Y_1041.tif",
+        "de32ab82174034c7f5d4e1d67d5a27c202d597a23ba834372fc9c4b7213e5779"
+      ]
+    ]
+  }
+}
