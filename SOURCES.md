@@ -81,7 +81,16 @@ The MIT license covers original software and developer documentation. Data, edit
 - 大眼鲬的历史图版出自 1880 年[挑战者号考察报告](https://archive.org/details/reportonscientif16grea/page/n150/mode/1up)，取自史密森尼图书馆藏本，顺时针转向后转为 WebP。银狮鲳的历史图绘出自[新西兰国家博物馆藏品](https://collections.tepapa.govt.nz/object/1244791)。两件公版作品的作者、页码或馆藏编号随图列出。
 - `scripts/folios/coast.mjs` 与 `scripts/folios/littoral.mjs` 生成的鱼体、鳍条、耳石和加工示意按 CC BY 4.0 授权。示意只说明文献提到的形态，不能据图鉴毒。只提供站外链接的资料保留在原发布机构网站。
 
+## 成分表中的名称和原料
+
+- [香辛料样品查找表](src/folios/spice-samples.json)由[原名和别名](scripts/folios/spice-queries.mjs)生成。英文长名、原表编号和指定中文别名可定位至特定样品。通用植物名仍打开整个主题。图鉴为实物形态举例，无法证明拍摄物与成分表送检批次相同。[补充图注](src/folios/sample-captions.json)说明工艺、配料或样品与照片的差异。
+- [六份日本凝冻配方](src/portion-guide.js)取自[文部科学省的编表说明第 308 至 309 页](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=308)。比例是单项原料的重量份除以原料合计，保留至多两位小数。成品的营养成分仍取原表。蒟蒻果冻是市售口味取样，没有套用其他凝冻的配方。
+
 ## 显微图与历史图绘
+
+- 资料来源为台湾地区卫生福利部国家中医药研究所（National Research Institute of Chinese Medicine），[中药品质分析研究](https://www.nricm.edu.tw/p/16-1000-5566.php?Lang=zh-tw)及其[公开图版](https://qatcm.nricm.edu.tw/)。依[政府网站资料开放宣告](https://www.nricm.edu.tw/p/412-1000-340.php?Lang=zh-tw)和[政府资料开放授权条款第 1 版](https://data.gov.tw/license/)（OGDL-Taiwan-1.0）使用。该所没有参与或认可本应用。
+- [原始文献及校验值](scripts/folios/specimen-editions.json)对应 76 份文献的 234 页。用[导出脚本](scripts/folios/reference-pages.py)按页转为 WebP，保留原版页眉、文字、照片和比例尺。[局部选区](src/folios/closeups.json)、[简体图例转写](src/folios/figure-keys.json)与观察问题由食趣园编排。154 页图例共 1,486 条标注。切面与粉末显微图用于观察材料结构，不能作为物种鉴定、用药或可食性依据。中国大陆食药物质的列名和限制以本页所列国家正式文件为准。
+
 
 - [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。
 - Weiwei Wang (2026), [Micro-morphological reference study of modern spices in Southeast Asia](https://doi.org/10.3389/fearc.2026.1961486)，*Frontiers in Environmental Archaeology*，图 1、3 至 7，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原图转存为 WebP，局部取景由网页完成，观察提示由图鉴编写。研究为每种香辛料选取一份商品样本。图 7 的混合粉盲测在七个有明确部位对应的主题中展示。同一张照片里的线索可比较，无法由此推定任意混合粉的配方或鉴别真伪。

@@ -1,0 +1,566 @@
+{
+  "C79": [
+    [
+      169997,
+      "Coriander (cilantro) leaves, raw",
+      "鲜香菜叶",
+      "w10c401ebc908c",
+      "11165"
+    ],
+    [
+      170921,
+      "Spices, coriander leaf, dried",
+      "香菜干叶",
+      "wa6d3671de3dd0",
+      "2012"
+    ],
+    [
+      170922,
+      "Spices, coriander seed",
+      "芫荽籽",
+      "p1-1",
+      "2013"
+    ]
+  ],
+  "C96": [
+    [
+      170416,
+      "Parsley, fresh",
+      "欧芹",
+      "we2d432995621a",
+      "11297"
+    ],
+    [
+      170486,
+      "Parsley, freeze-dried",
+      "欧芹",
+      "w668b6e63004c4",
+      "11625"
+    ],
+    [
+      170930,
+      "Spices, parsley, dried",
+      "欧芹干叶",
+      "w668b6e63004c4",
+      "2029"
+    ]
+  ],
+  "C89": [
+    [
+      170917,
+      "Spices, bay leaf",
+      "月桂叶",
+      "p23-2",
+      "2004"
+    ]
+  ],
+  "C74": [
+    [
+      170918,
+      "Spices, caraway seed",
+      "葛缕子果",
+      "w9cb7f0e34bd58",
+      "2005"
+    ]
+  ],
+  "C85": [
+    [
+      170919,
+      "Spices, cardamom",
+      "绿豆蔻",
+      "wf68d6d62f3403",
+      "2006"
+    ]
+  ],
+  "C71": [
+    [
+      170920,
+      "Spices, celery seed",
+      "芹菜籽",
+      "w560b876eb346e",
+      "2007"
+    ]
+  ],
+  "C81": [
+    [
+      170923,
+      "Spices, cumin seed",
+      "孜然粒",
+      "see0b9b511e156",
+      "2014"
+    ]
+  ],
+  "G74": [
+    [
+      170924,
+      "Spices, curry powder",
+      "咖喱粉",
+      "w1e61d255927f4",
+      "2015"
+    ]
+  ],
+  "C70": [
+    [
+      170925,
+      "Spices, dill seed",
+      "莳萝籽",
+      "i267577280",
+      "2016"
+    ],
+    [
+      171322,
+      "Spices, dill weed, dried",
+      "莳萝干叶",
+      "w66d077c677aef",
+      "2017"
+    ],
+    [
+      172233,
+      "Dill weed, fresh",
+      "鲜莳萝",
+      "p13-13",
+      "2045"
+    ]
+  ],
+  "C109": [
+    [
+      170926,
+      "Spices, ginger, ground",
+      "生姜粉",
+      "o83cc611c18745",
+      "2021"
+    ]
+  ],
+  "C91": [
+    [
+      170927,
+      "Spices, mace, ground",
+      "肉豆蔻衣粉",
+      "d65a54e7bd7646",
+      "2022"
+    ],
+    [
+      171326,
+      "Spices, nutmeg, ground",
+      "肉豆蔻粉",
+      "w66a11c11303c0",
+      "2025"
+    ]
+  ],
+  "C46": [
+    [
+      170928,
+      "Spices, marjoram, dried",
+      "干马郁兰",
+      "w27995b6791ac4",
+      "2023"
+    ]
+  ],
+  "N19": [
+    [
+      170929,
+      "Spices, mustard seed, ground",
+      "芥末籽粉",
+      "w0514ca1ba119e",
+      "2024"
+    ]
+  ],
+  "C99": [
+    [
+      170931,
+      "Spices, pepper, black",
+      "黑胡椒",
+      "d54b9efabd4bce",
+      "2030"
+    ],
+    [
+      170933,
+      "Spices, pepper, white",
+      "白胡椒",
+      "wb9b2faf24044b",
+      "2032"
+    ]
+  ],
+  "C73": [
+    [
+      170932,
+      "Spices, pepper, red or cayenne",
+      "红辣椒或卡宴椒",
+      "wdc76e9aa62757",
+      "2031"
+    ],
+    [
+      171329,
+      "Spices, paprika",
+      "红椒粉",
+      "wa1343c628eb6d",
+      "2028"
+    ]
+  ],
+  "C80": [
+    [
+      170934,
+      "Spices, saffron",
+      "西红花",
+      "w68b8e0106dcdf",
+      "2037"
+    ]
+  ],
+  "C100": [
+    [
+      170935,
+      "Spices, sage, ground",
+      "鼠尾草粉",
+      "w7a202aeb5facf",
+      "2038"
+    ]
+  ],
+  "C57": [
+    [
+      170936,
+      "Spices, savory, ground",
+      "香薄荷粉",
+      "o8981f26d82120",
+      "2039"
+    ]
+  ],
+  "C12": [
+    [
+      170937,
+      "Spices, tarragon, dried",
+      "干龙蒿",
+      "we59242b14556e",
+      "2041"
+    ]
+  ],
+  "C105": [
+    [
+      170938,
+      "Spices, thyme, dried",
+      "干百里香",
+      "p21-7",
+      "2042"
+    ],
+    [
+      173470,
+      "Thyme, fresh",
+      "鲜百里香",
+      "w0291395ca1839",
+      "2049"
+    ]
+  ],
+  "C97": [
+    [
+      171315,
+      "Spices, allspice, ground",
+      "多香果粉",
+      "we34595d587fba",
+      "2001"
+    ]
+  ],
+  "C98": [
+    [
+      171316,
+      "Spices, anise seed",
+      "洋茴香籽",
+      "w90c06f11ec68a",
+      "2002"
+    ]
+  ],
+  "C93": [
+    [
+      171317,
+      "Spices, basil, dried",
+      "罗勒干叶",
+      "w89ad94c0c9d8f",
+      "2003"
+    ],
+    [
+      172232,
+      "Basil, fresh",
+      "鲜罗勒",
+      "o38b04a11af94a",
+      "2044"
+    ]
+  ],
+  "C10": [
+    [
+      171318,
+      "Spices, chervil, dried",
+      "细叶芹干叶",
+      "w9bc99c533e5f8",
+      "2008"
+    ]
+  ],
+  "F26": [
+    [
+      171319,
+      "Spices, chili powder",
+      "辣椒调味粉",
+      "w04c6f5417cac9",
+      "2009"
+    ],
+    [
+      173476,
+      "Seasoning mix, dry, chili, original",
+      "辣椒复合调味粉",
+      "w04c6f5417cac9",
+      "2076"
+    ]
+  ],
+  "C76": [
+    [
+      171320,
+      "Spices, cinnamon, ground",
+      "肉桂粉",
+      "p11-22",
+      "2010"
+    ]
+  ],
+  "C103": [
+    [
+      171321,
+      "Spices, cloves, ground",
+      "丁香粉",
+      "w39fde3341d719",
+      "2011"
+    ]
+  ],
+  "C86": [
+    [
+      171323,
+      "Spices, fennel seed",
+      "小茴香籽",
+      "s3666edc1ab378",
+      "2018"
+    ]
+  ],
+  "C106": [
+    [
+      171324,
+      "Spices, fenugreek seed",
+      "葫芦巴籽",
+      "w18c3a254fe66e",
+      "2019"
+    ]
+  ],
+  "C67": [
+    [
+      171325,
+      "Spices, garlic powder",
+      "大蒜粉",
+      "wb1c918c3a6679",
+      "2020"
+    ]
+  ],
+  "C65": [
+    [
+      171327,
+      "Spices, onion powder",
+      "洋葱粉",
+      "p61-g1",
+      "2026"
+    ]
+  ],
+  "C94": [
+    [
+      171328,
+      "Spices, oregano, dried",
+      "干牛至",
+      "o58d7c7000b098",
+      "2027"
+    ]
+  ],
+  "K45": [
+    [
+      171330,
+      "Spices, poppy seed",
+      "罂粟籽名录记录",
+      "wdd2a88eb27bf7",
+      "2033"
+    ]
+  ],
+  "F37": [
+    [
+      171331,
+      "Spices, poultry seasoning",
+      "禽肉调味料",
+      "w706e285ede878",
+      "2034"
+    ]
+  ],
+  "F38": [
+    [
+      171332,
+      "Spices, pumpkin pie spice",
+      "南瓜派香料",
+      "w4ddd68743e80d",
+      "2035"
+    ]
+  ],
+  "C101": [
+    [
+      171333,
+      "Spices, rosemary, dried",
+      "迷迭香干叶",
+      "w98d9e94666f15",
+      "2036"
+    ],
+    [
+      173473,
+      "Rosemary, fresh",
+      "鲜迷迭香",
+      "p10-3",
+      "2063"
+    ]
+  ],
+  "C82": [
+    [
+      172231,
+      "Spices, turmeric, ground",
+      "姜黄粉",
+      "o49f6c172ec49e",
+      "2043"
+    ]
+  ],
+  "G102": [
+    [
+      172234,
+      "Mustard, prepared, yellow",
+      "调制黄芥末酱",
+      "w7035f30fb6af3",
+      "2046"
+    ]
+  ],
+  "F44": [
+    [
+      172235,
+      "Vanilla extract, imitation, alcohol",
+      "仿香草浸膏（含酒精）",
+      "w94c608dac632b",
+      "2051"
+    ],
+    [
+      172236,
+      "Vanilla extract, imitation, no alcohol",
+      "仿香草浸膏（无酒精）",
+      "w94c608dac632b",
+      "2052"
+    ]
+  ],
+  "F46": [
+    [
+      172237,
+      "Vinegar, distilled",
+      "蒸馏醋",
+      "w4432ff923ec95",
+      "2053"
+    ]
+  ],
+  "C17": [
+    [
+      172238,
+      "Capers, canned",
+      "罐装刺山柑",
+      "w4dea6212a6e7f",
+      "2054"
+    ]
+  ],
+  "C90": [
+    [
+      172239,
+      "Spearmint, dried",
+      "留兰香干叶",
+      "wc9c888ac3908b",
+      "2066"
+    ],
+    [
+      173475,
+      "Spearmint, fresh",
+      "鲜留兰香",
+      "w66e1d210aecca",
+      "2065"
+    ]
+  ],
+  "F49": [
+    [
+      172240,
+      "Vinegar, red wine",
+      "红葡萄酒醋",
+      "wd24eda82e47ed",
+      "2068"
+    ]
+  ],
+  "F50": [
+    [
+      172241,
+      "Vinegar, balsamic",
+      "意大利香醋",
+      "w89edfb83a48c6",
+      "2069"
+    ]
+  ],
+  "F51": [
+    [
+      172242,
+      "Seasoning mix, dry, sazon, coriander & annatto",
+      "萨松调味粉（芫荽与胭脂树籽）",
+      "we30ef37ef335b",
+      "2074"
+    ]
+  ],
+  "F52": [
+    [
+      172243,
+      "Seasoning mix, dry, taco, original",
+      "塔可调味粉",
+      "w4020fda84eae5",
+      "2075"
+    ]
+  ],
+  "K143": [
+    [
+      173468,
+      "Salt, table",
+      "食盐",
+      "wf3c45100748e2",
+      "2047"
+    ]
+  ],
+  "F54": [
+    [
+      173469,
+      "Vinegar, cider",
+      "苹果醋",
+      "w2485f932a4aa8",
+      "2048"
+    ]
+  ],
+  "F56": [
+    [
+      173471,
+      "Vanilla extract",
+      "香草浸膏",
+      "wd399233a8e840",
+      "2050"
+    ]
+  ],
+  "C11": [
+    [
+      173472,
+      "Horseradish, prepared",
+      "调制辣根",
+      "wd73e5395e0ac0",
+      "2055"
+    ]
+  ],
+  "C44": [
+    [
+      173474,
+      "Peppermint, fresh",
+      "鲜胡椒薄荷",
+      "w862aecd10d875",
+      "2064"
+    ]
+  ]
+}

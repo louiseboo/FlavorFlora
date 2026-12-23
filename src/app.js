@@ -174,7 +174,7 @@ function openForm(p){
 }
 function homeCards(rows){
  const med=f.group==='药食同源'
- if(!f.look)return cards(rows,saved,med)
+ if(!f.look)return cards(rows,saved,med,f.q)
  return rows.map((p,i)=>`<article class="card">${heart(p,saved)}${formCard(p,matchingPlate(p,f),i>7,med)}</article>`).join('')
 }
 function list(){
@@ -427,7 +427,7 @@ function revealDetail(root,control){
  if(move<0)box.scrollTop+=Math.ceil(Math.max(move,overflow))
  else if(overflow>0)box.scrollTop+=Math.ceil(overflow)
 }
-function goView(key,slide,focus='strip',panel){
+function goView(key,slide,focus='strip',panel,group){
  const node=$('.folioViews',dialog)
  if(!node||$('.folioSpread',dialog)?.dataset.key!==key)return
  if(!Number.isInteger(slide)||slide<0||slide>=volume.get(key).count)return
@@ -440,7 +440,9 @@ function goView(key,slide,focus='strip',panel){
  if(panel)setDetail(node,panel)
  const target=revealPlate(node,left)
  if(target){
-  const control=focus==='list'?$('[data-plate-list]',node):focus==='photo'?$('.viewZoom',node):focus==='stage'?$('.stageLinks [aria-pressed="true"]',node)||target:target
+  const mark=focus==='reference'?(Array.from(node.querySelectorAll('.researchStrip [aria-pressed="true"]')).find(button=>button.closest('.researchStep')?.getAttribute('aria-label')===group)||$('.researchStrip [aria-pressed="true"]',node)):null
+  const control=mark|| (focus==='list'?$('[data-plate-list]',node):focus==='photo'?$('.viewZoom',node):focus==='stage'?$('.stageLinks [aria-pressed="true"]',node)||target:target)
+  if(mark&&panel)revealDetail(node,mark)
   control.focus({preventScroll:true})
  }
 }
@@ -628,6 +630,8 @@ document.addEventListener('click',async e=>{
   break
  }
  case 'openForm':openForm(volume.get(k));break
+ case 'openPart':if(volume.has(k))openPanel({type:'folio',id:k,imageKey:b,panel:b.startsWith('q')?'field':undefined});break
+ case 'openSample':if(matchesRecord(k,b,right))await openSharedFolio(k,b,right,new URLSearchParams());break
  case 'retryIndex':list();break
  case 'aromaticIndex':switchAtlas('gb','食品用天然香料');break
  case 'switchLens':
@@ -651,6 +655,7 @@ document.addEventListener('click',async e=>{
  }break
  case 'retryFolio':if(active)openPanel(active,false);break
  case 'view':goView(k,+b);break
+ case 'referencePlate':goView(k,+b,'reference',el.dataset.panel,el.closest('.researchStep')?.getAttribute('aria-label'));break
  case 'stage':goView(k,+b,'stage',el.dataset.panel);break
  case 'pairDetail':
  case 'inspect':{

@@ -9,6 +9,60 @@ const media = json('public/data/plateCredits.json')
 const slides = json('public/data/fieldMedia.json')
 const records = json('src/folios/lookup.json')
 const search = json('src/folios/search.json')
+const namedParts = json('src/folios/part-names.json')
+const spiceSearch = json('src/folios/spice-samples.json')
+const spiceWords = json('src/folios/us-reference.json').numbers
+const spiceTable = json('public/data/food.json')
+const specificRows = new Set()
+for (const [key, rows] of Object.entries(spiceSearch)) {
+  for (const [uid, original, title, photo, ndb] of rows) {
+    const sample = book[key].samples.find(([type,id]) => type==='food' && id===String(uid))
+    assert.equal(sample[2],title)
+    assert.equal(sample[3],original)
+    assert.equal(spiceWords[uid],ndb)
+    assert.equal(records.thumbnail.food[uid] || book[key].photos[0][0], photo)
+    assert.ok(!specificRows.has(uid))
+    specificRows.add(uid)
+  }
+}
+for (const [uid,,cat] of spiceTable.rows) {
+  if (spiceTable.categories[cat]==='Spices and Herbs') assert.ok(specificRows.has(uid),String(uid))
+}
+for (const [key, variants] of Object.entries(namedParts)) {
+  for (const [title, names, ids, source] of variants) {
+    assert.ok(title && names.length && ids.length)
+    for (const image of ids) assert.ok(book[key].photos.some(row => row[0]===image),image)
+    if (source) {
+      const [tab,uid] = source.split('/')
+      assert.equal(records.bySource[tab][uid],key)
+    }
+  }
+}
+for (const [tab, uid, word] of [
+  ['composition','J17063','黑胡椒粉'], ['composition','J17064','白胡椒粉'],
+  ['composition','J17065','分碗'], ['food','170933','白胡椒粉'], ['food','170920','芹菜籽。'],
+  ['food','171322','莳萝调味'], ['food','170416','鲜平叶欧芹'], ['food','170930','干欧芹']
+]) {
+  const key = records.bySource[tab][uid]
+  const [,,caption] = book[key].photos.find(row => row[0]===records.thumbnail[tab][uid])
+  assert.ok(caption.includes(word),uid + ' ' + caption)
+}
+for (const address of Object.keys(json('src/folios/sample-captions.json'))) {
+  const [tab,uid] = address.split('/')
+  assert.ok(records.bySource[tab][uid],address)
+}
+
+const institutePages = json('scripts/folios/specimen-editions.json')
+const researchImages = new Map()
+for (const [code, source] of Object.entries(institutePages)) {
+  assert.match(source.sha256, /^[a-f0-9]{64}$/)
+  assert.equal(source.source, 'https://qatcm.nricm.edu.tw/images/uploads/qatcm/' + code + '.pdf')
+  for (const [id, page] of Object.entries(source.plates)) {
+    assert.match(id, /^q[0-9]{3}[ab]?[dbmp][0-9]$/)
+    assert.equal(researchImages.has(id), false)
+    researchImages.set(id, source.source + '#page=' + page)
+  }
+}
 const seedMounts = json('scripts/folios/seed-mounts.json')
 const dimensions = json('src/folios/seed-size.json')
 assert.ok(Object.keys(seedMounts).length >= 93)
@@ -120,6 +174,16 @@ try {
       assert.ok(view.includes('aria-current="true"') && !view.includes(link))
     }
   }
+  const ingredientView = (k,id,t='composition')=>portionGuide(k,book[k].samples,t,id)
+  assert.match(ingredientView('B934','J15136'), /琼脂粉约占 0.54%/)
+  assert.match(ingredientView('B347','J15087'), /还原橙汁/)
+  assert.match(ingredientView('B936','J15088'), /明胶粉约占 1.47%/)
+  assert.match(ingredientView('B937','J15089'), /合计 445 份/)
+  assert.match(ingredientView('B938','J15090'), /红葡萄酒/)
+  assert.match(ingredientView('B939','J15091'), /合计 346 份/)
+  assert.equal(ingredientView('B936','Q2100201','local'),'')
+  assert.equal(ingredientView('B347','169596','food'),'')
+  assert.equal(ingredientView('B935','J15142'),'')
   const state=readRegions('#regions/names?q=FDC+170921')
   assert.equal(regionAddress(state),'#regions/names?q=FDC+170921')
   assert.equal(readRegions('#regions/names?market=unlisted').market,'')
@@ -500,7 +564,9 @@ try {
     assert.ok(Object.keys(models).length >= 21 && models.M102 && models.M105)
     const confirmed = new Set()
     const indexedSources = new Set([monographs, microscopy, garden, nj, outside, records, models].flatMap(Object.keys))
+    const {publicationId} = await server.ssrLoadModule('/src/research-plates.js')
     const plateFiles = new Set()
+    const linkedResearch = new Set()
     const plantPages = new Set()
     let pageCount = 0, powderPages = 0
     for (const key of indexedSources) {
@@ -538,6 +604,18 @@ try {
           assert.ok(name && ['外观','切面显微','粉末显微','外观与切面'].includes(type), key)
           assert.ok(links.includes('https://qatcm.nricm.edu.tw/images/uploads/qatcm/' + id + '.pdf#page=' + page + '"'), key)
           assert.ok(links.includes(name + ' · p.' + page),key)
+          const image = publicationId(id, type, page)
+          assert.equal(institutePages[id].taxon, label)
+          assert.equal(institutePages[id].plates[image], page)
+          assert.ok(links.includes('href="' + researchImages.get(image) + '"'), image)
+          const found = book[key].photos.find(([k]) => k === image)
+          assert.ok(found && found[2].length > 15, image)
+          if (type.includes('粉末')) assert.equal(microscopeRoles(image), '微末',image)
+          if (type.includes('切面')) assert.equal(microscopeRoles(image), '微剖',image)
+          if (['162','182','311','081','054','098','170','266','069','091'].includes(id))
+            assert.deepEqual(found.slice(1), ['图', found[2]], image)
+          assert.ok(!linkedResearch.has(image))
+          linkedResearch.add(image)
           pageCount++
           if (type === '粉末显微') powderPages++
         }
@@ -563,7 +641,9 @@ try {
         assert.ok(kind && caption && url.startsWith('https://') && links.includes(`href="${url.replaceAll('&', '&amp;')}"`), key)
       }
     }
-    assert.ok(plateFiles.size >= 64 && pageCount >= 201 && powderPages >= 58)
+    assert.deepEqual(linkedResearch, new Set(researchImages.keys()))
+    assert.deepEqual(plateFiles, new Set(Object.keys(institutePages)))
+    assert.ok(plateFiles.size >= 76 && pageCount >= 234 && powderPages >= 70)
     assert.ok(plantPages.size >= 140)
     assert.ok(njPages.size >= 137)
     assert.ok(confirmed.size >= 143)
@@ -964,7 +1044,13 @@ try {
       assert.ok(!paperURLs.has(row[4]), row[4])
       paperURLs.add(row[4])
     }
-    if (Object.hasOwn(seedMounts, id)) {
+    if (researchImages.has(id)) {
+      assert.ok(row[0].startsWith('中藥品質分析 · '))
+      assert.deepEqual(row.slice(1), [
+        '衛生福利部國家中醫藥研究所（NRICM）','OGDL-Taiwan-1.0',
+        'https://data.gov.tw/license/',researchImages.get(id)
+      ])
+    } else if (Object.hasOwn(seedMounts, id)) {
       const frame = seedMounts[id]
       assert.ok(['15111059','15111051','15111063','15111031','15111052','15160463'].includes(frame.collection))
       assert.equal(row[1], '한국수목원정원관리원 (KoAGI)')

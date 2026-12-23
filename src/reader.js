@@ -1,5 +1,7 @@
+import sampleCaptions from './folios/sample-captions.json'
 import {historical,microscopeRoles} from './microscope'
 import {sampleNote,sampleReviews} from './origin-checks'
+import {researchPlates} from './research-plates'
 import {portionGuide} from './portion-guide'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
@@ -36,7 +38,7 @@ export async function loadFolios(load){
  ;[book,registry,chemistry,constituents]=loaded
 }
 const fmt=n=>String(n).padStart(2,'0')
-export const labels={微:'显微镜',谱:'粉末图谱',单:'单品显微',混:'混合粉',细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
+export const labels={剖:'组织切片',末:'粉末显微',微:'显微镜',谱:'粉末图谱',单:'单品显微',混:'混合粉',细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
 const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
@@ -82,6 +84,7 @@ const caution={
 export function medium(id,caption=''){
  const [title,,,,url]=registry[id]
  const context=caption+' '+title
+ if(id.startsWith('q'))return {m:'组织切面显微图',p:'粉末显微图',d:'干样图版',b:'标本与组织显微图'}[id.at(-2)]
  if(historical(id))return '显微图绘 · 1904'
  if(title.includes('Icones Plantarum Asiaticarum'))return '历史图绘'
  if(title.startsWith('CT · '))return 'X 射线断层'
@@ -109,7 +112,7 @@ export function medium(id,caption=''){
 }
 export function creditLine(id){
  const [title,author,license,licenseUrl,source]=registry[id]
- return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · ${title.startsWith('CT · ')?'选层、调整灰阶、转 WebP':title.includes('HMS Challenger (1880)')?'旋转至正向、缩放转 WebP':'缩放转 WebP'}</span>`
+ return `<span class="proofLine">${link(source,title)} · ${esc(author)} · ${link(licenseUrl,license)} · ${id.startsWith('q')?link('https://www.nricm.edu.tw/p/412-1000-340.php?Lang=zh-tw','原机构开放声明')+' · 原页转 WebP，保留比例尺与水印。局部为站内放大。':title.startsWith('CT · ')?'选层、调整灰阶、转 WebP':title.includes('HMS Challenger (1880)')?'旋转至正向、缩放转 WebP':'缩放转 WebP'}</span>`
 }
 function step(key,pos,dir,zoom=false){
  const n=book[key].photos.length
@@ -186,6 +189,7 @@ export function viewer(key,pos,reference=-1){
     ${detailKeys(id,key)}
     ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
+    ${researchPlates(key,pictures,pos)}
     ${n>1?`<div class="proofStrip" role="group" aria-label="选择形态图">${pictures.map(([path,kind,name],i)=>`<button aria-pressed="${pos===i}" aria-label="${hasDetail(path)?'细看':''}${labels[kind]||'观察'} · ${medium(path,name)} · ${esc(name)}" data-act="view:${key}:${i}"><img loading="${i<7||i===pos?'eager':'lazy'}" src="${picture(path)}" alt="">${hasDetail(path)?'<i class="detailHint" aria-hidden="true">细看</i>':''}<span>${labels[kind]||'观察'}</span></button>`).join('')}</div>`:''}
     ${observationLink(key,pictures)}
     ${specimenModel(key)}
@@ -391,7 +395,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
  const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive'].includes(d.caution)
  const naturalHistory=['puffer','ciguatera','oilfish','fishArchive'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
- const note=d.caution?caution[d.caution]:d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
+ const note=d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
  <div class="folioTop">
@@ -405,6 +409,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  <div class="folioText">
   <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?' / 100 g':''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
+  ${current&&['food','composition','local'].includes(tab)?`<p class="sampleArtNote">${esc(sampleCaptions[tab+'/'+uid]||'图像用于认识食材。营养数值对应原表所列样品。')}</p>`:''}
   ${record?.quantity||''}
   ${sampleNote(tab,uid,volume,p.key)}
   <div class="paperNav">${rowBtn}${samplesBtn}${sectionButton(p.key)}${nutletJump(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>

@@ -40,3 +40,20 @@
 .partName { line-height: 1.45; font-size: 15px; }
 .partName span, .partCaption span + span { color: var(--green); }
 .portionGuide p a.out { display: inline-flex; align-items: center; min-height: 28px; }
+.mixBars {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mixItem {
+  display: grid;
+  grid-template-columns: 5em minmax(1em, 1fr) 4.7em;
+  align-items: center;
+  gap: 6px;
+}
+.mixItem span:last-child { text-align: right; }
+.mixItem span[aria-hidden] { background: #e1e4da; }
+.mixItem i { display: block; background: var(--green); height: 6px; min-width: 1px; }
+.mixItem.noted { font-weight: 650; }
+.mixItem.noted i { background: #a77236; }

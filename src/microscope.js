@@ -6,6 +6,7 @@ const spices = new Set(['o6e44607caa1ea', 'oad31a5fb01b1b', 'o579364b66a581', 'o
 const blend = 'o93dea1fc14111'
 export const historical = id => /^y1904p\d+$/.test(id)
 export function microscopeRoles(id) {
+  if (id.startsWith('q')) return {p:'微末',m:'微剖',b:'微剖',d:''}[id.at(-2)] || ''
   if (historical(id)) return '微谱'
   if (spices.has(id)) return '微单'
   if (id === blend) return '微混'
@@ -18,6 +19,8 @@ export function microscopeFocus(id, subject) {
 
 const sections = {
   micro: ['全部显微图', '从一粒种子的纹路，到一小撮粉里的细胞。点图查看部位与出处。放大倍数各不相同，大小请看原图比例尺。'],
+  powderphoto: ['粉末实拍', '沿着原图编号找油滴、导管和淀粉粒。选「研究图版」中的外观或切面，回看研磨前的样子。药材样本供形态对照。'],
+  tissue: ['组织切片', '对照种皮、叶脉或果皮的横切面。比例尺随图版变化，着色来自制片和观察方法。'],
   spicescope: ['香辛料', '同一项研究里的 14 种香辛料。打开姜黄，点「局部对照」，看看研磨后淀粉粒变成了什么样。'],
   blend: ['混合粉', '同一张混合粉显微照片，七处入口。试着找出芫荽的波纹纤维和绿豆蔻的石细胞。图中线索来自盲测观察，不能单凭形状鉴定配方。'],
   powders: ['1904 图谱', '1904 年的《植物粉末解剖图谱》画下了一撮粉里的细胞、淀粉粒和纤维。选一幅，点「局部对照」并排看两处。图绘比例各不相同。'],

@@ -1,0 +1,88 @@
+.researchStrip, .researchStep > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  min-width: 0;
+}
+.researchStrip {
+  margin: 9px 0;
+  padding: 5px 0;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.researchStrip > span { color: #745626; letter-spacing: .055em; }
+.researchStrip button {
+  padding: 5px 3px;
+  min-height: 34px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1px;
+}
+.researchStrip button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+.researchStrip small {
+  flex-basis: 100%;
+  font-size: 12px;
+  padding: 2px 0;
+  text-align: center;
+}
+@media (pointer: coarse) {
+  .researchStrip button { min-width: 42px; min-height: 44px; }
+}
+.researchStep {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  align-items: baseline;
+  column-gap: .8em;
+}
+.researchStep > span { text-align: end; color: var(--muted); }
+.researchStep > div { justify-content: flex-start; gap: 0 12px; }
+.researchStrip:has(.researchStep) > span {
+  flex-basis: 100%;
+  text-align: left;
+  padding-inline-start: 1em;
+  margin: 3px 0;
+}
+.researchStrip:has(.researchStep) small {
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+  padding-top: 6px;
+}
+.figureKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28em 1.15em;
+  padding: .75em 0 .25em;
+  text-align: start;
+  font-size: max(14px, 1em);
+  line-height: 1.65;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.figureLabel { min-width: 0; overflow-wrap: anywhere; }
+.figureLabel b {
+  display: inline-block;
+  min-width: 1.1em;
+  color: var(--green);
+}
+#zoom .figureKey { justify-content: center; }
+.sampleArtNote {
+  margin: .5em 0 1em;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.expandedCard:is([data-act^="openSample:"], [data-act^="openPart:"]) .en {
+  overflow-wrap: anywhere;
+}

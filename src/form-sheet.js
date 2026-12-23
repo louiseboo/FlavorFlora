@@ -21,6 +21,7 @@ const stages = [
 const leads = {
   C79: { 部: 'w2fbbea8c5348f', 粉: 'd807f39ef55242' },
   C88: { 籽: 'of304dae1444ff' },
+  M56: { 籽: 'o105eb924ca1e9' },
 }
 export const preferredPlate = (key, role, id) => !!id && leads[key]?.[role] === id
 const number = n => String(n).padStart(2, '0')

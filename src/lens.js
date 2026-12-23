@@ -1,6 +1,7 @@
 import { isMicroscope } from './microscope'
 import models from './folios/model-viewers.json'
 import { firstPlate } from './sights'
+import { partMatch } from './part-names'
 import { detailFor, detailImage, detailCount, selectedDetail } from './closeups'
 import { esc, icon, btn } from './ui'
 import { medium, galleryOf, labels } from './reader'
@@ -15,6 +16,8 @@ export const lenses = {
   source: ['来源与部位', '源部'],
   seed: ['籽实与核', '籽核'],
   micro: ['显微镜', '微'],
+  powderphoto: ['粉末显微', '末'],
+  tissue: ['组织切片', '剖'],
   spicescope: ['香辛料显微', '单'],
   blend: ['混合粉显微', '混'],
   powders: ['粉末图谱', '谱'],
@@ -87,13 +90,17 @@ export function matchingPlate(p, state) {
     return { id, caption, label: '3D 标本', type: '3D · 联网', slide, drawing: false }
   }
   const [, roles] = lenses[state.look]
-  const origin = state.art !== 'study' && firstPlate(photos, roles)
+  const choice = partMatch(p.key, state.q)
+  const subset = choice && choice.images.map(id => photos.find(row => row[0] === id)).filter(Boolean)
+  const target = subset && firstPlate(subset, roles)
+  const origin = state.art !== 'study' && (target ?
+    {slide: photos.indexOf(subset[target.slide]), role: target.role} : firstPlate(photos, roles))
   const drawing = !origin && state.art !== 'source' && firstPlate(photos, roles, true)
   if (origin || drawing) {
     const { slide, role } = origin || drawing
     const [id, , caption] = photos[slide]
     const type = drawing ? '形态示意' : medium(id, caption)
-    return { id, caption, panel: detailFor(id, role, p.key), label: labels[role], type, slide, drawing: Boolean(drawing) }
+    return { id, caption, title: target && !drawing ? choice.title : '', panel: detailFor(id, role, p.key), label: labels[role], type, slide, drawing: Boolean(drawing) }
   }
   if (state.art === 'source') return
   const studies = illustrations(p)
@@ -105,10 +112,10 @@ export function matchingPlate(p, state) {
 
 export function formCard(p, view, lazy, medicine) {
   const image = view.item ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(drawStudy(view.item, 'example', true)) : picture(view.id)
-  const title = medicine && p.med || p.name
+  const title = medicine && p.med || view.title || p.name
   const plain = view.item ? view.item.name + '示意' : view.caption
   const focus = view.panel && selectedDetail(view.id, view.panel)
-  const text = focus ? focus.note : plain
+  const text = focus && !(view.panel === 'field' && view.id.startsWith('q')) ? focus.note : plain
   const caption = text.length > 32 ? text.slice(0, 31) + '…' : text
   const source = view.label === '局部放大' ? detailCount(view.id) + ' 处细节' : view.type
   const number = String(p.number).padStart(2, '0')

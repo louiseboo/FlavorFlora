@@ -73,7 +73,8 @@
   min-height: 44px;
 }
 .seedMetric {
-  padding-right: 5px;
+  /* Reserve half a tick label outside the final grid line. */
+  padding-right: 10px;
   --cell: clamp(80px, 9vw, 108px);
   --gutter: clamp(13px, 2vw, 26px);
   font-size: 14px;
@@ -165,7 +166,6 @@
   .seedMetric {
     --cell: clamp(64px, 21vw, 118px);
     --gutter: 16px;
-    padding-right: 5px;
   }
   .seedControls select {
     font-size: 16px;

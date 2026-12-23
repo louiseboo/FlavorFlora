@@ -1,4 +1,4 @@
-import {cardBody,plateLink,folios,citationCount,drawingCount,sourceCount} from './folios'
+import {cardBody,sampleCard,plateLink,folios,citationCount,drawingCount,sourceCount} from './folios'
 import {coverSlide} from './portraits'
 import {extraTitles,extraCounts} from './catalogs'
 import law from './regulations.json'
@@ -12,8 +12,10 @@ export function heart(p,on,compact=true){
 const active=on.has(p.id)
 return '<button class="heart '+(compact?'compact':'pill')+'" data-act="heart:'+p.id+'" aria-label="'+(active?'取消收藏':'收藏')+p.name+'" aria-pressed="'+active+'">'+icon('Heart',compact?21:18)+(compact?'':active?'已收藏':'收藏')+'</button>'
 }
-export function cards(ps, favs, medicine=false){
+export function cards(ps, favs, medicine=false, query=''){
  return ps.map((p,i)=>{
+   const exact=p.key&&!medicine&&query&&sampleCard(p,i>7,query)
+   if(exact)return `<article class="card">${heart(p,favs)}${exact}</article>`
    if (p.key&&(!p.legacy||medicine))return `<article class="card">${heart(p,favs)}${cardBody(p,i>7,medicine)}</article>`
    const n = String(p.id).padStart(2,'0')
    return `<article class="card">

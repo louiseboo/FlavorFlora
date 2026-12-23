@@ -73,6 +73,27 @@ for (const id of papers) {
 }
 assert.ok(powders.size >= 54)
 
+const legends = json('src/folios/figure-keys.json')
+const editions = json('scripts/folios/specimen-editions.json')
+for (const {plates} of Object.values(editions)) {
+  for (const id of Object.keys(plates)) {
+    const {field, one, two, key} = details[id][2]
+    assert.ok(field && one && two, id)
+    assert.notEqual(one[6], two[6])
+    if (/[pm]\d+$/.test(id) && id !== 'q313p5') {
+      assert.ok(key && key[3] >= field[3], id)
+      const words = legends[id]
+      assert.ok(words?.length >= 2)
+      assert.ok(words.every(label => /^[a-zA-Z0-9]+ .+$/.test(label)), id)
+      assert.equal(words.length, new Set(words.map(w => w.split(' ')[0])).size, id)
+    }
+    for (const panel of [one, two]) {
+      assert.ok(panel[2] >= field[2] && panel[3] >= field[3], id)
+      assert.ok(panel[2]+panel[4] <= field[2]+field[4] && panel[3]+panel[5] <= field[3]+field[5], id)
+    }
+  }
+}
+
 const guides = json('src/folios/observations.json')
 const additional = json('src/folios/more-observations.json')
 // A caption or a substitute of the wrong plant part must not satisfy these views.

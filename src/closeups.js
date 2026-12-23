@@ -1,5 +1,6 @@
 import {historical, microscopeFocus} from './microscope'
 import plates from './folios/closeups.json'
+import legends from './folios/figure-keys.json'
 import {esc} from './ui'
 
 // Each rectangle is measured in pixels on the credited WebP. The image
@@ -14,6 +15,7 @@ export function detailCount(id) {
 // suggested focus to the current ingredient while keeping the other views.
 export function detailFor(id, role, subject) {
   if (!hasDetail(id)) return
+  if (id.startsWith('q')) return 'field'
   if (['微', '谱', '单', '混'].includes(role)) {
     if (!historical(id)) return microscopeFocus(id, subject)
     role = '粉'
@@ -71,6 +73,15 @@ const naturalPairs = {
   o8f6ab0b1adabb: [['bud', 'ripe'], ['seed', 'open']],
 }
 
+// Printed keys are tiny on a phone. Keep the facsimile in the frame,
+// with a separate, reflowable reading of the letter and number labels.
+function readLegend(id) {
+  return (legends[id] || []).map(item => {
+    const split = item.indexOf(' ')
+    return `<span class="figureLabel"><b>${esc(item.slice(0, split))}</b> ${esc(item.slice(split + 1))}</span>`
+  }).join('')
+}
+
 export function detailKeys(id, subject = '') {
   if (!hasDetail(id)) return ''
   const items = [['whole', ['全图']], ...Object.entries(plates[id][2])]
@@ -94,8 +105,9 @@ export function nextDetail(keys, pick) {
   }
   if (pick) return pick
   const options = Object.keys(plates[sheet][2])
-  const preferred = naturalPairs[sheet] || (historical(sheet) ? [['one', 'two']] : [])
-  const overview = a === 'whole' || (historical(sheet) && a === 'field')
+  const study = historical(sheet) || sheet.startsWith('q')
+  const preferred = naturalPairs[sheet] || (study ? [['one', 'two']] : [])
+  const overview = a === 'whole' || (study && a === 'field')
   const focus = microscopeFocus(sheet, subject)
   const start = overview ? focus || preferred[0]?.[0] || detailFor(sheet, '细', subject) || options[0] : a
   const neighbour = preferred.find(pair => pair.includes(start))?.find(t => t !== start)
@@ -181,5 +193,8 @@ export function setDetail(root, token) {
   const note = keys.querySelector('p')
   if (paired) note.innerHTML = pairNote(rows)
   else note.textContent = rows[0].note
+  if (ids.includes('key') && Object.hasOwn(legends, id)) {
+    note.insertAdjacentHTML('beforeend', `<span class="figureKey">${readLegend(id)}</span>`)
+  }
   return true
 }

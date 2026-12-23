@@ -30,6 +30,7 @@ const label = (code) => {
   const repeated = codes.some((k) => k !== code && lots[k][0] === key)
   return `${name} · ${key === 'M72' ? '种实' : unit[key] || '种子'}${repeated ? ' ' + code : ''}`
 }
+const plateName = {km: '显微图', ks: '单粒图', kt: '染色切面', kg: '萌发图'}
 const values = ([, , length, width]) =>
   `<span>平均长 ${length} mm</span>，<span>宽 ${width} mm</span>`
 export function seedDimensions(id) {
@@ -46,7 +47,7 @@ export function lotSiblings(id, findImage) {
   if (!Object.hasOwn(series, code)) return ''
   const [key, cover] = lots[code]
   const buttons = [cover, ...series[code]].filter((v) => v !== id).map((v) => {
-    const tag = {km:'显微图', ks:'单粒图', kt:'染色切面', kg:'萌发图'}[v.slice(0,2)]
+    const tag = plateName[v.slice(0, 2)]
     return btn('material:' + key + ':' + findImage(key, v), tag, 'lotJump', label(code) + ' · 同批' + tag)
   })
   return `<span class="lotSequence"><span>同批</span>${buttons.join('')}</span>`
@@ -63,7 +64,7 @@ function readout(code, findImage, scale) {
   const [key, id, length, width] = lots[code]
   const image = `<img src="${picture(id)}" loading="lazy" alt=""><span>看详卡</span>`
   return `<div class="seedReadout">
-    ${btn('material:' + key + ':' + findImage(key, id), image, 'seedMount', '看详卡，' + label(code) + '的显微图')}
+    ${btn('material:' + key + ':' + findImage(key, id), image, 'seedMount', '看详卡，' + label(code) + '的' + plateName[id.slice(0, 2)])}
     <div><strong>${esc(label(code))}</strong><span>${values(lots[code])}</span>
     <div aria-hidden="true" class="seedBars">${line(length)}${line(width)}</div>
     <span class="lotNumber">馆藏 ${code}</span>${lotSiblings(id, findImage)}</div></div>`

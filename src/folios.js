@@ -1,3 +1,4 @@
+import {partMatch, partTerms} from './part-names'
 import {originGuide} from './origin-checks'
 import {auditOverview} from './readings'
 import {illustrations} from './studies'
@@ -44,7 +45,7 @@ export function revisedTopic(key,tab,uid){
 }
 export function searchFields(p){
  const [names,chemical,aroma,part,compounds]=searchIndex.topics[p.key]
- return [names,...(sampleNames.get(p.key)||[]),part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
+ return [names,...partTerms(p.key),...(sampleNames.get(p.key)||[]),part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
 }
 export const sourceUid=(tab,row)=>String(tab==='med'?row.name:tab==='sea'?row[5]:row[0])
 export function fromSource(tab,row){
@@ -88,6 +89,19 @@ for(const p of folios){
 export function regionalMatches(tab,term){
  if(!['food','local','cn','composition','sea','forms'].includes(tab))return
  return nameIndex.get(norm(term))
+}
+export function sampleCard(p,lazy,query){
+ const match=partMatch(p.key,query)
+ if(!match || norm(p.name)===norm(query))return ''
+ const id=match.images[0]
+ const region=match.source?.startsWith('food/')?'美国成分表':match.source?.startsWith('local/')?'台湾地区成分表':'形态对照'
+ const action=match.source?'openSample:'+p.key+':'+match.source.replace('/',':'):'openPart:'+p.key+':'+id
+ return `<button type="button" class="opencard expandedCard" data-act="${action}">
+   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(id)}"></span>
+   <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${region}</span>
+   <span class="cardtext"><strong>${esc(match.title)}</strong><span class="en" lang="en">${esc(match.original || p.en || p.sci)}</span></span>
+   <span class="tags"><span>${esc(p.name)} · 同一详卡</span></span>
+ </button>`
 }
 export function cardBody(p,lazy,medicine=false){
  const med=medicine&&p.med
