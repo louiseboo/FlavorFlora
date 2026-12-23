@@ -7,7 +7,7 @@ import {guideThumb, guideImages} from './fieldguide'
 import {servingPanel,helpingThumb} from './portion'
 import {switchDiagram, recordStructureThumb, appendixDetail, substanceTerms, plantTerms, plantAssays} from './chemistry'
 import {relatedNames, botanicalNote, aquaticNote, fieldTerms} from './identities'
-import {seedWarning,sourceUid,fromSource,sourcePhoto,thumbHtml,regionalMatches,picture} from './folios'
+import {studyLabel,sourceUid,fromSource,sourcePhoto,thumbHtml,regionalMatches,picture} from './folios'
 import {ready as hasFolios,folioHtml} from './reader'
 import {guidePlate,extraTitles,extraCounts,hints,descriptions,extraMeta,extraFacets,extraMatch,extraRank,extraDetail} from './catalogs'
 import {topicLinks} from './topics'
@@ -217,7 +217,8 @@ function renderRow(d,t,i){
  const r=d.rows[i],p=fromSource(t,r)
  let out=recordBody(d,t,i)
  if(p){
-  if(seedWarning(p.sci))out=out.replace('<small>','<small>辨识档案 · 勿食 · ')
+  const study=studyLabel(p.sci)
+  if(study)out=out.replace('<small>','<small>'+esc(study)+' · ')
   const img=thumbHtml(sourcePhoto(t,r,p))
   out=out.includes('<img')?out.replace(/<img\b[^>]*>/,img):out.replace('><span>','>'+img+'<span>')
   if((t==='food'&&!foodLabel(r)[0])||t==='forms'||(t==='sea'&&r[6]!==p.name))out=out.replace('<small>','<small>'+esc(p.name)+' · ')

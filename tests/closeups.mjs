@@ -173,6 +173,21 @@ assert.equal(details.g1927978108[2].seeds[1],'籽')
 assert.deepEqual(additional.B1644.fruit[4], ['fresh',''])
 assert.equal(details.jmedafrwal[2].seeds[1],'籽干')
 for(let n=1608;n<=1646;n++) assert.ok(guides['B'+n],n)
+// Plant, tuber and seed are distinct structures. Mixed-species figures
+// must select the row for the current plant, including the older folios.
+for (const [focus, role] of Object.entries({tuber:'鲜部',pods:'果干',seeds:'籽部',vine:'株果鲜'}))
+  assert.equal(details.jmedyamfield[2][focus][1],role)
+for(const [focus,subject] of Object.entries({yam:'B1680',doyi:'B1676',jack:'T22',lima:'R20',bambara:'B850'}))
+  assert.equal(details.jmedafricafive[2][focus][7],subject)
+assert.deepEqual(guides.B1680[4],['tuber','patch'])
+assert.deepEqual(additional.B1680.pod[4],['pods',''])
+assert.deepEqual(guides.B1676[4],['boli','doyi'])
+assert.equal(details.jmedtepgrow[2].pods[7],'B1678')
+assert.equal(details.jmedtepgrow[2].black[7],'K363')
+assert.equal(details.jmedlupgrow[2].yellow[7],'B1658')
+assert.equal(details.jmedlupgrow[2].white[7],'B241')
+assert.equal(details.jmedlupgrow[2].narrow[7],'K95')
+for (let n=1647;n<=1685;n++) assert.ok(guides['B'+n],n)
 let pairs = 0
 for (const [subject, main] of Object.entries(guides)) {
   for (const entry of [main, ...Object.values(additional[subject] || {})]) {

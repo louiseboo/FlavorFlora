@@ -33,11 +33,26 @@ export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,l
 // Original catalogue fields stay searchable. Identification records have an
 // explicit warning on every route and are left out of the random picker.
 const seedWarnings = new Map([
+ ['Lathyrus odoratus','观赏香豌豆的种子有毒。请勿采食，也请与食用豌豆分开放置。'],
+ ['Ricinus communis','蓖麻子有毒，切勿采食或尝味。请勿让孩子捡拾、把玩种子。'],
  ['Joannesia princeps','种子有误食中毒记录。请勿采食、榨油或尝味。'],
  ['Lecythis minor','种子可富集硒，已有食后不适报告。仅供辨识，请勿采食或尝味。'],
 ])
 export const seedWarning = sci => seedWarnings.get(sci)
-export const canExplore = p => !seedWarning(p.sci)
+// A crop-use index can list a forage, a wild relative or a research
+// ingredient. Keep those records searchable and out of the random tasting pool.
+const cropStudies = new Set([
+ 'Arachis glabrata', 'Arachis pintoi', 'Dipogon lignosus', 'Lathyrus cicera',
+ 'Canavalia brasiliensis', 'Mucuna pruriens', 'Teramnus labialis',
+ 'Leucaena collinsii', 'Leucaena pallida', 'Leucaena trichandra',
+ 'Lupinus atlanticus', 'Vicia articulata', 'Vigna glabrescens', 'Vigna stipulacea'
+])
+export function studyLabel(sci) {
+ if (seedWarning(sci)) return '辨识档案 · 勿食'
+ if (sci === 'Vicia ervilia') return '实验样品'
+ return cropStudies.has(sci) ? '作物观察' : ''
+}
+export const canExplore = p => !studyLabel(p.sci)
 export const volume=new Map(folios.map(p=>[p.key,p]))
 const numbered=new Map(folios.map(p=>[p.id,p]))
 export const savedPlate=id=>numbered.get(id)
@@ -125,7 +140,7 @@ export function cardBody(p,lazy,medicine=false){
  const context=coverContext[p.key]
  const caption=context?.[0]===p.cover?`<span class="coverContext">${esc(context[1])}</span>`:''
  const species=p.en||p.sci
- const sub=seedWarning(p.sci)?'辨识档案 · 勿食':p.family||p.groups.find(n=>n!=='药食同源')||p.group
+ const sub=studyLabel(p.sci)||p.family||p.groups.find(n=>n!=='药食同源')||p.group
  const labels=p.notes.length?p.notes:p.parts.slice(0,3)
  const line=labels.length?labels:[(p.count+illustrations(p).length)+' 幅图版']
  return `<button type="button" class="opencard expandedCard" data-act="${attr}" title="查看${esc(title)}">

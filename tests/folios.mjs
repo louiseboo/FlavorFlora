@@ -155,7 +155,7 @@ try {
   const { loadFolios, folioHtml, labels, viewer, medium, findImage } =
     await server.ssrLoadModule('/src/reader.js')
   const {
-    volume, cardBody, nutrientTopics, canExplore, seedWarning,
+    volume, cardBody, nutrientTopics, canExplore, seedWarning, studyLabel,
     sourceUid,
     fromSource,
     picturePath,
@@ -799,7 +799,7 @@ try {
   // multiple uses, and a reference for identification is still a record.
   {
     const crops = await data('crops')
-    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33]]) {
+    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33],['调味',329],['干豆',65]]) {
       const taxa = crops.rows.filter(r=>r[4].some(name=>name.split('·')[0]===use))
       assert.equal(taxa.length,total,use)
       for (const row of taxa) {
@@ -813,10 +813,17 @@ try {
       ['Saccharum × sinense','B1609'],['Acer nigrum','B1610'],
       ['Prunus hongpingensis','B1645'],['Canarium harveyi','B1639'],
       ['Canarium indicum','B1640'],['Canarium vulgare','B1641'],
+      ['Vicia lens','R16'],['Allium × cornutum','B1647'],
+      ['Citrus × lumia','B1648'],['Ricinus communis','B1649'],
+      ['Lathyrus odoratus','B1656'],['Sphenostylis stenocarpa','B1680'],
+      ['Phaseolus × dumosus','B1679'],['Vigna glabrescens','B1684'],
     ]) assert.equal(bySource.crops[name],key,name)
     const spiceGaps=crops.rows.filter(r=>r[4].includes('调味')&&!fromSource('crops',r)).map(r=>r[0])
-    assert.deepEqual(spiceGaps,['Ricinus communis'])
-    for (const key of ['B1638','B1646']) {
+    assert.deepEqual(spiceGaps,[])
+    assert.equal(bySource.world['12113'],'R16')
+    assert.equal(volume.get('R16').sci, 'Lens culinaris')
+    assert.match(volume.get('R16').alias, /兵豆.*Vicia lens/)
+    for (const key of ['B1638','B1646','B1649','B1656']) {
       const p=volume.get(key)
       const warning=seedWarning(p.sci)
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -827,6 +834,20 @@ try {
       assert.match(inlineRecord(crops,'crops',crops.rows.findIndex(r=>r[0]===p.sci)),/辨识档案 · 勿食/)
       assert.match(detail,/样本观察 · 香气与味道未列/)
       assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
+    }
+    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685']) {
+      const p=volume.get(key)
+      const study=key==='B1683'?'实验样品':'作物观察'
+      const detail=folioHtml(p,{ close:'',heart:'' })
+      assert.equal(studyLabel(p.sci), study, key)
+      assert.ok(book[key].caution && detail.includes(book[key].caution),key)
+      assert.ok(detail.indexOf(book[key].caution)<detail.indexOf('class="folioViews"'),key)
+      assert.ok(!canExplore(p),key)
+      assert.ok(cardBody(p,true).includes(study),key)
+      const row=crops.rows.findIndex(r=>r[0]===p.sci)
+      assert.ok(row!==-1 && inlineRecord(crops,'crops',row).includes(study),key)
+      if (key!=='B1683') assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
+      else assert.match(detail,/实验配方的香气与味道/)
     }
     assert.ok(canExplore(volume.get('B1633')))
     assert.ok(canExplore(volume.get('B1637')))
@@ -1559,7 +1580,7 @@ try {
   assert.match(mealComparison('B1389','170039','170040'),/调制时仍可能加入/)
   assert.match(mealComparison('B1395','170449','170450'),/烤薯干料[\s\S]*干料调制/)
   for(const id of ['jmedspudmicro','jmedspudsems'])assert.equal(microscopeRoles(id),'微末')
-  for(const id of ['jmedicein','jmedcocoabutter','jmedfrysurface','jmedgumgel'])assert.equal(microscopeRoles(id),'微剖')
+  for(const id of ['jmedicein','jmedcocoabutter','jmedfrysurface','jmedgumgel','jmedlumiapeel','jmedlumiacell'])assert.equal(microscopeRoles(id),'微剖')
   const {stages, powderStudy} = await server.ssrLoadModule('/src/powder.js')
   assert.equal(stages.length,10)
   assert.deepEqual(stages.map(([c,s])=>[+c,+s]),[

@@ -134,6 +134,9 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 标本、学名和地区名
 
+- [邱园的兵豆条目](https://powo.science.kew.org/taxon/30001819-2)把 *Lens culinaris* 列为 *Vicia lens* 的异名。保留原始学名和样品行，两种写法指向同一张小扁豆详卡。调味、干豆等作物用途来自原始名录，不能据此判断可食性。另见[泉州市市场监督管理局的蓖麻子警示](https://scjgj.quanzhou.gov.cn/xxgk/ztzl/xfts/scjggzxkt/202605/t20260509_3289949.htm)及[北卡州立大学的香豌豆资料](https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/)。
+- 非洲山药豆的[植株、块茎、干荚与种子](https://pmc.ncbi.nlm.nih.gov/articles/PMC8605586/)由 Ademola Aina 拍摄。[五种栽培豆的种皮](https://pmc.ncbi.nlm.nih.gov/articles/PMC9156806/)按原图 A 至 E 分别关联到五张详卡。[旱生菜豆与普通菜豆](https://pmc.ncbi.nlm.nih.gov/articles/PMC9773562/)只在各自的页面打开对应试验行，保留全图与图注供核对。
+
 - [纽约植物园的花枝 NY 728224](https://www.gbif.org/occurrence/1931094560) 与[分存的果实 NY 728294](https://www.gbif.org/occurrence/1928290975) 都是 G. T. Prance 在哥伦比亚采集的 *Lecythis minor*，采集号 23155。另有[巴拿马采集的果盖和种子](https://www.gbif.org/occurrence/1927978108)。图像采用 CC BY 4.0，另列作者、出典和许可。辨识提示依据[小猴胡桃种子蛋白研究](https://pubmed.ncbi.nlm.nih.gov/25373701/)和[鹦鹉桐误食病例](https://pubmed.ncbi.nlm.nih.gov/9293118/)。名录用途按原始记录保存。
 - [非洲胡桃藤的青果与种子](https://pmc.ncbi.nlm.nih.gov/articles/PMC5849894/figure/fsn3570-fig-0001/)由 Fabrice Tonfack Djikeng 等拍摄。洪平杏的果、叶和果核分别来自[论文图 1 的 PHP 材料](https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/)。图版以 CC BY 4.0 收录，保留[论文、图号与校验记录](scripts/folios/microscopes-2026.json)。
 

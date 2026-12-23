@@ -223,7 +223,16 @@ try {
     return results
   }
   const identification = await hits('protein', {source:'crops',section:'辨识档案 · 勿食'})
-  assert.deepEqual(identification.map(({d,i})=>d.rows[i][0]).sort(),['Joannesia princeps','Lecythis minor'])
+  assert.deepEqual(identification.map(({d,i})=>d.rows[i][0]).sort(),['Joannesia princeps','Lathyrus odoratus','Lecythis minor'])
+  // Ricinus retains a warning in the complete crop register. Keep it
+  // out of the culinary selection, even with a direct name search.
+  for (const topic of ['spice','vegetable','ingredients'])
+    assert.deepEqual(await hits(topic, {source:'crops',query:'Ricinus communis'}), [])
+  const studies = await hits('protein', {source:'crops',section:'作物观察'})
+  const studyNames = studies.map(({d,i})=>d.rows[i][0])
+  for(const name of ['Vigna glabrescens','Arachis pintoi','Vicia articulata']) assert.ok(studyNames.includes(name), name)
+  const research = await hits('protein', {source:'crops',section:'实验样品'})
+  assert.deepEqual(research.map(({d,i})=>d.rows[i][0]), ['Vicia ervilia'])
   for (const [topic, terms] of Object.entries({
     spice: [
       '五指毛桃',

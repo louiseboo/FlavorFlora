@@ -957,5 +957,166 @@
     "panel": "fsn3570-fig-0001",
     "sha256": "37ca838b997d33f9fa32e0589af786d971d3ce1e6fe9b8a2be2d9f6d27ef321b",
     "asset": "255cac64ebcf692c196ba9efc45f039e6dd63cd7e2b9335c56c720d170c55648"
+  },
+  "jmedcroshallot": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823654/figure/plants-10-00060-f002/",
+    "original": "10.3390/plants10010060",
+    "panel": "plants-10-00060-f002",
+    "sha256": "c8d9a82c7e8fb95afd6f13891a50e108231da0761c13d07849aee2efad5dde96",
+    "asset": "e1d9b73050b8eac93280ace4d9aa8ae5427589e86def6ba51f560ee4339084a4"
+  },
+  "jmedcrofield": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6287038/figure/F2/",
+    "original": "10.3389/fpls.2018.01749",
+    "panel": "F2",
+    "sha256": "b61946ef103e1d772748077ccfec95378831dfb4e08d8a0125a4327fb612793c",
+    "asset": "116041edcfe76427c81abd57c8149635ace594190ad14785f7fffe778815c8b2"
+  },
+  "jmedlumiapear": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058370/figure/ijms-24-05534-f001/",
+    "original": "10.3390/ijms24065534",
+    "panel": "ijms-24-05534-f001",
+    "sha256": "853ae5ee2d04cde98c02963a4a7ef7d58cc72eb897ca0e079591ddede54a998f",
+    "asset": "3ddcae8536fb295bb40ca07e747af8ac6df671a8801fb4a8971b2a6e86a7efe1"
+  },
+  "jmedlumiapeel": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058370/figure/ijms-24-05534-f002/",
+    "original": "10.3390/ijms24065534",
+    "panel": "ijms-24-05534-f002",
+    "sha256": "66ccd0221d56b6557ea672e72cb13831943201956f385cd49e4f28422a02ab71",
+    "asset": "b3827c2112bf3985b551efb362fa1211c918fb1a4a00464e1fbe5caac0abc4bf"
+  },
+  "jmedlumiacell": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058370/figure/ijms-24-05534-f003/",
+    "original": "10.3390/ijms24065534",
+    "panel": "ijms-24-05534-f003",
+    "sha256": "20a6bd8a370ffd5d51fac7e191151df385997612f9fe2d0450bcc58b53f55f03",
+    "asset": "ec512b4f67d068f7ed9deed80cb7be5709235b5d8010088e425575737490c367"
+  },
+  "jmedstigseed": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10149957/figure/f1/",
+    "original": "10.3389/fpls.2023.1119625",
+    "panel": "f1",
+    "sha256": "1ccbe71cb7bde8bdd8fc9baf59f8dfc3b2164d7b99398d0cb7e9ef7b16e6c1d4",
+    "asset": "ca1e9047cbf50cdd419ef1386068c843c64cb6e6d308276aa48a3d919642b781"
+  },
+  "jmedbitterloaf": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11353478/figure/foods-13-02528-f002/",
+    "original": "10.3390/foods13162528",
+    "panel": "foods-13-02528-f002",
+    "sha256": "67c59945a28aa011b64eddb79a4f2094414db116abcb92ffd6dc37e8b401efb6",
+    "asset": "b3f26c38284d94b98d8fd1f98097e0aa85a7c5f5cb8902381db832e939f6b96a"
+  },
+  "jmedoldgram": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5511171/figure/Fig2/",
+    "original": "10.1038/s41598-017-05244-w",
+    "panel": "Fig2",
+    "sha256": "6154435e8e2507cc2961f42637edd0579384ab9a41b4ddd69dd8bb4c9adc49d4",
+    "asset": "564b83fa9cc7b88a75a85be6e6963e0d30bbd0a7583c923c5c2c24dffd3b8e0c"
+  },
+  "jmedkersting": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6142881/figure/F2/",
+    "original": "10.3389/fmicb.2018.02105",
+    "panel": "F2",
+    "sha256": "9f983ff0d738a4047c590275ba887696f92fb532b49350c7d5c71c15f89a4b81",
+    "asset": "a3d34cd90c9ce91bbaa2285ea15cead632538ce4c27369eaf73487a1e170da09"
+  },
+  "jmedtarwimany": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6831545/figure/f1/",
+    "original": "10.3389/fpls.2019.01385",
+    "panel": "f1",
+    "sha256": "cffae0b6014519719822bbbfb5bd33eec187b690dd03d11f9679c19dcadb7537",
+    "asset": "dc1d1f5f5d05f25cc07f088f36ea07ca0185c243117ea10767628c078f2d4bff"
+  },
+  "jmedyellowseed": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6888426/figure/ijms-20-05521-f001/",
+    "original": "10.3390/ijms20225521",
+    "panel": "ijms-20-05521-f001",
+    "sha256": "4b518a34932ef4465cf8fbc6f2dce37fa2fa473ff6b0beee8e6eb25dc1e37b22",
+    "asset": "b754f283ea033696ce34d6e28fd8fb958101d6b5643453e8f5a72829af773499"
+  },
+  "jmedyellowcut": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6888426/figure/ijms-20-05521-f005/",
+    "original": "10.3390/ijms20225521",
+    "panel": "ijms-20-05521-f005",
+    "sha256": "163dcc66b040daee8509672ccd4a1e2e0e070104b02f556104764d1be66c5cab",
+    "asset": "8dcb2acb5069e49b1db4643ad7ae024cc91b60dffa580577b3930416e6ad7134"
+  },
+  "jmedlupins": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072340/figure/biomolecules-10-00292-f001/",
+    "original": "10.3390/biom10020292",
+    "panel": "biomolecules-10-00292-f001",
+    "sha256": "8f1343648b441044d913486b75d80f2959cdf6f44b6d5d90803afc2a165c387d",
+    "asset": "4ff74b8ddae232a3beb5e2f5c19acd2ab934d2117e80915aba9a4275e85e7ba4"
+  },
+  "jmedlupcoats": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072340/figure/biomolecules-10-00292-f003/",
+    "original": "10.3390/biom10020292",
+    "panel": "biomolecules-10-00292-f003",
+    "sha256": "05b2f097ff2b6c85ba9fc772274da3b9afc43fa169b5b3d852d4c2da332c4753",
+    "asset": "8f3546402f43c342e441183fbd7bc225a1448e9b9e76af2163bd69cdf642db57"
+  },
+  "jmedyamfield": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8605586/figure/Fig1/",
+    "original": "10.1186/s12870-021-03302-0",
+    "panel": "Fig1",
+    "sha256": "f67dae6937583e41422654217cc554e918b68779fa464d880a2cef40c3a13ca5",
+    "asset": "ba052351e952baad0ffd754293c44f698d0939c1ae3cf37429b168f94dfe75e1"
+  },
+  "jmedmaramaleaf": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8692981/figure/F1/",
+    "original": "10.3389/fpls.2021.787443",
+    "panel": "F1",
+    "sha256": "1378d534d78f6e79db7814aebefe9033782c51f320c8eafa67d4867ccdd6069a",
+    "asset": "c52aef03d1700410b61e5427ab27f95276f95c9e79933cb4b0103f13eb7b4797"
+  },
+  "jmedvelvetseed": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9961372/figure/molecules-28-01573-f005/",
+    "original": "10.3390/molecules28041573",
+    "panel": "molecules-28-01573-f005",
+    "sha256": "bf8f940bfa6632c27ddd93c955f0fa09c28ff7c346e872909d37b2c1781d1ad8",
+    "asset": "390a255d17dfc159e30c8c28a67b775be1bc12eff06f184686d6be75f5b23c4d"
+  },
+  "jmedtarwipods": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10178703/figure/foods-12-01841-f001/",
+    "original": "10.3390/foods12091841",
+    "panel": "foods-12-01841-f001",
+    "sha256": "da59ea141796f49fb073c4304594fe72ebadfc0a93a6a2dc7e3a94f66f49dd4e",
+    "asset": "64e970e8ba590cc1edfa3aa07b1b5b8a3235f04ce445186ef7471b7c1fbcd8ca"
+  },
+  "jmedsweetpeaflower": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11644040/figure/plants-13-03272-f006/",
+    "original": "10.3390/plants13233272",
+    "panel": "plants-13-03272-f006",
+    "sha256": "fd45ab8681187e0e825b6eb392c1a7b4e753fa928a343e60fc29dc55c1dc34e4",
+    "asset": "1f1dc340379c4fb730d03ce72e43bf063c6b376e7695f54bc8d3756c6a3e851f"
+  },
+  "jmedlupgrow": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13181099/figure/Fig1/",
+    "original": "10.1038/s41598-026-46460-7",
+    "panel": "Fig1",
+    "sha256": "056f7d9671f1aaa3732b5c88f158e072c9869937d2c7f5116b975a74bb4b0543",
+    "asset": "fefcf8fa29f0d35f5831b00a0b55cda76d53af959bca4913c1d85df74ca1d056"
+  },
+  "jmedafricafive": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9156806/figure/fig3/",
+    "original": "10.3389/fpls.2022.782140",
+    "panel": "fig3",
+    "sha256": "b12c83ec686d2bd3b8085434e0a64ded6e53ca461451751a5fb62171eb6d8ba0",
+    "asset": "ad7f1d5eea9b6c0c5d09ee21c0d6160114f98175e27941806419d3e6714c89a1"
+  },
+  "jmedtepgrow": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9773562/figure/f1/",
+    "original": "10.3389/fpls.2022.1008666",
+    "panel": "f1",
+    "sha256": "8cd12a2dc5250c637083375d5ef256035ce74418b4616928442d7b8032ca19ee",
+    "asset": "6e1a9f3ebc5aadc5871229f72aab5b895ce4b322856813be532ef08659fb4eb8"
+  },
+  "jmedyamcolors": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945715/figure/fig0001/",
+    "original": "10.1016/j.dib.2023.108944",
+    "panel": "fig0001",
+    "sha256": "c91ea20ae3dc565807b226ffdce5b41dd724c7bd8b347aa46b9d35293f4bb723",
+    "asset": "0f51ec1262d0b2516f1ce412d7934c6c039a6636eb2ac174bfa26606166e6ce7"
   }
 }

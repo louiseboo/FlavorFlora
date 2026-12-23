@@ -7,6 +7,8 @@ const spices = new Set(['o6e44607caa1ea', 'oad31a5fb01b1b', 'o579364b66a581', 'o
 // Isolated lily starch is distinct from whole powdered scales.
 const powderFigures = new Set(['jmedmaripow', 'jmedrosefreeze', 'jmedhuoxflower', 'jmedguarsem', 'jmedmilkdry', 'jmedspudmicro', 'jmedspudsems', 'jmedfivestarch', 'jmedhoney', 'jmedginkad', 'jmedginkeg', 'jmedtealeaf', 'jmedtremella', 'jmedmorel', 'jmedstrawberry', 'jmedricestarch', 'jmedriceinside', 'jmedoatfraction', 'jmedricebran', 'w2552efc67a671'])
 const kitchenSections = new Set([
+  'jmedlumiapeel', 'jmedlumiacell', 'jmedstigseed',
+  'jmedoldgram', 'jmedyellowcut', 'jmedlupcoats',
   'jmedrennetsem', 'jmedpralineme', 'jmedpralinetime', 'jmedbluegel',
   'jmedcocoapolar', 'jmedchocflour',
   'jmedfrysurface', 'jmedpastasem', 'jmedicein', 'jmedicecool',

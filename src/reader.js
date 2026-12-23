@@ -23,7 +23,7 @@ import {sourceLayers, sourcePlates} from './source-plates'
 import aromaIndex from './folios/related-aromas.json'
 import retiredImages from './folios/retired-images.json'
 import {herbarium,specimenModel} from './herbarium'
-import {volume,picture,sourcePhoto,sourceUid,mainlandLinks,seedWarning} from './folios'
+import {volume,picture,sourcePhoto,sourceUid,mainlandLinks,seedWarning,studyLabel} from './folios'
 import {byId,herbs,norm} from './data'
 import {icon,btn,link,esc} from './ui'
 import {seedPanel} from './biology'
@@ -409,12 +409,13 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const name=tab==='food'?current?.[2]||p.name:title||p.name
  const subtitle=tab==='food'?title:tab&&title!==p.name?p.name:p.en
  const hazard=seedWarning(p.sci)
- const tag=source||(hazard?'辨识档案 · 勿食':p.groups.join(' · '))
+ const study=studyLabel(p.sci)
+ const tag=study?[study,source].filter(Boolean).join(' · '):source||p.groups.join(' · ')
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const headlineWarning=hazard||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
- const naturalHistory=hazard||['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
+ const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis'].includes(p.sci)||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
+ const naturalHistory=hazard||study==='作物观察'||['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
  const note=hazard|| (d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -438,7 +439,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${legal(p,tab)}
   ${noticePanel(p,d,tab,uid)}
   ${note&&!headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}
-  <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':'香气与味道'}</h3>
+  <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':study?'实验配方的香气与味道':'香气与味道'}</h3>
   ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
   ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}
   </section>
