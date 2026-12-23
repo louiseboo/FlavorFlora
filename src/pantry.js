@@ -2,6 +2,7 @@ import { data, collate, inlineRecord, tabs, nutrientTotal, catalogTotal } from '
 import { amount, byId, unique, foodGroups, norm, herbs } from './data'
 import { topics, topicLinks } from './topics'
 import { seasoningIndex } from './seasoning'
+import { folios, nutrientTopics } from './folios'
 import { btn, icon, link, select, topHero, empty, esc, $, portrait } from './ui'
 
 const samples = ['local', 'food', 'composition']
@@ -277,7 +278,7 @@ function indexPage() {
   }
   return `<div class="wrap inner pantryIndex">
     <div class="indexHead"><h1>食材总索引</h1>
-      <p>全库 ${amount(catalogTotal)} 条记录，按七个主题选读。<br>主题间会有重叠，物种、产品和成分样本分别计数。</p>
+      <p>全库 ${amount(catalogTotal)} 条记录，另有 ${amount(folios.length)} 张图文详卡。<br>其中 ${amount(nutrientTotal)} 份成分样本可在 ${amount(nutrientTopics)} 张卡里按地区、部位和做法对照。</p>
       <a data-act="go:atlas" href="#atlas">浏览 ${Object.keys(tabs).length} 个资料库 ${icon('ArrowRight', 16)}</a>
     </div>
     <div class="indexGrid">${Object.entries(topics)
@@ -296,7 +297,7 @@ function indexPage() {
       .join('')}
     <div class="indexEnd"><h2>从名字出发</h2><p>同一株芫荽，叶子是香菜，干果是香料。同一件食材，在不同资料里也会有不同名字。</p>${btn('find', '搜索全站 ' + icon('Search', 17), 'textbutton')}${btn('about', '资料来源 ' + icon('ArrowRight', 17), 'textbutton')}</div>
     </div>
-    <p class="meta">本索引仍在补充。收录不代表所有部位可以食用，也不表示已获当地食品准入。</p>
+    <p class="meta">七个主题有重叠，物种、产品和成分样本分别计数。名录仍在补充，收录不代表所有部位都可食用，也不表示已获当地食品准入。</p>
   </div>`
 }
 

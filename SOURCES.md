@@ -85,7 +85,9 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [水分原值](src/folios/water.json)以来源和样本编号共同定位。[提取脚本](scripts/pantry/water.py)逐条核对名称与单位，读取 USDA 营养项 1051、台湾地区「水分」和日本 WATER 栏。四份源文件的版本及校验值见脚本。12,968 份记录中，12,959 份保留水分值或微量标记。未列的 9 份不补零。日本成分表的括号表示推定，Tr 表示微量。两份表都有 J04006 等 6 个编号，分别指向不同食物。
 
-- [台湾地区食品营养成分资料集](https://data.gov.tw/dataset/8543)的 2,213 条、[日本文部科学省成分表](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)的 2,538 条及美国 Foundation Foods 的 424 条均已关联图文主题。美国 SR Legacy 另有 6,772 条已关联。此处计原表记录，不代表不同物种的总数。鸡精、汤块、冲饮粉和油炸前后的冷冻样品分别注明取样状态。口香糖的特殊称重对象见[日本编表说明](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=313)。
+- [台湾地区食品营养成分资料集](https://data.gov.tw/dataset/8543)的 2,213 条、[日本文部科学省成分表](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)的 2,538 条及美国 Foundation Foods 的 424 条均已关联图文主题。美国 SR Legacy 的 7,793 条也已逐条关联。四表共 12,968 份样本，对应 2,193 个图文主题。此处计原表记录，不代表不同物种的总数。鸡精、汤块、冲饮粉和油炸前后的冷冻样品分别注明取样状态。口香糖的特殊称重对象见[日本编表说明](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=313)。
+- [美国中餐馆菜肴钠含量调查](https://www.ars.usda.gov/ARSUserFiles/80400525/Articles/NDBC38_ChineseRest.pdf#page=1)表 1 列出 12 类菜肴的样本数、均值、标准差、最小值、最大值及变异系数。[范围图](src/sodium-range.js)按菜名与 SR Legacy 的记录互相参照。两份来源分开列示。每份的换算结果以每百克原值乘以份量克数再除以 100，不能据此推算某家餐馆的实际数值。
+- [中文辨名](src/folios/names.txt)和[地区样品对照](src/folios/species-cases.json)保留各地原名。[旧地址索引](src/folios/previous.json)将重新归类的样本带到对应的详卡。鸡蛋豆腐、茶叶蛋、皮蛋和咸鸭蛋分开，蛋白、蛋黄与整蛋按[取样说明](src/sample-basis.js)辨别。
 - [六张样品图版](scripts/folios/assay-plates.mjs)按地方商品名和原始样品数据绘制，不推定物种。左侧一格一克水，右列为粗蛋白、膳食纤维和粗脂肪，各有独立量尺。[食物制品图解](scripts/folios/market.mjs)与[点心示意](scripts/folios/pastry.mjs)根据配料和形态绘制，不能据图推断精确比例。
 
 ## 本批标本与加工图
@@ -113,6 +115,8 @@ The MIT license covers original software and developer documentation. Data, edit
 
 - [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。
 - Weiwei Wang (2026), [Micro-morphological reference study of modern spices in Southeast Asia](https://doi.org/10.3389/fearc.2026.1961486)，*Frontiers in Environmental Archaeology*，图 1、3 至 7，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原图转存为 WebP，局部取景由网页完成，观察提示由图鉴编写。研究为每种香辛料选取一份商品样本。图 7 的混合粉盲测在七个有明确部位对应的主题中展示。同一张照片里的线索可比较，无法由此推定任意混合粉的配方或鉴别真伪。
+- [显微图逐图出处](scripts/folios/microscopes-2026.json)列出论文、图号、原图地址、校验值与许可。共用一幅图时，各食材可以打开不同区域。图示材料包括分离的淀粉、整粒研粉与烹制后的组织，比较前先核对取样部位和处理方法。
+- [封面图注](src/folios/cover-context.json)随图片编号显示原料、同类对照、食用场景或示意图等信息。图集中的照片用于辨认形态，除非图注特别说明，无法代表某条成分样品的原件。
 - [显微图定位表](src/folios/micro-fields.json)按图源编号和食材编号指定初始视野。双图对照可以分别定位到两个来源图内部，切回单幅图版可看原图及其许可。不同视野的比例尺可能不同。
 
 ## 种子与果实的断层影像

@@ -7,6 +7,7 @@ import list from './folios/index.json'
 import searchIndex from './folios/search.json'
 import mainland from './folios/mainland.json'
 import previous from './folios/previous.json'
+import coverContext from './folios/cover-context.json'
 import concordance from './folios/lookup.json'
 import {byId,herbs,norm,url} from './data'
 import {esc,btn,icon} from './ui'
@@ -38,6 +39,7 @@ const catalogSpices=new Set(spices)
 export const otherSpiceCount=folios.filter(p=>!catalogSpices.has(p.key)&&p.groups.some(g=>g==='香辛料'||g==='香草')).length
 export const citationCount=folios.reduce((total,p)=>total+p.count,0)
 export const drawingCount=folios.reduce((total,p)=>total+illustrations(p).length,0)
+export const nutrientTopics=new Set(['local','composition','food'].flatMap(t=>Object.values(bySource[t]))).size
 export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).length,0)
 export const matchesRecord=(key,tab,uid)=>volume.has(key)&&Object.hasOwn(bySource,tab)&&bySource[tab][uid]===key
 // Only redirect previously published deep links when the original source
@@ -110,12 +112,16 @@ export function cardBody(p,lazy,medicine=false){
  const med=medicine&&p.med
  const attr=med?'quick:med:'+p.medIndex:'folio:'+p.key
  const title=med||p.name
+ // A sauce may be illustrated with a raw ingredient or a related dish.
+ // Keep the qualifier next to the image and tied to that particular photo.
+ const context=coverContext[p.key]
+ const caption=context?.[0]===p.cover?`<span class="coverContext">${esc(context[1])}</span>`:''
  const species=p.en||p.sci
  const sub=p.family||p.groups.find(n=>n!=='药食同源')||p.group
  const labels=p.notes.length?p.notes:p.parts.slice(0,3)
  const line=labels.length?labels:[(p.count+illustrations(p).length)+' 幅图版']
  return `<button type="button" class="opencard expandedCard" data-act="${attr}" title="查看${esc(title)}">
-   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(p.cover)}"></span>
+   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(p.cover)}">${caption}</span>
    <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${esc(sub)}</span>
    <span class="cardtext"><strong>${esc(title)}</strong>${species?`<span class="en" lang="${p.en?'en':'la'}">${esc(species)}</span>`:''}</span>
    <span class="tags">${line.map(n=>'<span>'+esc(n)+'</span>').join('')}</span>

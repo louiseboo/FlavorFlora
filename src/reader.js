@@ -1,3 +1,4 @@
+import { surveyChart } from './sodium-range'
 import { waterLine } from './moisture'
 import { isExtract, gumNote, sampleState } from './sample-basis'
 import {blendSheet,blendJump} from './blends'
@@ -54,6 +55,7 @@ const caution={
  sting:'这种鱼的硬棘可能造成毒刺伤。请勿徒手接触或自行处理，样本仅供识别和资料对照。',
  ciguatera:'部分热带海域的这类鱼有雪卡毒素中毒记录。外观、气味和肉质无法辨毒，高温烹煮也不能可靠破坏毒素。请勿自行采食。',
  oilfish:'这种鱼的脂质含有难以消化的蜡酯，食用后可能排油、腹泻。请勿当作鳕鱼食用。这里只记录物种、样本与风险。',
+ finRecord:'本页保留美国旧样本作饮食史资料，原表没有说明鲨鱼物种和来源。请关注鲨鱼保育，仿翅示例与原样品分开阅读。',
  fishArchive:'原始鱼类资料注明有毒性。这里只记录名称、形态和样本数据，请勿据此采捕、食用或试味。',
  puffer:'河鲀有致命中毒风险，普通烹调不能可靠去毒。请勿自行鉴别、加工或试吃。成分表收录样本不代表中国大陆允许经营。',
  apricotDrink:'未处理的苦杏仁有中毒风险。请勿凭图采食、试尝或自制饮料。食品标签上的原料名称和来源请分开核对。',
@@ -101,6 +103,7 @@ export function medium(id,caption=''){
  if(id.startsWith('v'))return '形态示意'
  if(id.startsWith('s'))return '种检样本'
  if(/HMS Challenger \(1880\)| · 1867 · 1992-0035/.test(title))return '历史图绘'
+ if(id.startsWith('jmed'))return microscopeRoles(id)?'论文显微图':'论文图'
  if(id.startsWith('o')&&microscopeRoles(id))return '论文显微图'
  if(id.startsWith('o'))return '论文图'
  if(id.startsWith('h')||/馆藏标本|腊叶标本|标本馆藏|植物标本|[Hh]erbarium .*sheet/.test(context))return '馆藏标本'
@@ -397,8 +400,8 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','hijiki'].includes(d.caution)
- const naturalHistory=['puffer','ciguatera','oilfish','fishArchive'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
+ const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
+ const naturalHistory=['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
  const note=d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -434,6 +437,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
   ${blendSheet(p.key,current)}
+  ${surveyChart(p.key,tab,uid,book)}
   ${portionGuide(p.key,d.samples,tab,uid)}
   ${nutletEntry(p.key)}
   ${sectionChapter(p.key)}

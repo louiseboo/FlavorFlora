@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
 const json = name => JSON.parse(fs.readFileSync(name, 'utf8'))
@@ -7,6 +8,26 @@ const details = json('src/folios/closeups.json')
 const book = json('public/data/dossiers.json')
 const images = Object.values(book).flatMap(item => item.photos)
 const credits = json('public/data/plateCredits.json')
+// Multiple panels can share the same article and page. The individual
+// photographs and their credits must survive the standalone build intact.
+const lab = json('scripts/folios/microscopes-2026.json')
+assert.deepEqual(Object.keys(lab).sort(), Object.keys(credits).filter(id => id.startsWith('jmed')).sort())
+assert.ok(Object.keys(lab).length >= 35)
+const hashes = new Set()
+for (const [id, record] of Object.entries(lab)) {
+  const [title, by, license, terms, source] = credits[id]
+  assert.ok(title && by && record.panel && images.some(([key]) => key === id), id)
+  assert.match(record.original, /^10\.\d+\//)
+  assert.equal(license, 'CC BY 4.0')
+  assert.equal(terms, 'https://creativecommons.org/licenses/by/4.0/')
+  assert.equal(source, record.source)
+  assert.match(source, /^https:\/\/(?:pmc\.ncbi\.nlm\.nih\.gov|mdpi-res\.com|www\.frontiersin\.org)\//)
+  assert.match(record.sha256, /^[a-f0-9]{64}$/)
+  const image = fs.readFileSync('public/cabinet/' + id + '.webp')
+  assert.equal(createHash('sha256').update(image).digest('hex'), record.asset, id)
+  assert.ok(!hashes.has(record.asset), id)
+  hashes.add(record.asset)
+}
 let total = 0
 for (const [id, [width, height, parts]] of Object.entries(details)) {
   assert.match(id, /^(?:[a-z][a-z0-9]+|p[0-9]+-[a-z0-9]+)$/)
@@ -108,6 +129,29 @@ for (const {plates} of Object.values(editions)) {
 
 const guides = json('src/folios/observations.json')
 const additional = json('src/folios/more-observations.json')
+assert.equal(details.jmedginkgo[2].meal[1], '粉部')
+assert.equal(details.jmedginkgo[2].thin[1], '籽干')
+assert.ok(!fields.jmedginkgo)
+assert.equal(fields.jmedricestarch.B1202, 'starch')
+assert.equal(fields.jmedfivestarch.S179, 'potato')
+assert.equal(fields.jmedfivestarch.S174, 'maize')
+assert.equal(fields.jmedfivestarch.B1202, 'rice')
+assert.equal(fields.jmedfivestarch.K152, 'cassava')
+assert.equal(fields.jmedfivestarch.T96, 'wheat')
+assert.equal(fields.jmedrinda.B1246, 'air')
+assert.equal(fields.jmedrindb.B1246, 'close')
+assert.equal(fields.jmedmuffinsem.B1268, 'plain')
+assert.equal(fields.jmedricemicrob.B1259, 'mid')
+assert.equal(fields.jmedricestarch.S180, 'flour')
+assert.equal(fields.jmedricebran.B1234, 'high')
+assert.equal(fields.jmedtealeaf.C72, 'cold')
+assert.equal(fields.jmedtremella.K239, 'coarse')
+assert.equal(fields.jmedstarchb.M21, 'fresh')
+assert.ok(!details.jmedstarchb[2].fresh[1].includes('粉'))
+assert.ok(details.jmedninesteps[2].nine[6].includes('烘箱'))
+assert.deepEqual(additional.M16.mill[4], ['kernel', 'tileb'])
+assert.deepEqual(additional.M21.grain[4], ['fresh', 'hot'])
+assert.deepEqual(additional.M6.cells[4], ['', 'pores'])
 // A caption or a substitute of the wrong plant part must not satisfy these views.
 for (const [key,slug,expected] of [
   ['M5','seeds','center'], ['M50','fruit','scar'], ['M36','stone','chambers'],

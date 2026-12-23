@@ -11,7 +11,9 @@ import {medicineCSV} from '../src/medicine-csv.js'
 
 const desktop=process.argv.includes('--folder')
 if(desktop)fs.mkdirSync('.cache',{recursive:true})
-else await build()
+// A standalone folder build must include the current source, even after
+// a previous release. Only reuse dist when explicitly bundling it twice.
+if(!desktop || !process.argv.includes('--reuse-dist')) await build()
 fs.writeFileSync('dist/data/food-medicine-cn.csv',medicineCSV(JSON.parse(fs.readFileSync('src/regulations.json','utf8'))))
 const read=p=>fs.readFileSync('dist/'+p,'utf8')
 const file=ext=>{

@@ -1,4 +1,10 @@
 /* A plate, a reading column and the original source record share one scroll. */
+.art .coverContext{
+ position:absolute;inset:auto auto 0 0;padding:4px 9px 4px 7px;
+ font:500 clamp(12px,.91vw,14px)/1.5 var(--sans,system-ui,sans-serif);
+ color:var(--ink);background:var(--paper);border-top-right-radius:2px;
+ letter-spacing:.02em;white-space:normal;max-width:100%;
+}
 .expandedCard .en{font-size:clamp(15px,1.15vw,19px);line-height:1.22;color:var(--muted)}
 .expandedCard .cardId,.expandedCard .cardtext{overflow-wrap:anywhere}
 .expandedCard .cardtext{line-height:1.45;row-gap:5px}

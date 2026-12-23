@@ -155,7 +155,7 @@ try {
   const { loadFolios, folioHtml, labels, viewer, medium, findImage } =
     await server.ssrLoadModule('/src/reader.js')
   const {
-    volume,
+    volume, cardBody, nutrientTopics,
     sourceUid,
     fromSource,
     picturePath,
@@ -171,6 +171,21 @@ try {
   ),['same','same','unknown','unknown','unknown','unknown','unknown','unknown','different','different'])
   const {peerPlates,nameNotesByKey,nameContrast} = await server.ssrLoadModule('/src/kinship.js')
   const {nameMatch,regionRows,readRegions,regionAddress} = await server.ssrLoadModule('/src/regional-names.js')
+  assert.equal(nutrientTopics,new Set(['food','composition','local'].flatMap(t=>Object.values(records.bySource[t]))).size)
+  const coverContext = json('src/folios/cover-context.json')
+  const uniqueCovers = new Map()
+  for (const p of volume.values()) {
+    const digest=createHash('sha256').update(fs.readFileSync('public/'+picturePath(p.cover))).digest('hex')
+    assert.ok(!uniqueCovers.has(digest),`duplicate covers ${p.key} ${uniqueCovers.get(digest)}`)
+    uniqueCovers.set(digest,p.key)
+  }
+  for (const [key,[photo,label]] of Object.entries(coverContext)) {
+    const p=volume.get(key)
+    assert.equal(p.cover,photo,key)
+    assert.ok(label.length>=2 && label.length<=12 && cardBody(p,true).includes(label),key)
+  }
+  assert.match(cardBody(volume.get('K395'),true),/棕榈仁油/)
+  assert.match(cardBody(volume.get('K397'),true),/液态酱油/)
   const previousTopics = json('src/folios/previous.json')
   for(const [key,sets] of Object.entries(previousTopics)){
     assert.ok(volume.has(key))
@@ -1278,8 +1293,8 @@ try {
   ]) for (const id of ids) assert.equal(bySource[table][id], key, table + ' ' + id)
 
   let linked = 0
-  assert.equal(siblingSets.size,83)
-  assert.equal(Object.keys(china).length,409)
+  assert.equal(siblingSets.size,88)
+  assert.equal(Object.keys(china).length,414)
   assert.equal(linkIDs.size,932)
   assert.ok(compareCount>=603,compareCount)
   const rawTables = new Map()
@@ -1305,13 +1320,12 @@ try {
     for (const [i, row] of rows.entries()) {
       const uid = sourceUid(tab, row)
       const key = index[uid]
-      // Entire USDA Foundation table plus all SR Legacy rows in the
-      // completed chapters. These are sample IDs, not unique ingredients.
-      if ((tab === 'composition' && uid.startsWith('F')) ||
-          (tab === 'food' && [3,7,8,9,11,12,14,16,17,18,19,22,24].includes(row[2])) ||
-          (tab === 'composition' && [0,1,2,3,4,5,6,7,8,10,11,12,13,16].includes(row[2])) ||
-          (tab === 'local' && ['乳品类','坚果及种子类','水果类','油脂类','淀粉类','糖类','肉类','蛋类','调味料及香辛料类','谷物类','豆类'].includes(row[2]))) {
+      // Each imported nutrition row must be traceable in both directions,
+      // including brand variants and both US editions. Keep the sample ID.
+      if (rawTables.has(tab)) {
         assert.ok(key, `${tab} / ${uid} has no illustrated topic`)
+        const matches = book[key].samples.filter(([t, u]) => t === tab && u === uid)
+        assert.equal(matches.length, 1, `${key} / ${tab} / ${uid}`)
       }
       if (!key) continue
       assert.ok(!seen.has(uid))
@@ -1353,6 +1367,20 @@ try {
     }
     assert.deepEqual(seen, set(Object.keys(index)), tab)
   }
+  for (const [tab, expected] of [['food',7793], ['local',2213], ['composition',2962]]) {
+    assert.equal(rawTables.get(tab).size, expected, tab)
+    assert.deepEqual(set(Object.keys(bySource[tab])), set(rawTables.get(tab).keys()), tab)
+  }
+  // A reverse check also catches one ID assigned to two different folios.
+  const placed = new Set()
+  for (const [key, {samples = []}] of Object.entries(book)){
+    for (const [tab, uid] of samples) if (rawTables.has(tab)){
+      assert.equal(bySource[tab][uid], key, tab+' '+uid)
+      assert.ok(!placed.has(tab+'/'+uid),tab+' '+uid)
+      placed.add(tab+'/'+uid)
+    }
+  }
+  assert.equal(placed.size, 12968)
   // Reconcile the four supplementary files by source ID, including the
   // negative index. Missing values, trace, estimates and assumed zeros differ.
   const missing = json('src/folios/chemistry-missing.json')
@@ -1420,6 +1448,143 @@ try {
     const entries=picks.map(i=>rawTables.get(rows[i][0]).get(rows[i][1]))
     return readingTable(key,rows,picks,entries)
   }
+  // Food identity, processing and laboratory weights must survive consolidation.
+  for(const [id,key] of [
+    ['169816','B1175'],['169817','B1175'],['169820','B1174'],['168994','B1176'],
+    ['169694','B1195'],['169750','B1194'],['169713','B1234'],['174532','B1149']
+  ]) assert.equal(bySource.food[id],key,id)
+  assert.equal(book.B1149.caution,'finRecord')
+  assert.match(book.B1176.caution,/35195/)
+  assert.equal(bySource.local.A0420101,'S174')
+  assert.equal(bySource.composition.J01070,'B1199')
+  assert.equal(bySource.composition.J02030,'B1202')
+  assert.notEqual(bySource.composition.J02030,bySource.composition.J01158)
+  for (const id of ['jmedhoney','jmedginkad','jmedginkeg','jmedricestarch','jmedfivestarch','jmedricebran']) assert.equal(microscopeRoles(id),'微末')
+  for (const id of ['jmedrinda','jmedrindb','jmedricemicroa','jmedricemicrob','jmedmuffinsem']) assert.equal(microscopeRoles(id),'微剖')
+  assert.match(mealComparison('B1126','171571','172925'),/干汤料[\s\S]*冲调后/)
+  assert.match(mealComparison('B1130','171146','174537'),/浓缩原汤[\s\S]*牛奶调汤/)
+  assert.match(mealComparison('B1130','174537','174553'),/等体积/)
+  assert.match(mealComparison('B1146','171608','172897'),/干汤料[\s\S]*牛奶调汤/)
+  for(const [key,lean,coat] of [
+    ['B1368','170356','170756'],['B1369','170741','170346'],
+    ['B1370','170345','170349'],['B1371','170352','170751']
+  ]) {
+    for(const [a,b] of [[lean,coat],[coat,lean]]) {
+      const page=mealComparison(key,a,b)
+      assert.match(page,/炸后取肉/)
+      assert.match(page,/连皮裹粉/)
+      assert.match(page,/剥前和剥后/)
+      assert.doesNotMatch(page,/comparisonSummary/)
+    }
+  }
+  assert.match(basisNote('170755'),/不含里面的鸡肉/)
+  assert.match(mealComparison('B193','172112','173297'),/复热前/)
+  assert.match(mealComparison('B1373','171514','171515'),/微波制熟[\s\S]*未烹裹粉/)
+  assert.match(mealComparison('B1363','168783','169605'),/布丁干料[\s\S]*全脂奶调制/)
+  assert.match(mealComparison('B1364','168949','168950'),/吸收水分/)
+  for(const id of ['168950','168952','173348'])assert.match(basisNote(id),/人造黄油的脂肪比例/)
+  for(const [table,id,key] of [
+    ['food','168446','B1390'],['composition','F2261422','B1390'],['local','B0720101','S179'],
+    ['composition','J02021','B1389'],['composition','J02034','S179'],
+    ['local','R4100401','B1385'],['local','K0150201','B1381']
+  ]) assert.equal(bySource[table][id],key)
+  assert.equal(book.B1390.photos[0][0],'jmedspudpans')
+  assert.match(mealComparison('B1381','K0150201','172187'),/三大匙/)
+  assert.match(mealComparison('B1383','173299','173311'),/热饼含糖浆/)
+  assert.match(mealComparison('B1385','R4100401','J02020'),/冷冻薯条[\s\S]*冷冻后炸/)
+  assert.match(mealComparison('B1385','J02067','J02020'),/鲜薯现炸[\s\S]*冷冻后炸/)
+  assert.match(mealComparison('B1389','170039','170040'),/调制时仍可能加入/)
+  assert.match(mealComparison('B1395','170449','170450'),/烤薯干料[\s\S]*干料调制/)
+  for(const id of ['jmedspudmicro','jmedspudsems'])assert.equal(microscopeRoles(id),'微末')
+  for(const id of ['jmedicein','jmedcocoabutter','jmedfrysurface','jmedgumgel'])assert.equal(microscopeRoles(id),'微剖')
+  // USDA/ARS Table 1 reports a sample range, distinct from the SR Legacy row.
+  const {restaurantSurvey, weightRange, surveyChart, hasSurvey} = await server.ssrLoadModule('/src/sodium-range.js')
+  const {scaleAmount} = await server.ssrLoadModule('/src/portion.js')
+  assert.equal(new Set(restaurantSurvey.map(x=>x[0])).size,12)
+  const surveyMeans = new Map()
+  for (const [id,,key,n,mean,sd,min,max,cv] of restaurantSurvey) {
+    assert.ok(n>=9 && n<=14 && 0<min && min<mean && mean<max && max<=1000)
+    assert.ok(Math.abs(100*sd/mean-cv)<1)
+    assert.equal(bySource.food[id],key)
+    assert.ok(hasSurvey('food',Number(id)) && !hasSurvey('local',id))
+    const chart=surveyChart(key,'food',id,book)
+    assert.ok(chart.includes(min+'–'+max+' mg') && chart.includes('NDBC38_ChineseRest.pdf'))
+    assert.equal((chart.match(/data-act="sample:/g)||[]).length,11)
+    assert.ok(!chart.includes(':-1'))
+    assert.equal(surveyChart(key,'composition','F'+id,book),'')
+    const sr=rawTables.get('food').get(id)[8]
+    if(mean!==sr)surveyMeans.set(id,[mean,sr])
+  }
+  assert.deepEqual([...surveyMeans],[['168072',[393,409]],['167678',[431,413]],['167668',[361,387]]])
+  assert.match(surveyChart('B1431',null,null,book),/sample:B1431:0/)
+  assert.match(basisNote('168084'),/无面无肉/)
+  assert.match(basisNote('167677'),/含面无肉/)
+  assert.match(weightRange('167674',50,scaleAmount),/48.5–245 mg/)
+  assert.equal(weightRange('167674',NaN,scaleAmount),'')
+  assert.equal(weightRange('168081',50,scaleAmount),'')
+  assert.equal(surveyChart('B1429','food','168081',book),'')
+  assert.match(basisNote('168062'),/不含面/)
+  assert.match(basisNote('172094'),/购入鲜面/)
+  assert.match(mealComparison('B1443','169769','169770'),/煮面吸入的水/)
+  assert.match(mealComparison('B1443','173340','173341'),/2% 牛奶和 80%/)
+  assert.match(mealComparison('B1440','168960','173333'),/冷冻未调制[\s\S]*冷冻后制熟/)
+  assert.match(mealComparison('B1436','173328','172113'),/罐装面食[\s\S]*冷冻未调制/)
+  assert.match(mealComparison('B1464','168792','168793'),/干重/)
+  assert.match(mealComparison('B1464','169616','168789'),/加奶/)
+  assert.match(mealComparison('B1466','167953','167957'),/原汁比例/)
+  assert.match(mealComparison('B1477','168803','169626'),/空气主要改变体积/)
+  assert.match(mealComparison('B1475','168800','168845'),/人造黄油/)
+  assert.match(mealComparison('B1476','168802','169620'),/干粉还未调拌/)
+  for (const [tab,uid,key] of [
+    ['local','Q6100101','B1498'],['local','Q6100201','B1502'],['local','Q6100301','B1503'],
+    ['local','Q6100501','B1499'],['composition','J15115','B1499'],['composition','J15116','B1498'],
+    ['composition','J15137','B1501'],['composition','J15186','B1500'],['composition','J15187','B1500']
+  ]) {
+    assert.equal(bySource[tab][uid],key)
+    assert.equal(json('src/folios/previous.json').S107[tab][uid],key)
+  }
+  assert.deepEqual(mainlandLinks('B1498'), [[1466,'巧克力(牛奶)']])
+  assert.match(mealComparison('B1499','167571','Q6100501'),/可可脂比例/)
+  assert.match(mealComparison('S107','170274','170273'),/分组权重/)
+  assert.match(mealComparison('B1500','J15187','169690'),/用糖量的一半/)
+  assert.equal(bySource.local.Q6100401,'B1505')
+  assert.equal(json('src/folios/previous.json').S107.local.Q6100401,'B1505')
+  assert.match(mealComparison('B1505','167689','169582'),/整粒果仁/)
+  assert.match(mealComparison('B1245','169652','170670'),/净重/)
+  assert.equal(bySource.food['169630'],'B1519')
+  assert.equal(bySource.food['170669'],'B1519')
+  assert.match(mealComparison('B1519','169630','170669'),/21 千卡/)
+  assert.match(mealComparison('B1521','169589','169643'),/小粒装/)
+  assert.match(mealComparison('B1520','169059','169624'),/种类和占比/)
+  assert.match(mealComparison('B1523','167997','167582'),/加拿大/)
+  assert.match(mealComparison('B1525','168756','167701'),/常规版/)
+  assert.match(mealComparison('B1522','167994','168818'),/Almond/)
+  assert.match(basisNote('169881'),/590 千卡/)
+  // Regional names for egg dishes refer to both the cooking method and the ingredient.
+  assert.equal(bySource.composition.J12017,'B1532')
+  assert.equal(rawTables.get('composition').get('J12017')[1],'鸡蛋豆腐')
+  assert.equal(bySource.local.K0150301,'B1539')
+  assert.notEqual(bySource.composition.J12017,bySource.local.K0150301)
+  assert.equal(bySource.composition.J12006,bySource.food['172186'])
+  assert.equal(bySource.local.K0123201,bySource.food['173423'])
+  assert.notEqual(bySource.local.K0214102,bySource.local.K0214801)
+  assert.match(mealComparison('B1533','J12018','J12019'),/高汤/)
+  assert.match(mealComparison('B1539','K0150302','K0150303'),/等重的水/)
+  assert.match(mealComparison('B1537','K0120102','K0120103'),/浸泡/)
+  assert.match(mealComparison('B1537','K0120602','K0120802'),/分[别开]折算/)
+  assert.match(mealComparison('B1541','K0123101','K0123201'),/锅底/)
+  assert.match(mealComparison('B1543','K0214101','K0214102'),/同一枚蛋/)
+  assert.match(json('src/photos.json')['91-39'][1],/^Glass of milk\.jpg$/)
+  assert.deepEqual(json('src/photos.json')['91-39'].slice(1),json('public/data/plateCredits.json')['p91-39'])
+  for (const [tab,id,key,word] of [
+    ['food','173424','K110',/熟鸡蛋/],['composition','J12010','K110',/蛋黄/],
+    ['food','170914','K387',/蓝莓/],['composition','J02018','K151',/蒸过/],
+    ['composition','J12022','B1381',/日式/],['local','E5300105','K216',/罗马/]
+  ]) assert.match(book[key].photos.find(ph=>ph[0]===records.thumbnail[tab][id])?.[2],word,id)
+  assert.match(json('src/photos.json')['73-31'][1],/^Matcha stone mill /)
+  assert.deepEqual(json('src/photos.json')['73-31'].slice(1),media['p73-31'])
+  assert.match(book.C72.photos.find(row=>row[0]==='p73-31')[2],/石磨/)
+  assert.match(book.C278.photos.find(row=>row[0]==='p30-2')[2],/花瓣/)
   // A zero, a missing result, a trace and an estimate are four separate observations.
   const { waterValue, waterLine } = await server.ssrLoadModule('/src/moisture.js')
   const water = json('src/folios/water.json')
@@ -1620,7 +1785,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[436,336,363,263,281])
+  assert.deepEqual(overlapCounts,[451,341,377,267,284])
   assert.equal(bySource.food['172706'],'B882')
   assert.equal(bySource.local.Q0900201,'B882')
   assert.equal(bySource.composition.J15074,'B882')

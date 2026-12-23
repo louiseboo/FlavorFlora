@@ -302,5 +302,176 @@
   },
   "oc048f24a6a10d": {
     "C119": "field"
+  },
+  "jmedpurslanea": {
+    "M7": ""
+  },
+  "jmedpurslaneb": {
+    "M7": ""
+  },
+  "jmedpurslanec": {
+    "M7": ""
+  },
+  "jmedpurslaned": {
+    "M7": ""
+  },
+  "jmedpurslanee": {
+    "M7": ""
+  },
+  "jmedpurslanef": {
+    "M7": ""
+  },
+  "jmedpurslaneg": {
+    "M7": "field"
+  },
+  "jmedhoney": {
+    "M75": "sdmd"
+  },
+  "jmednuts": {
+    "M16": "starch"
+  },
+  "o869ac44db979d": {
+    "M29": "inside"
+  },
+  "jmedginkad": {
+    "M16": "tileb"
+  },
+  "jmedginkeg": {
+    "M16": "tileg"
+  },
+  "jmedstarcha": {
+    "M21": "hot"
+  },
+  "jmedstarchb": {
+    "M21": "fresh"
+  },
+  "jmedhawthorn": {
+    "M6": "skin"
+  },
+  "jmedtealeaf": {
+    "C72": "cold"
+  },
+  "jmedtremella": {
+    "K239": "coarse"
+  },
+  "jmedmorel": {
+    "R288": "normal"
+  },
+  "jmedstrawberry": {
+    "K195": "middle"
+  },
+  "jmedricestarch": {
+    "B1202": "starch",
+    "S180": "flour"
+  },
+  "jmedriceinside": {
+    "B1202": "free"
+  },
+  "jmedbransem": {
+    "S112": "layer"
+  },
+  "jmedbranwet": {
+    "S112": "section"
+  },
+  "jmedoatcut": {
+    "K96": "outer"
+  },
+  "jmedoatfraction": {
+    "B1213": "outer"
+  },
+  "jmedricebran": {
+    "B1234": "high"
+  },
+  "w2552efc67a671": {
+    "B1202": ""
+  },
+  "jmedfivestarch": {
+    "S179": "potato",
+    "S174": "maize",
+    "K152": "cassava",
+    "B1202": "rice",
+    "T96": "wheat",
+    "B1255": "cassava",
+    "B1266": "rice",
+    "B1267": "maize"
+  },
+  "jmedmuffinsem": {
+    "B1268": "plain"
+  },
+  "jmedrinda": {
+    "B1246": "air"
+  },
+  "jmedrindb": {
+    "B1246": "close"
+  },
+  "jmedricemicroa": {
+    "B1259": "skin"
+  },
+  "jmedricemicrob": {
+    "B1259": "mid"
+  },
+  "jmedspudmicro": {
+    "B1390": "boil"
+  },
+  "jmedspudsems": {
+    "B1390": "cold"
+  },
+  "jmedfrysurface": {
+    "B1385": "oil"
+  },
+  "jmedpastasem": {
+    "S114": "plain"
+  },
+  "jmedicein": {
+    "S100": "slice"
+  },
+  "jmedicecool": {
+    "S100": "end"
+  },
+  "jmedice3d": {
+    "S100": "fast"
+  },
+  "jmedcocoabutter": {
+    "S106": "raw"
+  },
+  "jmedchocolatect": {
+    "S107": "fresh"
+  },
+  "jmedgumgel": {
+    "B980": "both",
+    "T100": "low",
+    "K113": "base"
+  },
+  "jmedguarsem": {
+    "B1462": "first",
+    "C83": "double"
+  },
+  "jmedrennetsem": {
+    "B1464": "milk",
+    "B1465": "milk",
+    "S89": "milk"
+  },
+  "jmedpralineme": {
+    "S107": "fine",
+    "R258": "coarse",
+    "B1503": "coarse"
+  },
+  "jmedpralinetime": {
+    "S107": "four",
+    "R258": "end",
+    "B1503": "end"
+  },
+  "jmedchocflour": {
+    "S107": "plain"
+  },
+  "jmedcocoapolar": {
+    "S106": "end"
+  },
+  "jmedbluegel": {
+    "B347": "foam",
+    "B980": "airy"
+  },
+  "jmedmilkdry": {
+    "S99": "medium"
   }
 }

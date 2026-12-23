@@ -1,0 +1,46 @@
+.sodiumSurvey {
+  margin: 24px 0;
+  border-block: 1px solid var(--line);
+  padding: 18px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.folioText .sodiumSurvey p, .folioText .measurePanel [data-sodium] {
+  font: 14px/1.78 var(--sans);
+  color: var(--muted);
+  margin: 10px 0;
+}
+.measurePanel [data-sodium] strong {color:var(--deep)}
+.sodiumSurvey summary { font:600 15px/1.7 var(--sans); padding: 10px 0; color:var(--deep); cursor:pointer; }
+.sodiumSurvey .sodiumRow {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  text-align:left;
+  width:100%;
+  min-width:0;
+  gap:4px;
+  padding:12px 5px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font:14px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.sodiumSurvey .sodiumRow > span:is(:nth-child(2),:last-child) {justify-self:end}
+.sodiumSurvey > .sodiumRow {border:0; padding-bottom:8px; border-bottom:1px solid var(--line)}
+.sodiumSurvey > .sodiumRow .sodiumTrack {grid-row:3;margin-bottom:23px}
+.sodiumSurvey > .sodiumRow .sodiumTrack::before,.sodiumSurvey > .sodiumRow .sodiumTrack::after {position:absolute;top:10px;font:12px/1.5 var(--sans);color:var(--muted)}
+.sodiumSurvey > .sodiumRow .sodiumTrack::before{content:'0';left:0}
+.sodiumSurvey > .sodiumRow .sodiumTrack::after{content:'1,000 mg';right:0}
+.sodiumSurvey button.sodiumRow:is(:hover,:focus-visible),
+.sodiumSurvey details .sodiumRow[aria-current] {background:#eef1eb}
+.sodiumName, .sodiumRow strong {font-weight:600; color:var(--deep)}
+.sodiumName svg {vertical-align:middle; margin-inline-start:4px}
+.sodiumTrack {
+  position:relative;
+  height:2px;
+  margin:9px 0;
+  background:var(--line);
+  grid-column:1/-1;
+}
+.sodiumTrack i,.sodiumTrack b {position:absolute;top:50%;background:var(--green)}
+.sodiumTrack i {height:4px;transform:translateY(-50%)}
+.sodiumTrack b {width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;outline:2px solid var(--paper);background:var(--deep)}

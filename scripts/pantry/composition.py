@@ -144,8 +144,6 @@ for r in it:
         stem = re.sub(r"^[＜（［][^＞）］]+[＞）］]\s*", "", stem)
     key = stem.strip().split()[0]
     zh = ja[r[0],key]
-    if key == "だいこん" and "葉" in stem.split()[1:]:
-        zh = "萝卜叶"
     # タルト names a filled sponge roll in the wagashi section and a tart in pastries.
     if key == "タルト" and "（和菓子）" in name:
         zh = "日式豆沙蛋糕卷"
@@ -173,13 +171,25 @@ for r in it:
         zh = '猪源明胶'
     elif zh in {'猪','鸡','牛'} and '肉' in terms:
         zh += '肉'
-    if key == '鶏卵' and '蛋清粉' in terms:
-        zh = '蛋清粉'
+    # In the egg group, 豆腐 describes the set texture of a custard.
+    # The four dish names are more useful search terms than the animal alone.
+    if r[0] == '12':
+        if 'たまご豆腐' in name:
+            zh = '鸡蛋豆腐'
+        elif 'たまご焼' in name:
+            zh = '玉子烧'
+        elif 'ピータン' in name:
+            zh = '鸭皮蛋'
+        elif key == '鶏卵' and '蛋清粉' in terms:
+            zh = '蛋清粉'
     if 'いり' in name.split() and r[0] == '12':
         terms = ['炒蛋' if t=='炒制' else t for t in terms]
     # Preserve Tr (trace), parentheses (estimates), and '-' as distinct values.
     vals = [v.strip() if isinstance(v,str) else v for v in (r[k] for k in fields)]
     zh, description = dish_label(r[0], zh, detail(zh, terms))
+    # Keep 葉 in the recorded state as well as in this display label.
+    if key == "だいこん" and "葉" in stem.split()[1:]:
+        zh = "萝卜叶"
     out.append(["J"+r[1],zh,int(r[0])-1,re.sub(r"\s+"," ",name).strip(),"MEXT",vals,None,description])
 wb.close()
 assert collections.Counter(r[4] for r in out)=={"MEXT":2538,"USDA":424}

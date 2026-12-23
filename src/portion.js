@@ -1,3 +1,4 @@
+import { hasSurvey, weightRange } from './sodium-range'
 import { waterLine } from './moisture'
 import { isExtract, sampleBasis, weightNote } from './sample-basis'
 import {esc, link} from './ui'
@@ -81,6 +82,7 @@ function result(values, g) {
 }
 export function servingPanel(tab, row, cache, collapsed=true) {
   if(!Object.hasOwn(portions,tab)) return ''
+  const survey = hasSurvey(tab,row[0])
   const values = portions[tab](row)
   const measures = tab==='food'?cache.measures[row[0]][1]:[]
   const selected = measures.find(m=>m[1].startsWith('tsp')) || measures[0]
@@ -92,7 +94,7 @@ export function servingPanel(tab, row, cache, collapsed=true) {
   const summary=isExtract(row[0]) ? '按溶出物重量换算' : defined ? label+'约 '+gram+' 克' : '按实际分量换算'
   const unitRef=weightNote(row[0]) || (measures.length?'分量和克重来自 USDA SR Legacy，原记录可在成分表下方查阅。':'')
   const explanation=tab==='composition'&&row[4]==='MEXT'?'括号保留推定值，Tr 表示微量。':''
-  return `<details class="further measurePanel"${collapsed?'':' open'}>
+  return `<details class="further measurePanel"${collapsed&&!survey?'':' open'}>
     <summary>${esc(summary)}${defined?' · 换算':''}</summary>
     ${tab==='food'?renderGallery(cache.helpings,row[0]):''}
     ${waterLine(tab,row[0])}
@@ -100,6 +102,7 @@ export function servingPanel(tab, row, cache, collapsed=true) {
       <label>${sampleBasis(row[0])}（克）<input type="number" inputmode="decimal" step="any" min="0.001" max="1000000" value="${gram}" data-mass></label>
     </div>
     <div class="portionResult" data-basis="${esc(JSON.stringify(values))}" aria-live="polite">${result(values,gram)}</div>
+    ${survey?`<p data-sodium="${row[0]}" aria-live="polite">${weightRange(row[0],gram,scaleAmount)}</p>`:''}
     <p>${unitRef}按本条每 100 克数据等比估算，缺项保留为 —。${explanation}仅作量感参考，不作摄入建议。</p>
   </details>`
 }
@@ -117,4 +120,6 @@ export function updatePortion(target) {
     title.textContent=select.value?select.selectedOptions[0].textContent+' · 换算':'按实际分量换算'
   }
   out.innerHTML=result(JSON.parse(out.dataset.basis),input.valueAsNumber)
+  const survey=panel.querySelector('[data-sodium]')
+  if(survey)survey.innerHTML=weightRange(survey.dataset.sodium,input.valueAsNumber,scaleAmount)
 }
