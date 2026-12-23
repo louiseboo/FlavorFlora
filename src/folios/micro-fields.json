@@ -489,5 +489,29 @@
   },
   "jmedocainside": {
     "B1585": "yellow"
+  },
+  "jmeddragonstarch": {
+    "M21": "native"
+  },
+  "jmeddragonglow": {
+    "M21": "polar"
+  },
+  "jmedtigerleaf": {
+    "M21": "slice"
+  },
+  "jmedchilcut": {
+    "B1590": "wall"
+  },
+  "jmedmonahair": {
+    "X155": "upper"
+  },
+  "jmedmonalip": {
+    "X155": "calyx"
+  },
+  "jmedmaripow": {
+    "B1607": "sem-a"
+  },
+  "jmedrosefreeze": {
+    "B1606": "middle"
   }
 }

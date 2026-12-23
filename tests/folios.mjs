@@ -1163,6 +1163,24 @@ try {
       field,
     )
   assert.deepEqual(used, set(Object.keys(media)))
+  const dried = json('scripts/folios/dried-botanicals.json')
+  const driedIds = Object.keys(dried)
+  const idBase = 'https://idtools.org/dried_botanical/'
+  assert.ok(driedIds.length >= 19)
+  assert.deepEqual(set(driedIds), set([...used].filter(id=>media[id][4].startsWith(idBase))))
+  assert.equal(set(Object.values(dried).map(r=>r.asset)).size,driedIds.length)
+  for (const [id, plate] of Object.entries(dried)) {
+    assert.match(plate.index, /^\d+$/)
+    assert.equal(plate.page, idBase+'index.cfm?packageID=1096&entityID='+plate.index)
+    assert.ok(plate.source.startsWith(idBase+'images/'))
+    assert.match(plate.title, /; photo by Julia Scher$/)
+    assert.match(plate.sha256, /^[a-f0-9]{64}$/)
+    assert.deepEqual(media[id].slice(1), [
+      'Julia Scher · USDA APHIS PPQ ITP', 'Public domain', idBase+'index.cfm?pageID=1320', plate.source
+    ])
+    const image = fs.readFileSync('public/'+picturePath(id))
+    assert.equal(createHash('sha256').update(image).digest('hex'), plate.asset, id)
+  }
   for (const id of Object.keys(seedMounts)) assert.ok(used.has(id), id)
   const cabinet = new Set()
   const paperURLs = new Set()
@@ -1251,7 +1269,12 @@ try {
   const priority = set([...spices, ...Object.values(bySource.med)])
   assert.equal(priority.size, 641)
   const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
-  assert.equal(taggedSpices.length,595)
+  assert.equal(taggedSpices.length,612)
+  // The name on a market stall may be a synonym, a species or a regional group.
+  for (const [key,alias] of [['G157','Lippia palmeri'],['C220','Porophyllum macrocephalum']]) {
+    assert.ok(volume.get(key).alias.includes(alias))
+    assert.equal(taggedSpices.filter(p => p.sci === alias).length,0)
+  }
   for(const [key,id] of [['B994','8297'],['B995','23735']]){
     assert.ok(taggedSpices.some(row=>row.key===key))
     assert.equal(bySource.world[id],key)

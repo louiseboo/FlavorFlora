@@ -29,6 +29,8 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
+- [Dried Botanical ID](https://idtools.org/dried_botanical/) 由 A. O. Tucker、A. J. Redford、J. Scher 与 M. D. Trice 编制（2010，Delaware State University 和 USDA APHIS PPQ ITP，查阅于 2026 年 12 月）。按[使用说明](https://idtools.org/dried_botanical/index.cfm?pageID=1320)核对逐图署名。本地仅收录[美国农业部作者 Julia Scher](https://idtools.org/dried_botanical/index.cfm?pageID=1319)署名的照片。[逐图记录](scripts/folios/dried-botanicals.json)含物种页、图注、原图链接和转码前后校验值。另列原站链接的装饰用或染色材料只供形态对照。
+
 - 首页的柠檬特写、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
 - 首页轮换的十篇[食材特写](src/stories.js)按照片编号对应 [署名表](src/photos.json) 和[柠檬组照](src/journal.js)。首幅为同源大图，缩放、转为 WebP，随版面裁切。
 - 新增[图文主题](public/data/dossiers.json)逐幅链接到[署名表](public/data/plateCredits.json)，含文件或材料名称、作者、许可、许可链接和原始页面。图中可包括同种其他品系、分类学对照或研究样本，见各幅图注。图像按原许可缩放、转为 WebP。研磨、种子和干燥状态分开标注。
@@ -131,6 +133,8 @@ The MIT license covers original software and developer documentation. Data, edit
 [蔬菜种子](https://doi.org/10.17632/dtpzbwwpm7.1)、[西红花](https://doi.org/10.17632/hm6jfgvwsm.3)、[西爪哇茶叶](https://doi.org/10.17632/23tn65xm7f.1)、[芫荽粉](https://doi.org/10.17632/spv86p66vx.1)、[小茴香粉](https://doi.org/10.17632/23ck4m43wx.1)及 [NIKOM 根与根茎标本](https://doi.org/10.5281/zenodo.23913572)取自开放数据，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。缩放和转码后的逐幅图名、作者与许可见[图版署名表](public/data/plateCredits.json)。粉末照片选取研究中的未掺入对照样，不用颜色判断纯度。
 
 ## 标本、学名和地区名
+
+- 名录用邱园对读 [Alsophila leichhardtiana](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A17017450-1) 与 Sphaeropteris australis、[Diospyros austroafricana](https://powo.science.kew.org/taxon/322106-1) 与 Diospyros pubescens Pers.。水产记录中的 [Nesiarchus nasutus](https://www.gbif.org/occurrence/2248713128) 为鱼卵，[Scyllarides brasiliensis](https://www.gbif.org/occurrence/2434350490) 为浸制标本。两者都保留馆藏材料的性质。
 
 - [馆藏登记表](scripts/fieldguide/specimen-register.json)记录新核对的 GBIF 图版、原鉴定名和数据集 DOI。可在 `https://doi.org/` 后加 DOI 查阅数据集。照片许可逐图核对，详见对应图注与原记录。
 - [图像索引](public/data/portraits.json)按学名指向一幅参考图，另列馆藏或文献入口。参考图可复用其他图册中的署名编号。`media` 每行依次为包名、偏移、字节数、来源类型、题名、作者或收藏机构、原许可、许可链接、原始记录。`record` 和 `existing` 表示名录配图，`synonym` 保留图源使用的不同学名，`group` 只展示该属的一个例种。杂交种缺图时列出已知亲本供对照。均不据此认定产地、可食部位或合法用途。

@@ -290,3 +290,10 @@ B1571 B1572 T63|Barnyard grass / Barnyard millet|都叫稗，哪一种能在成�
 B1574 R179|Teosinte / Baby corn|小小的穗子是野生玉米吗？|玉米笋是栽培玉米的幼嫩雌穗，趁籽粒还没长大便采下。teosinte 指玉米的多支野生近亲。低地的 parviglumis 和早期驯化有关，高地的 mexicana 与玉米发生过遗传交流。
 S56 B1581|Jícama / Ahipa|墨西哥豆薯和安第斯豆薯是一种东西吗？|中文都带豆薯，吃的也都是块根。墨西哥市场常见的 jícama 是豆薯，安第斯的 ahipa 属于同属的另一种。看学名末尾的 erosus 和 ahipa 最清楚。
 B1586 X34|Mashua / Nasturtium|叫旱金莲，就都挖块茎吗？|安第斯的 mashua 或 cubio 多指块茎旱金莲的地下块茎。沙拉里的 nasturtium 常是旱金莲的花和叶。两者同属，菜名和食用部位要一起看。
+C220 B1591 B1592|Pápalo / Pipicha|墨西哥的两把香草，哪把叶子更细？|Pápalo 常指蝶叶香草，旧资料里的 Porophyllum macrocephalum 归到它的大头变种。这里的 pipicha 按 P. linaria 收录。干旱西北部还有 P. gracile。三者都用芳香叶，查店招时还要看产地和学名。
+C308 B1593 B1594 B1607|Anisillo / Cempasúchil|野茴香和节日花市里的一大捧橙花|墨西哥词典把甜万寿菊、小花万寿菊和丝叶万寿菊都列在 anisillo 下。它们容易让人闻出茴香气。花市常见的 cempasúchil 另有万寿菊一页，可以比较日晒的花片和研磨粉。
+B1595 C324 G157 B1601|Orégano mexicano|一袋墨西哥牛至，能追到几个属？|新莱昂州有长花和布斯塔曼特两种 Poliomintha。北部还会把柠檬蜂香薄荷叫作 orégano。另一条线索在马鞭草科，索诺拉文献中的 Lippia palmeri 归到 L. origanoides，保留原名方便找资料。
+B1596 B1597|Laurel / Laurel de la sierra|月桂叶这三个字，到了墨西哥还能指谁？|墨西哥菜谱的 laurel 可以来自木姜子属。L. glaucescens 在市场上常见，新莱昂州山地另有 L. pringlei。地中海月桂是 Laurus nobilis，认科还不够，要看属名。
+B1598 B1599 B1600|Toronjil / Poleo|墨西哥的 toronjil 指哪一种草？|紫花墨西哥藿香在庭院里叫 toronjil morado。伊达尔戈和普埃布拉的 toronjil silvestre 还可能指墨西哥风轮菜。同属的长蕊风轮菜又有 nurité 和 poleo 这些叫法。
+B1603 B1604|Cilantro de monte / Sak hoben|两种大叶香草都和胡椒是亲戚吗？|墨西哥一些地区把有香菜气的斑叶椒草叫作 cilantro de monte。恰帕斯的 sak hoben 则对应大圆叶胡椒。两者同属胡椒科，一种长出细线般的穗，另一种叶脉从叶基放射。
+B1605 X62|Cherimole / Cardamomo|读到 cardamomo，先找果子来自哪里|墨西哥地方名录把雷内姜果也记作 cardamomo。普埃布拉北部山区的家庭剥取果实里的假种皮。香料罐里的绿豆蔻另属 Elettaria，常用的是蒴果和种子。

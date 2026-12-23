@@ -768,5 +768,131 @@
     "panel": "foods-13-04109-f010",
     "sha256": "372c3a2a72ffd5def1f89b50b29c0b9bef776c42bc35be3f385a215040383407",
     "asset": "976d27b4843659c1d58cdd2922fc660347337a8983f22e4f4a64efb4a550bcea"
+  },
+  "jmeddragonstarch": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7866584/figure/fsn32060-fig-0001/",
+    "original": "10.1002/fsn3.2060",
+    "panel": "fsn32060-fig-0001",
+    "sha256": "e2208ccac88c70079b2b3b53323d409481ca1f225c7fa7bfe79784407a99cef9",
+    "asset": "5fbe7f6efc3a800a5d157ac4df7c3d7cf0c7ae58539154a9f5f15d8be50cc483"
+  },
+  "jmeddragonglow": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7866584/figure/fsn32060-fig-0002/",
+    "original": "10.1002/fsn3.2060",
+    "panel": "fsn32060-fig-0002",
+    "sha256": "7223c82d027fb59535e5a1cf8c33572dae7579e8d961c32784fbae813b20f329",
+    "asset": "fd71231995106e9c7bb356fd812bf83557d502490f5f9756c40df87f520b3eff"
+  },
+  "jmedtigerleaf": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11069426/figure/f1/",
+    "original": "10.1093/hr/uhae054",
+    "panel": "f1",
+    "sha256": "cf7a33fcd6451160da310557102f92169fd8942fbaaec46d44933a21feec373f",
+    "asset": "963e1621a2d920ff60d21a00b1aa997792c6a09fa8b1693c94106b2c559b1f73"
+  },
+  "jmedchilseed": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643470/figure/molecules-29-05651-f001/",
+    "original": "10.3390/molecules29235651",
+    "panel": "molecules-29-05651-f001",
+    "sha256": "4d84c13a894391c8838f378f69ee4100b0aefba52eba61a90a0b1316fad237d1",
+    "asset": "c1449fe18cc0d92144c32d0ba14f715a70e1b3f7df9cca69d896c162b53fc354"
+  },
+  "jmedchilcut": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643470/figure/molecules-29-05651-f003/",
+    "original": "10.3390/molecules29235651",
+    "panel": "molecules-29-05651-f003",
+    "sha256": "ecbdb9a48c686d0996fcef0193064674a2e22ea86cc404dcbd441b55e79d1b34",
+    "asset": "4b586bde6e9d23bcef1ac8c1eb4d123930e4eb2dd44e1969f78d357620bedb2c"
+  },
+  "jmedpepperround": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588929/figure/Fig14/",
+    "original": "10.1007/s10265-026-01733-0",
+    "panel": "Fig14",
+    "sha256": "476d50aff9b22557521ccd5a3d3714ce09cbd879b70aef2354b038c3169071af",
+    "asset": "eeb186dea0dd6928691f71485582d6fe80e847b22e427e377a703e70fad34c7e"
+  },
+  "jmedpeppersar": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588929/figure/Fig12/",
+    "original": "10.1007/s10265-026-01733-0",
+    "panel": "Fig12",
+    "sha256": "7791dc058d1166289db97d7d4cec16701c90c856193190bdca2a97d82e5d81fe",
+    "asset": "8cd0592b715aa59bf1cc6b8b4b1c3142b8e22a770334ffe662163c4cacd157ed"
+  },
+  "jmedpepperbet": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588929/figure/Fig5/",
+    "original": "10.1007/s10265-026-01733-0",
+    "panel": "Fig5",
+    "sha256": "d90e7cc41cc20d110ba038dffe553739982573199371de7501e48444f7318e69",
+    "asset": "e948df07415ab8e091a6ca22f8bc1373098f625910e65ed537397010c5d31a57"
+  },
+  "jmedmaridry": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12085363/figure/Fig3/",
+    "original": "10.1007/s11130-025-01366-z",
+    "panel": "Fig3",
+    "sha256": "894ea39889f1f27e7eb456294a12294f3433c8416d545691a325cfb06be86453",
+    "asset": "147d56b33a488fa36735f78055e884b1872f77735d67fddf368d12b2f143a9cb"
+  },
+  "jmedmaripow": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9914822/figure/foods-12-00508-f002/",
+    "original": "10.3390/foods12030508",
+    "panel": "foods-12-00508-f002",
+    "sha256": "2cb4338e1e4d09b8b07a7c63be28e6a6d04591b5eef661f0824dab91b2421e6f",
+    "asset": "02bcfa77e8f778beb401d58ba9b7ea5d97941df75424326844256acd07b711ff"
+  },
+  "jmedmaricake": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9914822/figure/foods-12-00508-f003/",
+    "original": "10.3390/foods12030508",
+    "panel": "foods-12-00508-f003",
+    "sha256": "a86ca44d0b7d89d0d17ea7f87fd39ccc474c5fd40d36a3c0a552e9fec66d3609",
+    "asset": "63dc2de2ad1aa7e90d1ce6c4744e021381a39d9d16806624909b2ac13a1ccc78"
+  },
+  "jmedrosecut": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9331951/figure/molecules-27-04737-f001/",
+    "original": "10.3390/molecules27154737",
+    "panel": "molecules-27-04737-f001",
+    "sha256": "bc898e99ab65dd339336be5345979ce47682a790cebf86e5e7c39f56d53d91b2",
+    "asset": "1c9bebd73c6cf253f27e98b398eb029e425c0c4138a9f3513c4cdcbedcaee891"
+  },
+  "jmedrosefreeze": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9965989/figure/plants-12-00754-f003/",
+    "original": "10.3390/plants12040754",
+    "panel": "plants-12-00754-f003",
+    "sha256": "9dd24ae186738276a3c741cf820f574e0d65813b36ddb0119f64fb0bb18e9835",
+    "asset": "008e46f5a10d66d46c90fa7bff980ef27b42fe71b78f8d57a9544c7da11e36eb"
+  },
+  "jmedlemongroup": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000036/figure/plants-10-00482-f001/",
+    "original": "10.3390/plants10030482",
+    "panel": "plants-10-00482-f001",
+    "sha256": "41994adcdd69811ede27e4df70b7c20e42cab8eefd671ce179df740cc653b962",
+    "asset": "d08e4bbde6a6d0e15de0b7bde0d03275cbea2830fcc2253fa5060269191387d1"
+  },
+  "jmedtoronjil": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8234942/figure/molecules-26-03751-f003/",
+    "original": "10.3390/molecules26123751",
+    "panel": "molecules-26-03751-f003",
+    "sha256": "d42aa456dace4443a8a9e6b5cf6a37a7cbe58eb786b0677f63e24cfd385d461a",
+    "asset": "2890fe18ee98fa3749f60fef5e2cff63b3e43a9699a5c0604c351758877acbbd"
+  },
+  "jmedtorowhite": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8234942/figure/molecules-26-03751-f004/",
+    "original": "10.3390/molecules26123751",
+    "panel": "molecules-26-03751-f004",
+    "sha256": "3f49306fb56c3a40733999bacb976530d36a36ede35d003882b6b0ebe10b5ba2",
+    "asset": "7494e7792a95343b6a15196020feca8bfbd251ec2c6606eaf4dd77d719bea79a"
+  },
+  "jmedmonahair": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10780350/figure/plants-13-00112-f003/",
+    "original": "10.3390/plants13010112",
+    "panel": "plants-13-00112-f003",
+    "sha256": "6687fc5abf49fbc2bd3275d234e8be8ec96d6eefc9447c23a476beabf168c1ac",
+    "asset": "407a1c6db84086471219309e042474f402b4299221c67dce6aa09213843f8c38"
+  },
+  "jmedmonalip": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10780350/figure/plants-13-00112-f004/",
+    "original": "10.3390/plants13010112",
+    "panel": "plants-13-00112-f004",
+    "sha256": "df01b44d49f06e3cb6a5c83a4d5d7bbf7f2fc9cc65e12c329e5f54c727e8902b",
+    "asset": "70291b6d33d11fadba9600e42a4b91a634ba44722a35f82fc4b452b098d1a6a0"
   }
 }
