@@ -125,7 +125,9 @@ function guideFigure(db, name, parent = false) {
   const detail = stated || parent ? '<i lang="la">' + esc(subject) + '</i>' : ''
   const comparison = mode === 'group' ? '<p>图中是该属的一种，仅作举例。</p>' :
     mode === 'synonym' ? '<p>按同一接受名关联，原表记录分别保留。</p>' : ''
-  return '<figure class="guidePicture">' + rollImage(table, id, subject + ' · ' + label, 'fieldPlate') +
+  const print = rollImage(table, id, subject + ' · ' + label, 'fieldPlate')
+  return '<figure class="guidePicture"><details class="plateSize"><summary>' + print +
+    '<span class="printLarge">放大看图</span><span class="printSmall">收回图版</span></summary></details>' +
     '<figcaption><strong>' + label + '</strong>' + detail + comparison +
     '<div>' + link(source, title) + '</div><div>' + esc(author || 'Wikimedia Commons') +
     '</div>' + link(terms, licence) + ' · 缩放转 WebP</figcaption></figure>'

@@ -20,7 +20,12 @@ export function detailFor(id, role, subject) {
     if (!historical(id)) return microscopeFocus(id, subject)
     role = '粉'
   }
-  const parts = Object.entries(plates[id][2]).filter(([, part]) => !part[7] || part[7] === subject)
+  // A shared control (e.g. plain maize grits) can precede all study subjects.
+  const panels = Object.entries(plates[id][2])
+  const parts = [
+    ...panels.filter(([, part]) => part[7] && part[7] === subject),
+    ...panels.filter(([, part]) => !part[7]),
+  ]
   return parts.find(([, part]) => part[1].includes(role))?.[0] ||
     (role === '细' ? parts[0]?.[0] : undefined)
 }

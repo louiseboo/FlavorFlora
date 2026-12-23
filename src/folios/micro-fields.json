@@ -473,5 +473,21 @@
   },
   "jmedmilkdry": {
     "S99": "medium"
+  },
+  "jmedwildmil": {
+    "B1571": "upper"
+  },
+  "jmedgrasssilica": {
+    "B1571": "grass"
+  },
+  "jmedgrassstarch": {
+    "B1571": "crus",
+    "B1572": "rice"
+  },
+  "jmedpoppycell": {
+    "B1583": "center"
+  },
+  "jmedocainside": {
+    "B1585": "yellow"
   }
 }

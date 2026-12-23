@@ -763,6 +763,10 @@ try {
     assert.ok(microscopy.M37[0][2].some(([p,kind,part]) => p===5 && kind==='切面显微' && part==='种子'))
     for (const key of Object.keys(notes)) assert.ok(indexedSources.has(key), key)
   }
+  // A standard on a common plate is not a specimen of each root crop.
+  assert.equal(detailFor('jmedrootsmeal','制','B1587'),'ci')
+  assert.equal(detailFor('jmedrootsmeal','制','R157'),'ce')
+  assert.equal(detailFor('jmedrootsmeal','制','B1586'),'tt')
   const frames = json('src/folios/closeups.json')
   for (const [id, [, , parts]] of Object.entries(frames)) {
     const subjects = new Set(Object.values(parts).map(part => part[7]).filter(Boolean))
@@ -1497,6 +1501,23 @@ try {
   assert.match(mealComparison('B1395','170449','170450'),/烤薯干料[\s\S]*干料调制/)
   for(const id of ['jmedspudmicro','jmedspudsems'])assert.equal(microscopeRoles(id),'微末')
   for(const id of ['jmedicein','jmedcocoabutter','jmedfrysurface','jmedgumgel'])assert.equal(microscopeRoles(id),'微剖')
+  const {stages, powderStudy} = await server.ssrLoadModule('/src/powder.js')
+  assert.equal(stages.length,10)
+  assert.deepEqual(stages.map(([c,s])=>[+c,+s]),[
+    [80.11,68.57],[70.18,61.57],[61.99,56.84],[55.45,54.20],[52.92,50.627],
+    [51.94,49.77],[49.94,49.30],[50.64,48.82],[49.25,48.04],[49.42,47.47]
+  ])
+  assert.match(stages[8][3], /苦/)
+  assert.equal(powderStudy('M86'), '')
+  const sheet = powderStudy('M66', x => x)
+  assert.equal((sheet.match(/data-powder/g)||[]).length,10)
+  assert.equal((sheet.match(/src="jmedpsealcolor"/g)||[]).length,20)
+  assert.match(sheet,/50\.627/)
+  assert.equal(microscopeRoles('jmedhuoxflower'),'微末')
+  assert.equal(microscopeRoles('jmedpsealcolor'),'')
+  for (const [k,id,role] of [['M66','jmedpsealcolor','粉'],['M86','jmedhuoxflower','粉'],['M73','jmedpagodapair','花'],['C27','jmedcitrontree','株']]) {
+    assert.ok(book[k].photos.some(t=>t[0]===id && t[1]===role))
+  }
   // USDA/ARS Table 1 reports a sample range, distinct from the SR Legacy row.
   const {restaurantSurvey, weightRange, surveyChart, hasSurvey} = await server.ssrLoadModule('/src/sodium-range.js')
   const {scaleAmount} = await server.ssrLoadModule('/src/portion.js')
@@ -1824,6 +1845,25 @@ try {
   )
   for (const key of ['L1', 'L6', 'L11', 'L15'])
     assert.equal(book[key].caution, 'conflict')
+  assert.equal(bySource.notices['2517:6:8'],'B1551')
+  assert.equal(bySource.notices['2517:2:7'],'B27')
+  assert.equal(bySource.notices['2517:3:18'],'K202')
+  assert.equal(bySource.notices['3273:r6'],'B1589')
+  assert.equal(bySource.notices['2517:3:9'],'B1589')
+  assert.equal(bySource.notices['3273:r5'],'K117')
+  assert.equal(bySource.notices['3204:r1'],'K117')
+  const noticeIds = new Set(json('public/data/notices.json').rows
+    .filter(r=>r[2]==='新食品原料').map(([id])=>id))
+  assert.ok(Object.keys(bySource.notices).length>=20)
+  for(const [uid,key] of Object.entries(bySource.notices)){
+    assert.ok(noticeIds.has(uid),uid)
+    assert.equal(book[key].references.filter(([tab,id])=>tab==='notices'&&id===uid).length,1)
+  }
+  assert.ok(!Object.values(bySource.med).includes('B1588'))
+  for(let i=1545;i<=1589;i++){
+    const id='B'+i
+    assert.ok(book[id].photos.length>=2&&observations[id]&&book[id].literature.length>=2,id)
+  }
   assert.ok(Object.keys(bySource.sea).length >= 41)
   assert.ok(Object.keys(bySource.forms).length >= 1356)
   for (const [name, tab] of [['sea', bySource.sea], ['forms', bySource.forms]]) {

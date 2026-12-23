@@ -140,6 +140,28 @@
 .speciesLinks .guidePicture img[data-plate] {
   aspect-ratio: 1/1;
 }
+.guidePicture .plateSize {
+  min-width: 0;
+  text-align: center;
+}
+.guidePicture .plateSize[open] { grid-column: 1 / -1; }
+.guidePicture .plateSize[open] + figcaption { grid-column: 1 / -1; }
+.guidePicture .plateSize > summary {
+  display: block;
+  cursor: zoom-in;
+  padding: 0;
+  list-style: none;
+  color: var(--green);
+  font: 600 13px/1.5 var(--sans);
+}
+.guidePicture .plateSize > summary::-webkit-details-marker { display: none; }
+.guidePicture .plateSize > summary > span { display: block; padding-top: 7px; }
+.guidePicture .plateSize[open] > summary { cursor: zoom-out; }
+.guidePicture .plateSize[open] .printLarge, .guidePicture .plateSize:not([open]) .printSmall { display: none; }
+.speciesLinks .guidePicture .plateSize[open] img {
+  width: 100%;
+  max-height: min(86vh, 800px);
+}
 .guidePicture figcaption > strong {
   display: block;
   font: 600 18px/1.35 var(--display);

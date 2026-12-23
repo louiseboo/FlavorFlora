@@ -5,7 +5,7 @@ import fields from './folios/micro-fields.json'
 const spices = new Set(['o6e44607caa1ea', 'oad31a5fb01b1b', 'o579364b66a581', 'o90bbd4c0bda26', 'o10643d65609c1'])
 // Processing and source species are kept in the photograph caption.
 // Isolated starch from Lanzhou lily is distinct from whole powdered scales.
-const powderFigures = new Set(['jmedguarsem', 'jmedmilkdry', 'jmedspudmicro', 'jmedspudsems', 'jmedfivestarch', 'jmedhoney', 'jmedginkad', 'jmedginkeg', 'jmedtealeaf', 'jmedtremella', 'jmedmorel', 'jmedstrawberry', 'jmedricestarch', 'jmedriceinside', 'jmedoatfraction', 'jmedricebran', 'w2552efc67a671'])
+const powderFigures = new Set(['jmedhuoxflower', 'jmedguarsem', 'jmedmilkdry', 'jmedspudmicro', 'jmedspudsems', 'jmedfivestarch', 'jmedhoney', 'jmedginkad', 'jmedginkeg', 'jmedtealeaf', 'jmedtremella', 'jmedmorel', 'jmedstrawberry', 'jmedricestarch', 'jmedriceinside', 'jmedoatfraction', 'jmedricebran', 'w2552efc67a671'])
 const kitchenSections = new Set([
   'jmedrennetsem', 'jmedpralineme', 'jmedpralinetime', 'jmedbluegel',
   'jmedcocoapolar', 'jmedchocflour',

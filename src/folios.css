@@ -81,6 +81,10 @@ dialog.publication{width:min(1220px,94%);scroll-padding-block:30px}
 .articleLaw{background:var(--sage);border-color:var(--deep)}
 .articleLaw .textbutton{font-size:14px;padding:0;text-align:left;min-height:0;max-width:100%;white-space:normal;line-height:1.6;overflow-wrap:anywhere}
 .articleLaw p{margin-top:3px}
+.folioText .noticeLinks h3{font-size:15px;margin:0;line-height:1.6}
+.articleLaw.noticeLinks .textbutton{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;width:100%;padding:7px 0;border-top:1px solid var(--line)}
+.articleLaw.noticeLinks p{margin-bottom:8px}
+.noticeLinks .ic{flex:none}
 .folioText .further{border-top:1px solid var(--line);padding:12px 0;color:var(--ink);font-size:15px;line-height:1.72}
 .folioText summary,.viewSource summary{cursor:pointer}
 .folioText .further>summary{font-size:15px;font-weight:570}

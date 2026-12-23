@@ -1,3 +1,4 @@
+import {powderStudy} from './powder'
 import { surveyChart } from './sodium-range'
 import { waterLine } from './moisture'
 import { isExtract, gumNote, sampleState } from './sample-basis'
@@ -370,13 +371,24 @@ function sampleGroup(p,d,tab,uid){
  return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。${samples.some(([,id])=>isExtract(id))?gumNote+'其余记录按各自注明的称重状态列出。':'能量按每 100 克可食部分列出。'}各库样本与算法有别，请先分清鲜、干、生、熟。</p>${sampleReviews(volume,p.key,samples,tab,uid)}${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
 }
 function discover(p,d,tab,uid){
- const refs=(d.references||[]).map(([t,u,title],i)=>tab===t&&u===uid?'':btn('refer:'+p.key+':'+i,`<span><small>${origin[t]||'名录'}</small>${esc(title)}</span>${icon('ChevronRight',16)}`,'folioRef')).filter(Boolean)
+ const refs=(d.references||[]).map(([t,u,title],i)=>t==='notices'||(tab===t&&u===uid)?'':btn('refer:'+p.key+':'+i,`<span><small>${origin[t]||'名录'}</small>${esc(title)}</span>${icon('ChevronRight',16)}`,'folioRef')).filter(Boolean)
  const citations=d.literature||[]
  const shown=new Set([...peerPlates(p),...(nameNotesByKey.get(p.key)?.topics||[])])
  const siblings=(d.related||[]).map(key=>volume.get(key)).filter(other=>other&&!shown.has(other))
  return `${siblings.length?`<section class="cousins"><h3>相关食材与制品</h3>${siblings.map(c=>btn('folio:'+c.key,esc(c.name)+icon('ArrowRight',15),'pill')).join('')}</section>`:''}
  ${refs.length?`<details class="further"><summary>对照原始名录 · ${refs.length}</summary>${refs.join('')}</details>`:''}
  ${citations.length?`<details class="further bibliography"><summary>文献与延伸阅读 · ${citations.length}</summary>${citations.map(([label,href])=>link(href,label)).join('')}</details>`:''}`
+}
+function noticePanel(p,d,tab,uid){
+ const notices=(d.references||[]).flatMap(([t,u,title],i)=>{
+  if(t!=='notices')return []
+  const match=tab===t&&uid===u
+  return [btn(match?'jump:sourceDetails':'refer:'+p.key+':'+i,esc(title)+icon(match?'ChevronDown':'ChevronRight',15),'textbutton')]
+ })
+ if(!notices.length)return ''
+ const scope=p.key==='B1589'?'2026 年已更新来源和要求。旧记录仅供回查，不能套用于其他藻类。':p.key==='K117'?'两个名称对应不同的原料，不能互换公告条件。配图仅供比较质地。':'公告只适用于文件所列原料。图片中的其他部位和制品需另行核对。'
+ return `<section class="articleLaw noticeLinks"><h3>中国新食品原料 · 公告索引</h3>
+  <p>${scope}新食品原料与食药物质分属不同目录。</p>${notices.join('')}</section>`
 }
 function legal(p,tab){
  const r=herbs[p.medIndex]
@@ -397,7 +409,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const name=tab==='food'?current?.[2]||p.name:title||p.name
  const subtitle=tab==='food'?title:tab&&title!==p.name?p.name:p.en
  const tag=source||p.groups.join(' · ')
- const rowBtn=body?btn('jump:sourceDetails',(tab==='med'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
+ const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
  const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
@@ -423,11 +435,13 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="paperNav">${rowBtn}${samplesBtn}${blendJump(p.key)}${sectionButton(p.key)}${nutletJump(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
+  ${noticePanel(p,d,tab,uid)}
   ${note&&!headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}
   <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':'香气与味道'}</h3>
   ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
   ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}
   </section>
+  ${powderStudy(p.key,picture)}
   ${para('风味分子与成分',d.chem)}
   ${moleculeLinks(p.key)}
   ${proteinPanel(p.key)}

@@ -56,9 +56,33 @@ for (const [name, ids] of Object.entries(index.citations)) {
   assert.ok(labels.has(name))
   for (const n of ids) assert.match(n, /^\d+$/)
 }
-assert.ok(size(index.subjects) >= 28261)
+assert.ok(size(index.subjects) >= 28470)
+const register = load('scripts/fieldguide/specimen-register')
+const datasets = new Set()
+for (const [id, [name, occurrence, collection, scientific, species]] of Object.entries(register.records)) {
+  const [title, doi, terms] = register.datasets[collection]
+  const media = index.media[id]
+  datasets.add(collection)
+  assert.equal(index.subjects[name][0], id)
+  assert.equal(media[8], 'https://www.gbif.org/occurrence/' + occurrence)
+  assert.ok(media[4].includes(scientific) && title && species, name)
+  assert.match(doi, /^10\.\d+\//)
+  assert.match(terms, /^https:\/\/creativecommons\.org\/(?:licenses\/by\/4\.0|publicdomain\/zero\/1\.0)\//)
+  assert.ok(!index.citations[name], name)
+  if (name.endsWith(' spp.')) {
+    assert.equal(index.subjects[name][2], 'group')
+    assert.equal(index.subjects[name][1], species)
+    assert.ok(species.startsWith(name.split(' ')[0] + ' '))
+  }
+}
+assert.equal(datasets.size, size(register.datasets))
 assert.equal(index.subjects['Ammodytes spp.'][2], 'group')
 assert.deepEqual(index.subjects['Polymnia sonchifolia'], [index.subjects['Smallanthus sonchifolius'][0], 'Smallanthus sonchifolius', 'synonym'])
+assert.deepEqual(index.subjects['Corchorus aspleniifolius'],[index.subjects['Corchorus asplenifolius'][0],'Corchorus asplenifolius','synonym'])
+assert.equal(index.subjects['Litopenaeus stylirostris'][1],'Penaeus stylirostris')
+assert.equal(index.subjects['Onoclea pensylvanica'][1],'Matteuccia struthiopteris pensylvanica')
+assert.deepEqual(index.parents['Citrus × lumia'],['Citrus maxima','Citrus medica'])
+assert.deepEqual(index.parents['Allium × cornutum'],['Allium cepa','Allium pskemense','Allium roylei'])
 const taxonomy = read('nomenclature')
 assert.equal(taxonomy.records['Brassica carinata'][2][0], 'Mutarda carinata')
 assert.equal(taxonomy.records['Mutarda carinata'][0], 'Accepted')

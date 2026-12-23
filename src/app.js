@@ -1,3 +1,4 @@
+import {changePowder} from './powder'
 import {blendMatch,jumpBlend} from './blends'
 import './blends.css'
 import {isMicroscope,microscopeIntro} from './microscope'
@@ -858,6 +859,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('pointerover',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target)})
 document.addEventListener('pointerout',e=>{if(e.target.classList.contains('zone'))hoverPlace(e.target,true)})
 document.addEventListener('input',e=>{
+ if(e.target.matches('[data-powder]'))return changePowder(e.target)
  if(e.target.matches('[data-slice]'))return moveSlice(e.target,'step')
  if(e.target.matches('[data-sample-find]'))return filterSamples(e.target)
  if(e.target.matches('input[data-axis]'))return updateProtein(e.target.closest('[data-macromolecule]'))

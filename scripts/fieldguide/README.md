@@ -15,6 +15,8 @@ node scripts/fieldguide/plates.mjs extract .cache/helpings helpings
 
 `public/data/portraits.json` 中，`subjects` 以名录使用的学名为键，值依次为图号、所示学名和匹配方式。所示学名与原名相同时可省略。`parents` 列出杂交种可供比较的亲本，`citations` 记录可继续查阅的 GBIF 记录编号。复用的图号见 `plateCredits.json` 和 `credits.json`。份量图按原调查版次和食物编号关联，`helpings.json` 的 `media` 记录文件名、英文标注和份量文字。
 
+[新增馆藏图登记表](specimen-register.json) 中，`records` 每行依次为图版所对的名录学名、GBIF 记录号、数据集编号、原鉴定名称、GBIF 物种名。保留原始异名、分类修订和馆藏编号。`datasets` 依次列收藏数据集、DOI 和数据许可。图片本身的署名与授权仍以 `portraits.json` 对应图号为准。未列摄影者的图标出提供馆藏的机构或数据集，不推定拍摄人。标本可能只展示局部、浸制物或骨骼。
+
 更新前先核对分类地位、部位、照片和具体媒体许可。`media` 中每幅图只保留一次，以引用顺序存放。不要用相同学名推断某一加工部位有食用记录。改动后按下面的顺序重建，删除两份新索引都不再引用的旧包。`npm test` 会检查遗漏、冗余字节和图像边界。
 
 ```sh

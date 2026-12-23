@@ -14,7 +14,7 @@ K221	小白菜	Bok choy	Brassica rapa	蔬菜			中国大陆、日本、美国、
 C70	莳萝	Dill	Anethum graveolens	香辛料、香草		是	美国	12	1	3	2	1	0	2	0	1	0	0	2	3	5	2	鲜品、粉与碎粒	0	0	0	0	3		资料1、资料3、资料4、资料6、资料9	1 果  2 果  3 果  4 果  6 鲜品  9 植株、花  10 穗  11 叶片  12 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C70
 C81	孜然	Cumin	Cuminum cyminum	香辛料		是	中国大陆、美国	15	2	0	2	2	0	3	3	2	0	0	1	2	4	1	籽实	0	0	0	0	0		资料1、资料2、资料4、资料8、资料10、资料12、资料13、资料14	1 果  2 果  3 花  8 果  10 果、干品  12 果  13 果  14 干品、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C81
 C99	黑胡椒	Black pepper	Piper nigrum	香辛料、药食同源	黑胡椒	是	中国大陆、台湾地区、日本、美国	41	3	1	1	5	2	13	12	1	0	0	3	9	8	2	籽实、粉与碎粒	0	2	0	1	8		资料1、资料3、资料12、资料18、资料22、资料24、资料25、资料26、资料27、资料28	1 花、果、籽实  2 果、穗  3 果  5 籽实  6 果、穗  9 穗、鲜品  11 穗、鲜品  12 果  14 穗、鲜品  18 果  19 籽实  22 果  23 籽实  24 果  25 果  27 果  28 干品  29 原料  33 果  34 果  41 果	https://louiseboo.github.io/FlavorFlora/#folio/C99
-C86	小茴香	Fennel	Foeniculum vulgare	香辛料、药食同源、蔬菜	小茴香	是	中国大陆、美国	21	2	1	2	4	1	5	2	2	0	0	2	2	6	2	籽实、粉与碎粒	0	0	0	0	0	R106	资料3、资料7、资料9、资料11、资料12、资料13、资料14、资料16、资料17、资料18、资料19、资料20	3 果  4 叶片  6 花、叶片  9 叶片、花、果、籽实  11 果  12 果  13 果  14 果  16 果  17 果  18 植株、花  20 干品、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C86
+C86	小茴香	Fennel	Foeniculum vulgare	香辛料、药食同源、蔬菜	小茴香	是	中国大陆、美国	22	2	1	2	4	1	6	2	2	0	0	2	2	6	2	籽实、粉与碎粒	0	0	0	0	0	R106	资料3、资料7、资料9、资料11、资料12、资料13、资料14、资料16、资料17、资料18、资料19、资料20、资料22	3 果  4 叶片  6 花、叶片  9 叶片、花、果、籽实  11 果  12 果  13 果  14 果  16 果  17 果  18 植株、花  20 干品、籽实  22 果	https://louiseboo.github.io/FlavorFlora/#folio/C86
 C103	丁香	Clove	Syzygium aromaticum	香辛料、药食同源	丁香	是	日本、美国	25	3	4	1	3	1	8	4	0	0	0	1	2	7	2	鲜品、籽实	1	0	0	0	2		资料1、资料3、资料16、资料18、资料19、资料21、资料24、另绘1	1 花  3 花  4 干品  6 花  13 花  14 花  16 花  17 花  18 干品  19 花  20 叶片、花  21 果、鲜品、花  24 干品	https://louiseboo.github.io/FlavorFlora/#folio/C103
 C85	绿豆蔻	Green cardamom	Elettaria cardamomum	香辛料		是	美国	22	2	1	5	2	1	4	5	1	0	0	1	1	6	1	籽实	0	0	0	0	0		资料1、资料2、资料3、资料10、资料11、资料12、资料14、资料15、资料16、资料17	1 果、外壳  2 花、果、籽实  3 果  6 果  7 果  12 果  14 果  15 果  16 果  17 籽实  19 粉与碎粒、果	https://louiseboo.github.io/FlavorFlora/#folio/C85
 C82	姜黄	Turmeric	Curcuma longa	香辛料、药食同源	姜黄	是	台湾地区、美国	30	2	2	1	0	6	4	12	0	0	0	3	2	9	1	鲜品	0	3	0	0	2		资料1、资料2、资料3、资料8、资料13、资料15、资料16、资料17、资料18、资料19、资料20、资料22、资料23、资料24	1 叶片、花  5 花、果  6 花  7 鲜品  15 鲜品  20 干品、加工  21 加工  23 干品  24 干品	https://louiseboo.github.io/FlavorFlora/#folio/C82
@@ -41,12 +41,12 @@ C104	可可	Cacao	Theobroma cacao	香辛料、水果、饮品、辅料		是	中�
 C78	咖啡	Arabica coffee	Coffea arabica	香辛料、饮品、辅料		是	中国大陆、台湾地区、日本、美国	16	3	2	0	2	0	0	2	6	0	0	1	25	3	3	籽实、加工、粉与碎粒	0	0	0	2	23	S167、B1508	资料7、资料15	2 花、叶片  3 鲜品  7 籽实  8 加工、籽实  9 加工、籽实  11 籽实  13 干品	https://louiseboo.github.io/FlavorFlora/#folio/C78
 K91	稻米	Rice	Oryza sativa	谷豆、辅料			中国大陆、台湾地区、美国、日本	13	2	1	2	0	1	1	3	2	0	0	1	125	4	0		0	0	0	8	122	S105、S113、S177、S180、B69、B182、B307、B308、B315、B321、B327、B351、B353、B357、B1196、B1200、B1202、B1214、B1215、B1234、B1506、B1524	资料6、资料7、资料11、资料12	1 穗  2 穗  3 穗、植株  7 籽实  11 籽实  13 干品	https://louiseboo.github.io/FlavorFlora/#folio/K91
 C87	大豆	Soybean	Glycine max	香辛料、谷豆、辅料		是	中国大陆、美国、台湾地区、日本	11	3	1	2	0	2	0	1	1	0	0	1	27	5	1	干品	0	0	0	2	26	M62、R52、R135、R171、S75、S76、S77、S78、S79、S80、S108、T27、T60、T99、T133、B220、B310、B329、B440、B478、B480、B1256	资料6	1 果  4 叶片  5 果  11 干品	https://louiseboo.github.io/FlavorFlora/#folio/C87
-C102	黑芝麻	Black sesame	Sesamum indicum	香辛料、谷豆、辅料、药食同源	黑芝麻	是	中国大陆、台湾地区	18	2	1	6	1	1	0	2	4	0	0	1	5	9	1	干品	0	0	0	1	5	S165、B235、B1488	资料1、资料3、资料13、资料14、资料15、资料16、资料17	1 花、果、籽实  6 花、果  7 籽实  9 籽实  17 鲜品  18 籽实、干品	https://louiseboo.github.io/FlavorFlora/#folio/C102
+C102	黑芝麻	Black sesame	Sesamum indicum	香辛料、谷豆、辅料、药食同源	黑芝麻	是	中国大陆、台湾地区	20	2	1	7	2	1	0	2	4	0	0	1	5	10	1	干品	0	0	0	1	5	S165、B235、B1488	资料1、资料3、资料13、资料14、资料15、资料16、资料17、资料20	1 花、果、籽实  6 花、果  7 籽实  9 籽实  17 鲜品  18 籽实、干品  19 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C102
 K101	玉米	Maize	Zea mays	谷豆、蔬菜			中国大陆、美国、台湾地区、日本	13	0	1	4	1	0	0	1	3	0	0	3	64	4	0		0	0	0	7	62	R56、R179、S174、B80、B97、B369、B1193、B1194、B1195、B1198、B1201、B1235、B1237	资料1、资料2、资料3、资料9	2 籽实、鲜品  5 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K101
 G148	香菇	Shiitake	Lentinula edodes	香辛料、菌藻		是	中国大陆、美国、日本、台湾地区	10	1	0	0	0	3	1	1	4	0	0	0	27	1	2	鲜品、孢子	0	0	0	2	26		资料1、资料2、资料8、资料9、资料10	1 原料  4 田  8 原料  9 原料	https://louiseboo.github.io/FlavorFlora/#folio/G148
 M35	昆布	Kombu	Saccharina japonica	菌藻、药食同源	昆布		中国大陆、美国、台湾地区、日本	11	0	0	0	0	0	6	0	5	0	0	0	20	1	3	鲜品、粉与碎粒、孢子	1	0	0	3	20		资料1、资料2、资料3、资料6、资料8、资料11、另绘1	1 鲜品  10 加工	https://louiseboo.github.io/FlavorFlora/#folio/M35
 T136	莲藕	Lotus root	Nelumbo nucifera	蔬菜、谷豆			中国大陆、美国、日本、台湾地区	14	1	1	1	1	2	3	2	3	0	0	0	11	3	0		0	3	0	2	10	M57、M59	资料1、资料5、资料8、资料9、资料14	2 植株  4 籽实  6 籽实  7 加工  8 鲜品  10 果、植株	https://louiseboo.github.io/FlavorFlora/#folio/T136
-M44	枸杞子	Goji berry	Lycium barbarum	香辛料、水果、药食同源	枸杞子	是	中国大陆、日本、美国、台湾地区	23	3	2	3	1	3	7	0	3	0	0	1	4	8	1	粉与碎粒	0	2	0	1	3		资料1、资料2、资料4、资料9、资料10、资料12、资料13、资料15、资料16、资料23	1 果  2 果  4 果  5 图  9 果  10 果  12 果  13 果  14 叶片、果  15 鲜品、果  16 籽实、鲜品  17 果、鲜品  18 花	https://louiseboo.github.io/FlavorFlora/#folio/M44
+M44	枸杞子	Goji berry	Lycium barbarum	香辛料、水果、药食同源	枸杞子	是	中国大陆、日本、美国、台湾地区	24	3	2	3	1	3	8	0	3	0	0	1	4	8	1	粉与碎粒	0	2	0	1	3		资料1、资料2、资料4、资料9、资料10、资料12、资料13、资料15、资料16、资料23、资料24	1 果  2 果  4 果  5 图  9 果  10 果  12 果  13 果  14 叶片、果  15 鲜品、果  16 籽实、鲜品  17 果、鲜品  18 花  24 果	https://louiseboo.github.io/FlavorFlora/#folio/M44
 C100	鼠尾草	Sage	Salvia officinalis	香辛料、香草		是	日本、美国	14	2	2	2	0	2	3	1	0	0	0	2	2	4	1	粉与碎粒	0	0	0	0	2		资料1、资料3、资料6、资料10	1 叶片  2 叶片  3 叶片  6 花、叶片、果  9 植株  10 叶片  12 叶片  14 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C100
 C94	牛至	Oregano	Origanum vulgare	香辛料、香草		是	中国大陆、美国	14	2	2	1	0	1	2	1	1	0	0	4	1	3	1	粉与碎粒	0	0	0	1	0		资料2、资料4	2 叶片  4 叶片  9 叶片、植株  10 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C94
 C84	香茅	Lemongrass	Cymbopogon citratus	香辛料、香草、饮品		是	美国、中国大陆	7	3	1	0	0	1	0	1	1	0	0	0	2	4	3	干品、粉与碎粒、芽与繁殖材料	2	0	0	0	0		资料2、资料4	2 鲜品  4 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C84
@@ -64,7 +64,7 @@ C66	大葱	Welsh onion	Allium fistulosum	香辛料、香草、蔬菜		是	中国
 C69	韭菜	Garlic chives	Allium tuberosum	香辛料、香草、蔬菜		是	中国大陆、日本、台湾地区	14	3	4	5	0	1	1	0	0	0	0	0	9	4	2	干品、粉与碎粒	0	0	0	3	8		资料2、资料3、资料4、资料5、资料12	1 田、叶片  2 花  3 鲜品  5 鲜品  7 果  12 粉与碎粒、鲜品、花	https://louiseboo.github.io/FlavorFlora/#folio/C69
 C71	芹菜	Celery	Apium graveolens	香辛料、香草、蔬菜		是	中国大陆、美国、台湾地区、日本	10	4	0	0	2	1	1	0	2	0	0	0	13	5	4	鲜品、干品、粉与碎粒、籽实	1	0	0	3	12	R146	资料1、资料3、资料5、资料9、资料10	1 鲜品、叶片  9 叶片  10 果	https://louiseboo.github.io/FlavorFlora/#folio/C71
 K151	土豆	Potato	Solanum tuberosum	蔬菜、辅料			中国大陆、美国、台湾地区、日本	16	1	2	2	0	2	1	1	6	0	0	1	48	4	0		0	0	0	2	46	S179、B13、B1384、B1385、B1386、B1387、B1388、B1389、B1390、B1391、B1392、B1393、B1394、B1395	资料1、资料2、资料10、资料11、资料12	2 加工  6 果  9 田	https://louiseboo.github.io/FlavorFlora/#folio/K151
-K153	红薯	Sweet potato	Ipomoea batatas	蔬菜、谷豆、辅料			中国大陆、美国、台湾地区、日本	9	2	1	1	0	1	1	1	2	0	0	0	44	4	0		0	0	0	6	41		资料1、资料4、资料5、资料6、资料9	5 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K153
+K153	红薯	Sweet potato	Ipomoea batatas	蔬菜、谷豆、辅料			中国大陆、美国、台湾地区、日本	11	2	1	1	0	2	1	1	3	0	0	0	44	5	0		0	0	0	6	41		资料1、资料4、资料5、资料6、资料9、资料10	5 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K153
 P67	南瓜	Squash	Cucurbita moschata	蔬菜			中国大陆、美国、日本、台湾地区	12	1	2	6	1	0	1	0	1	0	0	0	28	3	0		0	0	0	2	27		资料1、资料2、资料3、资料4	1 鲜品、果  2 鲜品  3 鲜品、果  8 果	https://louiseboo.github.io/FlavorFlora/#folio/P67
 K89	豌豆	Pea	Lathyrus oleraceus	谷豆、蔬菜			中国大陆、美国、日本、台湾地区	13	1	2	4	1	1	1	1	2	0	0	0	38	2	0		0	0	0	2	36	R131、T28、B1260	资料2、资料3、资料5、资料11、资料12、资料13	2 果  3 籽实  12 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K89
 M31	赤小豆	Adzuki bean	Vigna angularis	谷豆、药食同源	赤小豆		中国大陆、美国、日本、台湾地区	24	3	1	11	1	1	0	1	4	0	0	2	10	9	4	籽实、粉与碎粒、鲜品、干品	0	0	0	3	9	B221、B291、B316	资料3、资料4、资料7、资料9、资料14、资料15、资料18、另绘3、另绘4	8 籽实  15 干品  16 籽实  18 干品  19 籽实  24 干品	https://louiseboo.github.io/FlavorFlora/#folio/M31
@@ -79,7 +79,7 @@ M36	枣（大枣、酸枣、黑枣）	Jujube	Ziziphus jujuba	香辛料、水果�
 M5	山药	Chinese yam	Dioscorea polystachya	蔬菜、药食同源	山药		中国大陆、日本、台湾地区	26	10	1	1	0	2	4	2	2	0	0	4	9	8	3	鲜品、籽实、粉与碎粒	1	2	0	1	8		资料2、资料9、资料15、资料17、资料19、资料21、资料26、另绘1	1 叶片  9 鲜品  20 植株  21 干品	https://louiseboo.github.io/FlavorFlora/#folio/M5
 M41	鱼腥草	Fish mint	Houttuynia cordata	香辛料、香草、蔬菜、药食同源	鱼腥草	是	中国大陆、台湾地区	12	2	3	0	1	1	2	1	1	0	0	1	1	7	3	鲜品、籽实、粉与碎粒	1	2	0	2	0		资料4、资料6、资料7、资料10、另绘1	2 叶片  4 鲜品  7 鲜品  10 干品、叶片  11 花、籽实  12 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M41
 M37	罗汉果	Monk fruit	Siraitia grosvenorii	香辛料、水果、药食同源	罗汉果	是		17	1	0	1	2	1	3	1	4	0	0	4	0	2	1	粉与碎粒	0	0	0	0	0		资料1、资料4、资料8、资料9	1 果  3 干品、果  4 果  7 叶片、果、花、鲜品  8 果  14 果  16 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M37
-M6	山楂	Chinese hawthorn	Crataegus pinnatifida	香辛料、水果、药食同源	山楂	是	中国大陆、台湾地区	22	1	1	3	4	1	5	0	7	0	0	0	2	4	3	果核、籽实、粉与碎粒	0	0	0	6	0		资料2、资料3、资料4、资料5、资料9、资料12、资料19、资料22	2 果  3 果  4 果  5 果  8 鲜品  9 鲜品  12 果  16 用  17 果  19 果  20 干品  22 加工	https://louiseboo.github.io/FlavorFlora/#folio/M6
+M6	山楂	Chinese hawthorn	Crataegus pinnatifida	香辛料、水果、药食同源	山楂	是	中国大陆、台湾地区	23	1	1	3	4	1	6	0	7	0	0	0	2	4	3	果核、籽实、粉与碎粒	0	0	0	6	0		资料2、资料3、资料4、资料5、资料9、资料12、资料19、资料22、资料23	2 果  3 果  4 果  5 果  8 鲜品  9 鲜品  12 果  16 用  17 果  19 果  20 干品  22 加工  23 果	https://louiseboo.github.io/FlavorFlora/#folio/M6
 M14	甘草	Licorice	Glycyrrhiza uralensis	香辛料、药食同源	甘草	是	台湾地区	22	3	1	1	1	1	10	2	2	0	0	1	1	5	2	籽实、粉与碎粒	1	2	0	0	0		资料1、资料4、资料5、资料9、资料10、资料14、资料15、资料21	7 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/M14
 M83	薏苡仁	Job’s tears	Coix lacryma-jobi	谷豆、药食同源	薏苡仁		中国大陆、台湾地区、日本	16	3	0	1	2	1	3	1	3	0	0	2	6	7	3	干品、粉与碎粒、鲜品	0	0	0	2	5		资料8、资料13、资料14、资料15、资料16、另绘1	7 穗  8 籽实  10 外壳  12 果  13 籽实  14 植株、穗、籽实  15 籽实  16 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M83
 M7	马齿苋	Purslane	Portulaca oleracea	蔬菜、药食同源	马齿苋		中国大陆、美国、台湾地区	31	6	2	10	1	1	4	5	2	0	0	0	4	8	3	叶片、干品、粉与碎粒	1	0	0	1	4		资料2、资料12、资料13、资料14、资料25、资料26、资料27、资料28、资料29、资料30、资料31、另绘1	1 叶片  2 叶片、鲜品  3 果  5 叶片、籽实  12 叶片  13 植株、叶片  14 植株、叶片  25 干品	https://louiseboo.github.io/FlavorFlora/#folio/M7
@@ -122,7 +122,7 @@ C23	越南肉桂	Vietnamese cinnamon	Cinnamomum loureiroi	香辛料		是		6	1	0	
 C24	印度香叶	Indian bay leaf	Cinnamomum tamala	香辛料、香草		是		9	3	2	0	0	0	2	0	1	0	0	1	0	5	3	鲜品、籽实、粉与碎粒	1	0	0	0	0		资料1、资料3、资料8、资料9	1 叶片  2 叶片  3 鲜品  8 叶片  9 干品	https://louiseboo.github.io/FlavorFlora/#folio/C24
 C25	锡兰肉桂	Ceylon cinnamon	Cinnamomum verum	香辛料		是		17	2	5	0	1	0	5	3	1	0	0	0	0	6	4	鲜品、干品、籽实、粉与碎粒	1	0	0	0	0		资料4、资料5、资料6、资料9、资料11、资料12、资料13	1 叶片、果  12 叶片、花、干品、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C25
 C26	马蜂橙	Makrut lime	Citrus hystrix	香辛料、水果		是		9	1	2	1	0	1	0	1	1	0	0	2	0	4	2	鲜品、干品	0	0	0	0	0		资料2、资料5	2 果、叶片  5 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C26
-C27	香橼	Citron	Citrus medica	香辛料、水果、药食同源	香橼	是		8	1	1	1	2	2	0	0	0	0	0	1	0	6	2	干品、粉与碎粒	0	0	0	0	0	M25	资料1、资料6、资料7	1 果  4 鲜品  6 鲜品  7 果、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C27
+C27	香橼	Citron	Citrus medica	香辛料、水果、药食同源	香橼	是		9	2	1	1	2	2	0	0	0	0	0	1	0	7	2	干品、粉与碎粒	0	0	0	0	0	M25	资料1、资料6、资料7、资料9	1 果  4 鲜品  6 鲜品  7 果、籽实  9 叶片、果、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C27
 C28	橘	Mandarin	Citrus reticulata	香辛料、水果		是	中国大陆、美国、日本、台湾地区	10	1	1	1	1	2	1	1	1	1	0	0	17	6	1	粉与碎粒	0	2	0	5	14	M54、M81	资料4、资料5	1 鲜品  4 果  5 果  8 粉与碎粒、用  9 果、外壳  10 果、外壳	https://louiseboo.github.io/FlavorFlora/#folio/C28
 C29	来檬（青柠）	Key Lime	Citrus × aurantiifolia	香辛料、水果		是	美国、台湾地区、日本	4	2	1	0	0	1	0	0	0	0	0	0	5	3	3	籽实、干品、粉与碎粒	0	0	0	0	5		资料1	1 果、籽实  2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C29
 C30	香橙（Yuzu）	Yuzu	Citrus × junos	香辛料、水果		是	日本	3	2	0	0	0	1	0	0	0	0	0	0	2	2	3	籽实、干品、粉与碎粒	0	0	0	0	2		资料1	1 果、籽实  2 果	https://louiseboo.github.io/FlavorFlora/#folio/C30
@@ -157,7 +157,7 @@ C58	冬香薄荷	Winter savory	Satureja montana	香辛料、香草		是		6	3	1	0
 C59	粉红胡椒	Pink peppercorn	Schinus terebinthifolia	香辛料		是		7	2	1	1	1	0	1	0	0	0	0	1	0	2	2	鲜品、粉与碎粒	0	0	0	0	0		资料1、资料3、资料6	1 果  3 果  6 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C59
 C60	罗望子	Tamarind	Tamarindus indica	香辛料、水果		是	美国	12	4	1	1	1	1	1	0	2	0	0	1	2	5	2	籽实、粉与碎粒	0	0	0	0	2	B1489	资料1、资料5、资料9	1 果  2 果  5 果  9 籽实、粉与碎粒、加工	https://louiseboo.github.io/FlavorFlora/#folio/C60
 C61	阿育魏	Ajwain	Trachyspermum ammi	香辛料		是		9	1	2	2	1	0	2	0	0	0	0	1	0	4	2	鲜品、粉与碎粒	0	0	0	0	0		资料3、资料5、资料6、资料8、资料9	3 果  5 果  6 果  8 果  9 干品、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C61
-C62	砂仁	Yangchun cardamom	Wurfbainia villosa	香辛料、药食同源	砂仁	是		14	4	1	1	1	1	4	1	0	0	0	1	0	5	3	鲜品、籽实、粉与碎粒	1	2	0	0	0		资料1、资料6、资料7、资料8、资料10、资料13、资料14	1 果  2 叶片  4 田  6 果  7 果、干品、植株  8 果  9 果  10 花、鲜品、干品、果  11 鲜品、花  13 果、籽实  14 籽实	https://louiseboo.github.io/FlavorFlora/#folio/C62
+C62	砂仁	Yangchun cardamom	Wurfbainia villosa	香辛料、药食同源	砂仁	是		15	4	1	1	1	1	5	1	0	0	0	1	0	5	3	鲜品、籽实、粉与碎粒	1	2	0	0	0		资料1、资料6、资料7、资料8、资料10、资料13、资料14、资料15	1 果  2 叶片  4 田  6 果  7 果、干品、植株  8 果  9 果  10 花、鲜品、干品、果  11 鲜品、花  13 果、籽实  14 籽实  15 果	https://louiseboo.github.io/FlavorFlora/#folio/C62
 C63	蘘荷	Myoga Ginger	Zingiber mioga	香辛料、蔬菜		是	日本	5	2	1	0	0	1	1	0	0	0	0	0	2	2	3	鲜品、加工、籽实	1	0	0	0	2		资料1、资料2	1 花  3 叶片  5 植株	https://louiseboo.github.io/FlavorFlora/#folio/C63
 C64	竹叶花椒	Bamboo-leaf prickly ash	Zanthoxylum armatum	香辛料		是		8	1	3	0	3	0	1	0	0	0	0	0	0	5	3	籽实、鲜品、粉与碎粒	1	0	0	0	0		资料2、资料3、资料8	1 鲜品、籽实  2 鲜品  3 果  8 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C64
 C110	黄葵籽	Ambrette seed	Abelmoschus moschatus	香辛料		是		6	1	1	2	1	0	0	0	0	0	0	1	0	2	2	籽实、粉与碎粒	0	0	0	0	0		资料2、资料6	2 果  3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C110
@@ -185,7 +185,7 @@ C131	木榄	Large-leafed mangrove	Bruguiera gymnorhiza	香辛料		是		7	4	3	0	0
 C132	金盏花	Pot marigold	Calendula officinalis	香辛料、饮品		是		10	1	3	2	0	0	2	1	0	0	0	1	0	1	2	鲜品、粉与碎粒	0	0	0	0	0		资料1、资料2、资料4、资料6、资料9	1 花、果  2 鲜品  3 果  4 花  6 鲜品  8 鲜品  9 花	https://louiseboo.github.io/FlavorFlora/#folio/C132
 C133	牛角瓜	Crown flower	Calotropis gigantea	香辛料		是		4	1	1	1	1	0	0	0	0	0	0	0	0	3	1	籽实	0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/C133
 C134	依兰	Ylang Ylang	Cananga odorata	香辛料		是		7	2	3	1	1	0	0	0	0	0	0	0	0	4	2	籽实、加工	1	0	0	0	0		资料1、资料4	1 鲜品  2 叶片  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C134
-C135	加勒比白樟	Pepper Cinnamon	Canella winterana	香辛料		是		8	4	2	0	1	0	0	1	0	0	0	0	0	2	3	籽实、干品、粉与碎粒	1	0	0	0	0		另绘2	1 果	https://louiseboo.github.io/FlavorFlora/#folio/C135
+C135	加勒比白樟	Pepper Cinnamon	Canella winterana	香辛料		是		9	4	2	0	1	0	1	1	0	0	0	0	0	4	3	籽实、干品、粉与碎粒	1	0	0	0	0		资料9、另绘2	1 果  9 植株、叶片、果	https://louiseboo.github.io/FlavorFlora/#folio/C135
 C136	穗花香苦草	Cantinoa	Cantinoa americana	香辛料、香草		是		6	2	2	1	0	0	0	0	0	0	0	1	0	2	1	干品	0	0	0	0	0		资料2、资料4	6 植株	https://louiseboo.github.io/FlavorFlora/#folio/C136
 C137	绒毛辣椒	Tree pepper	Capsicum pubescens	香辛料、蔬菜		是		5	1	1	1	1	1	0	0	0	0	0	0	0	2	2	干品、粉与碎粒	0	0	0	0	0		资料1、资料4	1 果  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C137
 C138	美洲栗	American chestnut	Castanea dentata	香辛料、香草、谷豆		是		7	2	2	1	2	0	0	0	0	0	0	0	0	3	3	鲜品、干品、粉与碎粒	0	0	0	0	0		资料1	1 果  6 鲜品、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C138
@@ -225,7 +225,7 @@ C171	酸黄果	Asam gelugur	Garcinia atroviridis	香辛料、水果		是		6	1	2	
 C172	云树		Garcinia cowa	香辛料、香草		是		5	2	1	0	0	2	0	0	0	0	0	0	0	2	2	籽实、干品	0	0	0	0	0		资料1、资料4	1 果、籽实  4 果	https://louiseboo.github.io/FlavorFlora/#folio/C172
 C173	印度藤黄	Indian Gamboge	Garcinia indica	香辛料、水果		是		8	2	0	1	1	1	1	0	2	0	0	0	0	3	2	干品、粉与碎粒	1	0	0	0	0		资料1、资料6、资料7	1 果  2 果  6 果  7 果  8 干品、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C173
 C174	黄龙胆	Great Yellow Gentian	Gentiana lutea	香辛料		是		9	2	2	1	2	0	1	1	0	0	0	0	0	2	3	籽实、鲜品、粉与碎粒	0	0	0	0	0		资料3	8 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/C174
-C175	欧亚路边青	Wood Avens	Geum urbanum	香辛料		是		6	2	1	2	1	0	0	0	0	0	0	0	0	1	2	鲜品、干品	0	0	0	0	0		另绘1、另绘2	2 果  6 花、果	https://louiseboo.github.io/FlavorFlora/#folio/C175
+C175	欧亚路边青	Wood Avens	Geum urbanum	香辛料		是		7	3	1	2	1	0	0	0	0	0	0	0	0	1	2	鲜品、干品	0	0	0	0	0		资料7、另绘1、另绘2	2 果  6 花、果  7 果	https://louiseboo.github.io/FlavorFlora/#folio/C175
 C176	珊瑚菜	Beach Carrot	Glehnia littoralis	香辛料、香草、蔬菜		是		13	4	2	0	4	0	1	1	0	0	0	1	0	5	3	籽实、鲜品、干品	1	2	0	0	0		资料9、另绘2、另绘3	4 花、籽实  9 鲜品  10 籽实、果	https://louiseboo.github.io/FlavorFlora/#folio/C176
 C177	光果甘草	Licorice	Glycyrrhiza glabra	香辛料		是		11	2	0	1	1	1	3	1	0	0	0	2	0	4	1	粉与碎粒	0	0	0	0	0		资料2、资料3、资料5、资料9	10 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C177
 C178	美洲胡薄荷	American pennyroyal	Hedeoma pulegioides	香辛料、香草		是		6	1	2	1	1	0	0	0	0	0	0	1	0	3	1	干品	0	0	0	0	0		资料2		https://louiseboo.github.io/FlavorFlora/#folio/C178
@@ -262,7 +262,7 @@ C208	波叶天竺葵	Lemon-scented Geranium	Pelargonium crispum	香辛料、香�
 C209	香叶天竺葵	Rose geranium	Pelargonium graveolens	香辛料、香草		是		5	2	3	0	0	0	0	0	0	0	0	0	0	2	2	籽实、干品	1	0	0	0	0		资料2	2 鲜品  3 花、叶片	https://louiseboo.github.io/FlavorFlora/#folio/C209
 C210	欧前胡	Masterwort	Peucedanum ostruthium	香辛料、香草		是		7	1	3	1	0	0	0	0	0	0	0	2	0	3	2	鲜品、干品	0	0	0	0	0		资料7、另绘1、另绘2	1 花、叶片、果  2 果  7 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C210
 C211	西印度醋栗	Tahitian gooseberry tree	Phyllanthus acidus	香辛料、水果		是		8	2	0	0	4	1	0	0	0	0	0	1	0	4	2	果核、加工	0	0	0	0	0		资料1、资料3、资料5	1 果、果核  3 鲜品  4 叶片、花、果  5 鲜品  6 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C211
-C212	阿勒颇松	Aleppo pine	Pinus halepensis	香辛料		是		6	3	0	1	2	0	0	0	0	0	0	0	0	3	2	籽实、鲜品	0	0	0	0	0		另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C212
+C212	阿勒颇松	Aleppo pine	Pinus halepensis	香辛料		是		9	4	0	1	2	0	0	0	2	0	0	0	0	4	2	籽实、鲜品	0	0	0	0	0		资料8、另绘2	7 原料  9 田	https://louiseboo.github.io/FlavorFlora/#folio/C212
 C213	欧洲山松	Mugo pine	Pinus mugo	香辛料、香草		是		6	3	0	1	1	0	0	0	0	0	0	1	0	2	1	植株	0	0	0	0	0		资料1、资料4	1 果	https://louiseboo.github.io/FlavorFlora/#folio/C213
 C214	长叶松	Longleaf pine	Pinus palustris	香辛料		是		8	3	1	1	0	0	0	0	1	0	0	2	0	2	2	籽实、植株	0	0	0	0	0			3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C214
 C215	欧洲赤松	Scots pine	Pinus sylvestris	香辛料、香草		是		6	2	1	1	2	0	0	0	0	0	0	0	0	2	1	植株	0	0	0	0	0		资料3	3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C215
@@ -292,7 +292,7 @@ C238	地榆	Great burnet	Sanguisorba officinalis	香辛料、香草		是		13	2	2
 C239	檀香	Indian Sandalwood	Santalum album	香辛料		是		8	2	1	1	2	0	0	0	1	0	0	1	0	3	2	干品、粉与碎粒	0	0	0	0	0		资料6、另绘1	1 叶片、花、果、果核  2 叶片  7 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C239
 C240	秘鲁胡椒树	Peruvian peppertree	Schinus molle	香辛料		是		9	3	2	0	1	0	1	0	0	0	0	2	0	1	3	果核、干品、粉与碎粒	0	0	0	0	0		资料2、资料8	9 叶片、花、籽实、干品	https://louiseboo.github.io/FlavorFlora/#folio/C240
 C241	儿茶	Catechu	Senegalia catechu	香辛料		是		8	2	1	1	1	0	1	0	1	0	0	1	0	4	3	加工、粉与碎粒、籽实	1	0	0	0	0		资料6	3 叶片、花、果、籽实  4 果  8 果、外壳	https://louiseboo.github.io/FlavorFlora/#folio/C241
-C242	粟与小米	Foxtail millet	Setaria italica	香辛料、谷豆		是	中国大陆、台湾地区、日本	12	5	2	4	0	0	0	1	0	0	0	0	6	5	2	干品、粉与碎粒	0	0	0	3	5		资料2、资料7、资料8	1 穗  2 穗  4 穗  9 籽实  11 籽实  12 干品、加工	https://louiseboo.github.io/FlavorFlora/#folio/C242
+C242	粟与小米	Foxtail millet	Setaria italica	香辛料、谷豆		是	中国大陆、台湾地区、日本	13	5	3	4	0	0	0	1	0	0	0	0	6	6	2	干品、粉与碎粒	0	0	0	3	5		资料2、资料7、资料8	1 穗  2 穗  4 穗  9 籽实  11 籽实  12 干品、加工	https://louiseboo.github.io/FlavorFlora/#folio/C242
 C243	水飞蓟	Milk thistle	Silybum marianum	香辛料		是		13	4	3	5	0	0	1	0	0	0	0	0	0	2	1	加工	0	0	0	0	0		资料3、资料6、资料7、资料9	3 果  6 果  7 果  9 果  11 籽实  12 花、果  13 花、植株、果	https://louiseboo.github.io/FlavorFlora/#folio/C243
 C244	砂拉越酸茄		Solanum lasiocarpum	香辛料、蔬菜		是		8	3	1	0	3	0	0	0	0	0	0	1	0	3	2	籽实、干品	0	0	0	0	0		资料5、资料6、资料8	5 鲜品、籽实  6 鲜品  8 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C244
 C245	西班牙金雀花	Spanish Broom	Spartium junceum	香辛料		是		6	3	1	0	1	0	1	0	0	0	0	0	0	3	2	籽实、鲜品	0	0	0	0	0			1 鲜品  5 果	https://louiseboo.github.io/FlavorFlora/#folio/C245
@@ -311,14 +311,14 @@ C257	大花香荚兰	Pompona Vanilla	Vanilla pompona	香辛料		是		5	1	3	0	1	0
 C258	黑荚蒾	Blackhaw	Viburnum prunifolium	香辛料		是		8	3	2	0	3	0	0	0	0	0	0	0	0	3	2	果核、鲜品	0	0	0	0	0		资料4、资料5、资料6	4 鲜品  5 鲜品  6 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C258
 C259	香堇菜	Sweet violet	Viola odorata	香辛料、香草		是		4	1	1	1	1	0	0	0	0	0	0	0	0	3	2	叶片、加工	0	0	0	0	0		资料1	1 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C259
 C260	乳油木	Shea Tree	Vitellaria paradoxa	香辛料、辅料		是	美国	7	2	0	1	1	0	1	0	1	0	0	1	1	3	3	鲜品、干品、加工	0	0	0	0	0		资料4	1 籽实  2 叶片  6 鲜品、籽实  7 加工	https://louiseboo.github.io/FlavorFlora/#folio/C260
-C261	白豆蔻	White cardamom	Wurfbainia vera	香辛料		是		7	3	0	1	1	0	2	0	0	0	0	0	0	4	3	籽实、鲜品、粉与碎粒	1	0	0	0	0		资料1、资料3、资料6、资料7	1 果  3 果  6 籽实	https://louiseboo.github.io/FlavorFlora/#folio/C261
+C261	白豆蔻	White cardamom	Wurfbainia vera	香辛料		是		8	3	0	1	1	0	3	0	0	0	0	0	0	4	3	籽实、鲜品、粉与碎粒	1	0	0	0	0		资料1、资料3、资料6、资料7、资料8	1 果  3 果  6 籽实  8 果	https://louiseboo.github.io/FlavorFlora/#folio/C261
 C262	约书亚树	Joshua Tree	Yucca brevifolia	香辛料		是		6	2	2	0	2	0	0	0	0	0	0	0	0	2	2	籽实、果	1	0	0	0	0		资料2、资料5	6 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C262
 C263	印度刺花椒	Indian prickly ash	Zanthoxylum rhetsa	香辛料		是		6	2	1	1	1	0	1	0	0	0	0	0	0	2	2	鲜品、粉与碎粒	0	0	0	0	0		资料1	1 果、籽实  6 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C263
 C264	红球姜	Shampoo ginger	Zingiber zerumbet	香辛料		是		7	3	4	0	0	0	0	0	0	0	0	0	0	2	3	鲜品、干品、籽实	2	0	0	0	0		资料2	2 鲜品  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C264
 C265	圆叶布枯	Round-leaf buchu	Agathosma betulina	香辛料、香草		是		4	1	2	0	0	0	0	0	0	0	0	1	0	2	4	叶片、干品、加工、籽实	2	0	0	0	0		资料2	1 叶片、果、花、籽实  2 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C265
 C266	长叶布枯	Long-leaf buchu	Agathosma crenulata	香辛料、香草		是		5	2	3	0	0	0	0	0	0	0	0	0	0	2	3	叶片、干品、籽实	1	0	0	0	0		资料3	3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C266
 C267	法国灰葱	French grey shallot	Allium oschaninii	香辛料、蔬菜		是		3	1	0	0	0	1	0	0	0	0	0	1	0	2	3	籽实、芽与繁殖材料、干品	1	0	0	0	0		资料2		https://louiseboo.github.io/FlavorFlora/#folio/C267
-C268	西伯利亚辣根		Armoracia sisymbrioides	香辛料、蔬菜		是		5	4	1	0	0	0	0	0	0	0	0	0	0	2	4	鲜品、粉与碎粒、干品、籽实	1	0	0	0	0		另绘1、另绘3	4 花	https://louiseboo.github.io/FlavorFlora/#folio/C268
+C268	西伯利亚辣根		Armoracia sisymbrioides	香辛料、蔬菜		是		7	5	2	0	0	0	0	0	0	0	0	0	0	2	4	鲜品、粉与碎粒、干品、籽实	1	0	0	0	0		另绘1、另绘3	4 花  6 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C268
 C269	南美白坚木	Common White Quebracho	Aspidosperma quebracho-blanco	香辛料		是		8	4	0	1	3	0	0	0	0	0	0	0	0	4	2	籽实、干品	0	0	0	0	0		资料8、另绘2	5 果	https://louiseboo.github.io/FlavorFlora/#folio/C269
 C270	三脉泽兰		Ayapana triplinervis	香辛料、香草		是		3	2	1	0	0	0	0	0	0	0	0	0	0	2	3	叶片、干品、籽实	1	0	0	0	0		资料1	1 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C270
 C271	澳洲褐花波罗花	Scented boronia	Boronia megastigma	香辛料		是		5	2	3	0	0	0	0	0	0	0	0	0	0	3	3	花、加工、芽与繁殖材料	2	0	0	0	0		资料2、资料3、资料4	1 花  2 鲜品  3 鲜品  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C271
@@ -334,7 +334,7 @@ C281	佛罗伦萨鸢尾	Florentine iris	Iris florentina	香辛料		是		6	1	1	0	
 C282	非洲野芒果	African mango	Irvingia gabonensis	香辛料、水果		是		11	2	0	4	1	0	0	0	3	0	0	1	0	5	3	籽实、干品、粉与碎粒	0	0	0	0	0		资料1、资料4、资料5、资料6、资料10	1 鲜品  8 用  9 植株	https://louiseboo.github.io/FlavorFlora/#folio/C282
 C283	智利月桂	Chilean laurel	Laurelia sempervirens	香辛料、香草		是		7	2	4	0	1	0	0	0	0	0	0	0	0	2	3	叶片、干品、籽实	1	0	0	0	0		资料1、资料3	1 鲜品  3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C283
 C284	亚马孙肉桂	Ishpingo	Mespilodaphne quixos	香辛料、香草		是		4	2	0	0	0	0	1	0	1	0	0	0	0	2	3	干品、粉与碎粒、籽实	1	0	0	0	0		资料1	3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C284
-C285	细叶非洲肉豆蔻		Monodora tenuifolia	香辛料		是		3	1	2	0	0	0	0	0	0	0	0	0	0	2	2	籽实、粉与碎粒	1	0	0	0	0		另绘1		https://louiseboo.github.io/FlavorFlora/#folio/C285
+C285	细叶非洲肉豆蔻		Monodora tenuifolia	香辛料		是		5	1	2	0	2	0	0	0	0	0	0	0	0	4	2	籽实、粉与碎粒	1	0	0	0	0		资料5、另绘1	4 植株、叶片  5 籽实	https://louiseboo.github.io/FlavorFlora/#folio/C285
 C286	海岸新木姜子		Neolitsea cassia	香辛料		是		5	2	2	0	0	0	0	0	0	0	0	1	0	5	4	干品、加工、果、籽实	3	0	0	0	0		另绘1		https://louiseboo.github.io/FlavorFlora/#folio/C286
 C287	肉色西番莲	Maypop	Passiflora incarnata	香辛料、香草、水果		是		10	3	2	2	0	2	0	0	0	0	0	1	0	5	2	籽实、加工	0	0	0	0	0		资料10、另绘2	2 果  7 果  9 果  10 果	https://louiseboo.github.io/FlavorFlora/#folio/C287
 C288	夏威夷叶下珠		Phyllanthus distichus	香辛料		是		4	2	2	0	0	0	0	0	0	0	0	0	0	2	2	果、籽实	1	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/C288
@@ -348,10 +348,10 @@ C295	三花万寿菊		Tagetes terniflora	香辛料、香草		是		5	2	3	0	0	0	0	
 C296	葛缕香百里香	Caraway Thyme	Thymus herba-barona	香辛料、香草		是		4	2	2	0	0	0	0	0	0	0	0	0	0	2	3	籽实、叶片、干品	0	0	0	0	0		资料2、资料4	2 鲜品  4 花、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C296
 C297	达米阿那	Damiana	Turnera diffusa	香辛料、香草、饮品		是		4	1	2	1	0	0	0	0	0	0	0	0	0	2	2	干品、加工	1	0	0	0	0		资料3	3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C297
 C298	甜叶菊	Stevia	Stevia rebaudiana	香辛料、香草、辅料		是		6	3	0	1	0	0	1	1	0	0	0	0	0	2	2	叶片、粉与碎粒	0	0	0	0	0		资料2	2 叶片  4 果  6 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C298
-C299	脆果山姜		Alpinia globosa	香辛料		是		2	2	0	0	0	0	0	0	0	0	0	0	0	3	3	果、籽实、干品	1	0	0	0	0		另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C299
-C300	吕宋榄香树	Manila elemi	Canarium luzonicum	香辛料		是		2	1	0	0	0	0	0	0	1	0	0	0	0	2	4	鲜品、干品、果、果核	2	0	0	0	0		另绘1、另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C300
+C299	脆果山姜		Alpinia globosa	香辛料		是		3	2	0	0	1	0	0	0	0	0	0	0	0	4	3	果、籽实、干品	1	0	0	0	0		另绘2	3 穗、植株、干品	https://louiseboo.github.io/FlavorFlora/#folio/C299
+C300	吕宋榄香树	Manila elemi	Canarium luzonicum	香辛料		是		3	1	0	0	0	0	0	0	2	0	0	0	0	3	4	鲜品、干品、果、果核	2	0	0	0	0		另绘1、另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C300
 C301	宜昌橙	Ichang papeda	Citrus cavaleriei	香辛料、水果		是		5	2	0	0	1	1	0	0	0	1	0	0	0	5	2	籽实、干品	0	0	0	0	0		资料1、资料2	1 果  2 鲜品  5 果、籽实	https://louiseboo.github.io/FlavorFlora/#folio/C301
-C302	彩绘姜黄（暂译）		Curcuma picta	香辛料		是		3	3	0	0	0	0	0	0	0	0	0	0	0	2	3	部位、鲜品、芽与繁殖材料	1	0	0	0	0		另绘1		https://louiseboo.github.io/FlavorFlora/#folio/C302
+C302	彩绘姜黄（暂译）		Curcuma picta	香辛料		是		4	3	1	0	0	0	0	0	0	0	0	0	0	2	3	部位、鲜品、芽与繁殖材料	1	0	0	0	0		另绘1	4 叶片、植株	https://louiseboo.github.io/FlavorFlora/#folio/C302
 C303	木香	Costus root	Dolomiaea costus	香辛料		是		7	1	1	1	0	0	2	1	0	0	0	1	0	3	2	鲜品、粉与碎粒	0	2	0	0	0			4 果	https://louiseboo.github.io/FlavorFlora/#folio/C303
 C304	锐齿薄荷	Sharp-toothed mint	Mentha × villosa-nervata	香辛料、香草		是		3	2	1	0	0	0	0	0	0	0	0	0	0	2	3	叶片、干品、芽与繁殖材料	1	0	0	0	0		资料1、另绘1、另绘2	1 叶片、鲜品  2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C304
 C305	黑芥	Black Mustard	Mutarda nigra	香辛料		是		11	2	1	5	0	0	1	1	0	0	0	1	0	1	2	粉与碎粒、加工	0	0	0	0	0		资料1、资料4、资料5、资料8、资料9、资料10	1 叶片、花、果、籽实  2 田  5 籽实	https://louiseboo.github.io/FlavorFlora/#folio/C305
@@ -361,7 +361,7 @@ C308	甜万寿菊	Mexican Marigold	Tagetes lucida	香辛料、香草		是		5	1	2
 C309	柠檬百里香	Lemon Thyme	Thymus × citriodorus	香辛料、香草		是		5	3	2	0	0	0	0	0	0	0	0	0	0	1	4	叶片、干品、芽与繁殖材料、粉与碎粒	1	0	0	0	0		资料1、资料4	1 叶片、鲜品  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C309
 C310	玛雅香荚兰		Vanilla cribbiana	香辛料		是		4	1	0	0	0	0	1	0	1	0	0	1	0	1	3	鲜品、籽实、干品	1	0	0	0	0		资料1、另绘3	1 加工、果  4 果	https://louiseboo.github.io/FlavorFlora/#folio/C310
 C311	塔希提香荚兰	Tahitian vanilla	Vanilla × tahitensis	香辛料		是		4	3	0	0	0	0	1	0	0	0	0	0	0	3	3	鲜品、籽实、干品	0	0	0	0	0		资料4、另绘3	3 田  4 果	https://louiseboo.github.io/FlavorFlora/#folio/C311
-C312	爪哇白豆蔻	Java cardamom	Wurfbainia compacta	香辛料		是		7	3	1	0	1	0	1	0	1	0	0	0	0	3	3	籽实、鲜品、粉与碎粒	1	2	0	0	0		资料2、资料3	2 果  3 鲜品  6 干品	https://louiseboo.github.io/FlavorFlora/#folio/C312
+C312	爪哇白豆蔻	Java cardamom	Wurfbainia compacta	香辛料		是		8	3	1	0	1	0	2	0	1	0	0	0	0	3	3	籽实、鲜品、粉与碎粒	1	2	0	0	0		资料2、资料3	2 果  3 鲜品  6 干品  8 果	https://louiseboo.github.io/FlavorFlora/#folio/C312
 C313	行走葱	Walking onion	Allium × proliferum	香辛料、香草、蔬菜		是		3	2	0	0	0	0	0	0	0	0	0	1	0	2	2	鲜品、叶片	0	0	0	0	0		资料1	1 鲜品  3 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/C313
 C314	印尼酸柑		Citrus × amblycarpa	香辛料、水果		是		3	1	0	1	0	1	0	0	0	0	0	0	0	2	2	干品、加工	0	0	0	0	0		资料1	1 果	https://louiseboo.github.io/FlavorFlora/#folio/C314
 C315	波斯青柠	Persian lime	Citrus × latifolia	香辛料、水果		是	美国	10	1	3	0	2	2	0	0	1	0	0	1	1	4	5	鲜品、干品、加工、芽与繁殖材料、粉与碎粒	1	0	0	0	0		资料1、资料8	1 果  6 植株  7 鲜品、植株  8 果  9 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C315
@@ -373,15 +373,15 @@ C320	姜味薄荷	Ginger mint	Mentha × gracilis	香辛料、香草		是		3	1	2	
 C321	莫吉托薄荷	Mojito mint	Mentha × villosa	香辛料、香草		是		5	2	2	0	0	1	0	0	0	0	0	0	0	1	4	叶片、干品、芽与繁殖材料、粉与碎粒	1	0	0	0	0		资料1、资料3	1 叶片、鲜品  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/C321
 C322	埃塞俄比亚芥	Ethiopian mustard	Mutarda carinata	香辛料、香草、蔬菜		是		5	5	0	0	0	0	0	0	0	0	0	0	0	6	3	籽实、叶片、加工	2	0	0	0	0		资料1、另绘1、另绘2	1 叶片、鲜品  5 田	https://louiseboo.github.io/FlavorFlora/#folio/C322
 C323	意大利牛至	Italian oregano	Origanum × majoricum	香辛料、香草		是		2	2	0	0	0	0	0	0	0	0	0	0	0	1	4	叶片、干品、粉与碎粒、芽与繁殖材料	1	0	0	0	0		资料1、另绘1、另绘2	1 叶片、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/C323
-C324	布斯塔曼特牛至	Bustamante Poliomintha	Poliomintha bustamanta	香辛料		是		2	1	0	0	0	0	0	0	0	0	0	1	0	2	2	叶片、籽实	2	0	0	0	0		示意2	1 花、叶片  2 叶片、花	https://louiseboo.github.io/FlavorFlora/#folio/C324
+C324	布斯塔曼特牛至	Bustamante Poliomintha	Poliomintha bustamanta	香辛料		是		3	2	0	0	0	0	0	0	0	0	0	1	0	3	2	叶片、籽实	2	0	0	0	0		示意2、资料3	1 花、叶片  2 叶片、花  3 叶片、花	https://louiseboo.github.io/FlavorFlora/#folio/C324
 C325	拉杜尼	Radhuni	Psammogeton involucratus	香辛料、香草		是		3	1	0	2	0	0	0	0	0	0	0	0	0	2	3	籽实、干品、粉与碎粒	1	0	0	0	0		资料1、资料3	1 果  3 果	https://louiseboo.github.io/FlavorFlora/#folio/C325
 C326	婆罗洲油树		Rubroshorea stenoptera	香辛料、辅料		是		4	2	0	0	1	0	0	0	1	0	0	0	0	2	3	果、籽实、加工	2	0	0	0	0		另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C326
 C327	孟加拉芳香豆蔻		Wurfbainia aromatica	香辛料		是		3	3	0	0	0	0	0	0	0	0	0	0	0	2	3	鲜品、籽实、粉与碎粒	2	0	0	0	0		另绘2		https://louiseboo.github.io/FlavorFlora/#folio/C327
 M2	刀豆	Sword Bean	Canavalia gladiata	蔬菜、谷豆、药食同源	刀豆		中国大陆	9	1	1	2	0	1	1	1	0	0	0	2	1	5	3	干品、籽实、粉与碎粒	1	0	0	1	0		资料2、资料7、资料9、另绘1、另绘2	1 果  3 花、果、籽实  8 果  9 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M2
-M4	小蓟	Field thistle	Cirsium setosum	药食同源	小蓟		中国大陆	5	2	1	0	2	0	0	0	0	0	0	0	0	8	4	籽实、鲜品、干品、粉与碎粒	2	2	0	1	0		资料1、另绘2、另绘3	1 叶片、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/M4
+M4	小蓟	Field thistle	Cirsium setosum	药食同源	小蓟		中国大陆	8	3	1	0	4	0	0	0	0	0	0	0	0	11	4	籽实、鲜品、干品、粉与碎粒	2	2	0	1	0		资料1、资料8、另绘2、另绘3	1 叶片、鲜品  6 植株、叶片、原料  8 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M4
 M8	乌梢蛇	Chinese ratsnake		动物食材、药食同源	乌梢蛇			2	0	0	0	0	0	0	0	2	0	0	0	0	3	1	原料	1	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/M8
-M9	乌梅	Smoked plum	Prunus mume	水果、药食同源	乌梅			13	2	2	3	1	1	3	0	1	0	0	0	0	5	2	籽实、粉与碎粒	0	0	0	0	0	R204	资料1、资料6、资料8	1 果、加工  2 果  5 鲜品  6 果、加工  8 果、加工  11 果核	https://louiseboo.github.io/FlavorFlora/#folio/M9
-M10	木瓜	Chinese flowering quince	Chaenomeles speciosa	药食同源	木瓜			14	1	2	1	2	1	3	1	0	0	0	3	0	3	2	籽实、粉与碎粒	2	0	0	0	0		资料2、资料6、资料7、资料8	2 果  6 鲜品  7 鲜品  8 果  10 果、鲜品  11 果  12 果	https://louiseboo.github.io/FlavorFlora/#folio/M10
+M9	乌梅	Smoked plum	Prunus mume	水果、药食同源	乌梅			14	2	2	3	1	1	4	0	1	0	0	0	0	5	2	籽实、粉与碎粒	0	0	0	0	0	R204	资料1、资料6、资料8、资料14	1 果、加工  2 果  5 鲜品  6 果、加工  8 果、加工  11 果核  14 果、加工	https://louiseboo.github.io/FlavorFlora/#folio/M9
+M10	木瓜	Chinese flowering quince	Chaenomeles speciosa	药食同源	木瓜			15	1	2	1	2	1	4	1	0	0	0	3	0	3	2	籽实、粉与碎粒	2	0	0	0	0		资料2、资料6、资料7、资料8、资料15	2 果  6 鲜品  7 鲜品  8 果  10 果、鲜品  11 果  12 果  15 果	https://louiseboo.github.io/FlavorFlora/#folio/M10
 M11	火麻仁	Hemp seed	Cannabis sativa	谷豆、药食同源	火麻仁		日本、美国	11	2	1	3	1	0	1	0	1	1	0	1	2	6	2	干品、粉与碎粒	0	0	0	0	2		资料1、资料2、资料11	1 果、籽实、叶片、花  2 籽实  3 叶片  4 鲜品  6 果  7 果  9 果  10 籽实、外壳  11 粉与碎粒	https://louiseboo.github.io/FlavorFlora/#folio/M11
 M13	玉竹	Fragrant Solomon’s seal	Polygonatum odoratum	药食同源	玉竹			11	2	1	1	1	1	2	2	0	0	0	1	0	5	3	鲜品、籽实、粉与碎粒	1	1	0	0	0		资料4、资料7、资料9、资料10、资料11、另绘1	2 叶片  10 干品	https://louiseboo.github.io/FlavorFlora/#folio/M13
 M15	白芷	Chinese angelica root	Angelica dahurica	香辛料、药食同源	白芷	是		12	2	1	0	1	2	3	1	1	0	0	1	0	3	3	鲜品、籽实、粉与碎粒	1	4	0	0	0		资料2、资料5、资料6、资料8、另绘1	9 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M15
@@ -390,10 +390,10 @@ M17	白扁豆	White hyacinth bean	Lablab purpureus	谷豆、蔬菜、药食同�
 M18	白扁豆花	Hyacinth bean flower	Lablab purpureus	药食同源	白扁豆花			14	3	3	2	4	0	0	0	0	0	0	2	0	6	3	籽实、干品、粉与碎粒	1	0	0	0	0	M17	资料1、另绘2	1 花、鲜品  2 花、叶片、果  4 鲜品  6 鲜品  7 鲜品  10 花、叶片  13 花  14 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M18
 M19	龙眼肉（桂圆）	Longan flesh	Dimocarpus longan	香辛料、水果、药食同源	龙眼肉（桂圆）	是	中国大陆、美国、日本、台湾地区	14	4	1	1	0	1	4	1	0	0	0	2	7	4	2	籽实、粉与碎粒	0	0	0	2	6		资料1、资料3、资料6、资料9、资料14	1 果  2 果、鲜品  3 果  6 果  9 果  12 果  14 干品	https://louiseboo.github.io/FlavorFlora/#folio/M19
 M20	决明子	Cassia seed	Senna tora	香辛料、药食同源	决明子	是		20	2	2	5	0	1	2	2	3	0	0	3	0	7	3	干品、籽实、粉与碎粒	0	0	0	0	0		资料2、资料10、另绘1、另绘2	2 干品  3 叶片  5 叶片  7 植株  9 果、植株  10 干品  13 籽实  18 籽实  20 干品	https://louiseboo.github.io/FlavorFlora/#folio/M20
-M21	百合	Lily bulb	Lilium brownii	蔬菜、药食同源	百合		中国大陆、日本、台湾地区	14	3	1	0	2	2	2	0	3	0	0	1	5	6	2	籽实、粉与碎粒	1	0	0	2	4		资料3、资料4、资料10、资料12	5 叶片  6 鲜品  11 植株  13 原料  14 原料	https://louiseboo.github.io/FlavorFlora/#folio/M21
+M21	百合	Lily bulb	Lilium brownii	蔬菜、药食同源	百合		中国大陆、日本、台湾地区	17	4	1	1	3	2	2	0	3	0	0	1	5	10	2	籽实、粉与碎粒	1	0	0	2	4		资料3、资料4、资料10、资料12	5 叶片  6 鲜品  11 植株  13 原料  14 原料  15 植株、叶片  16 原料、花  17 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/M21
 M24	余甘子	Amla	Phyllanthus emblica	水果、药食同源	余甘子		中国大陆、台湾地区	14	3	2	2	1	2	3	1	0	0	0	0	1	5	2	鲜品、粉与碎粒	0	2	0	1	0		资料1、资料4、资料8、资料12、资料13、资料14	1 果  2 鲜品、果、叶片  4 果  8 果  10 干品  12 果  13 果  14 干品	https://louiseboo.github.io/FlavorFlora/#folio/M24
 M25	佛手	Fingered citron	Citrus medica	水果、药食同源	佛手			11	1	1	1	1	2	2	1	0	0	0	2	0	5	2	干品、粉与碎粒	0	0	0	0	0	C27	资料4、资料6、资料8	4 果  5 果  6 果  8 果  9 果	https://louiseboo.github.io/FlavorFlora/#folio/M25
-M26	杏仁（甜、苦）	Apricot kernel	Prunus armeniaca	谷豆、药食同源	杏仁（甜、苦）			26	3	2	14	0	1	3	1	1	0	0	1	0	10	2	籽实、粉与碎粒	1	0	0	0	0	R200、B217	资料2、资料5、资料9、资料11、资料14、资料16、资料20、另绘1	1 果  2 果核  3 果核  5 果核  13 花、鲜品、果  14 籽实  19 果核  22 籽实  25 籽实  26 干品	https://louiseboo.github.io/FlavorFlora/#folio/M26
+M26	杏仁（甜、苦）	Apricot kernel	Prunus armeniaca	谷豆、药食同源	杏仁（甜、苦）			27	3	2	15	0	1	3	1	1	0	0	1	0	10	2	籽实、粉与碎粒	1	0	0	0	0	R200、B217	资料2、资料5、资料9、资料11、资料14、资料16、资料20、资料27、另绘1	1 果  2 果核  3 果核  5 果核  13 花、鲜品、果  14 籽实  19 果核  22 籽实  25 籽实  26 干品	https://louiseboo.github.io/FlavorFlora/#folio/M26
 M27	沙棘	Sea-buckthorn	Hippophae rhamnoides	水果、药食同源	沙棘		中国大陆	10	1	1	1	2	1	2	2	0	0	0	0	0	5	2	鲜品、粉与碎粒	0	0	0	1	0		资料1、资料3	1 果  3 果  8 鲜品、加工  9 籽实  10 加工	https://louiseboo.github.io/FlavorFlora/#folio/M27
 M28	牡蛎	Oyster		动物食材、药食同源	牡蛎			9	0	0	0	5	0	1	0	3	0	0	0	0	4	4	外壳、鲜品、干品、粉与碎粒	2	0	2	0	0		资料3、资料4、另绘1	1 外壳  2 鲜品  5 加工  6 干品  8 粉与碎粒  9 粉与碎粒	https://louiseboo.github.io/FlavorFlora/#folio/M28
 M29	芡实	Gorgon nut	Euryale ferox	蔬菜、谷豆、药食同源	芡实		中国大陆、台湾地区	17	5	2	4	1	0	0	0	4	0	0	1	2	3	3	鲜品、干品、粉与碎粒	0	0	0	1	0		资料4、资料7、资料10、资料12、资料13、另绘1、另绘2	2 叶片  5 加工  7 鲜品、果  8 鲜品  10 籽实  11 加工  14 用、干品  15 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M29
@@ -404,11 +404,11 @@ M38	郁李仁	Bush cherry kernel	Prunus japonica	药食同源	郁李仁			12	2	1
 M39	金银花	Japanese honeysuckle	Lonicera japonica	香辛料、饮品、药食同源	金银花	是		19	3	3	2	2	1	5	2	0	0	0	1	0	6	3	鲜品、籽实、粉与碎粒	1	2	0	0	0		资料1、资料3、资料5、资料7、资料10、资料11、资料14、资料15、另绘1	1 鲜品  2 花  3 花  5 鲜品  7 花  10 花  11 花  14 花  15 干品  17 花	https://louiseboo.github.io/FlavorFlora/#folio/M39
 M40	青果	Chinese Olive	Canarium album	水果、药食同源	青果		中国大陆	7	2	1	1	1	1	0	0	1	0	0	0	1	7	4	果核、籽实、干品、粉与碎粒	2	0	0	1	0		资料1、资料5、另绘3	1 果  7 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M40
 M43	枳椇子	Japanese raisin tree fruit	Hovenia dulcis	药食同源	枳椇子			14	3	1	1	3	1	0	0	0	0	0	5	0	6	3	干品、籽实、粉与碎粒	1	0	0	0	0		资料1、资料5、资料6、另绘1、另绘2	3 叶片  6 果  8 籽实、果  9 果、籽实	https://louiseboo.github.io/FlavorFlora/#folio/M43
-M45	栀子	Gardenia fruit	Gardenia jasminoides	药食同源	栀子			24	1	2	0	7	2	4	2	2	0	0	4	0	6	2	籽实、粉与碎粒	1	0	0	0	0		资料1、资料2、资料5、资料7、资料8、资料9、资料11、资料14、资料17	1 果  2 果  4 花、叶片  5 鲜品  7 鲜品  8 鲜品  9 干品、果、籽实、鲜品  11 果  13 干品  14 鲜品、干品  15 鲜品  16 干品  17 果  18 果  21 籽实  23 果	https://louiseboo.github.io/FlavorFlora/#folio/M45
-M47	胖大海	Malva nut	Scaphium affine	饮品、药食同源	胖大海			10	2	2	1	1	0	3	0	1	0	0	0	0	5	3	籽实、粉与碎粒、鲜品	3	0	0	0	0		资料1、资料2、资料9、资料10	2 籽实  7 籽实  8 叶片  9 籽实  10 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M47
+M45	栀子	Gardenia fruit	Gardenia jasminoides	药食同源	栀子			26	1	2	0	7	2	6	2	2	0	0	4	0	6	2	籽实、粉与碎粒	1	0	0	0	0		资料1、资料2、资料5、资料7、资料8、资料9、资料11、资料14、资料17、资料25、资料26	1 果  2 果  4 花、叶片  5 鲜品  7 鲜品  8 鲜品  9 干品、果、籽实、鲜品  11 果  13 干品  14 鲜品、干品  15 鲜品  16 干品  17 果  18 果  21 籽实  23 果  25 果  26 果	https://louiseboo.github.io/FlavorFlora/#folio/M45
+M47	胖大海	Malva nut	Scaphium affine	饮品、药食同源	胖大海			13	4	3	1	1	0	3	0	1	0	0	0	0	6	3	籽实、粉与碎粒、鲜品	3	0	0	0	0		资料1、资料2、资料9、资料10	2 籽实  7 籽实  8 叶片  9 籽实  10 籽实  11 叶片、花  13 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M47
 M48	茯苓	Poria	Wolfiporia cocos	菌藻、药食同源	茯苓		台湾地区	15	0	0	0	0	1	4	4	3	0	1	2	1	5	4	干品、粉与碎粒、鲜品、孢子	1	0	0	0	0		资料1、资料2、资料3、资料6、资料7、资料8、资料9、资料11、资料12、另绘1、另绘3	7 原料、加工  8 干品	https://louiseboo.github.io/FlavorFlora/#folio/M48
 M50	香薷	Chinese mosla	Mosla chinensis	香辛料、药食同源	香薷			7	3	0	1	1	0	1	0	0	0	0	1	0	4	4	鲜品、籽实、干品、粉与碎粒	1	0	0	0	0		资料5、另绘1、另绘3	5 鲜品  6 果  7 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M50
-M51	桃仁	Peach kernel	Prunus persica	药食同源	桃仁			23	2	2	12	0	2	1	1	1	0	0	2	0	8	2	干品、粉与碎粒	3	2	0	0	0	R198	资料7、资料9、资料11、资料13、资料14、资料18、另绘1	2 果  5 果  11 籽实  17 果核  20 籽实  23 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M51
+M51	桃仁	Peach kernel	Prunus persica	药食同源	桃仁			24	2	2	13	0	2	1	1	1	0	0	2	0	8	2	干品、粉与碎粒	3	2	0	0	0	R198	资料7、资料9、资料11、资料13、资料14、资料18、资料24、另绘1	2 果  5 果  11 籽实  17 果核  20 籽实  23 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M51
 M52	桑叶	Mulberry leaf	Morus alba	香辛料、香草、蔬菜、药食同源	桑叶	是		15	2	3	2	3	0	2	1	0	0	0	2	0	7	3	籽实、干品、粉与碎粒	1	1	0	0	0	M53	资料1、资料4、资料6、资料7、资料9、资料10、另绘2	4 叶片、鲜品  6 叶片、鲜品  7 叶片、鲜品  9 叶片  10 鲜品、粉与碎粒  11 果核  12 籽实  13 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M52
 M53	桑椹	Mulberry	Morus alba	水果、药食同源	桑椹		中国大陆、台湾地区	13	2	1	2	2	2	2	1	0	0	0	1	3	6	2	籽实、粉与碎粒	1	1	0	3	2	M52	资料1、资料4、资料5、资料7、资料10、资料11	1 果  4 果  5 果  7 果  10 鲜品  11 鲜品  12 果核  13 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M53
 M54	桔红	Mandarin exocarp	Citrus reticulata	香辛料、药食同源	桔红			10	1	1	1	1	1	1	1	2	0	0	1	0	5	2	干品、粉与碎粒	0	3	0	0	0	C28、M81	资料1、另绘1	1 果  7 干品  8 外壳	https://louiseboo.github.io/FlavorFlora/#folio/M54
@@ -420,11 +420,11 @@ M59	莲子	Lotus seed	Nelumbo nucifera	蔬菜、谷豆、药食同源	莲子		�
 M61	淡竹叶	Lophatherum	Lophatherum gracile	饮品、药食同源	淡竹叶			11	3	6	1	0	0	0	0	0	0	0	1	0	4	2	干品、粉与碎粒	1	2	0	0	0		资料5、另绘1	1 叶片  2 穗  4 穗  5 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/M61
 M62	淡豆豉	Fermented soybean	Glycine max	谷豆、药食同源	淡豆豉			8	1	1	1	2	0	0	0	2	0	0	1	0	7	3	干品、加工、粉与碎粒	1	0	0	0	0	C87、R52、R135、R171、S75、S76、S77、S78、S79、S80、S108、T27、T60、T99、T133、B220、B310、B329、B440、B478、B480、B1256	资料6、资料8、另绘1	3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/M62
 M63	菊花	Chrysanthemum flower	Chrysanthemum × morifolium	饮品、药食同源	菊花		中国大陆、日本、台湾地区	14	1	3	1	0	0	4	1	2	0	0	2	6	4	2	籽实、粉与碎粒	1	2	0	1	4		资料1、资料2、资料3、资料5、资料8、资料9、资料13	1 鲜品  2 鲜品  3 花  4 花  5 花  8 花  9 花  12 花  13 干品、花  14 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/M63
-M66	黄精	Solomon’s seal rhizome	Polygonatum sibiricum	药食同源	黄精			10	2	0	1	0	1	2	0	4	0	0	0	0	5	3	鲜品、籽实、粉与碎粒	1	2	0	0	0		资料1、资料3、资料4、资料5、资料6、资料8、资料10、另绘1	9 芽与繁殖材料  10 干品	https://louiseboo.github.io/FlavorFlora/#folio/M66
+M66	黄精	Solomon’s seal rhizome	Polygonatum sibiricum	药食同源	黄精			12	2	0	1	0	1	2	1	5	0	0	0	0	7	3	鲜品、籽实、粉与碎粒	1	2	0	0	0		资料1、资料3、资料4、资料5、资料6、资料8、资料10、资料11、资料12、另绘1	9 芽与繁殖材料  10 干品  11 加工  12 干品	https://louiseboo.github.io/FlavorFlora/#folio/M66
 M68	紫苏籽	Perilla seed	Perilla frutescens	香辛料、药食同源	紫苏籽	是	日本	20	3	5	4	1	1	2	2	1	0	0	1	1	6	2	籽实、粉与碎粒	1	1	0	0	0	C95、T122	资料1、资料2、资料9、资料11、资料16、资料20	1 果  2 籽实  3 籽实  5 叶片  9 果  10 叶片  14 干品  15 籽实  16 干品  17 籽实、果  20 干品	https://louiseboo.github.io/FlavorFlora/#folio/M68
 M69	葛根	Kudzu root	Pueraria montana	蔬菜、药食同源	葛根		中国大陆、日本	24	3	2	1	6	1	5	2	2	0	0	2	4	4	2	籽实、粉与碎粒	2	0	0	0	3		资料2、资料5、资料7、资料13	3 叶片  18 干品  20 加工	https://louiseboo.github.io/FlavorFlora/#folio/M69
 M72	槐米	Pagoda tree flower bud	Styphnolobium japonicum	药食同源	槐米			11	2	2	2	3	1	1	0	0	0	0	0	0	3	3	鲜品、干品、粉与碎粒	1	1	0	0	0	M73	资料1、资料8、资料10、另绘1	1 鲜品  8 花、鲜品  9 干品  10 花	https://louiseboo.github.io/FlavorFlora/#folio/M72
-M73	槐花	Pagoda tree flower	Styphnolobium japonicum	药食同源	槐花			9	2	2	2	1	0	1	0	1	0	0	0	0	5	2	干品、粉与碎粒	0	1	0	0	0	M72	资料1、资料5、资料7、另绘1	1 鲜品  2 花  5 鲜品、叶片  7 花	https://louiseboo.github.io/FlavorFlora/#folio/M73
+M73	槐花	Pagoda tree flower	Styphnolobium japonicum	药食同源	槐花			10	2	3	2	1	0	1	0	1	0	0	0	0	6	2	干品、粉与碎粒	0	1	0	0	0	M72	资料1、资料5、资料7、资料10、另绘1	1 鲜品  2 花  5 鲜品、叶片  7 花  10 鲜品、干品	https://louiseboo.github.io/FlavorFlora/#folio/M73
 M74	蒲公英	Mongolian Dandelion	Taraxacum mongolicum	蔬菜、药食同源	蒲公英			13	3	1	1	2	0	2	1	0	0	0	3	0	3	3	籽实、干品、粉与碎粒	0	0	0	0	0		资料3、另绘2	3 花、鲜品  4 果  7 果  8 籽实  9 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M74
 M76	榧子	Torreya seed	Torreya grandis	香辛料、谷豆、药食同源	榧子	是		18	3	0	6	0	3	0	0	5	0	0	1	0	8	4	籽实、鲜品、干品、粉与碎粒	1	0	0	0	0		资料2、资料3、资料8、资料15、另绘1、另绘2	1 籽实  3 籽实  5 籽实  7 籽实  8 外壳、粉与碎粒  9 鲜品  10 籽实  11 籽实  12 籽实  14 籽实  15 果核  16 外壳、鲜品  17 鲜品  18 籽实	https://louiseboo.github.io/FlavorFlora/#folio/M76
 M77	酸枣仁	Sour jujube seed	Ziziphus jujuba	药食同源	酸枣仁			12	1	1	3	1	0	1	2	1	0	0	2	0	4	3	果、干品、粉与碎粒	0	2	0	0	0	M36	资料1、资料4、资料5	1 果  4 籽实、干品  5 籽实、干品  7 鲜品  8 籽实  11 干品	https://louiseboo.github.io/FlavorFlora/#folio/M77
@@ -433,10 +433,10 @@ M79	鲜芦根	Fresh reed rhizome	Phragmites australis	药食同源	鲜芦根			1
 M80	蝮蛇	Viper		动物食材、药食同源	蝮蛇			2	0	0	0	0	0	0	0	1	0	0	1	0	3	1	原料	1	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/M80
 M81	橘皮	Mandarin peel	Citrus reticulata	香辛料、药食同源	橘皮	是	台湾地区	22	1	1	1	1	1	9	4	1	0	0	3	1	6	1	粉与碎粒	0	3	0	0	0	C28、M54	资料1、资料2、资料3、资料7、资料8、资料10、资料11、资料12	1 果  2 鲜品  3 果  7 果  8 果  10 果  11 果、鲜品  12 干品、加工  13 外壳  16 外壳  19 外壳	https://louiseboo.github.io/FlavorFlora/#folio/M81
 M82	薄荷	Chinese mint	Mentha canadensis	香辛料、香草、药食同源	薄荷	是		11	2	7	0	0	0	2	0	0	0	0	0	0	5	4	籽实、鲜品、干品、粉与碎粒	1	0	0	0	0		资料2、资料5、资料7、资料9、资料10、资料11、另绘3	2 鲜品  3 花  5 鲜品  9 鲜品、叶片  10 鲜品  11 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/M82
-M84	薤白	Long-stamen chive bulb	Allium macrostemon	蔬菜、药食同源	薤白		中国大陆、日本	12	4	3	0	0	3	0	0	1	0	0	1	1	8	4	籽实、芽与繁殖材料、干品、粉与碎粒	2	0	0	1	0		资料1、资料6、资料10、资料11、另绘3	2 叶片  6 鲜品、干品  7 芽与繁殖材料  11 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M84
-M85	覆盆子	Chinese raspberry	Rubus chingii	药食同源	覆盆子			10	3	0	1	1	0	2	1	0	0	0	2	0	5	4	果核、籽实、粉与碎粒、鲜品	2	2	0	0	0		资料3、资料4	2 叶片  3 鲜品  4 果  6 果、鲜品  7 果	https://louiseboo.github.io/FlavorFlora/#folio/M85
-M86	藿香	Korean mint	Agastache rugosa	香辛料、香草、药食同源	藿香	是		17	6	5	4	0	1	0	0	1	0	0	0	0	5	3	籽实、干品、粉与碎粒	1	0	0	0	0		资料1、资料4、另绘2	1 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M86
-M87	当归	Chinese angelica	Angelica sinensis	香辛料、药食同源	当归	是		17	5	0	0	1	1	5	2	0	0	0	3	0	9	2	籽实、粉与碎粒	0	2	0	0	0		资料1、资料4、资料10、资料11、资料12	3 花  8 田  9 穗  11 干品  12 干品	https://louiseboo.github.io/FlavorFlora/#folio/M87
+M84	薤白	Long-stamen chive bulb	Allium macrostemon	蔬菜、药食同源	薤白		中国大陆、日本	13	4	4	0	0	3	0	0	1	0	0	1	1	8	4	籽实、芽与繁殖材料、干品、粉与碎粒	2	0	0	1	0		资料1、资料6、资料10、资料11、另绘3	2 叶片  6 鲜品、干品  7 芽与繁殖材料  11 叶片  13 穗	https://louiseboo.github.io/FlavorFlora/#folio/M84
+M85	覆盆子	Chinese raspberry	Rubus chingii	药食同源	覆盆子			11	3	0	1	1	0	3	1	0	0	0	2	0	5	4	果核、籽实、粉与碎粒、鲜品	2	2	0	0	0		资料3、资料4、资料11	2 叶片  3 鲜品  4 果  6 果、鲜品  7 果  11 果	https://louiseboo.github.io/FlavorFlora/#folio/M85
+M86	藿香	Korean mint	Agastache rugosa	香辛料、香草、药食同源	藿香	是		18	6	5	4	0	1	0	1	1	0	0	0	0	6	3	籽实、干品、粉与碎粒	1	0	0	0	0		资料1、资料4、资料18、另绘2	1 叶片  18 花、叶片	https://louiseboo.github.io/FlavorFlora/#folio/M86
+M87	当归	Chinese angelica	Angelica sinensis	香辛料、药食同源	当归	是		18	5	0	0	1	1	6	2	0	0	0	3	0	10	2	籽实、粉与碎粒	0	2	0	0	0		资料1、资料4、资料10、资料11、资料12、资料18	3 花  8 田  9 穗  11 干品  12 干品	https://louiseboo.github.io/FlavorFlora/#folio/M87
 M90	草果	Tsaoko	Lanxangia tsao-ko	香辛料、药食同源	草果	是		11	1	1	2	1	2	4	0	0	0	0	0	0	5	3	干品、籽实、粉与碎粒	0	2	0	0	0		资料1、资料2、资料3、资料4、资料6、资料8、资料9、资料10、资料11、另绘1	1 果、籽实  2 果、穗  3 果  4 果、叶片  6 果  8 果  9 鲜品、干品、果  11 鲜品、干品	https://louiseboo.github.io/FlavorFlora/#folio/M90
 M93	党参	Codonopsis root	Codonopsis pilosula	药食同源	党参			21	3	1	4	0	1	8	1	1	0	0	2	0	5	2	鲜品、粉与碎粒	1	2	0	0	0		资料3、资料4、资料5、资料10、资料13、资料14、资料21、另绘1		https://louiseboo.github.io/FlavorFlora/#folio/M93
 M94	肉苁蓉（荒漠）	Desert cistanche	Cistanche deserticola	香辛料、药食同源	肉苁蓉（荒漠）	是		15	1	1	1	0	2	3	1	3	0	0	3	0	4	3	籽实、鲜品、粉与碎粒	1	2	0	0	0		资料3、资料5、资料6、资料8、资料9、资料10、另绘2	4 果  8 干品、鲜品  9 干品、粉与碎粒  11 鲜品、干品	https://louiseboo.github.io/FlavorFlora/#folio/M94
@@ -448,12 +448,12 @@ M100	天麻	Gastrodia tuber	Gastrodia elata	药食同源	天麻			16	2	1	1	1	1	3
 M101	杜仲叶	Eucommia leaf	Eucommia ulmoides	饮品、药食同源	杜仲叶			9	4	3	1	0	0	0	1	0	0	0	0	0	5	3	籽实、干品、粉与碎粒	1	1	0	0	0		资料1、资料5、资料9、另绘2	1 鲜品  2 叶片  4 花  5 鲜品  8 果、植株、叶片、花  9 干品	https://louiseboo.github.io/FlavorFlora/#folio/M101
 M102	地黄	Rehmannia root	Rehmannia glutinosa	药食同源	地黄			22	6	4	0	0	2	4	1	1	0	0	4	0	6	3	籽实、鲜品、粉与碎粒	1	2	0	0	0		资料3、资料4、资料9、资料12、资料13、资料15、资料21、另绘2	1 花、叶片  4 叶片  9 叶片  12 叶片、花、鲜品  13 鲜品  14 植株	https://louiseboo.github.io/FlavorFlora/#folio/M102
 M103	麦冬	Mondo grass tuber	Ophiopogon japonicus	药食同源	麦冬			13	4	1	2	0	0	3	0	0	0	0	3	0	5	2	鲜品、粉与碎粒	0	2	0	0	0		资料1、资料6、资料7、资料10、资料11、资料13、另绘1	2 叶片  4 籽实  6 鲜品  7 鲜品  11 叶片	https://louiseboo.github.io/FlavorFlora/#folio/M103
-M104	天冬	Chinese asparagus root	Asparagus cochinchinensis	药食同源	天冬			16	2	3	0	4	0	2	1	1	0	0	3	0	5	4	籽实、鲜品、干品、粉与碎粒	1	2	0	0	0		资料9、资料13、另绘2、另绘3	1 叶片  3 叶片  8 鲜品  11 植株	https://louiseboo.github.io/FlavorFlora/#folio/M104
+M104	天冬	Chinese asparagus root	Asparagus cochinchinensis	药食同源	天冬			17	2	3	0	5	0	2	1	1	0	0	3	0	5	4	籽实、鲜品、干品、粉与碎粒	1	2	0	0	0		资料9、资料13、另绘2、另绘3	1 叶片  3 叶片  8 鲜品  11 植株  17 植株	https://louiseboo.github.io/FlavorFlora/#folio/M104
 M105	化橘红	Pomelo exocarp	Citrus maxima	香辛料、药食同源	化橘红	是		15	2	1	1	4	1	3	1	0	0	0	2	0	4	1	粉与碎粒	0	1	0	0	0	R190	资料5、资料10、资料11、资料12	3 鲜品、果  5 果  7 果  10 鲜品、干品  11 果  12 鲜品  13 外壳	https://louiseboo.github.io/FlavorFlora/#folio/M105
 G24	石榴	Pomegranate	Punica granatum	香辛料、水果		是	中国大陆、美国、日本、台湾地区	15	1	1	2	2	0	5	1	0	0	0	3	6	5	3	鲜品、干品、粉与碎粒	0	0	0	1	5		资料2、资料4、资料12	1 果  2 鲜品  3 鲜品  6 果  7 花  10 干品、果  11 花  12 干品	https://louiseboo.github.io/FlavorFlora/#folio/G24
 G34	阿魏	Asafoetida	Ferula assa-foetida	香辛料		是		11	3	0	0	0	0	2	1	4	0	0	1	0	6	4	鲜品、干品、粉与碎粒、籽实	1	0	0	0	0		资料4、资料5、资料10、资料11	8 干品	https://louiseboo.github.io/FlavorFlora/#folio/G34
 G35	藤黄果皮	Malabar tamarind	Garcinia gummi-gutta	香辛料		是		8	1	1	0	2	2	1	0	0	0	0	1	0	3	3	籽实、干品、粉与碎粒	0	0	0	0	0		资料1、资料2、资料3、资料5、资料6	1 果  2 果  3 果  5 鲜品  6 果  8 干品、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/G35
-G61	草豆蔻	Chinese cardamom	Alpinia hainanensis	香辛料		是		11	2	1	2	2	0	2	1	0	0	0	1	0	6	3	籽实、干品、粉与碎粒	0	2	0	0	0		资料4、资料6、资料7、资料11	3 鲜品  4 籽实  6 籽实  8 籽实  11 干品	https://louiseboo.github.io/FlavorFlora/#folio/G61
+G61	草豆蔻	Chinese cardamom	Alpinia hainanensis	香辛料		是		12	2	1	2	2	0	3	1	0	0	0	1	0	6	3	籽实、干品、粉与碎粒	0	2	0	0	0		资料4、资料6、资料7、资料11、资料12	3 鲜品  4 籽实  6 籽实  8 籽实  11 干品  12 籽实	https://louiseboo.github.io/FlavorFlora/#folio/G61
 G72	五香粉	Five spice		香辛料、辅料		是	中国大陆、台湾地区	6	0	0	0	0	0	0	2	4	0	0	0	1	1	1	粉与碎粒	0	0	5	1	0		资料3、资料4、资料6	1 粉与碎粒  3 果  4 花	https://louiseboo.github.io/FlavorFlora/#folio/G72
 G73	十三香	Thirteen spice		香辛料、辅料		是		3	0	0	0	0	0	0	0	3	0	0	0	0	1	1	粉与碎粒	0	0	4	0	0		资料2	2 果  3 果	https://louiseboo.github.io/FlavorFlora/#folio/G73
 G74	咖喱粉	Curry powder		香辛料、辅料		是	中国大陆、日本、台湾地区、美国	9	0	0	0	0	0	0	3	6	0	0	0	3	2	1	粉与碎粒	0	0	4	1	3		资料3	3 粉与碎粒  4 籽实、果  7 加工、干品	https://louiseboo.github.io/FlavorFlora/#folio/G74
@@ -505,25 +505,25 @@ K112	鱼蛋白	Fish protein		动物食材、辅料				2	0	0	0	0	0	0	0	2	0	0	0	0	
 K113	明胶	Gelatin		动物食材、辅料			日本、美国	3	0	0	0	0	0	0	0	2	0	0	1	2	3	0		0	0	0	0	2		资料1	1 加工  3 加工	https://louiseboo.github.io/FlavorFlora/#folio/K113
 K115	肌原纤维蛋白	Myofibrillar protein		动物食材、辅料				2	0	0	0	0	0	0	0	1	0	0	1	0	2	0		0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/K115
 K116	酵母蛋白	Yeast protein		菌藻、辅料				2	0	0	0	0	0	1	1	0	0	0	0	0	1	0		0	0	0	0	0		资料1、资料2	2 干品	https://louiseboo.github.io/FlavorFlora/#folio/K116
-K117	真菌蛋白	Mycoprotein		菌藻、辅料				2	0	0	0	0	0	0	0	2	0	0	0	0	3	0		0	0	0	0	0		资料1		https://louiseboo.github.io/FlavorFlora/#folio/K117
+K117	真菌蛋白	Mycoprotein		菌藻、辅料				3	0	0	0	0	0	0	0	2	0	0	1	0	5	0		0	0	0	0	0		资料1	3 加工	https://louiseboo.github.io/FlavorFlora/#folio/K117
 K118	β-乳球蛋白（发酵法）	Fermented β-lactoglobulin		菌藻、辅料				2	0	0	0	0	0	0	0	0	0	0	2	0	2	0		0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/K118
-K119	藻类蛋白来源	Algal protein		菌藻、辅料				2	0	0	0	0	0	0	0	2	0	0	0	0	1	0		0	0	0	0	0		资料1		https://louiseboo.github.io/FlavorFlora/#folio/K119
+K119	藻类蛋白来源	Algal protein		菌藻、辅料				4	0	0	0	0	0	0	0	2	0	0	2	0	3	0		0	0	0	0	0		资料1	3 原料  4 原料	https://louiseboo.github.io/FlavorFlora/#folio/K119
 K121	硬粒小麦	Durum wheat	Triticum turgidum	谷豆			美国	5	2	0	2	0	0	0	0	1	0	0	0	11	4	0		0	0	0	0	11	S67、S68、S114	资料1	2 穗  3 穗	https://louiseboo.github.io/FlavorFlora/#folio/K121
 K122	一粒小麦	Einkorn	Triticum monococcum	谷豆			美国	2	1	0	1	0	0	0	0	0	0	0	0	1	2	0		0	0	0	0	0		资料1		https://louiseboo.github.io/FlavorFlora/#folio/K122
 K124	非洲稻	African rice	Oryza glaberrima	谷豆				4	3	0	1	0	0	0	0	0	0	0	0	0	2	0		0	0	0	0	0		资料1	3 植株	https://louiseboo.github.io/FlavorFlora/#folio/K124
 K128	黑麦	Rye	Secale cereale	谷豆			中国大陆、美国、台湾地区、日本	9	2	0	3	0	0	0	4	0	0	0	0	11	5	0		0	0	0	0	8		资料3、资料6	2 穗	https://louiseboo.github.io/FlavorFlora/#folio/K128
-K129	高粱	Sorghum	Sorghum bicolor	谷豆			中国大陆、美国、日本、台湾地区	6	2	0	2	1	0	1	0	0	0	0	0	19	4	0		0	0	0	1	16	B344	资料3、资料4	1 植株、穗  2 穗、干品  3 籽实  4 干品	https://louiseboo.github.io/FlavorFlora/#folio/K129
-K131	黍米	Proso millet	Panicum miliaceum	谷豆			中国大陆、美国、日本	7	2	1	3	0	0	1	0	0	0	0	0	11	5	0		0	0	0	3	10		资料2、资料3、资料4	1 穗  2 穗  3 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K131
-K132	珍珠粟	Pearl millet	Cenchrus americanus	谷豆				3	1	0	2	0	0	0	0	0	0	0	0	0	2	0		0	0	0	0	0		资料3	1 穗  2 穗	https://louiseboo.github.io/FlavorFlora/#folio/K132
-K133	穇子	Finger millet	Eleusine coracana	谷豆				6	2	1	1	0	0	0	0	2	0	0	0	0	4	0		0	0	0	0	0		资料2、资料3	1 穗  2 籽实  4 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/K133
+K129	高粱	Sorghum	Sorghum bicolor	谷豆			中国大陆、美国、日本、台湾地区	7	2	1	2	1	0	1	0	0	0	0	0	19	5	0		0	0	0	1	16	B344	资料3、资料4	1 植株、穗  2 穗、干品  3 籽实  4 干品	https://louiseboo.github.io/FlavorFlora/#folio/K129
+K131	黍米	Proso millet	Panicum miliaceum	谷豆			中国大陆、美国、日本	8	2	2	3	0	0	1	0	0	0	0	0	11	6	0		0	0	0	3	10		资料2、资料3、资料4	1 穗  2 穗  3 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K131
+K132	珍珠粟	Pearl millet	Cenchrus americanus	谷豆				4	1	1	2	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0		资料3	1 穗  2 穗	https://louiseboo.github.io/FlavorFlora/#folio/K132
+K133	穇子	Finger millet	Eleusine coracana	谷豆				7	2	2	1	0	0	0	0	2	0	0	0	0	5	0		0	0	0	0	0		资料2、资料3	1 穗  2 籽实  4 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/K133
 K134	苔麸	Teff	Eragrostis tef	谷豆			美国	7	2	1	2	0	0	0	0	1	0	0	1	2	4	0		0	0	0	0	2			2 穗	https://louiseboo.github.io/FlavorFlora/#folio/K134
 K135	福尼奥米	White fonio	Digitaria exilis	谷豆			美国	5	3	0	1	0	0	0	0	1	0	0	0	1	4	0		0	0	0	0	0		资料2、资料4	2 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K135
-K136	科多黍	Kodo millet	Paspalum scrobiculatum	谷豆				6	3	2	1	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			2 穗  3 穗  6 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K136
+K136	科多黍	Kodo millet	Paspalum scrobiculatum	谷豆				7	3	3	1	0	0	0	0	0	0	0	0	0	5	0		0	0	0	0	0			2 穗  3 穗  6 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K136
 K138	北美野米	Wild rice	Zizania palustris	谷豆			美国	6	3	1	1	0	0	0	1	0	0	0	0	3	3	0		0	0	0	0	3		资料1、资料5	5 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K138
 K139	甜荞	Buckwheat	Fagopyrum esculentum	谷豆			台湾地区、美国、中国大陆、日本	8	2	1	3	0	0	0	1	0	0	0	1	13	5	0		0	0	0	0	11	T57、T145	资料2、资料6	2 果	https://louiseboo.github.io/FlavorFlora/#folio/K139
 K140	苦荞	Tartary buckwheat	Fagopyrum tataricum	谷豆			中国大陆	3	1	0	1	0	0	0	0	0	0	0	1	0	2	0		0	0	0	1	0		资料2		https://louiseboo.github.io/FlavorFlora/#folio/K140
 K141	藜麦	Quinoa	Chenopodium quinoa	谷豆			日本、美国、台湾地区	6	2	0	2	0	0	1	0	1	0	0	0	8	2	0		0	0	0	0	8		资料2、资料3	2 穗	https://louiseboo.github.io/FlavorFlora/#folio/K141
-K142	籽粒苋	Grain amaranth	Amaranthus caudatus	谷豆			日本、美国	6	4	1	1	0	0	0	0	0	0	0	0	6	3	0		0	0	0	0	6			1 花、穗  6 植株	https://louiseboo.github.io/FlavorFlora/#folio/K142
+K142	籽粒苋	Grain amaranth	Amaranthus caudatus	谷豆			日本、美国	9	4	1	2	0	0	0	0	2	0	0	0	6	5	0		0	0	0	0	6		资料7、资料8	1 花、穗  6 植株  8 籽实  9 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K142
 K143	食盐	Salt		香辛料、辅料		是	中国大陆、台湾地区、美国、日本	6	0	0	0	0	0	0	0	5	0	0	1	7	1	2	加工、粉与碎粒	0	0	2	1	7		资料4、资料6	2 田  5 粉与碎粒	https://louiseboo.github.io/FlavorFlora/#folio/K143
 K146	麦芽糖浆	Maltose syrup		辅料			台湾地区、美国	3	0	0	0	0	0	0	0	3	0	0	0	2	2	0		0	0	0	0	2		资料1	1 加工  2 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/K146
 K147	葡萄糖浆	Glucose syrup		辅料			日本、美国	2	0	0	0	0	0	0	0	2	0	0	0	5	2	0		0	0	0	0	5		资料1	1 加工  2 籽实	https://louiseboo.github.io/FlavorFlora/#folio/K147
@@ -544,7 +544,7 @@ K174	复配乳化剂	Emulsifier blend		辅料				4	0	0	1	0	0	0	0	3	0	0	0	0	1	0		
 K196	无花果	Fig	Ficus carica	水果			中国大陆、美国、日本、台湾地区	5	1	0	0	1	1	1	0	0	0	0	1	16	3	0		0	0	0	2	13		资料2、资料3、资料4	2 果  3 鲜品  4 鲜品、果	https://louiseboo.github.io/FlavorFlora/#folio/K196
 K197	菠萝	Pineapple	Ananas comosus	水果			中国大陆、美国、日本、台湾地区	8	2	1	1	1	0	0	1	2	0	0	0	33	4	0		0	0	0	2	32	B1470	资料4	1 植株  4 鲜品  5 干品	https://louiseboo.github.io/FlavorFlora/#folio/K197
 K199	青枣	Indian jujube	Ziziphus mauritiana	水果			台湾地区	7	2	1	1	1	1	1	0	0	0	0	0	4	2	0		0	0	0	0	4		资料1、资料2	1 鲜品  2 果  7 果	https://louiseboo.github.io/FlavorFlora/#folio/K199
-K202	阿萨伊莓	Acai	Euterpe oleracea	水果			日本、美国	10	5	1	1	0	1	0	0	2	0	0	0	2	3	0		0	0	0	0	2		资料1、资料9	1 果  3 果核  7 果、鲜品  8 植株	https://louiseboo.github.io/FlavorFlora/#folio/K202
+K202	阿萨伊莓	Acai	Euterpe oleracea	水果			日本、美国	10	5	1	1	0	1	0	0	2	0	0	0	2	4	0		0	0	0	0	2		资料1、资料9	1 果  3 果核  7 果、鲜品  8 植株	https://louiseboo.github.io/FlavorFlora/#folio/K202
 K203	沙果	Chinese crab apple	Malus asiatica	水果			中国大陆、美国	5	2	1	0	0	2	0	0	0	0	0	0	1	2	0		0	0	0	1	0		资料1、资料5	1 果  2 植株  3 花  5 果	https://louiseboo.github.io/FlavorFlora/#folio/K203
 K204	刺梨	Chestnut rose	Rosa roxburghii	水果			中国大陆	5	1	2	0	1	1	0	0	0	0	0	0	0	2	0		0	0	0	1	0		资料1、资料4	1 果  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K204
 K205	甜瓜	Melon	Cucumis melo	水果			中国大陆、美国、日本、台湾地区	6	0	1	3	0	1	0	0	1	0	0	0	31	4	0		0	0	0	3	30	R124	资料1、资料2	1 果  2 鲜品、果	https://louiseboo.github.io/FlavorFlora/#folio/K205
@@ -556,7 +556,7 @@ K211	香蕉	Banana Plantain	Musa × paradisiaca	水果			中国大陆、美国�
 K212	蓝莓	Blueberry	Vaccinium corymbosum	水果			美国、日本、中国大陆、台湾地区	7	1	1	1	2	0	0	0	2	0	0	0	14	2	0		0	0	0	0	13		资料1、资料5	1 鲜品  5 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K212
 K213	莲雾	Wax apple	Syzygium samarangense	水果			中国大陆、台湾地区	6	1	1	0	1	3	0	0	0	0	0	0	5	3	0		0	0	0	0	4		资料1、资料3、资料4、资料5	1 果  3 果  4 鲜品、植株  5 果	https://louiseboo.github.io/FlavorFlora/#folio/K213
 K214	番石榴	Guava	Psidium guajava	水果			中国大陆、美国、台湾地区、日本	7	2	2	0	1	0	0	1	1	0	0	0	19	4	0		0	0	0	1	18		资料2、资料6	2 鲜品  6 干品	https://louiseboo.github.io/FlavorFlora/#folio/K214
-K225	苋菜	Chinese amaranth	Amaranthus tricolor	蔬菜			中国大陆、美国、台湾地区	4	2	2	0	0	0	0	0	0	0	0	0	7	4	0		0	0	0	2	6		资料1、资料2	1 叶片、鲜品  2 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K225
+K225	苋菜	Chinese amaranth	Amaranthus tricolor	蔬菜			中国大陆、美国、台湾地区	5	3	2	0	0	0	0	0	0	0	0	0	7	5	0		0	0	0	2	6		资料1、资料2	1 叶片、鲜品  2 鲜品  5 叶片、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/K225
 K228	竹笋	Bamboo shoots	Phyllostachys edulis	蔬菜			中国大陆、美国、台湾地区、日本	6	5	0	0	0	1	0	0	0	0	0	0	20	2	0		0	0	0	7	19		资料2、资料5	2 鲜品  5 芽与繁殖材料  6 芽与繁殖材料	https://louiseboo.github.io/FlavorFlora/#folio/K228
 K230	雪莲果	Yacon	Smallanthus sonchifolius	蔬菜			日本	4	2	1	0	0	1	0	0	0	0	0	0	2	1	0		0	0	0	0	2		资料1		https://louiseboo.github.io/FlavorFlora/#folio/K230
 K234	菊芋	Jerusalem artichoke	Helianthus tuberosus	蔬菜			中国大陆、美国、日本	6	2	1	0	0	1	1	1	0	0	0	0	3	3	0		0	0	0	1	3		资料4	4 植株、叶片  6 加工	https://louiseboo.github.io/FlavorFlora/#folio/K234
@@ -789,7 +789,7 @@ J112	茶泡饭调料	Ochazuke mix		香辛料、辅料		是	日本	4	0	0	0	0	0	1	
 J113	泡菜调料	Kimchi seasoning		香辛料、辅料		是	日本	4	0	0	0	0	2	0	0	2	0	0	0	1	2	1	加工	0	0	3	0	0		资料3、资料4		https://louiseboo.github.io/FlavorFlora/#folio/J113
 J114	酒粕	Sake lees		香辛料、辅料		是	日本	5	1	0	1	0	0	0	0	3	0	0	0	1	3	1	加工	0	0	3	0	0			4 原料、穗	https://louiseboo.github.io/FlavorFlora/#folio/J114
 J116	日式拌饭料	Furikake		香辛料、辅料		是	日本	5	0	0	1	0	0	1	0	3	0	0	0	1	4	1	干品	0	0	3	0	0		资料4	2 干品  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/J116
-R5	小黑麦	Triticale	× Triticosecale	谷豆			美国、中国大陆	3	1	0	1	0	0	0	0	0	0	0	1	3	2	0		0	0	0	0	2		资料2	1 穗	https://louiseboo.github.io/FlavorFlora/#folio/R5
+R5	小黑麦	Triticale	× Triticosecale	谷豆			美国、中国大陆	10	3	3	3	0	0	0	0	0	0	0	1	3	5	0		0	0	0	0	2		资料2、资料8	1 穗  4 植株  5 植株  6 原料  7 田、原料  9 原料  10 原料	https://louiseboo.github.io/FlavorFlora/#folio/R5
 R16	小扁豆	Lentil	Lens culinaris	谷豆			美国、中国大陆、日本、台湾地区	8	2	0	4	0	0	0	1	0	0	0	1	12	6	0		0	0	0	0	11		资料1	4 果  5 籽实  6 植株	https://louiseboo.github.io/FlavorFlora/#folio/R16
 R19	豇豆	Cowpea	Vigna unguiculata	谷豆、蔬菜			中国大陆、美国、日本、台湾地区	8	1	2	3	1	1	0	0	0	0	0	0	35	3	0		0	0	0	4	33		资料1、资料2、资料3、资料6	1 果  2 籽实  8 叶片	https://louiseboo.github.io/FlavorFlora/#folio/R19
 R20	利马豆	Lima bean	Phaseolus lunatus	谷豆、蔬菜			美国、中国大陆、日本、台湾地区	6	4	0	1	0	1	0	0	0	0	0	0	24	4	0		0	0	0	0	22		资料1	1 籽实、果  5 籽实  6 籽实	https://louiseboo.github.io/FlavorFlora/#folio/R20
@@ -839,7 +839,7 @@ R146	根芹	Celeriac	Apium graveolens	蔬菜			美国、中国大陆	4	1	1	0	0	1
 R147	根芥菜	Root mustard	Brassica juncea	蔬菜			中国大陆	5	1	1	2	0	0	0	0	1	0	0	0	1	3	0		0	1	0	2	0	C328、R85、S158、B232、B352			https://louiseboo.github.io/FlavorFlora/#folio/R147
 R150	芜菁	Turnip	Brassica rapa	蔬菜			日本、美国、中国大陆	6	1	1	2	0	1	0	0	1	0	0	0	32	4	0		0	0	0	0	30	K221、R84、R108、S31、T26、T30、T76、B21、B22、B55、B56、B124	资料1、资料3	3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/R150
 R155	牛蒡	Greater burdock	Arctium lappa	蔬菜			美国、中国大陆、日本、台湾地区	11	2	0	1	2	1	0	1	1	0	0	3	8	4	0		0	1	0	0	7		资料1	2 果  9 干品	https://louiseboo.github.io/FlavorFlora/#folio/R155
-R157	芋头	Taro	Colocasia esculenta	蔬菜			中国大陆、美国、日本、台湾地区	7	2	1	0	0	2	1	0	0	0	0	1	37	5	0		0	0	0	2	35	B312、B1254	资料1、资料2		https://louiseboo.github.io/FlavorFlora/#folio/R157
+R157	芋头	Taro	Colocasia esculenta	蔬菜			中国大陆、美国、日本、台湾地区	9	2	1	0	0	3	1	0	1	0	0	1	37	6	0		0	0	0	2	35	B312、B1254	资料1、资料2、资料8		https://louiseboo.github.io/FlavorFlora/#folio/R157
 R161	西洋菜	Watercress	Nasturtium officinale	蔬菜			中国大陆、美国、日本、台湾地区	5	2	2	1	0	0	0	0	0	0	0	0	4	4	0		0	0	0	1	3		资料1	1 鲜品  3 植株	https://louiseboo.github.io/FlavorFlora/#folio/R161
 R162	茭白	Manchurian wild rice	Zizania latifolia	蔬菜			中国大陆、日本、台湾地区	5	3	0	1	0	1	0	0	0	0	0	0	3	3	0		0	0	0	1	2		资料1	3 植株	https://louiseboo.github.io/FlavorFlora/#folio/R162
 R163	蒲菜	Cattail	Typha orientalis	蔬菜			中国大陆	4	2	0	2	0	0	0	0	0	0	0	0	1	1	0		0	0	0	1	0				https://louiseboo.github.io/FlavorFlora/#folio/R163
@@ -1173,7 +1173,7 @@ T59	淀粉粉丝	Cellophane noodles		辅料			中国大陆、台湾地区、日�
 T60	豆豉	Douchi	Glycine max	辅料			中国大陆、台湾地区	5	1	0	1	0	0	0	0	3	0	0	0	1	5	0		0	0	0	1	0	C87、M62、R52、R135、R171、S75、S76、S77、S78、S79、S80、S108、T27、T99、T133、B220、B310、B329、B440、B478、B480、B1256	资料1、资料2	2 籽实  3 原料	https://louiseboo.github.io/FlavorFlora/#folio/T60
 T61	培根	Bacon		动物食材			中国大陆、日本、台湾地区、美国	6	0	0	0	0	0	0	0	6	0	0	0	11	3	0		0	0	0	1	11		资料1、资料2、资料3、资料4		https://louiseboo.github.io/FlavorFlora/#folio/T61
 T62	美洲土圞儿	American groundnut	Apios americana	蔬菜			日本	6	1	2	0	1	1	0	0	0	0	0	1	2	1	0		0	0	0	0	2		资料1	5 植株	https://louiseboo.github.io/FlavorFlora/#folio/T62
-T63	稗米	Japanese barnyard millet	Echinochloa esculenta	谷豆			日本	3	2	0	0	1	0	0	0	0	0	0	0	1	2	0		0	0	0	0	0			1 穗	https://louiseboo.github.io/FlavorFlora/#folio/T63
+T63	稗米	Japanese barnyard millet	Echinochloa esculenta	谷豆			日本	4	2	1	0	1	0	0	0	0	0	0	0	1	3	0		0	0	0	0	0			1 穗  4 原料	https://louiseboo.github.io/FlavorFlora/#folio/T63
 T64	西米淀粉	Sago starch	Metroxylon sagu	辅料			日本	5	2	0	0	0	0	1	1	1	0	0	0	1	2	0		0	0	0	0	0		资料1		https://louiseboo.github.io/FlavorFlora/#folio/T64
 T65	葡萄糖	Glucose		辅料			日本	2	0	0	0	0	0	0	0	1	0	0	1	3	2	0		0	0	0	0	3		资料1		https://louiseboo.github.io/FlavorFlora/#folio/T65
 T66	果葡糖浆	Glucose-fructose syrup		辅料			日本、美国	5	0	0	0	0	0	0	1	2	0	0	2	4	1	0		0	0	0	0	4		资料1	4 原料	https://louiseboo.github.io/FlavorFlora/#folio/T66
@@ -1270,7 +1270,7 @@ B23	问荆孢子茎	Field horsetail fertile shoots	Equisetum arvense	蔬菜			�
 B24	鸡蛋面	Egg noodles	Triticum aestivum	谷豆			美国	3	0	0	0	0	1	2	0	0	0	0	0	2	2	0		0	0	0	0	2	K90、S69、S112、S115、S178、T55、T56、T96、B12、B79、B214、B286、B287、B288、B289、B290、B294、B295、B296、B297、B298、B299、B300、B301、B302、B303、B304、B306、B309、B313、B317、B319、B320、B322、B328、B332、B370、B1199、B1207、B1208、B1217、B1264、B1265	资料1	1 加工  2 加工  3 加工	https://louiseboo.github.io/FlavorFlora/#folio/B24
 B25	诃子	Chebulic myrobalan	Terminalia chebula	水果				9	2	0	0	0	1	4	1	0	0	0	1	0	4	0		0	4	0	0	0			2 果  3 叶片、果  5 果  6 果  7 果	https://louiseboo.github.io/FlavorFlora/#folio/B25
 B26	毛诃子	Beleric myrobalan	Terminalia bellirica	水果				5	1	0	0	0	0	4	0	0	0	0	0	0	4	0		0	0	0	0	0			1 果  2 果  3 果  5 果	https://louiseboo.github.io/FlavorFlora/#folio/B26
-B27	白凤菜	Edible gynura	Gynura divaricata	蔬菜			中国大陆、台湾地区	3	1	2	0	0	0	0	0	0	0	0	0	1	4	0		0	0	0	1	0		资料1	1 植株	https://louiseboo.github.io/FlavorFlora/#folio/B27
+B27	白凤菜	Edible gynura	Gynura divaricata	蔬菜			中国大陆、台湾地区	3	1	2	0	0	0	0	0	0	0	0	0	1	5	0		0	0	0	1	0		资料1	1 植株	https://louiseboo.github.io/FlavorFlora/#folio/B27
 B29	昭和草	Redflower ragleaf	Crassocephalum crepidioides	蔬菜			台湾地区	4	2	1	1	0	0	0	0	0	0	0	0	1	3	0		0	0	0	0	0		资料1	2 花	https://louiseboo.github.io/FlavorFlora/#folio/B29
 B31	火炭母草辨名	Chinese knotweed	Persicaria chinensis	蔬菜			台湾地区	3	1	2	0	0	0	0	0	0	0	0	0	1	3	0		0	0	0	0	0			1 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B31
 B32	石莲花（胧月）	Ghost plant	Graptopetalum paraguayense	蔬菜			台湾地区	3	1	2	0	0	0	0	0	0	0	0	0	1	2	0		0	0	0	0	0		资料1	1 植株	https://louiseboo.github.io/FlavorFlora/#folio/B32
@@ -2715,3 +2715,48 @@ B1541	荷包蛋	Fried egg	Gallus gallus domesticus	动物食材			中国大陆�
 B1542	打散煎蛋与欧姆蛋	Plain omelet	Gallus gallus domesticus	动物食材			美国、台湾地区	6	0	0	0	0	1	0	0	5	0	0	0	2	4	0		0	0	0	0	2	K110、R339、B1381、B1532、B1533、B1534、B1535、B1539、B1540、B1541	资料1	6 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1542
 B1543	咸蛋	Salted eggs		动物食材			中国大陆、台湾地区	9	0	0	0	3	1	0	0	5	0	0	0	5	5	0		0	0	0	2	5		资料1、资料5	2 加工  7 原料  8 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1543
 B1544	咸蛋黄	Salted duck egg yolk	Anas platyrhynchos domesticus	动物食材			台湾地区	6	0	0	0	1	0	0	0	5	0	0	0	1	4	0		0	0	0	0	0	R340、S81、B37	资料1	5 原料  6 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1544
+B1545	莜麦	Naked oat	Avena nuda	谷豆				6	1	0	1	0	0	0	1	3	0	0	0	0	4	0		0	0	0	0	0		资料3	1 加工  2 穗  6 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1545
+B1546	卡尼瓦籽	Kañiwa	Chenopodium pallidicaule	谷豆				5	2	0	0	0	0	0	1	2	0	0	0	0	4	0		0	0	0	0	0		资料3	1 植株  2 田  4 加工	https://louiseboo.github.io/FlavorFlora/#folio/B1546
+B1547	细柄黍	Little millet	Panicum sumatrense	谷豆				5	0	1	2	0	0	1	0	1	0	0	0	0	4	0		0	0	0	0	0		资料1、资料3		https://louiseboo.github.io/FlavorFlora/#folio/B1547
+B1548	褐顶黍	Browntop millet	Urochloa ramosa	谷豆				6	1	2	1	0	1	0	0	1	0	0	0	0	4	0		0	0	0	0	0		资料1	3 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1548
+B1549	黑福尼奥米	Black fonio	Digitaria iburua	谷豆				3	0	1	0	0	0	0	0	2	0	0	0	0	3	0		0	0	0	0	0			1 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1549
+B1550	食用无毛加那利草籽	Glabrous canary seed	Phalaris canariensis	谷豆				4	0	1	2	0	0	0	0	0	0	0	1	0	3	0		0	0	0	0	0			1 植株  2 植株、穗  3 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1550
+B1551	黑果腺肋花楸果	Black chokeberry	Aronia melanocarpa	水果、辅料				4	0	2	0	1	0	1	0	0	0	0	0	0	5	0		0	0	0	0	0		资料1、资料4	1 鲜品  2 植株  3 叶片  4 果	https://louiseboo.github.io/FlavorFlora/#folio/B1551
+B1552	紫果腺肋花楸	Purple chokeberry	Aronia × prunifolia	水果、辅料				4	1	1	0	2	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品  2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1552
+B1553	蝶豆花	Butterfly pea flower	Clitoria ternatea	辅料、饮品				9	1	1	2	0	0	1	0	3	0	0	1	0	5	0		0	0	0	0	0		资料1	1 鲜品  2 花、叶片、果、籽实、植株  4 果  6 加工  7 用	https://louiseboo.github.io/FlavorFlora/#folio/B1553
+B1554	基图尔棕榈糖浆	Kithul treacle	Caryota urens	辅料				5	3	0	0	0	0	0	0	2	0	0	0	0	3	0		0	0	0	0	0		资料1	3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1554
+B1555	银海枣糖	Date palm jaggery	Phoenix sylvestris	辅料				7	1	1	0	1	0	0	0	4	0	0	0	0	4	0		0	0	0	0	0		资料1		https://louiseboo.github.io/FlavorFlora/#folio/B1555
+B1556	老鸦谷	Red amaranth	Amaranthus cruentus	谷豆、蔬菜				6	2	1	2	0	0	0	0	1	0	0	0	0	4	0		0	0	0	0	0		资料3、资料4	1 穗  2 穗  5 叶片、鲜品  6 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1556
+B1557	千穗谷	Prince’s feather	Amaranthus hypochondriacus	谷豆				7	3	0	2	0	0	0	0	2	0	0	0	0	4	0		0	0	0	0	0		资料3	1 穗  2 叶片  4 干品  5 植株  6 原料  7 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1557
+B1558	假刺苋	Spleen amaranth	Amaranthus dubius	蔬菜				3	2	1	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料1、资料3	1 叶片、鲜品  2 花  3 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/B1558
+B1559	凹头苋	Mediterranean amaranth	Amaranthus blitum	蔬菜				3	1	2	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0		资料1	1 鲜品  2 叶片  3 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1559
+B1560	野燕麦	Wild oat	Avena fatua	谷豆				5	3	1	1	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 植株  3 外壳  4 穗  5 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1560
+B1561	不实野燕麦	Animated oat	Avena sterilis	谷豆				6	2	3	1	0	0	0	0	0	0	0	0	0	5	0		0	0	0	0	0			1 外壳  3 外壳  4 外壳  5 外壳  6 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1561
+B1562	埃塞俄比亚燕麦	Abyssinian oat	Avena abyssinica	谷豆				5	1	0	0	0	0	0	0	4	0	0	0	0	3	0		0	0	0	0	0			1 穗  2 原料  3 原料  4 原料  5 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1562
+B1563	红燕麦	Red oat	Avena byzantina	谷豆				3	1	1	1	0	0	0	0	0	0	0	0	0	5	0		0	0	0	0	0			1 穗  2 原料  3 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1563
+B1564	提莫非维小麦	Timopheev’s wheat	Triticum timopheevii	谷豆				4	0	2	0	0	0	0	1	0	0	0	1	0	6	0		0	0	0	0	0			1 植株  2 外壳  3 原料  4 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1564
+B1565	茹可夫斯基小麦	Zhukovsky’s wheat	Triticum × zhukovskyi	谷豆				4	1	2	0	0	0	0	0	0	0	0	1	0	5	0		0	0	0	0	0			1 穗  2 原料  3 原料  4 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1565
+B1567	马普切雀麦	Mango brome	Bromus mango	谷豆				2	1	0	0	0	0	0	0	0	0	0	1	0	3	0		0	0	0	0	0			1 穗  2 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1567
+B1568	一年生假猪草籽	Marsh elder seed	Iva annua	谷豆				4	1	0	0	1	0	0	0	0	0	0	2	0	3	0		0	0	0	0	0		资料1	1 籽实  2 花  3 植株  4 花	https://louiseboo.github.io/FlavorFlora/#folio/B1568
+B1566	小油菊籽	Niger seed	Guizotia abyssinica	谷豆、辅料				6	1	1	2	1	0	0	0	0	0	0	1	0	4	0		0	0	0	0	0		资料1、资料4、资料5	1 籽实  2 植株  3 田  4 果  5 果  6 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1566
+B1569	大画眉草	Stinkgrass	Eragrostis cilianensis	谷豆				6	2	2	1	0	0	0	0	0	0	0	1	0	4	0		0	0	0	0	0		资料5	1 植株  2 植株  3 田  4 穗  6 干品	https://louiseboo.github.io/FlavorFlora/#folio/B1569
+B1570	叶用芝麻	Benniseed greens	Sesamum radiatum	蔬菜				7	1	4	1	1	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料2、资料7	1 鲜品  2 鲜品  3 植株  4 鲜品  5 植株  6 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/B1570
+B1571	稗	Barnyard grass	Echinochloa crus-galli	谷豆				8	2	3	1	0	0	0	0	0	0	0	2	0	6	0		0	0	0	0	0		资料5、资料7	1 果  2 穗  3 田  4 穗  6 外壳  8 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1571
+B1572	水田稗	Early barnyard grass	Echinochloa oryzicola	谷豆				4	1	1	1	0	0	0	0	0	0	0	1	0	5	0		0	0	0	0	0		资料3	1 外壳  2 穗  4 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1572
+B1573	牛筋草	Goosegrass	Eleusine indica	谷豆				4	2	1	1	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料4	1 植株  2 田  3 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1573
+B1574	墨西哥大刍草	Mexican highland teosinte	Zea mexicana	谷豆				6	1	2	1	1	0	0	0	0	0	0	1	0	5	0		0	0	0	0	0			1 穗  2 外壳  3 植株  4 原料  5 原料  6 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1574
+B1575	棕叶狗尾草	Highland pitpit	Setaria palmifolia	蔬菜				6	4	2	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 植株  2 叶片  3 叶片  4 植株  5 田  6 田	https://louiseboo.github.io/FlavorFlora/#folio/B1575
+B1576	袋鼠草籽	Kangaroo grass grain	Themeda triandra	谷豆				7	2	3	0	1	0	0	0	1	0	0	0	0	4	0		0	0	0	0	0			1 植株  2 植株  3 田  4 籽实  5 叶片  6 原料  7 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1576
+B1577	双花蒺藜草籽	Indian sandbur grain	Cenchrus biflorus	谷豆				4	1	1	0	2	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 果  2 外壳  3 植株  4 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1577
+B1578	蓝黍	Blue panic grass	Janochloa antidotalis	谷豆				6	3	3	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 植株  2 植株  3 穗  4 叶片  5 植株  6 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1578
+B1579	小花长角胡麻	Smallflower devil’s claw	Proboscidea parviflora	蔬菜、谷豆				6	2	0	0	4	0	0	0	0	0	0	0	0	5	0		0	0	0	0	0		资料3	1 鲜品  2 叶片  3 鲜品  4 果  5 干品  6 干品、果	https://louiseboo.github.io/FlavorFlora/#folio/B1579
+B1580	几内亚黍	Guinea millet	Urochloa deflexa	谷豆				4	2	2	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 植株  2 田  3 穗  4 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1580
+B1581	安第斯豆薯	Ahipa	Pachyrhizus ahipa	蔬菜				4	2	0	1	0	0	0	0	1	0	0	0	0	4	0		0	0	0	0	0			1 叶片、果  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1581
+B1582	牡竹	Male bamboo	Dendrocalamus strictus	谷豆、蔬菜				7	2	2	0	0	0	0	0	2	0	0	1	0	5	0		0	0	0	0	0			1 植株  2 叶片  3 田  4 植株  5 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1582
+B1583	虞美人花瓣	Corn poppy petals	Papaver rhoeas	辅料				6	1	1	1	1	0	0	0	1	0	0	1	0	5	0		0	0	0	0	0			2 花  5 花  6 用	https://louiseboo.github.io/FlavorFlora/#folio/B1583
+B1584	芹薯	Arracacha	Arracacia xanthorrhiza	蔬菜				6	1	0	0	0	2	0	0	3	0	0	0	0	4	0		0	0	0	0	0		资料1、资料3、资料4	2 叶片  6 加工	https://louiseboo.github.io/FlavorFlora/#folio/B1584
+B1585	酢浆薯	Oca	Oxalis tuberosa	蔬菜				7	1	0	0	0	4	0	0	1	0	0	1	0	4	0		0	0	0	0	0		资料1、资料3、资料4、资料6	2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1585
+B1586	块茎旱金莲	Mashua	Tropaeolum tuberosum	蔬菜				7	2	0	0	0	4	0	0	1	0	0	0	0	6	0		0	0	0	0	0		资料1、资料4、资料5、资料6	2 花  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1586
+B1587	芭蕉芋	Achira	Canna indica	蔬菜、辅料				6	2	1	0	0	1	0	0	2	0	0	0	0	6	0		0	0	0	0	0		资料1	2 花  3 植株  4 叶片  6 加工	https://louiseboo.github.io/FlavorFlora/#folio/B1587
+B1588	金樱子	Cherokee rose hip	Rosa laevigata	水果				6	1	2	0	0	0	2	0	0	0	0	1	0	6	0		0	0	0	0	0		资料5、资料6	3 植株  4 植株  5 果  6 果	https://louiseboo.github.io/FlavorFlora/#folio/B1588
+B1589	小球藻	Chlorella	Chlorella vulgaris	菌藻、辅料				5	0	0	0	0	0	0	0	1	0	0	4	0	4	0		0	0	0	0	0		资料2	1 原料  2 原料  3 原料	https://louiseboo.github.io/FlavorFlora/#folio/B1589
