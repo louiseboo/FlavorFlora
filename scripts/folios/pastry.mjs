@@ -337,7 +337,175 @@ function maki(){
     shadow(495,422,259,33)+move(500,344,-3,wrap('rolled2',true),1.25)
 }
 
-const plates = {uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll,shiogama,mishima,onoroke,matsukaze,maki}
+
+// Naturally uneven air cells on a sliced loaf or roll. The thin toasted rims
+// are drawn separately from the interior so each filling keeps its own edge.
+function cells(id, boundary, count, w, h) {
+  const flecks=repeat(count,()=>{
+    const x = random()*2*w-w, y = random()*2*h-h
+    const rx = (random()**3*3.8+.6), ry=rx*(.66+random()*.96)
+    const a = (x<0?-1:1)*(28+random()*57)
+    return dot(x,y+.85,rx+.36,ry+.42,'#fffdf0',.68,a)+
+      dot(x,y,rx,ry,'#b58248',random()*.33+.14,a)+
+      dot(x+.43,y+.66,rx*.88,ry*.82,'#f1d590',.42,a)
+  })
+  return clip(id,boundary,flecks+speckle(1270,0,0,w*1.4,h*1.4,['#b58e4c','#fffee0','#a65f2e'],.99,.33))
+}
+
+// B870. A slice cut from the end of a sandwich loaf. Whole sweetened adzuki
+// sit at varying depths in the crumb. The bean filling on ogura toast stays
+// on the surface, as shown separately on the same folio.
+function toastbean(){
+  const rim='M-154 -160Q-127 -179 -88 -165 C-28 -157 93 -177 148 -158Q169 -151 160 -105C148 -27 160 71 157 141Q159 161 135 163L-137 162Q-161 161 -159 141C-150 43 -159 -64 -163 -121Q-168 -148 -154 -160Z'
+  const slice='M-147 -151C-98 -164 -77 -144 -17 -151Q75 -161 144 -149C150 -126 144 -89 143 -41Q149 79 146 148Q116 158 -117 150Q-149 154 -148 139L-146 23Q-158 -120 -147 -151Z'
+  const side='M145 -155L222 -187 Q241 -179 231 -110 L232 102Q231 115 212 123L147 161Z'
+  const top='M-157 -153L-91 -192C-2 -208 76 -186 191 -193Q215 -193 227 -185L153 -148Q-19 -154 -157 -153Z'
+  // The slice is irregular, so distribute the beans explicitly, then vary each
+  // hilum, orientation and amount of exposed cotyledon.
+  const positions=[[-110,-128],[-88,-118],[13,-124],[117,-120],[-23,-94],[8,-84],[41,-90],[53,-74],[-121,-51],[-84,-45],[-63,-51],[4,-25],[96,-31],[113,-43],[33,8],[-26,-4],[-124,13],[59,35],[114,12],[-79,32],[12,61],[1,79],[31,64],[80,97],[101,86],[-25,112],[-103,85],[-86,94],[-122,115],[-55,74],[118,120],[45,126],[-7,127]]
+  const beans=positions.map(([x,y])=>{
+    const r=.26+random()*.16
+    return move(x,y,random()*165,dot(0,4,38,27,'#95532c',.4)+sweetBean()+
+      (random()<.37?dot(-2,-1,20,13,'anko',.95)+paint('M-19 -2Q-5 3 17 0','none','#522726',1.6,.8):''),r)
+  }).join('')
+  return wash('toasted','d78637 b4561d 7c3c1a')+wash('crumb','fffcee fceecb f5d99c',true,1.15)+
+    shadow(400,420,302,42)+move(329,237,-9,
+      paint('M-153 -140L101 -170L231 -109L229 139L-145 180Z','toasted','#94501d',2)+
+      paint(top,'roast',ink)+paint(side,'toasted',ink)+
+      paint(rim,'roast','#9b5626',2.1)+paint(slice,'crumb','#c2864c',1.4)+
+      cells('rearSlice',slice,920,161,161),.98)+
+    move(461,291,7,
+      paint(side,'toasted',ink)+clip('rightLoaf',side,
+        speckle(1120,185,0,77,237,['#4d1e0d','#ecd39b','#ffefb7'],1.84,.45)+
+        repeat(32,i=>paint(`M142 ${i*10-159}l105 -45`,'none','#4d1e0d',.6,.29)))+
+      paint(top,'roast',ink)+clip('topLoaf',top,speckle(980,44,-165,255,55,['#743714','#f2a556','#ffe8ad'],2.2,.41))+
+      paint(rim,'roast','#7b421c',2.4)+paint(slice,'crumb','#c2864c',1.6)+
+      cells('frontLoaf',slice,1240,152,159)+beans,1.1)+
+    repeat(28,()=>dot(246+random()*409,444+61*random(),1+random()*4,1.5,'#b46c2d',random()*.77,random()*77))
+}
+
+// B866 & B871. The cut face, not the closed bun, is what distinguishes a
+// thin jacket of dough around chocolate cream from a granular milk filling.
+function filledRoll(isChocolate){
+  const dome='M-204 37C-215 -75 -102 -132 9 -130Q190 -134 208 29Q199 106 4 110Q-190 112 -204 37Z'
+  const shell='M-216 34C-200 -53 -124 -101 -12 -103C120 -107 211 -45 216 46C197 94 57 101 -22 96Q-210 91 -216 34Z'
+  const flesh='M-205 35C-198 -28 -131 -93 -14 -94C108 -99 204 -38 205 46Q197 87 -7 86Q-193 85 -205 35Z'
+  const pocket=isChocolate?
+    'M-183 25C-154 -60 -81 -66 9 -69C87 -72 158 -45 179 21Q192 65 5 62Q-192 60 -183 25Z':
+    'M-163 35C-129 -2 -81 -28 -6 -24Q60 -35 153 24C175 55 59 55 19 56Q-131 59 -163 35Z'
+  const marks=isChocolate?
+    repeat(10,i=>paint(`M-147 ${19+i*6}Q-38 ${-69+i*8} 108 ${-23+i*12}`,'none','#3b160f',1.9,.16))+
+    paint('M-148 0Q-114 -33 -53 -48M-39 -45L-24 -47','none','#e9b58b',3,.47):
+    speckle(1145,0,25,185,67,['#994f15','#fff9d2','#ffd879','#fffadb'],2.87,.83)
+  const crumb=clip('filling',pocket,marks+speckle(970,0,5,203,114,['#552413','#fff4ce','#854323'],1.16,.22))
+  const crust=wash('bun','ffda79 dd892f ac4b14 843810 662309',true,1.03)
+  const top=clip('shell',dome,
+    dot(-9,-39,203,153,'bun')+speckle(3200,0,3,242,199,['#6d220a','#aa550d','#ffda91','#fff0ac'],1.5,.39)+
+    paint('M-180 -5Q-149 -91 -25 -105Q-115 -88 -180 -5','none','#fff5d9',4,.34)+
+    paint('M-201 51Q-29 155 205 35','none','#ffc96b',15,.75)+
+    (isChocolate ? '' : repeat(3,i=>move(-49+i*66,-78+i*5,23,
+      paint('M-19 -51Q-15 -6 -36 26Q-4 18 3 -45Z','roast','#b05c25',.9,.86)+
+      paint('M-8 -43 Q-15 1 -34 23','none','#fff0b6',5,.77)))))
+  return crust+wash('soft','fffae3 fbedbd eeb779',true,1.23)+
+    wash('inside',isChocolate?'975231 743c24 552517 391810':'fff3a7 f4d477 d99b39 c37920',true)+
+    shadow(311,289,235,37)+move(312,185,-12,paint(dome,'bun',ink,1.69)+top,1.02)+
+    shadow(513,453,252,34)+move(522,328,9,
+      paint('M-216 33Q-181 -159 1 -154C151 -152 233 -40 216 46Z','bun','#874016',2)+
+      paint('M-189 -45Q-87 -179 70 -129','none','#fbd491',4,.61)+
+      paint(shell,'roast','#82421e',1.76)+paint(flesh,'soft','#d49650',1.55)+
+      cells('face',flesh,672,210,111)+
+      paint(pocket,'inside',isChocolate?'#412115':'#c69138',2.4)+crumb,1.19)+
+    repeat(41,()=>dot(203+random()*387,434+64*random(),random()*4+.66,1.7,'#b96627',random()*.66,random()*77))
+}
+const milksand = () => filledRoll(false)
+const thinchoco = () => filledRoll(true)
+
+
+
+// A chilled pastry-cream pie, cut through to the tip. Ochre marks on the
+// sloped wall are pastry flakes. The filling does not contain cake pores.
+function vanillaPie(){
+  common.push(wash('puffgold','f3cf84 d59a47 b7722e 945125',true),
+    wash('creamCut','ead492 f8e6ac f9edc9 e8cf8e'),
+    wash('swirl','fffef9 fffdf2 fcf6dc d7c299',true),
+    wash('crumbcut','eca95d fdd992 dab176 ac6a32'))
+  const base='M-248 49L228 41 Q239 40 243 48 L225 72 Q220 81 211 81 L-243 82 Q-251 78 -248 49Z'
+  const wall='M210 76L250 2L282 -94L162 -141Q134 -166 85 -170L55 -145L192 -91Z'
+  const face='M-243 -40L245 -53Q254 -50 251 -43L214 55L-244 59Q-250 27 -243 -40Z'
+  const crown='M-247 -39L31 -158C93 -154 178 -120 247 -52Q164 -41 72 -45Q-60 -40 -247 -39Z'
+  const ruffle=repeat(10,i=>{
+    const a=(i/9)*1.25-.33
+    const x=84+178*sin(a+.2),y=-168+116*(1-cos(a+.26))
+    return move(x,y,8+54*(a+.23),
+      paint('M-26 10Q-36 -21 -17 -34C-3 -43 6 -11 20 -8Q26 0 21 28L-25 36Z','puffgold','#9b6028',1)+
+      paint('M-26 -10Q-20 -39 -8 -26Q-10 -16 -7 0M-17 -29Q-11 -24 -14 -20','none','#ffedb5',2.5,.67)+
+      speckle(53,-5,-3,17,22,['#fff1bd',ink,'#914416'],1.43,.55))
+  })
+  const slice=paint(wall,'puffgold',ink,1.7)+
+    clip('flute-wall',wall,speckle(1900,206,-53,128,168,[ink,'#ffe5a9','#ffe4b7'],1.9,.76))+
+    ruffle+paint(base,'crumbcut','#a76629',1.7)+
+    clip('flaky',base,speckle(1170,0,68,286,22,['#774019','#fff3c6','#ad6d28'],1.6,.73)+
+      repeat(115,()=>move(-260+random()*520,51+random()*31,random()*15-7,
+      paint('M0 0Q7 -1 17 0','none',choose(['#985326','#fff0b9','#a76430']),random()*1.7+.5,.64))))+
+    paint(face,'creamCut','#b08653',1.3)+
+    clip('smooth-cut',face,speckle(312,10,2,329,98,['#88501d','#faf6e6','#452817'],.74,.42)+
+      paint('M-242 45Q-90 58 217 46M-240 -29 Q115 -28 234 -43','none','#fffde2',2,.6))+
+    paint(crown,'swirl','#bda476',1.22)+
+    clip('vanilla-top',crown,
+      repeat(11,i=>move(-160+i*38,-52-i*5,10,
+        paint('M-55 48C-62 2 -18 -57 63 -27Q-19 -40 -32 42Z','#dbc99c','none',1,.27))))+
+    paint('M-245 -20 C-136 -17 -139 -33 -77 -24S72 -20 119 -35Q169 -26 238 -32L245 -58L-245 -41Z','swirl','#c7ac7c',1)
+  const cream=repeat(6,i=>{
+    const s=.63+i*.086
+    return move(13+i*36,-139+6*i+1.62*i*i,5*i,
+      dot(-4,8,43,11,'#b39879',.22)+
+      paint('M-42 5Q-47 -12 -30 -21Q-30 -36 -9 -43Q4 -46 6 -60Q18 -54 19 -44Q32 -38 31 -27Q57 -6 36 5Q-3 25 -42 5Z','swirl','#c9b488',1.1)+
+      paint('M-38 8Q-2 -12 6 -54Q1 -10 -11 13M14 -44Q37 -15 14 12Q28 -18 14 -44M-41 -11Q-19 -22 -12 -39Q-15 -18 -41 2Z','#e4d5ae','none',1,.8),s)
+  })
+  const crumbs=repeat(38,()=>{
+    const x=465+random()*245,y=373+random()*65
+    return move(x,y,random()*220,dot(2,3,3,3,'#553521',.12)+paint('M-5 -1L-1 -5L4 -1L4 3L-4 2Z','puffgold'),random()*.99+.2)
+  })
+  const pod=(x,y,a)=>move(x,y,a,paint('M-141 -1C-99 -13 59 -6 124 -3Q139 -5 143 -14Q151 7 123 10L-85 6Q-153 9 -141 -1Z','#583425',ink,1.5)+
+    paint('M-135 -1Q-82 -8 120 1M-124 3Q44 1 114 7','none','#bd8864',1.42,.66))
+  return shadow(432,397,294,42)+move(421,312,-6,slice+cream,1.13)+crumbs+pod(282,432,-11)+pod(313,438,3)
+}
+
+// The sheet is drawn pulled over a dark board. The grain of the board
+// remains visible through the thin middle, with opaque folds at the rim.
+function filo(){
+  common.push(wash('backing','a66e45 976241 78462c'),
+    wash('edge','efd8ae e6cc99 c8a66d ac854b'),
+    wash('flour','f6e6c8 ebe1c3 f6eacf',true))
+  const board='M-280 -98L92 -168L287 83L-123 174Z'
+  const paper='M-259 -91Q-165 -120 -79 -123L84 -157 Q105 -142 124 -99L248 56 Q239 92 175 99L-113 148 Q-156 148 -173 85Q-248 10 -259 -91Z'
+  let table=paint('M-280 -98L-280 -79L-125 190L289 99L287 83Z','backing',ink,1.2)+
+    paint(board,'backing',ink,1.5)+clip('wood',board,
+      repeat(168,i=>move(-300, -106+i*2.02,-11,
+        paint('M0 0Q157 9 320 2T668 0','none',i%2?'#62351f':'#eaad79',.45+random(),.32)))+
+      speckle(2455,25,0,380,197,['#efdab2','#fff4d5','#683923'],1.3,.50))
+  const stack=repeat(11,i=>move(random()*6-1,-i*2.3,-.4+random()*2,
+    paint('M-203 88L-97 53L-41 176Q-70 180 -93 187L-151 195Q-190 161 -203 88Z',i===10?'flour':i%2?'#e9d6a6':'#e2ca98','#99774d',.8)+
+    paint('M-202 91Q-185 167 -150 194L-40 175','none','#f7e6c7',1.3,.84)))
+  const pin=move(105,-140,25,dot(3,9,225,12,'#603312',.18)+
+    paint('M-211 -8Q-221 2 -210 9L211 9Q223 0 210 -9Z','edge','#815531',1)+
+    paint('M-202 -5L200 -6','none','#fff1bf',2,.58))
+  const sheet=paint(paper,'flour','#ffe9c0',1.3,.83)+
+    clip('phyllo',paper,
+      repeat(28,i=>move(-306,-121+i*13,-10,
+        paint('M0 0Q167 9 332 2T645 0','none',i%3?'#bb9063':'#fffef6',1,.20)))+
+      speckle(2100,-17,0,329,183,['#80512c','#fffbe9','#bd8652'],.82,.25))+
+    paint('M-114 148Q-177 117 -197 26Q-163 104 -108 129L243 61Q186 97 90 111Z','#fff3d8','#faf0d5',1,.8)
+  const fold=paint('M-201 67Q-176 68 -146 134C-130 160 -66 172 -49 151L-64 99L-92 36Z','#fff4de','#ad8656',1.3,.94)+
+    paint('M-200 66C-166 76 -160 152 -95 153L-141 77Q-152 57 -201 66Z','edge','#ab8b67',1.1)+
+    paint('M-241 4C-164 93 -162 15 -99 41L-72 126C-137 87 -134 169 -218 106Q-204 75 -241 4Z','flour','#a5855a',.84,.95)+
+    paint('M-231 41C-160 103 -133 34 -99 43L-92 71C-150 71 -156 116 -218 106Q-214 75 -231 41Z','#fff2d2','none',1,.68)+
+    paint('M-239 8C-211 50 -212 82 -157 94C-197 93 -221 68 -239 8Z','#c9aa7f','none',1,.29)+
+    paint('M-177 124Q-146 124 -126 105M-215 105C-159 159 -130 81 -78 126','none','#fff9ec',1.8,.92)
+  return shadow(426,411,261,41)+move(454,274,-3,table+sheet+stack+fold+pin,1.13)
+}
+
+const plates = {vanillaPie,filo,toastbean,thinchoco,uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll,shiogama,mishima,onoroke,matsukaze,maki}
 for (const [name,draw] of Object.entries(plates)) {
   seed = Array.from(name).reduce((s,l) => s * 31 + l.charCodeAt(0), 410)
   const scene=draw()

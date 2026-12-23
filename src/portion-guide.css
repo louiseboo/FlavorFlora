@@ -1,0 +1,42 @@
+.portionGuide {
+  margin-block: 24px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.portionGuide p, .partCaption {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.portionGuide p { margin: 0; }
+.portionGuide > div { display: grid; gap: 8px; margin: 14px 0; }
+.portionGuide .partRow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: stretch;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  background: var(--paper);
+  padding: 10px 12px;
+  gap: 7px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.portionGuide button.partRow:is(:hover, :focus-visible), .portionGuide .partRow[aria-current] {
+  border-color: var(--green);
+  background: #eef1eb;
+}
+.partRule, .partName, .partCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+.partRule { height: 9px; gap: 2px; }
+.partRule i { background: var(--green); }
+.partRule i + i { background: #a77236; }
+.partName, .partCaption { flex-wrap: wrap; align-items: baseline; }
+.partName { line-height: 1.45; font-size: 15px; }
+.partName span, .partCaption span + span { color: var(--green); }
+.portionGuide p a.out { display: inline-flex; align-items: center; min-height: 28px; }

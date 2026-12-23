@@ -45,6 +45,8 @@ import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
 import {diagramChange,data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,nutrientTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,attachedFolio,recordByUid,recordPath,taxonIndex} from './atlas'
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
+import {recoverImages} from './image-recovery'
+recoverImages()
 const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
 const saved=new Set(read('stars',[]).filter(i=>savedPlate(i)))
 const savedCount=()=>saved.size+markCount()

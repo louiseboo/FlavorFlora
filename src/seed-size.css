@@ -138,7 +138,9 @@
 .seedRulerTicks span {
   display: grid;
   justify-items: center;
-  width: 0;
+  /* Keep each numeral's centre on its tick, including 0 and 16. */
+  flex: 0 0 1.5em;
+  margin-inline: -.75em;
   justify-content: center;
 }
 .seedRulerTicks span:before,
@@ -185,4 +187,28 @@
 .seedReadout > div > span span {
   display: inline-block;
   white-space: nowrap;
+}
+
+.lotSequence,
+.viewCap .lotSequence {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lotSequence .lotJump {
+  padding: 6px 3px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 38px;
+  font-size: inherit;
+}
+.viewCap .lotSequence {
+  justify-content: center;
+}
+@media (pointer: coarse) {
+  .lotSequence .lotJump { min-height: 44px; }
 }

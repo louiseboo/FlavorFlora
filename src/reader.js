@@ -1,10 +1,11 @@
 import {historical,microscopeRoles} from './microscope'
 import {sampleNote,sampleReviews} from './origin-checks'
+import {portionGuide} from './portion-guide'
 import {sampleChemistry} from './sample-chemistry'
 import {proteinPanel} from './proteins'
 import {sectionButton,sectionChapter} from './sections'
 import {nutletJump,nutletEntry} from './nutlets'
-import {seedDimensions} from './seed-size'
+import {seedDimensions,lotSiblings} from './seed-size'
 import {stopsFor} from './sights'
 import {formSheet,linkedPlates} from './form-sheet'
 import {detailImage,detailKeys,detailFor,hasDetail} from './closeups'
@@ -84,6 +85,9 @@ export function medium(id,caption=''){
  if(historical(id))return '显微图绘 · 1904'
  if(title.includes('Icones Plantarum Asiaticarum'))return '历史图绘'
  if(title.startsWith('CT · '))return 'X 射线断层'
+ if(id.startsWith('kg'))return '种实萌发图'
+ if(id.startsWith('kt'))return '四唑染色图'
+ if(id.startsWith('ks'))return '单粒种实图'
  if(id.startsWith('km'))return '种实显微图'
  if(id.startsWith('kx'))return '种实 X 光图'
  if(title.startsWith('DR · '))return 'X 射线透照'
@@ -178,7 +182,7 @@ export function viewer(key,pos,reference=-1){
  return `<div class="viewPage" data-image="${esc(id)}" data-initial="${reference}">
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${btn('formSheet:'+key,'形态图册','sheetOpen','形态图册 · '+volume.get(key).name+'，共 '+(n+drawings.length)+' 幅')}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`${detailImage(id,picture(id),caption)}<span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
-    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}</span>${step(key,pos,1)}</div>
+    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}${lotSiblings(id,findImage)}</span>${step(key,pos,1)}</div>
     ${detailKeys(id,key)}
     ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
@@ -419,6 +423,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${sampleChemistry(d.samples,tab,uid)}
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
+  ${portionGuide(p.key,d.samples,tab,uid)}
   ${nutletEntry(p.key)}
   ${sectionChapter(p.key)}
   ${materials(p.key,book)}

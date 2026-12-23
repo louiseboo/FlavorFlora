@@ -11,14 +11,24 @@ const records = json('src/folios/lookup.json')
 const search = json('src/folios/search.json')
 const seedMounts = json('scripts/folios/seed-mounts.json')
 const dimensions = json('src/folios/seed-size.json')
-assert.ok(Object.keys(seedMounts).length >= 40)
-assert.ok(Object.keys(dimensions).length >= 17)
+assert.ok(Object.keys(seedMounts).length >= 93)
+assert.ok(Object.keys(dimensions).length >= 36)
 for (const [accession, [key, id, length, width]] of Object.entries(dimensions)) {
   const source = seedMounts[id]
   assert.equal(accession, source.accession)
   assert.ok(source.subjects.includes(key) && book[key])
   assert.deepEqual([length, width], source.mm)
-  assert.ok(width > 0 && length >= width && length <= 8)
+  assert.ok(width > 0 && length >= width && length <= (source.collection === '15111063' ? 16 : 8))
+}
+const series = json('src/folios/seed-views.json')
+assert.ok(Object.keys(series).length >= 27)
+assert.deepEqual(new Set(Object.values(series).flat()),new Set(Object.keys(seedMounts).filter(id=>/^k[tg]/.test(id))))
+for(const [code,views] of Object.entries(series)){
+  assert.ok(views.length && new Set(views.map(id=>id.slice(0,2))).size===views.length)
+  for(const id of views){
+    assert.equal(seedMounts[id].accession,code)
+    assert.deepEqual(seedMounts[id].subjects,[dimensions[code][0]])
+  }
 }
 const observations = json('src/folios/observations.json')
 const moreObservations = json('src/folios/more-observations.json')
@@ -87,6 +97,29 @@ try {
     for(const t of topics)assert.equal(html.includes('data-act="folio:'+t.key+'"'),t.key!==id)
   }
   assert.ok(nameNotesByKey.size>=30)
+  // A source-specific formula is only attached to its own Japanese sample.
+  const {portionGuide} = await server.ssrLoadModule('/src/portion-guide.js')
+  const buns = book.B861.samples
+  assert.equal((portionGuide('B861', buns).match(/class="partRow"/g)||[]).length, 4)
+  assert.match(portionGuide('B861', buns, 'composition', 'J15126'), /馅约占 78%/)
+  assert.match(portionGuide('B861', buns, 'composition', 'J15069'), /面包 10 份，细豆沙 7 份/)
+  assert.match(portionGuide('B908',book.B908.samples, 'composition', 'J15080'), /馅约占 50%/)
+  assert.match(portionGuide('B910',book.B910.samples, 'composition', 'J15081'), /馅约占 20%/)
+  assert.ok(!portionGuide('B876', book.B876.samples, 'composition', 'J15182'))
+  assert.ok(!portionGuide('B826', book.B826.samples, 'food', '167922'))
+  assert.ok(!portionGuide('B826', book.B826.samples, 'local', 'Q0700201'))
+  for (const [key, card] of Object.entries(book)) {
+    const portions = portionGuide(key, card.samples)
+    if (!portions) continue
+    for (const [i, [tab, uid]] of (card.samples||[]).entries()) {
+      const link = 'data-act="sample:'+key+':'+i+'"'
+      const view = portionGuide(key,card.samples,tab,uid)
+      if (!portions.includes(link)) {assert.equal(view,'');continue}
+      assert.equal(tab, 'composition')
+      assert.ok(uid.startsWith('J'))
+      assert.ok(view.includes('aria-current="true"') && !view.includes(link))
+    }
+  }
   const state=readRegions('#regions/names?q=FDC+170921')
   assert.equal(regionAddress(state),'#regions/names?q=FDC+170921')
   assert.equal(readRegions('#regions/names?market=unlisted').market,'')
@@ -208,6 +241,10 @@ try {
   }
   assert.equal(bySource.composition.J06132, 'T135')
   for (const [term, ids] of [
+    ['FDC 172753', ['172753','175061','J15182','J15076','J15173']],
+    ['FDC 172759', ['172757','172759','J15077','J15176']],
+    ['FDC 174992', ['174990','174991','174992','174993','Q1000701','J15179']],
+    ['FDC 172756', ['172756','Q1000601']],
     ['Egg roll', ['167667','172103','172104','172105','Q4100401','R3000201','J18056']],
     ['Rice cake', ['170250','167557','168107','Q0100101','Q0100201','J15043']],
     ['Rice crackers', ['173161','167966','Q4300101','J15057','J15058','J15059','J15060']],
@@ -929,17 +966,17 @@ try {
     }
     if (Object.hasOwn(seedMounts, id)) {
       const frame = seedMounts[id]
-      assert.ok(['15111059','15111051'].includes(frame.collection))
+      assert.ok(['15111059','15111051','15111063','15111031','15111052','15160463'].includes(frame.collection))
       assert.equal(row[1], '한국수목원정원관리원 (KoAGI)')
       assert.equal(row[2], '韩国公共数据 · 이용허락범위 제한 없음')
       assert.equal(row[3], `https://www.data.go.kr/data/${frame.collection}/fileData.do`)
       assert.equal(row[4], row[3])
       assert.ok(row[0].includes(frame.file) && row[0].includes(frame.name))
-      const stem = frame.collection === '15111059' ? 'km' : 'kx'
+      const stem = {15111059: 'km',15111051: 'kx',15111063: 'ks',15111031: 'kt',15111052: 'kg',15160463: 'kp'}[frame.collection]
       assert.match(frame.sha256, /^[0-9a-f]{64}$/)
       assert.equal(id, stem + frame.file.replace(/\D/g, ''))
       assert.match(frame.accession, /^\d{4}-\d{6}$/)
-      assert.equal(frame.file.split('_')[0], frame.accession.replace('-', ''))
+      assert.equal(frame.file.split('_')[0], stem === 'kp' ? frame.accession : frame.accession.replace('-', ''))
       assert.deepEqual(set(frame.subjects), set(Object.keys(book).filter(k =>
         book[k].photos.some(([image]) => image === id))))
       if (frame.mm) assert.deepEqual(dimensions[frame.accession].slice(2), frame.mm)
@@ -1220,7 +1257,15 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[422,336,349,263,281])
+  assert.deepEqual(overlapCounts,[424,336,351,263,281])
+  assert.equal(bySource.food['172706'],'B882')
+  assert.equal(bySource.local.Q0900201,'B882')
+  assert.equal(bySource.composition.J15074,'B882')
+  assert.equal(bySource.food['174941'],'B885')
+  assert.equal(bySource.composition.J15170,'B883')
+  assert.equal(bySource.local.Q0900101,'B887')
+  assert.equal(bySource.food['172712'],'B887')
+  assert.equal(bySource.composition.J15135,'B887')
   assert.equal(bySource.food['173161'], 'B843')
   assert.equal(bySource.local.Q4300101, 'B843')
   assert.equal(bySource.food['167667'], 'B319')

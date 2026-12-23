@@ -1,4 +1,5 @@
 import lots from './folios/seed-size.json'
+import series from './folios/seed-views.json'
 import { picture, volume } from './folios'
 import { btn, esc, link } from './ui'
 import './seed-size.css'
@@ -14,26 +15,42 @@ const unit = {
   C238: '小果',
   X168: '小果',
   T129: '小坚果',
+  B463: '瘦果',
+  B475: '小坚果',
+  B476: '小坚果',
+}
+const specimen = {
+  M31: '野生赤豆',
+  M72: '国槐',
+  B4: '垂序商陆（有毒）',
 }
 const label = (code) => {
   const [key] = lots[code]
-  const name = key === 'B4' ? '垂序商陆（有毒）' : volume.get(key).name
-  return (
-    name +
-    ' · ' +
-    (unit[key] || '种子') +
-    (key === 'M86' ? ' ' + code.slice(0, 4) : '')
-  )
+  const name = specimen[key] || volume.get(key).name
+  const repeated = codes.some((k) => k !== code && lots[k][0] === key)
+  return `${name} · ${key === 'M72' ? '种实' : unit[key] || '种子'}${repeated ? ' ' + code : ''}`
 }
 const values = ([, , length, width]) =>
   `<span>平均长 ${length} mm</span>，<span>宽 ${width} mm</span>`
 export function seedDimensions(id) {
-  if (!id.startsWith('km')) return ''
+  if (!/^k[mstg]/.test(id)) return ''
   const code = id.slice(2, 6) + '-' + id.slice(6, 12)
   if (!Object.hasOwn(lots, code)) return ''
   return `<span class="seedByLot">馆藏 ${code} · ${values(lots[code])}</span>`
 }
 
+// Keep the accession as the join key. A species alone is not a match.
+export function lotSiblings(id, findImage) {
+  if (!/^k[mstg]/.test(id)) return ''
+  const code = id.slice(2, 6) + '-' + id.slice(6, 12)
+  if (!Object.hasOwn(series, code)) return ''
+  const [key, cover] = lots[code]
+  const buttons = [cover, ...series[code]].filter((v) => v !== id).map((v) => {
+    const tag = {km:'显微图', ks:'单粒图', kt:'染色切面', kg:'萌发图'}[v.slice(0,2)]
+    return btn('material:' + key + ':' + findImage(key, v), tag, 'lotJump', label(code) + ' · 同批' + tag)
+  })
+  return `<span class="lotSequence"><span>同批</span>${buttons.join('')}</span>`
+}
 const control = (code, i) => `<label><span>样本${i ? '乙' : '甲'}</span>
   <select data-seed-lot="${i}">${codes
     .map(
@@ -41,19 +58,20 @@ const control = (code, i) => `<label><span>样本${i ? '乙' : '甲'}</span>
         `<option value="${k}"${k === code ? ' selected' : ''}>${esc(label(k))}</option>`,
     )
     .join('')}</select></label>`
-const line = (n) => `<span style="width:${n * 12.5}%"></span>`
-function readout(code, findImage) {
+function readout(code, findImage, scale) {
+  const line = (n) => `<span style="width:${(n / scale) * 100}%"></span>`
   const [key, id, length, width] = lots[code]
   const image = `<img src="${picture(id)}" loading="lazy" alt=""><span>看详卡</span>`
   return `<div class="seedReadout">
     ${btn('material:' + key + ':' + findImage(key, id), image, 'seedMount', '看详卡，' + label(code) + '的显微图')}
     <div><strong>${esc(label(code))}</strong><span>${values(lots[code])}</span>
     <div aria-hidden="true" class="seedBars">${line(length)}${line(width)}</div>
-    <span class="lotNumber">馆藏 ${code}</span></div></div>`
+    <span class="lotNumber">馆藏 ${code}</span>${lotSiblings(id, findImage)}</div></div>`
 }
 function table(pair, findImage) {
   const [a, b] = pair
   const [big, small] = lots[a][2] >= lots[b][2] ? [a, b] : [b, a]
+  const step = lots[big][2] > 8 ? 2 : 1
   const times = lots[big][2] / lots[small][2]
   const factor = Number(times.toFixed(2))
   const verdict =
@@ -61,9 +79,9 @@ function table(pair, findImage) {
       ? '两批种实的平均长度相同。'
       : `${esc(label(big))} 的平均长度约为 ${esc(label(small))} 的 <b>${factor}</b> 倍。`
   return `<div class="seedMetric" data-lots="${pair.join(' ')}">
-    ${readout(a, findImage)}
-    <div class="seedRulerTicks" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<span>${i}</span>`).join('')}</div>
-    ${readout(b, findImage)}
+    ${readout(a, findImage, step * 8)}
+    <div class="seedRulerTicks" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<span>${i * step}</span>`).join('')}</div>
+    ${readout(b, findImage, step * 8)}
     <p role="status">${verdict}</p></div>`
 }
 
@@ -75,9 +93,9 @@ export function seedRuler(rows, findImage) {
   return `<details class="seedRule">
     <summary>一粒有多大？<span>比较 ${codes.length} 批馆藏种实</span></summary>
     <div class="seedChapter"><div>
-    <p>两张显微图各自放大。要看尺寸，沿着中间的毫米尺读两条线。墨绿是平均长度，赭色是平均宽度。</p>
+    <p>照片各自放大，两批种实共用一把毫米尺。墨绿线是整批的平均长，赭色线是平均宽。选到较大的样本时，尺子会换成每格 2 毫米。</p>
     <div class="seedControls">${pair.map(control).join('')}</div>
-    <p class="seedCite">${link('https://www.data.go.kr/data/15111059/fileData.do', '韩国树木园庭园管理院 · 馆藏数据')}<br>同一种植物，不同批次的数值也可能有差别。仅供观察，勿据图采食。</p>
+    <p class="seedCite">韩国树木园庭园管理院 · ${link('https://www.data.go.kr/data/15111059/fileData.do', '显微图')} / ${link('https://www.data.go.kr/data/15111063/fileData.do', '单粒图')}<br>${link('https://www.data.go.kr/data/15111052/fileData.do','萌发图')} / ${link('https://www.data.go.kr/data/15111031/fileData.do','染色图')}按馆藏号配对。同一批里取的样本可能不同。切面上的红色来自${link('https://seedlab.iastate.edu/project/tetrazolium-tz-test','四唑染色')}。仅供观察，勿据图采食。</p>
     </div><div class="seedCompare">${table(pair, findImage)}</div></div>
   </details>`
 }

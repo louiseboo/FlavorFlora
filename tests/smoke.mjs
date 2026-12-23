@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {preview} from 'vite'
 import {medicineCSV} from '../src/medicine-csv.js'
 import fs from 'node:fs'
+import {retryPhotos} from './image-recovery.mjs'
 const engine=process.env.ENGINE||'chromium'
 // macOS WebKit is exercised via touch. Chrome and Firefox use mouse input.
 const interact=engine==='webkit'?'tap':'click'
@@ -855,7 +856,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await check('#dialogTitle','咖喱粉')
  await click('close')
  await page.goto(url+'#regions')
- await check('.resultsHeading','422')
+ await check('.resultsHeading','424')
  await page.locator('.usCases summary')[interact]()
  await check('.matchExample','Radicchio, raw')
  await check('.matchExample','26.4 kcal')
@@ -868,7 +869,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await click('market:1')
  await check('.resultsHeading','336')
  await click('market:2')
- await check('.resultsHeading','349')
+ await check('.resultsHeading','351')
  await click('market:3')
  await check('.resultsHeading','263')
  await click('market:4')
@@ -1107,12 +1108,40 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await check('#nutletSection .nutFinding','单靠长宽无法区分')
  await noOverflow()
  await click('close')
+ await page.goto(url+'#folio/B861')
+ await check('.portionGuide','41.2%')
+ await click('sample:B861:2')
+ await check('.partRow[aria-current]','78%')
+ await check('.viewEnergy','256')
+ await checkSpread()
+ await click('close')
  await page.goto(url+'#plates/med/seed?art=source')
  await page.locator('.seedRule summary')[interact]()
  await page.selectOption('[data-seed-lot="0"]','2020-015223')
  await page.selectOption('[data-seed-lot="1"]','2021-000248')
  await check('.seedMetric p','10.45')
+ await check('.seedRulerTicks span:last-child','8')
+ await page.selectOption('[data-seed-lot="1"]','2021-006282')
+ await check('.seedMetric p','18.4')
+ await check('.seedRulerTicks span:last-child','16')
  await noOverflow()
+ await page.locator('.seedMount').last()[interact]()
+ await check('.viewCap .seedByLot','12.33 mm')
+ await check('.viewZoom .medium','单粒种实图')
+ assert.ok(await checkPhoto('.viewZoom img'))
+ await checkSpread()
+ await click('close')
+ await noOverflow()
+ await page.selectOption('[data-seed-lot="0"]','2021-005432')
+ await page.selectOption('[data-seed-lot="1"]','2021-005395')
+ await page.locator('.seedRule .lotJump').filter({hasText:'萌发图'}).first()[interact]()
+ await check('.viewZoom .medium','种实萌发图')
+ await check('.viewCap .seedByLot','2021-005432')
+ await page.locator('.viewCap .lotJump').filter({hasText:'染色切面'})[interact]()
+ await check('.viewZoom .medium','四唑染色图')
+ await check('.viewCap .seedByLot','2021-005432')
+ await checkSpread()
+ await click('close')
  await page.selectOption('[data-seed-lot="0"]','2020-015522')
  await page.selectOption('[data-seed-lot="1"]','2021-006245')
  await check('.seedMetric p','1.22')
@@ -1309,5 +1338,6 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await page.close()
 }
 assert.deepEqual(errors,[])
+await retryPhotos(browser,web)
 console.log('PASS both builds, 14 widths, zero browser errors')
 }finally{if(errors.length)console.log(errors.slice(0,6));await browser.close();await new Promise(res=>site.httpServer.close(res))}
