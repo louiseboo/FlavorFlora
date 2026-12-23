@@ -184,6 +184,17 @@ try {
   assert.equal(ingredientView('B936','Q2100201','local'),'')
   assert.equal(ingredientView('B347','169596','food'),'')
   assert.equal(ingredientView('B935','J15142'),'')
+  assert.equal(ingredientView('B944','J15092'),'')
+  assert.equal(ingredientView('B944','172736','food'),'')
+  assert.match(ingredientView('B944','J15141'),/威化片约占 76.92%/)
+  assert.match(ingredientView('B947','J15095'),/合计 240 份/)
+  assert.match(ingredientView('B949','J15054'),/合计 266.3 份/)
+  assert.match(ingredientView('B963','J15096'),/合计 155.2 份/)
+  assert.match(ingredientView('B971','J15101'),/合计 122 份/)
+  const layered=ingredientView('B972','J15100')
+  assert.match(layered,/4 ∶ 2 ∶ 1/)
+  assert.match(layered,/起酥油 18.5 份/)
+  assert.equal((layered.match(/<details>/g)||[]).length,3)
   const state=readRegions('#regions/names?q=FDC+170921')
   assert.equal(regionAddress(state),'#regions/names?q=FDC+170921')
   assert.equal(readRegions('#regions/names?market=unlisted').market,'')
@@ -305,6 +316,13 @@ try {
   }
   assert.equal(bySource.composition.J06132, 'T135')
   for (const [term, ids] of [
+    ['Pie crust, cookie-type, prepared from recipe, vanilla wafer, chilled', ['172813']],
+    ['Wafer', ['172736','174970','174973','J15092','J15141']],
+    ['喷油薄脆', ['172746','167942','174982','J15093','J15094','Q4100701']],
+    ['鱼酥', ['174098','168005','Q4200301']],
+    ['Pretzel', ['167555','169064','J15099']],
+    ['洋芋片', ['169677','168853','174804','J15103','J15104','Q4200201']],
+    ['Puff pastry', ['172790','172738','Q9900301','J15096']],
     ['FDC 172753', ['172753','175061','J15182','J15076','J15173']],
     ['FDC 172759', ['172757','172759','J15077','J15176']],
     ['FDC 174992', ['174990','174991','174992','174993','Q1000701','J15179']],
@@ -696,6 +714,37 @@ try {
   let drawings = 0, sampleLinks = 0, relatedSheets = 0, relatedViews = 0
   await loadFolios(data)
   assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
+  const blends=json('src/folios/blends.json')
+  const {blendMatch}=await server.ssrLoadModule('/src/blends.js')
+  const kind=readPlateAddress('#plates/all/blends?art=study')
+  assert.equal(plateAddress(kind),'#plates/all/blends')
+  assert.equal(Object.keys(blends).length,22)
+  assert.equal(blends.G73.items.length,13)
+  assert.equal(blends.G78.items.length,7)
+  assert.ok(blendMatch('G73','丁香') && blendMatch('G73','clove'))
+  assert.ok(blendMatch('S163','香菜') && blendMatch('S163','uraddal'))
+  assert.ok(blendMatch('G78','山椒') && !blendMatch('G78','丁香'))
+  assert.ok(blendMatch('G83','白胡椒') && !blendMatch('G83','黑胡椒'))
+  const linkedIngredients=new Set()
+  for(const [key,row] of Object.entries(blends)){
+    const p=volume.get(key)
+    const plate=matchingPlate(p,kind)
+    assert.equal(plate.id,row.cover,key)
+    assert.equal(book[key].photos[plate.slide][0],row.cover)
+    assert.equal(set(row.items.map(([name])=>name)).size,row.items.length)
+    assert.ok(row.title && row.note.length>20 && row.source[1].startsWith('https://'))
+    const markup=folioHtml(p,{close:'',heart:''})
+    assert.ok(markup.includes('id="blendSheet"') && markup.includes('jump:blendSheet'))
+    assert.ok(markup.includes(row.source[1].replaceAll('&','&amp;')),key)
+    for(const [label,id,photo,part] of row.items){
+      assert.ok(label && part && key!==id && volume.has(id),key)
+      assert.ok(media[photo] && book[id].photos.some(([pic])=>pic===photo),[key,label,photo].join(' '))
+      assert.ok(markup.includes('openPart:'+id+':'+photo) && markup.includes(picturePath(photo)),key)
+      linkedIngredients.add(id)
+    }
+  }
+  assert.equal(linkedIngredients.size,49)
+  assert.equal([...volume.values()].filter(p=>matchingPlate(p,kind)).length,Object.keys(blends).length)
   assert.deepEqual(set(Object.keys(search.topics)), set(volume.keys()))
   const previous = json('src/folios/retired-images.json')
   for (const [id, current] of Object.entries(previous)) {
@@ -1106,6 +1155,9 @@ try {
   assert.equal(spices.length, 579)
   const priority = set([...spices, ...Object.values(bySource.med)])
   assert.equal(priority.size, 641)
+  const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
+  assert.equal(taggedSpices.length,593)
+  for(const p of taggedSpices) assert.ok(observations[p.key], 'missing tagged spice comparison for '+p.key)
   for (const key of priority) {
     assert.ok(observations[key], 'missing visual comparison for ' + key)
   }
@@ -1343,7 +1395,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[424,336,351,263,281])
+  assert.deepEqual(overlapCounts,[429,336,356,263,281])
   assert.equal(bySource.food['172706'],'B882')
   assert.equal(bySource.local.Q0900201,'B882')
   assert.equal(bySource.composition.J15074,'B882')

@@ -33,6 +33,8 @@ const numbered=new Map(folios.map(p=>[p.id,p]))
 export const savedPlate=id=>numbered.get(id)
 export const folioFromPlate=id=>numbered.get(id)?.key
 export const spiceCount=spices.length
+const catalogSpices=new Set(spices)
+export const otherSpiceCount=folios.filter(p=>!catalogSpices.has(p.key)&&p.groups.some(g=>g==='香辛料'||g==='香草')).length
 export const citationCount=folios.reduce((total,p)=>total+p.count,0)
 export const drawingCount=folios.reduce((total,p)=>total+illustrations(p).length,0)
 export const sourceCount=Object.values(bySource).reduce((n,v)=>n+Object.keys(v).length,0)

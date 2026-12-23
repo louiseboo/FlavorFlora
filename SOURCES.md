@@ -81,6 +81,12 @@ The MIT license covers original software and developer documentation. Data, edit
 - 大眼鲬的历史图版出自 1880 年[挑战者号考察报告](https://archive.org/details/reportonscientif16grea/page/n150/mode/1up)，取自史密森尼图书馆藏本，顺时针转向后转为 WebP。银狮鲳的历史图绘出自[新西兰国家博物馆藏品](https://collections.tepapa.govt.nz/object/1244791)。两件公版作品的作者、页码或馆藏编号随图列出。
 - `scripts/folios/coast.mjs` 与 `scripts/folios/littoral.mjs` 生成的鱼体、鳍条、耳石和加工示意按 CC BY 4.0 授权。示意只说明文献提到的形态，不能据图鉴毒。只提供站外链接的资料保留在原发布机构网站。
 
+## 香辛料与复合调味
+
+- [拆开香料包](src/folios/blends.json)逐条保留公开配料、厂商说明或食谱链接，每项只代表所列的例子。134 处原料指向 49 个主题中的 54 幅资料图，图中材料供辨形，不表示照片与厂商原料来自同一批。未列出的盐、油等配料及市场差异见各条说明和原始资料。营养样本与配方示例独立，不互相推算。
+- [日本饼干与小食](src/portion-guide.js)的参考重量与产品分类依据[文部科学省编表说明第 310 至 311 页](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=310)。饼底、装饰与夹馅分别记录，投料重量和组装成品时的占比不可混用。图版上的市售款用来辨别形态。
+- [地区名称对照](src/folios/species-cases.json)与[其他地区编号码](src/folios/case-links.json)以来源和样品编号关联。鲜干状态、食用部位、强化、加盐和工艺上的区别保留在各自样本下。未核实的同名物不因译名相似自动合并。
+
 ## 成分表中的名称和原料
 
 - [香辛料样品查找表](src/folios/spice-samples.json)由[原名和别名](scripts/folios/spice-queries.mjs)生成。英文长名、原表编号和指定中文别名可定位至特定样品。通用植物名仍打开整个主题。图鉴为实物形态举例，无法证明拍摄物与成分表送检批次相同。[补充图注](src/folios/sample-captions.json)说明工艺、配料或样品与照片的差异。

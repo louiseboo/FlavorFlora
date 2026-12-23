@@ -57,3 +57,7 @@
 .mixItem i { display: block; background: var(--green); height: 6px; min-width: 1px; }
 .mixItem.noted { font-weight: 650; }
 .mixItem.noted i { background: #a77236; }
+
+.layeredGuide details { border-bottom: 1px solid var(--line); }
+.layeredGuide details p { margin-bottom: 12px; }
+.layeredGuide summary { color: var(--green); cursor: pointer; padding: 8px 0; font-size: 14px; }

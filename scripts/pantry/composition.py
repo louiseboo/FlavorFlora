@@ -51,6 +51,17 @@ def dish_label(group, label, description):
             label += "排"
         rest = [s for s in parts if s not in {"其他", "油炸用冷冻食品"}]
         return label, detail(label, [style, *rest])
+    # Render the actual biscuit style in search results. A cracker with
+    # oil sprayed on after baking is not the soda cracker in the next row.
+    if group == "15":
+        if label == "咸味薄脆" and description in {"喷油薄脆", "苏打饼干"}:
+            return description, ""
+        if label == "饼干" and description in {"硬饼干", "软饼干"}:
+            return ("韧性饼干" if description == "硬饼干" else "酥性饼干"), description
+        if label == "薯片" and description == "成型薯片":
+            return description, ""
+        if label == "威化" and description == "奶油馅":
+            return "夹心威化", "甜味夹层"
     if group == "15" and label == "日式馒头":
         if parts[0] == "中式包子":
             return parts[1], " · ".join([parts[0], *parts[2:]])

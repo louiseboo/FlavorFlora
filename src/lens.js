@@ -1,3 +1,4 @@
+import { blendPlate } from './blends'
 import { isMicroscope } from './microscope'
 import models from './folios/model-viewers.json'
 import { firstPlate } from './sights'
@@ -35,7 +36,7 @@ export const lenses = {
 }
 // Models open on the museum site, with one credited local preview per card.
 // Keep them separate from the roles of photos that travel in the offline book.
-export const plateChoices = { ...lenses, model: ['3D 标本'] }
+export const plateChoices = { ...lenses, model: ['3D 标本'], blends: ['拆开香料包'] }
 const kinds = { any: '全部图像', source: '资料图', study: '示意图' }
 const groups = {
   all: '全部', spices: '香辛料', herbs: '香草', vegetables: '蔬菜', fruits: '水果', grains: '谷豆',
@@ -56,7 +57,7 @@ export function readPlateAddress(hash) {
   const [, group, look] = path.split('/')
   const q = new URLSearchParams(search)
   if (!Object.hasOwn(groups, group) || !Object.hasOwn(plateChoices, look)) return
-  const art = look !== 'model' && Object.hasOwn(kinds, q.get('art')) ? q.get('art') : 'any'
+  const art = Object.hasOwn(lenses, look) && Object.hasOwn(kinds, q.get('art')) ? q.get('art') : 'any'
   const state = { group: groups[group], look, art }
   for (const k of ['q', 'flavor', 'part', 'family', 'market']) state[k] = q.get(k) || ''
   return state
@@ -71,7 +72,7 @@ export function lensControl(state) {
 }
 
 export function mediumControl(state) {
-  if (state.look === 'model') return ''
+  if (state.look === 'model' || state.look === 'blends') return ''
   if ((['ct','detail'].includes(state.look) || isMicroscope(state.look)) && state.art !== 'study') return ''
   const items = Object.entries(kinds).map(([key, value]) =>
     `<button data-act="art:${key}" aria-pressed="${state.art === key}">${value}</button>`)
@@ -81,6 +82,7 @@ export function mediumControl(state) {
 export function matchingPlate(p, state) {
   const photos = galleryOf(p.key)
   if (!photos || !state.look) return
+  if (state.look === 'blends') return blendPlate(p.key, photos, state)
   if (state.look === 'model') {
     const model = models[p.key]
     if (!model || state.art === 'study') return

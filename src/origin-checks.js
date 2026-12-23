@@ -109,6 +109,19 @@ function comparison(entry, volume, current, key) {
       <div class="checkLinks">${also.map(row => regionalLink(row, current)).join('')}</div>` : '')
 }
 
+// A short ingredient name can also occur in a longer recipe. Wafer is
+// its own comparison, while the full vanilla-wafer pie crust stays a crust.
+const exactCases = new Map()
+const headings = cases.map(entry => norm(entry[0]))
+cases.forEach((entry, index) => {
+  for (const [, , label, raw] of [...entry[3].map(row => ['food', ...row]), ...samplesFor(entry)]) {
+    for (const field of [label, raw]) {
+      const key = norm(field)
+      if (key && !exactCases.has(key)) exactCases.set(key, index)
+    }
+  }
+})
+
 function caseIndex(query) {
   const q = norm(query).replace(/^(?:fdc|ndb)(?:id)?[:：#]?0*/, '')
   if (!q) return -1
@@ -117,7 +130,12 @@ function caseIndex(query) {
     row[3].some(([id]) => id === q || String(registry.numbers[id]) === q) ||
     samplesFor(row).some(([,id]) => norm(id) === q || (id[0] === 'F' && id.slice(1) === q)))
   if (match !== -1) return match
-  return cases.findIndex(entry => norm(entry[0]).includes(q) ||
+  if (exactCases.has(q)) return exactCases.get(q)
+  const heading = headings.findIndex(name => name.startsWith(q))
+  if (heading !== -1) return heading
+  const mentioned = headings.findIndex(name => name.includes(q))
+  if (mentioned !== -1) return mentioned
+  return cases.findIndex(entry =>
     entry[3].some(([id, label, raw]) => [id, label, raw, registry.numbers[id], registry.scientific[id]].some(s => norm(s).includes(q))) ||
     samplesFor(entry).some(([,id,label,raw]) => [id,label,raw].some(s => norm(s).includes(q))))
 }

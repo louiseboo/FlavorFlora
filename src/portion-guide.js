@@ -44,6 +44,43 @@ mix(15089, 309, '牛奶果冻', {牛奶:400,上白糖:40,明胶粉:5}, '明胶�
 mix(15090, 309, '葡萄酒冻', {水:115,砂糖:20,红葡萄酒:15,明胶粉:3}, '明胶粉')
 mix(15091, 309, '巴伐利亚奶冻', {牛奶:150,稀奶油:60,砂糖:60,蛋黄:40,水:30,明胶粉:6}, '明胶粉')
 
+mix(15141, 309, '夹心威化', {威化片:100,上白糖:15,起酥油:15}, '威化片')
+mix(15095, 310, '沙布列', {低筋面粉:110,上白糖:70,起酥油:30,全蛋:30}, '低筋面粉')
+mix(15054, 310, '中式曲奇', {低筋面粉:100,上白糖:70,猪油:65,全蛋:30,膨松剂:1,食盐:0.3}, '猪油')
+mix(15096, 311, '叶子酥', {低筋面粉:100,起酥油:50,上白糖:5,食盐:0.2}, '起酥油')
+mix(15101, 311, '小麦粉霰', {低筋面粉:100,起酥油:20,食盐:2}, '低筋面粉')
+
+// MEXT lists the three parts of a baked biscuit by weight, then a separate
+// formula for each part. There is no common denominator across the formulas.
+const layers = new Map([
+  ['J15100', { page:311, title:'日式双烤曲奇', parts:[
+    ['饼干底', 4, {低筋面粉:60,上白糖:20,起酥油:18.5,全脂奶粉:1.2,食盐:0.7,膨松剂:0.3}],
+    ['坚果蛋白层', 2, {糖粉:90,蛋白:45,扁桃仁:45}],
+    ['乳霜', 1, {起酥油:100,上白糖:100}],
+  ]}],
+])
+
+function layerGuide(key,samples,tab,uid) {
+  const index = samples.findIndex(([source,id]) => source==='composition' && layers.has(id) &&
+    (!uid || (tab===source && id===uid)))
+  if(index<0) return ''
+  const id = samples[index][1]
+  const {page,title,parts} = layers.get(id)
+  const total = parts.reduce((n,[,weight]) => n + weight,0)
+  const bars = parts.map(([name,w])=>`<span class="mixItem"><span>${esc(name)}</span>
+    <span aria-hidden="true"><i style="width:${100*w/total}%"></i></span><span>${w} 份</span></span>`).join('')
+  const body = `<span class="partName"><b>${esc(title)}</b><span>成品重量比 ${parts.map(r=>r[1]).join(' ∶ ')}</span></span>
+    <span class="mixBars">${bars}</span><span class="partCaption">日本 ${id.slice(1)} · ${uid?'本条':'查看样本'}</span>`
+  const details = parts.map(([name,,input])=>`<details><summary>${esc(name)}的投料</summary>
+    <p>${Object.entries(input).map(([n,x])=>esc(n)+' '+x+' 份').join('，')}。</p></details>`).join('')
+  return `<section class="portionGuide mixGuide layeredGuide">
+    <h3>这块饼分几层？</h3>
+    <p>图中按成品各部分的重量画。展开看每一层的投料，三份配方各自计量。</p>
+    <div>${uid ? `<div aria-current="true" class="partRow">${body}</div>` : btn('sample:'+key+':'+index,body,'partRow')}${details}</div>
+    <p>日本文部科学省 · 配方说明　${link(portionSource+page,'第 '+page+' 页')}</p>
+  </section>`
+}
+
 const portionSource = 'https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page='
 function inputGuide(key, samples, tab, uid) {
   const rows = []
@@ -78,7 +115,7 @@ function inputGuide(key, samples, tab, uid) {
 
 export function portionGuide(key, samples, tab, uid) {
   if (!samples) return ''
-  const mixture = inputGuide(key,samples,tab,uid)
+  const mixture = inputGuide(key,samples,tab,uid) || layerGuide(key,samples,tab,uid)
   if (mixture) return mixture
   if (uid && (tab !== 'composition' || !ratios.has(uid))) return ''
   const pages = new Set()

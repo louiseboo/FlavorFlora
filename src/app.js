@@ -1,3 +1,5 @@
+import {blendMatch,jumpBlend} from './blends'
+import './blends.css'
 import {isMicroscope,microscopeIntro} from './microscope'
 import {originExample,exampleTab,hasOriginCase} from './origin-checks'
 import {readChemistry} from './sample-chemistry'
@@ -7,7 +9,7 @@ import {auditExample,showPair,partner} from './readings'
 import {samplesOf,filterSamples,samplePosition,restoreSamples} from './reader'
 import './readings.css'
 import {observePlates} from './fieldguide'
-import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
+import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,otherSpiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
 import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage,formsPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
@@ -143,7 +145,7 @@ function getList(){
  const a=folios.filter(p=>
   (f.group==='全部'||(f.group===sharedKey?overlap(p.key,f.market):p.groups.includes(f.group)))&&
   (!f.look||matchingPlate(p,f))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
-  (!q||terms.get(p.key).some(t=>t.includes(q))||(namesView()&&nameMatch(p,samplesOf(p.key),f.q))))
+  (!q||terms.get(p.key).some(t=>t.includes(q))||(f.look==='blends'&&blendMatch(p.key,q))||(namesView()&&nameMatch(p,samplesOf(p.key),f.q))))
  if(q){
   const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
   a.sort((a,b)=>rank(a)-rank(b))
@@ -161,10 +163,10 @@ let searchWait
 function openForm(p){
  const chosen=p&&matchingPlate(p,f)
  if(!chosen||!foliosReady())return
- const model=f.look==='model'
+ const model=f.look==='model',blend=f.look==='blends'
  const scan=f.look==='ct'?'1':undefined
  const slide=chosen.item?0:chosen.slide,panel=chosen.panel
- openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex,slide,scan,panel,model}:{type:'folio',id:p.key,slide,scan,panel,model})
+ openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex,slide,scan,panel,model}:{type:'folio',id:p.key,slide,scan,panel,model,blend})
  if(!chosen.item)return
  const study=createStudy(p.key,0)
  selectInStudy(study,1,chosen.slide)
@@ -195,14 +197,14 @@ function list(){
   }
  }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
  const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
- const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
- const advisory=isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
+ const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model','blends'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
+ const advisory=f.look==='blends'?'<p class="partHelp">选一份调味料，点开原料图看它来自植物的哪个部位。也可以在搜索框里输入「丁香」或「芫荽籽」，查有哪些配方用到它。每份配料图都标明出处，同名产品用料可能不同。</p>':isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'?
   (f.art==='study'?'':seedRuler(ps,findImage)+sectionTeaser(ps))+
   (f.art==='source'?'':nutletCatalog(ps)):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
- const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列辨名与相关食材。'+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列 '+otherSpiceCount+' 张辨名与相关食材卡。'+btn('visitBlends','拆开香料包 '+icon('ArrowRight',16),'textbutton')+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
@@ -261,6 +263,7 @@ function openPanel(obj,record=true){
   }
   dialog.scrollTop=obj.scroll||0
   if(full&&obj.nutlets&&!obj.pair&&!obj.forms&&!obj.scan&&!obj.panel)restoreNutlets(dialog,obj.nutlets,obj.scroll==null)
+  if(full&&obj.blend&&obj.scroll==null)jumpBlend(dialog)
   if(full&&obj.model&&!obj.scroll){
    const target=$('.museumModel a',dialog)
    if(target){
@@ -630,6 +633,10 @@ document.addEventListener('click',async e=>{
   break
  }
  case 'openForm':openForm(volume.get(k));break
+ case 'inspectBlend':if(volume.has(k))openPanel({type:'folio',id:k,blend:true});break
+ case 'shareBlend':
+  if(active&&volume.has(k))await copyPlate({...volume.get(k),id:k},el,recordPath(active)+'?blend=1')
+  break
  case 'openPart':if(volume.has(k))openPanel({type:'folio',id:k,imageKey:b,panel:b.startsWith('q')?'field':undefined});break
  case 'openSample':if(matchesRecord(k,b,right))await openSharedFolio(k,b,right,new URLSearchParams());break
  case 'retryIndex':list();break
@@ -641,11 +648,12 @@ document.addEventListener('click',async e=>{
   }
   break
  case 'visitMicro':
+ case 'visitBlends':
  case 'visitModels':
  case 'visitDetails':
  case 'visitScans':
   f=base();$('#search').value=''
-  setLook({visitMicro:'micro',visitModels:'model',visitDetails:'detail',visitScans:'ct'}[act])
+  setLook({visitBlends:'blends',visitMicro:'micro',visitModels:'model',visitDetails:'detail',visitScans:'ct'}[act])
   scrollExplore()
   break
  case 'clearLook':setLook('');break
@@ -976,9 +984,9 @@ window.addEventListener('keydown',e=>{
 })
 // Shared links open inside the atlas, including in the offline file.
 async function openSharedFolio(key,tab,uid,spec){
- const forms=spec.get('forms')==='1',nutlets=spec.get('nutlets')
+ const forms=spec.get('forms')==='1',nutlets=spec.get('nutlets'),blend=spec.get('blend')==='1'&&!spec.has('image')&&!spec.has('pair')&&!spec.has('scan')&&!forms&&!nutlets
  const imageKey=spec.get('image'),pair=spec.get('pair'),scan=spec.get('scan'),panel=spec.get('panel')
- if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel,forms,nutlets})
+ if(!tab)return openPanel({type:'folio',id:key,imageKey,pair,scan,panel,forms,nutlets,blend})
  try{uid=decodeURIComponent(uid)}catch{uid=''}
  const revised=revisedTopic(key,tab,uid)
  if(revised){
@@ -994,7 +1002,7 @@ async function openSharedFolio(key,tab,uid,spec){
  const ticket=++request
  try{
   const obj=await recordByUid(tab,uid)
-  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel,forms,nutlets})
+  if(ticket===request)openPanel({...obj,imageKey,pair,scan,panel,forms,nutlets,blend})
  }catch{
   if(ticket!==request)return
   openPanel({type:'folio',id:key})
