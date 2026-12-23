@@ -10,7 +10,7 @@ import {auditExample,showPair,partner} from './readings'
 import {samplesOf,filterSamples,samplePosition,restoreSamples} from './reader'
 import './readings.css'
 import {observePlates} from './fieldguide'
-import {folios, volume, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,otherSpiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
+import {folios, volume, canExplore, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,otherSpiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
 import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage,formsPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
@@ -212,7 +212,7 @@ function list(){
  (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 中国食药物质 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
- $('.random').disabled=!ps.length
+ $('.random').disabled=!ps.some(canExplore)
 }
 function savedScreen(){
  const ps=[...saved].reverse().map(savedPlate)
@@ -785,7 +785,7 @@ document.addEventListener('click',async e=>{
  case 'group':f.group=k;f.market='';f.names=false;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
  case 'filter':f.panel=!f.panel;filters();break
  case 'random':{
-  const p=rnd(getList())
+  const p=rnd(getList().filter(canExplore))
   if(p&&f.look)openForm(p)
   else if(p)openPanel(f.group==='药食同源'?{type:'record',tab:'med',id:p.medIndex}:shelfPanel(p));break
  }

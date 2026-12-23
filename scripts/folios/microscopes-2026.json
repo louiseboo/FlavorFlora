@@ -894,5 +894,68 @@
     "panel": "plants-13-00112-f004",
     "sha256": "df01b44d49f06e3cb6a5c83a4d5d7bbf7f2fc9cc65e12c329e5f54c727e8902b",
     "asset": "70291b6d33d11fadba9600e42a4b91a634ba44722a35f82fc4b452b098d1a6a0"
+  },
+  "jmedphpfruit": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · PHP · 洪平杏枝上青果 · PDF p. 3 #21",
+    "sha256": "58d271ed9d82647b608fe80410da4f31721ff791576e8b5632c5656d929d9d82",
+    "asset": "b0a6f98836b5316b11307994c5fd386080e50ff655d06c6b453e05cce9877689"
+  },
+  "jmedphpleaf": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · PHP · 洪平杏叶片 · PDF p. 3 #17",
+    "sha256": "b1431fb965be75bd8cbdbc247c7571ba85bbfc3019bfd02daf8d93c94ef154e5",
+    "asset": "4a2d2953c80dc40a9148e3b34b88438809b9e46f06e6a71067142675f57a98e3"
+  },
+  "jmedphpstone": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · PHP · 洪平杏的三枚果核 · PDF p. 3 #15",
+    "sha256": "b0980a365feb60521b24fc43405ba061179e929fec37c2f92300115378c70719",
+    "asset": "cc5ef1875346fb1dc7d47596a7ae2ba294b4377455ce71b8ba891d4e040c7e6b"
+  },
+  "jmedparfruit": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · P. armeniaca · 杏的果枝 · PDF p. 3 #20",
+    "sha256": "9511ad934ad8c996c8a71ecf63f593cf57c5d835167edd23cd65ddf6ed6696f3",
+    "asset": "bd059157d7563e6270d0f4d1412895f969c51404e0292672d5a0b744e9a36e68"
+  },
+  "jmedparstone": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · P. armeniaca · 杏的三枚果核 · PDF p. 3 #11",
+    "sha256": "67619cf7888a18242295dff8f0ea8ec858633df803be14a5f58e0c2ae484901f",
+    "asset": "6c0251d3151450b324da35c219a064b792f7899e302cad4f79fe859b725cce08"
+  },
+  "jmedpmeifruit": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · mei · 梅的青果 · PDF p. 3 #23",
+    "sha256": "cd5619cd8884b2a2f109d4a9b147da802a5ba8ab39d54150abe8786a828f4c2a",
+    "asset": "bf94e2eb46cb3fb134b5a6d4030419c201ff67c16ad3adc3ca296ce416b5bc46"
+  },
+  "jmedpmeistone": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/figure/f1/",
+    "original": "10.1093/hr/uhad215",
+    "panel": "1B · mei · 梅的三枚果核 · PDF p. 3 #10",
+    "sha256": "4338c01a2d5ee1edf6be05e07a1c5113f2cb14ada1a2b637dbcb4a2ffc6f5c94",
+    "asset": "24bdab100ea6a55c1b123ff0693cb401a621366e9dbe4389be7c3066ee77f502"
+  },
+  "jmedwaljman": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9239856/figure/fig1/",
+    "original": "10.1093/gigascience/giac057",
+    "panel": "fig1",
+    "sha256": "d7240b8db7c21c098a82a471ed302e350e15ecf9a924eb2fd181019cad98a71f",
+    "asset": "37367e05e7fada3453a2d501cd4c6422645dac1fcfcdf0cc57f22530929772ca"
+  },
+  "jmedafrwal": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849894/figure/fsn3570-fig-0001/",
+    "original": "10.1002/fsn3.570",
+    "panel": "fsn3570-fig-0001",
+    "sha256": "37ca838b997d33f9fa32e0589af786d971d3ce1e6fe9b8a2be2d9f6d27ef321b",
+    "asset": "255cac64ebcf692c196ba9efc45f039e6dd63cd7e2b9335c56c720d170c55648"
   }
 }

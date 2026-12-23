@@ -155,7 +155,7 @@ try {
   const { loadFolios, folioHtml, labels, viewer, medium, findImage } =
     await server.ssrLoadModule('/src/reader.js')
   const {
-    volume, cardBody, nutrientTopics,
+    volume, cardBody, nutrientTopics, canExplore, seedWarning,
     sourceUid,
     fromSource,
     picturePath,
@@ -795,6 +795,42 @@ try {
   const withRefs = new Set()
   let drawings = 0, sampleLinks = 0, relatedSheets = 0, relatedViews = 0
   await loadFolios(data)
+  // Count source rows here, not unique edible species. Crops can have
+  // multiple uses, and a reference for identification is still a record.
+  {
+    const crops = await data('crops')
+    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33]]) {
+      const taxa = crops.rows.filter(r=>r[4].some(name=>name.split('·')[0]===use))
+      assert.equal(taxa.length,total,use)
+      for (const row of taxa) {
+        const topic=fromSource('crops',row)
+        assert.ok(topic && book[topic.key].photos.length>=2,row[0])
+        assert.ok(book[topic.key].references.some(([t,u])=>t==='crops' && u===row[0]),row[0])
+      }
+    }
+    for (const [name,key] of [
+      ['× Triticosecale rimpaui','R5'],['Borassus flabellifer','B1608'],
+      ['Saccharum × sinense','B1609'],['Acer nigrum','B1610'],
+      ['Prunus hongpingensis','B1645'],['Canarium harveyi','B1639'],
+      ['Canarium indicum','B1640'],['Canarium vulgare','B1641'],
+    ]) assert.equal(bySource.crops[name],key,name)
+    const spiceGaps=crops.rows.filter(r=>r[4].includes('调味')&&!fromSource('crops',r)).map(r=>r[0])
+    assert.deepEqual(spiceGaps,['Ricinus communis'])
+    for (const key of ['B1638','B1646']) {
+      const p=volume.get(key)
+      const warning=seedWarning(p.sci)
+      const detail=folioHtml(p,{ close:'',heart:'' })
+      assert.ok(warning && detail.includes(warning),key)
+      assert.ok(detail.indexOf(warning)<detail.indexOf('class="folioViews"'),key)
+      assert.ok(!canExplore(p))
+      assert.match(cardBody(p,true),/辨识档案 · 勿食/)
+      assert.match(inlineRecord(crops,'crops',crops.rows.findIndex(r=>r[0]===p.sci)),/辨识档案 · 勿食/)
+      assert.match(detail,/样本观察 · 香气与味道未列/)
+      assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
+    }
+    assert.ok(canExplore(volume.get('B1633')))
+    assert.ok(canExplore(volume.get('B1637')))
+  }
   assert.deepEqual(set(Object.keys(book)), set(volume.keys()))
   const blends=json('src/folios/blends.json')
   const {blendMatch}=await server.ssrLoadModule('/src/blends.js')

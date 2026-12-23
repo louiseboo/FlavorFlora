@@ -23,7 +23,7 @@ import {sourceLayers, sourcePlates} from './source-plates'
 import aromaIndex from './folios/related-aromas.json'
 import retiredImages from './folios/retired-images.json'
 import {herbarium,specimenModel} from './herbarium'
-import {volume,picture,sourcePhoto,sourceUid,mainlandLinks} from './folios'
+import {volume,picture,sourcePhoto,sourceUid,mainlandLinks,seedWarning} from './folios'
 import {byId,herbs,norm} from './data'
 import {icon,btn,link,esc} from './ui'
 import {seedPanel} from './biology'
@@ -408,13 +408,14 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const initial=Number.isInteger(slide)&&d.photos[slide]?slide:base
  const name=tab==='food'?current?.[2]||p.name:title||p.name
  const subtitle=tab==='food'?title:tab&&title!==p.name?p.name:p.en
- const tag=source||p.groups.join(' · ')
+ const hazard=seedWarning(p.sci)
+ const tag=source||(hazard?'辨识档案 · 勿食':p.groups.join(' · '))
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const headlineWarning=['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
- const naturalHistory=['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
- const note=d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':''
+ const headlineWarning=hazard||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
+ const naturalHistory=hazard||['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
+ const note=hazard|| (d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
  <div class="folioTop">

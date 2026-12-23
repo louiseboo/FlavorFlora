@@ -2,7 +2,7 @@ import { data, collate, inlineRecord, tabs, nutrientTotal, catalogTotal } from '
 import { amount, byId, unique, foodGroups, norm, herbs } from './data'
 import { topics, topicLinks } from './topics'
 import { seasoningIndex } from './seasoning'
-import { folios, nutrientTopics } from './folios'
+import { folios, nutrientTopics, seedWarning } from './folios'
 import { btn, icon, link, select, topHero, empty, esc, $, portrait } from './ui'
 
 const samples = ['local', 'food', 'composition']
@@ -188,8 +188,10 @@ export function topicGroup(topic, t, d, i) {
   }
   if (t === 'crops') {
     if (topic === 'spice' && r[0] === 'Stevia rebaudiana') return '甜味来源'
-    if (topic === 'grain' && r[4].includes('淀粉')) return '淀粉来源'
-    const cat = r[4].map((x) => x.split('·')[0]).find((x) => cropGroups[topic].includes(x))
+    const cat = topic === 'grain' && r[4].includes('淀粉')
+      ? '淀粉来源'
+      : r[4].map((x) => x.split('·')[0]).find((x) => cropGroups[topic].includes(x))
+    if (cat && seedWarning(r[0])) return '辨识档案 · 勿食'
     return cat === 'GVS' ? '蔬菜' : cat || ''
   }
   if (t === 'codex') {

@@ -860,9 +860,9 @@ R194	梨	Pear	Pyrus communis	水果			中国大陆、美国、日本、台湾地
 R196	枇杷	Loquat	Eriobotrya japonica	水果			中国大陆、美国、日本、台湾地区	6	1	1	2	1	0	1	0	0	0	0	0	5	4	0		0	0	0	1	4		资料1、资料4、资料6	1 鲜品、植株  4 果  6 鲜品、果	https://louiseboo.github.io/FlavorFlora/#folio/R196
 R197	榅桲	Quince	Cydonia oblonga	水果			美国、中国大陆、日本	4	2	1	0	0	1	0	0	0	0	0	0	3	2	0		0	0	0	0	2		资料1	1 果	https://louiseboo.github.io/FlavorFlora/#folio/R197
 R198	桃与油桃	Peach	Prunus persica	水果			中国大陆、美国、台湾地区、日本	11	2	0	2	1	2	1	0	2	0	0	1	38	3	0		0	1	0	5	36	M51	资料1、资料7、资料8、资料9	1 果  6 鲜品  10 籽实  11 果核	https://louiseboo.github.io/FlavorFlora/#folio/R198
-R200	杏	Apricot	Prunus armeniaca	水果			中国大陆、美国、日本	11	1	1	3	1	1	2	0	2	0	0	0	24	4	0		0	0	0	3	23	M26、B217	资料2、资料3、资料6	2 果、果核  3 干品  5 植株  6 果  7 干品、植株  11 籽实	https://louiseboo.github.io/FlavorFlora/#folio/R200
+R200	杏	Apricot	Prunus armeniaca	水果			中国大陆、美国、日本	13	2	1	4	1	1	2	0	2	0	0	0	24	5	0		0	0	0	3	23	M26、B217	资料2、资料3、资料6、资料12	2 果、果核  3 干品  5 植株  6 果  7 干品、植株  11 籽实  12 鲜品、果	https://louiseboo.github.io/FlavorFlora/#folio/R200
 R202	李子	Plum	Prunus salicina	水果			中国大陆、美国、台湾地区、日本	5	1	2	0	0	1	1	0	0	0	0	0	30	2	0		0	0	0	1	29		资料1	1 果  3 植株、果	https://louiseboo.github.io/FlavorFlora/#folio/R202
-R204	青梅	Japanese apricot	Prunus mume	水果			中国大陆、日本、台湾地区	6	0	1	2	0	1	0	0	2	0	0	0	9	2	0		0	0	0	1	8	M9	资料1	1 果  5 果核	https://louiseboo.github.io/FlavorFlora/#folio/R204
+R204	青梅	Japanese apricot	Prunus mume	水果			中国大陆、日本、台湾地区	8	1	1	3	0	1	0	0	2	0	0	0	9	3	0		0	0	0	1	8	M9	资料1、资料7	1 果  5 果核  7 鲜品、果	https://louiseboo.github.io/FlavorFlora/#folio/R204
 R206	黑莓	Blackberry	Rubus fruticosus	水果			美国、中国大陆	6	2	0	0	1	2	0	1	0	0	0	0	7	2	0		0	0	0	0	6		资料1、资料3、资料4	1 鲜品  3 果  4 果  6 干品	https://louiseboo.github.io/FlavorFlora/#folio/R206
 R208	树莓	Raspberry	Rubus idaeus	水果			美国、日本、中国大陆	6	1	1	1	1	1	0	0	1	0	0	0	12	3	0		0	0	0	0	10		资料1、资料2、资料4	1 果  2 鲜品、果  4 鲜品	https://louiseboo.github.io/FlavorFlora/#folio/R208
 R209	欧洲越橘	Bilberry	Vaccinium myrtillus	水果			中国大陆	7	2	0	0	0	2	1	1	0	0	0	1	1	2	0		0	0	0	0	0		资料1、资料4、资料6、资料7	1 果  4 果	https://louiseboo.github.io/FlavorFlora/#folio/R209
@@ -2778,3 +2778,42 @@ B1604	大圆叶胡椒	Umbrella pepper	Piper umbellatum	香辛料、香草				5	1
 B1605	雷内姜果	Cherimole	Renealmia alpinia	香辛料、水果				6	2	2	0	2	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料5	1 果、鲜品  2 鲜品  3 花  5 植株  6 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1605
 B1606	犬蔷薇果	Dog rose hip	Rosa canina	水果、饮品				7	1	1	0	1	1	2	1	0	0	0	0	0	6	0		0	0	0	0	0		资料1、资料4、资料5、资料6	1 果  2 植株  3 果  4 鲜品  5 果  7 加工	https://louiseboo.github.io/FlavorFlora/#folio/B1606
 B1607	万寿菊	Mexican marigold	Tagetes erecta	香辛料、辅料				8	0	3	0	1	0	1	1	2	0	0	0	0	6	0		0	0	0	0	0		资料1、资料4、资料6、资料7	1 植株、鲜品  2 植株  3 籽实  4 鲜品  5 花  6 鲜品、花  7 加工  8 用	https://louiseboo.github.io/FlavorFlora/#folio/B1607
+B1608	糖棕	Asian palmyra palm	Borassus flabellifer	水果、辅料、饮品				9	3	1	0	2	2	0	0	1	0	0	0	0	5	0		0	0	0	0	0		资料1、资料6	1 籽实  3 植株  4 植株  6 籽实	https://louiseboo.github.io/FlavorFlora/#folio/B1608
+B1609	竹蔗	Chinese sugarcane	Saccharum × sinense	辅料、饮品				4	1	0	0	0	1	0	0	2	0	0	0	0	5	0		0	0	0	0	0		资料1	2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1609
+B1610	黑糖槭	Black maple	Acer nigrum	辅料				7	1	2	0	0	0	0	0	3	0	0	1	0	5	0		0	0	0	0	0			3 果	https://louiseboo.github.io/FlavorFlora/#folio/B1610
+B1645	洪平杏	Hongping apricot	Prunus hongpingensis	水果				5	1	1	1	0	0	0	0	0	0	0	2	0	7	0		0	0	0	0	0		资料1	1 果、鲜品	https://louiseboo.github.io/FlavorFlora/#folio/B1645
+B1611	鳞皮山核桃	Shagbark hickory	Carya ovata	水果				5	2	1	0	2	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品  3 植株  5 果	https://louiseboo.github.io/FlavorFlora/#folio/B1611
+B1612	矮小栗	Allegheny chinquapin	Castanea pumila	水果、谷豆				3	1	1	0	0	0	0	0	0	0	0	1	0	3	0		0	0	0	0	0			1 果  2 花  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1612
+B1613	土耳其榛	Turkish tree hazel	Corylus colurna	水果				6	1	2	0	3	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品  4 外壳  5 外壳  6 植株	https://louiseboo.github.io/FlavorFlora/#folio/B1613
+B1614	平榛	Asian hazel	Corylus heterophylla	水果				5	1	2	0	2	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 鲜品  4 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1614
+B1615	大榛	Filbert	Corylus maxima	水果				4	1	1	0	1	0	0	0	1	0	0	0	0	4	0		0	0	0	0	0			4 干品	https://louiseboo.github.io/FlavorFlora/#folio/B1615
+B1616	华榛	Chinese hazel	Corylus chinensis	水果				4	2	2	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/B1616
+B1617	胡桃楸	Manchurian walnut	Juglans mandshurica	水果				6	2	1	0	3	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 果  4 花、果  5 鲜品  6 果、叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1617
+B1618	泡核桃	Iron walnut	Juglans sigillata	水果				2	0	1	0	1	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料1	1 鲜品  2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1618
+B1619	四叶澳洲坚果	Rough-shelled macadamia	Macadamia tetraphylla	水果				5	1	2	0	2	0	0	0	0	0	0	0	0	5	0		0	0	0	0	0			1 鲜品  2 叶片  4 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1619
+B1620	意大利松子	Stone pine nut	Pinus pinea	谷豆				7	2	1	2	0	0	0	0	2	0	0	0	0	3	0		0	0	0	0	0		资料1、资料5、资料6	1 穗  4 穗	https://louiseboo.github.io/FlavorFlora/#folio/B1620
+B1621	冬青栎	Holm oak	Quercus ilex	谷豆				4	1	0	0	2	0	0	0	0	0	0	1	0	3	0		0	0	0	0	0			1 鲜品  3 果  4 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1621
+B1622	智利榛	Chilean hazel	Gevuina avellana	水果				7	1	2	0	4	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品、叶片  2 花、果  3 叶片  4 鲜品  5 果  6 干品  7 叶片、果	https://louiseboo.github.io/FlavorFlora/#folio/B1622
+B1623	智利椰子	Chilean wine palm	Jubaea chilensis	水果、辅料				4	3	0	0	1	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 鲜品  3 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1623
+B1624	护肤桐	Mongongo	Schinziophyton rautanenii	水果、辅料				4	1	2	0	1	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品、外壳  2 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1624
+B1625	蒺藜锥	Tribulus chinquapin	Castanopsis tribuloides	谷豆				3	0	3	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 果  3 果	https://louiseboo.github.io/FlavorFlora/#folio/B1625
+B1626	银叶锥	Silver-leaf chestnut	Castanopsis argentea	谷豆				3	0	1	0	1	0	0	0	0	0	0	1	0	3	0		0	0	0	0	0			1 叶片  2 果	https://louiseboo.github.io/FlavorFlora/#folio/B1626
+B1627	澳洲红果坚果	Red bopple nut	Hicksbeachia pinnatifolia	水果				7	4	3	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 果  3 叶片  4 叶片  5 花  6 果  7 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1627
+B1628	印度小仁果	Chironji	Buchanania lanzan	水果、辅料				6	2	3	1	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0		资料1	5 叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1628
+B1629	北加州黑核桃	Northern California black walnut	Juglans hindsii	水果				7	3	2	0	2	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品、叶片  2 果  3 叶片  5 叶片  7 果	https://louiseboo.github.io/FlavorFlora/#folio/B1629
+B1630	安第斯核桃	Andean walnut	Juglans neotropica	水果、辅料				7	1	5	0	1	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品、叶片	https://louiseboo.github.io/FlavorFlora/#folio/B1630
+B1631	墨西哥梨形核桃	Mexican walnut	Juglans pyriformis	水果				3	0	3	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 果、外壳  3 果	https://louiseboo.github.io/FlavorFlora/#folio/B1631
+B1632	比克斯比核桃	Bixby’s walnut	Juglans × bixbyi	水果				3	1	2	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 叶片  3 花	https://louiseboo.github.io/FlavorFlora/#folio/B1632
+B1633	蹄鼠栗	Cutia nut	Acioa edulis	水果、辅料				3	0	2	0	1	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			2 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1633
+B1634	长梗蹄鼠栗	Pendulum nut	Acioa longipendula	水果、辅料				3	0	3	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/B1634
+B1644	非洲胡桃藤	African walnut	Plukenetia conophora	水果、辅料				5	0	3	0	2	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 鲜品、籽实、干品  3 果	https://louiseboo.github.io/FlavorFlora/#folio/B1644
+B1638	小猴胡桃辨识	Small monkey pot	Lecythis minor	水果				7	1	3	0	3	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 籽实、外壳  4 叶片  5 外壳  6 花  7 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1638
+B1646	鹦鹉桐辨识	Arara nut tree	Joannesia princeps	水果				4	2	1	0	1	0	0	0	0	0	0	0	0	2	0		0	0	0	0	0				https://louiseboo.github.io/FlavorFlora/#folio/B1646
+B1635	光油桃木	Piquiarana	Caryocar glabrum	水果、辅料				4	1	0	0	2	0	0	0	0	0	0	1	0	4	0		0	0	0	0	0			3 叶片、花  4 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1635
+B1636	圭亚那油桃木	Souari nut	Caryocar nuciferum	水果、辅料				5	0	3	0	0	0	0	0	0	0	0	2	0	3	0		0	0	0	0	0			1 果  2 籽实、外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1636
+B1637	沙普卡亚坚果	Sapucaia nut	Pachylecythis pisonis	水果、辅料				6	1	0	0	4	0	0	0	0	0	0	1	0	4	0		0	0	0	0	0			1 籽实、外壳  3 鲜品  4 果、籽实  5 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1637
+B1639	哈维橄榄仁	Harvey’s canarium	Canarium harveyi	水果				5	1	4	0	0	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 果核  2 叶片、果  3 果  4 果  5 果核	https://louiseboo.github.io/FlavorFlora/#folio/B1639
+B1640	太平洋橄榄仁	Galip nut	Canarium indicum	水果、辅料				4	0	1	1	1	0	0	0	0	0	0	1	0	4	0		0	0	0	0	0			1 籽实、外壳  2 叶片、果	https://louiseboo.github.io/FlavorFlora/#folio/B1640
+B1641	爪哇橄榄仁	Java almond	Canarium vulgare	水果、辅料				6	0	3	0	3	0	0	0	0	0	0	0	0	3	0		0	0	0	0	0			1 鲜品  6 果	https://louiseboo.github.io/FlavorFlora/#folio/B1641
+B1642	卡凯果	Cacay	Caryodendron orinocense	水果、辅料				5	1	0	0	3	0	0	0	0	0	0	1	0	2	0		0	0	0	0	0			1 鲜品  3 叶片、果  4 外壳	https://louiseboo.github.io/FlavorFlora/#folio/B1642
+B1643	高玉蕊果仁	Cutnut	Barringtonia procera	水果				3	0	3	0	0	0	0	0	0	0	0	0	0	4	0		0	0	0	0	0			1 花	https://louiseboo.github.io/FlavorFlora/#folio/B1643

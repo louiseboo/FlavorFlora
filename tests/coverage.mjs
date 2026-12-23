@@ -222,6 +222,8 @@ try {
     assert.deepEqual(errors, [])
     return results
   }
+  const identification = await hits('protein', {source:'crops',section:'辨识档案 · 勿食'})
+  assert.deepEqual(identification.map(({d,i})=>d.rows[i][0]).sort(),['Joannesia princeps','Lecythis minor'])
   for (const [topic, terms] of Object.entries({
     spice: [
       '五指毛桃',

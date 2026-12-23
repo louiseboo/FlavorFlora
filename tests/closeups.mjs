@@ -164,6 +164,15 @@ for (const [key,slug,expected] of [
 }
 assert.match(book.M5.photos.find(row=>row[0]===additional.M5.seeds[1])[2],/种子.*翅/)
 assert.match(book.M50.photos.find(row=>row[0]===additional.M50.fruit[0])[2],/右列/)
+// A fruit wall, its detached lid and the seeds get separate crops.
+assert.deepEqual(guides.B1617[4], ['fruit','cross'])
+assert.deepEqual(guides.B1638[4], ['lid',''])
+assert.deepEqual(additional.B1638.voucher.slice(0,2), ['g1931094560','g1928290975'])
+for (const id of additional.B1638.voucher.slice(0,2)) assert.match(credits[id][0],/23155/)
+assert.equal(details.g1927978108[2].seeds[1],'籽')
+assert.deepEqual(additional.B1644.fruit[4], ['fresh',''])
+assert.equal(details.jmedafrwal[2].seeds[1],'籽干')
+for(let n=1608;n<=1646;n++) assert.ok(guides['B'+n],n)
 let pairs = 0
 for (const [subject, main] of Object.entries(guides)) {
   for (const entry of [main, ...Object.values(additional[subject] || {})]) {

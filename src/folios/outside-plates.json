@@ -279,5 +279,7 @@
   "M59": [["莲蓬", "美国农业部 Dried Botanical ID · 从顶面、侧面和基部看莲蓬", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2475"]],
   "X177": [["枝叶", "美国农业部 Dried Botanical ID · 香桃木的枝叶，含染色装饰标本", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2474"]],
   "B1607": [["干花", "美国农业部 Dried Botanical ID · 万寿菊头状花序的上下两面", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2527"]],
-  "K129": [["果穗", "美国农业部 Dried Botanical ID · 高粱穗形，含染色装饰标本", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2516"]]
+  "K129": [["果穗", "美国农业部 Dried Botanical ID · 高粱穗形，含染色装饰标本", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2516"]],
+  "B1645": [["果枝与果核", "《中国植物志》第 38 卷 · 图版 4，第 9、10 图为洪平杏；紧邻的第 11、12 图为梅", "https://www.iplant.cn/frps/pdf/38/029a.PDF#page=2"]],
+  "B1633": [["果仁结构", "巴西果树学杂志 · 图 1、2 果仁、种皮和果壳的相对位置", "https://www.scielo.br/j/rbf/a/yVLYjfB8bKRQDXNmbSGsYNL/?lang=en#fig01"], ["果壳剖面", "Acta Amazonica · 图 1 外形和壳的不同切面", "https://www.scielo.br/j/aa/a/Mh4h76RhGQf4jtG3wXSmn3H/?lang=en#a27fig01"]]
 }
