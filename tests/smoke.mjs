@@ -26,6 +26,16 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url().slice(0,75)+r.status())})
  if(onDisk)await page.context().setOffline(true)
  await page.goto(url)
+ if(onDisk){
+  const [total,loaded,preview]=await page.evaluate(()=>[
+   Math.max(...Object.values(FLORA_INDEX).map(([i])=>i))+1,
+   FLORA_BIN.childElementCount,
+   !!(document.querySelector('#archiveDesk,img[src^="data:image/svg+xml;"][src*="#"]')||window.FLORA_PENDING)
+  ])
+  assert.ok(total>0)
+  assert.equal(loaded,total,'All local plates filed')
+  assert.equal(preview,false,'No pending images after loading')
+ }
  await page.locator('.art img').first().waitFor()
  await page.evaluate(()=>document.fonts.ready)
  assert.equal(await page.locator('.card').count(),20)
@@ -856,7 +866,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await check('#dialogTitle','咖喱粉')
  await click('close')
  await page.goto(url+'#regions')
- await check('.resultsHeading','429')
+ await check('.resultsHeading','436')
  await page.locator('.usCases summary')[interact]()
  await check('.matchExample','Radicchio, raw')
  await check('.matchExample','26.4 kcal')
@@ -869,7 +879,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await click('market:1')
  await check('.resultsHeading','336')
  await click('market:2')
- await check('.resultsHeading','356')
+ await check('.resultsHeading','363')
  await click('market:3')
  await check('.resultsHeading','263')
  await click('market:4')

@@ -1,3 +1,5 @@
+import { waterLine } from './moisture'
+import { sampleState, basisNote } from './sample-basis'
 import { plates, labels, foodGroups, foodUrl, unique, norm } from './data'
 import { btn, link, esc, select } from './ui'
 import { spiceSearch, seasoningRef } from './seasoning'
@@ -34,7 +36,7 @@ export const descriptions = {
   codex:
     'FAO / WHO 食品法典。农残库选录 1,510 条商品记录，另按 CXA 4-1989 分类文件补查 1,046 条。含组名、别名及仅供核对的非食用线索，不能据此判断安全或准入。',
   composition:
-    '美国 USDA Foundation Foods 与日本文部科学省成分表。中文是检索提示，样品以原名为准。按每 100 克可食部分列示，各来源的定义和测定方法有差异。',
+    '美国 USDA Foundation Foods 与日本文部科学省成分表。中文是检索提示，样品以原名为准。通常按每 100 克可食部分列示，日本口香糖按咀嚼溶出物计。各来源的测定方法有差异。',
   gb: 'GB 2760—2024 名称索引。按表 A.1、B.2、B.3、C.1 至 C.3 分列。只提供定位线索，品种组、食品类别、用量、工艺和后续公告须查原文。',
   notices:
     '国家卫生健康委 20 份公告。含 2009—2021 汇总目录的两张表及 2022 年至 2026 年第 7 号的相关公告。保留历次调整，同名可重复。食药物质请另查专录。',
@@ -226,7 +228,7 @@ export function extraMeta(t, r, d) {
     line = r[3]
     more = [r[3], ...r[6], reg]
   } else if (t === 'composition') {
-    title = joined(r[1], r[7])
+    title = joined(r[1], r[7], sampleState(r[0]) || '')
     cat = sourceGroup(r, d)
     line = r[3]
     reg = r[4] === 'MEXT' ? '日本 MEXT' : '美国 USDA'
@@ -607,7 +609,7 @@ export function extraDetail(t, i, d, fact) {
       (jp ? 'ja' : 'en') +
       '">' +
       esc(original) +
-      '</p><p>每 100 克可食部分。中文为检索提示，请按原名识别品种、生熟和处理状态。</p>'
+      '</p><p>' + basisNote(id) + '中文为检索提示，请按原名识别品种、生熟和处理状态。</p>' + waterLine(t,id)
     content +=
       '<dl class="nutri">' +
       labels.map((label, j) => fact(label, String(values[j] ?? '—'))).join('') +

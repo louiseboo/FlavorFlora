@@ -55,7 +55,7 @@ export function comparisonDeck(key, photos, labels, medium) {
   const p=volume.get(key)
   return [
     ...photos.map(([id,role,caption,also=''],i)=>({
-      id, i, role, also, kind:medium(id,caption), name:labels[role]||'图版', caption, image:picture(id)
+      id, i, role, also, kind:medium(id,caption), name:labels[role]||'图版', caption, get image(){return picture(id)}
     })),
     ...illustrations(p).map(s=>({...s, sketch:true, kind:s.relative?'同属示意':'形态示意'}))
   ]

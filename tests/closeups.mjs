@@ -57,8 +57,20 @@ for (const [id, topics] of Object.entries(fields)) {
 }
 const papers = Object.keys(details).filter(id => /^y1904p\d+$/.test(id))
 assert.ok(papers.length >= 52)
+const schneider = Object.keys(details).filter(id => /^y1902p\d+$/.test(id))
+assert.ok(schneider.length >= 23)
+assert.ok(details.o39552a9c334d3[2].bag[1].includes('粉'))
+assert.equal(details.wda9ac16ecd26d[2].seed[1],'籽')
+for (const id of schneider) {
+  assert.ok(credits[id][1].includes('Albert Schneider'), id)
+  assert.equal(credits[id][3], 'https://archive.org/details/powderedvegetabl00schnrich')
+  assert.ok(credits[id][4].includes('powderedvegetabl00schnrich/page/'),id)
+}
+assert.equal(fields.ob50f613c0bff2.C119,'field')
+assert.equal(fields.oc048f24a6a10d.C119,'field')
+assert.ok(details.oc048f24a6a10d[2].four[6].includes('木栓'))
 const powders = new Set()
-for (const id of papers) {
+for (const id of [...papers, ...schneider]) {
   const page = id.slice(6)
   assert.equal(credits[id][2], 'Public domain')
   assert.ok(credits[id][4].includes('/page/' + page + '/'), id)

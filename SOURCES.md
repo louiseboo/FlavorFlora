@@ -81,6 +81,19 @@ The MIT license covers original software and developer documentation. Data, edit
 - 大眼鲬的历史图版出自 1880 年[挑战者号考察报告](https://archive.org/details/reportonscientif16grea/page/n150/mode/1up)，取自史密森尼图书馆藏本，顺时针转向后转为 WebP。银狮鲳的历史图绘出自[新西兰国家博物馆藏品](https://collections.tepapa.govt.nz/object/1244791)。两件公版作品的作者、页码或馆藏编号随图列出。
 - `scripts/folios/coast.mjs` 与 `scripts/folios/littoral.mjs` 生成的鱼体、鳍条、耳石和加工示意按 CC BY 4.0 授权。示意只说明文献提到的形态，不能据图鉴毒。只提供站外链接的资料保留在原发布机构网站。
 
+## 一百克样品里的水
+
+[水分原值](src/folios/water.json)以来源和样本编号共同定位。[提取脚本](scripts/pantry/water.py)逐条核对名称与单位，读取 USDA 营养项 1051、台湾地区「水分」和日本 WATER 栏。四份源文件的版本及校验值见脚本。12,968 份记录中，12,959 份保留水分值或微量标记。未列的 9 份不补零。日本成分表的括号表示推定，Tr 表示微量。两份表都有 J04006 等 6 个编号，分别指向不同食物。
+
+- [台湾地区食品营养成分资料集](https://data.gov.tw/dataset/8543)的 2,213 条、[日本文部科学省成分表](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)的 2,538 条及美国 Foundation Foods 的 424 条均已关联图文主题。美国 SR Legacy 另有 6,772 条已关联。此处计原表记录，不代表不同物种的总数。鸡精、汤块、冲饮粉和油炸前后的冷冻样品分别注明取样状态。口香糖的特殊称重对象见[日本编表说明](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=313)。
+- [六张样品图版](scripts/folios/assay-plates.mjs)按地方商品名和原始样品数据绘制，不推定物种。左侧一格一克水，右列为粗蛋白、膳食纤维和粗脂肪，各有独立量尺。[食物制品图解](scripts/folios/market.mjs)与[点心示意](scripts/folios/pastry.mjs)根据配料和形态绘制，不能据图推断精确比例。
+
+## 本批标本与加工图
+
+- A. Schneider，[Powdered Vegetable Drugs](https://archive.org/details/powderedvegetabl00schnrich)，1902 年公版书，引用 23 幅图版。保留当年的商品名与图号。历史粉末插图用于比较组织，不能用于单独鉴定物种或判断食用安全。
+- [中医药司图鉴](https://dep.mohw.gov.tw/DOcMAP/cp-7592-87320-108.html)的 58 幅对照图，见[出处、页码和处理记录](scripts/folios/guide-photos.json)及[开放使用说明](https://www.mohw.gov.tw/www/cp-81-155-1.html)。图鉴中的药材部位用于比较形态，中国大陆食药物质范围另按国家部门公告核对。
+- [日本农林水产省图像](scripts/folios/maff-images.json)按[使用条款](https://www.maff.go.jp/j/use/link.html)标注出处和变更。地方食谱的成品用于辨形，成分值仍归各自样本。[农业知识入口网](scripts/folios/moa-images.json)的图片按[网站许可](https://kmweb.moa.gov.tw/ws.php?id=260)处理。每张图各有署名与原始来源。
+
 ## 香辛料与复合调味
 
 - [拆开香料包](src/folios/blends.json)逐条保留公开配料、厂商说明或食谱链接，每项只代表所列的例子。134 处原料指向 49 个主题中的 54 幅资料图，图中材料供辨形，不表示照片与厂商原料来自同一批。未列出的盐、油等配料及市场差异见各条说明和原始资料。营养样本与配方示例独立，不互相推算。

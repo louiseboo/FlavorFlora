@@ -77,14 +77,15 @@
 }
 .weighForm select { cursor: pointer; }
 .weighForm label:only-child { max-width: 198px; }
-.waterLine { margin: 12px 0 16px; color: var(--ink); }
-.waterLine > div {
-  height: 6px;
+.waterLine { margin: 10px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.waterLine b { color: var(--ink); font-weight: 600; }
+.waterScale {
+  height: 4px;
   overflow: hidden;
-  margin-top: 9px;
+  margin-top: 7px;
   background: #deddd4;
 }
-.waterLine span { display: block; height: 100%; background: #286657; }
+.waterScale span { display: block; height: 100%; background: #286657; }
 .portionResult {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));

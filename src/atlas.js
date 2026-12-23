@@ -1,3 +1,5 @@
+import { basisNote } from './sample-basis'
+import { waterLine } from './moisture'
 import {sampleChemistry} from './sample-chemistry'
 import {sameTitle,usWords,referenceNumber} from './readings'
 import {aromaticTerms,aromaticThumb,aromaticDetail} from './aromatics'
@@ -398,7 +400,7 @@ export function recordHtml(tab,i,back=false,slide){
   content='<div class="warning">'+(r[1]?esc(special[r[1]])+'（'+r[1]+'），请查看原始条目。':'')+'这里汇集 FDA 名称与分类资料，不能判断物种食用安全、准入或保护状态。</div>'+(images?'<div class="speciesLinks">'+images+'</div>':'')+'<dl>'+shortFact('英文市场名字段',r[3])+shortFact('英文俗名字段',r[4])+'</dl>'+aquaticNote(container,d,r[2])+link(seaUrl+r[5],'FDA · 核对名称限制与原始条目')+link('https://www.gbif.org/species/search?q='+encodeURIComponent(r[2]),'GBIF · 分类与观察记录')
  }else if(tab==='local'){
   title=r[1];sub=r[6]+' · '+r[0]+' · '+r[2]
-  content='<p>'+esc(r[4])+'</p>'+(r[3]?'<p>俗名　'+esc(r[3])+'</p>':'')+'<p>'+esc(r[5])+'</p><p>每 100 克可食部分，缺失保留为 — 。</p><dl class="nutri">'+labels.map((s,j)=>shortFact(({1:'粗蛋白 g',2:'粗脂肪 g'})[j]||s,r[j+7]??'—')).join('')+'</dl>'+link(localUrl,'食品营养成分资料集 · 原始数据')
+  content='<p>'+esc(r[4])+'</p>'+(r[3]?'<p>俗名　'+esc(r[3])+'</p>':'')+'<p>'+esc(r[5])+'</p><p>'+basisNote(r[0])+'缺失保留为 —。</p>'+waterLine(tab,r[0])+'<dl class="nutri">'+labels.map((s,j)=>shortFact(({1:'粗蛋白 g',2:'粗脂肪 g'})[j]||s,r[j+7]??'—')).join('')+'</dl>'+link(localUrl,'食品营养成分资料集 · 原始数据')
  }else if(tab==='forms'){
   title=r[1];sub='FOODON:'+r[0]
   const relations=(name,ids)=>ids.length?'<h3>'+name+' · '+ids.length+'</h3><div class="relations">'+ids.map(j=>btn('record:'+j,esc(d.rows[j][1])+icon('ChevronRight',15))).join('')+'</div>':''
@@ -406,7 +408,7 @@ export function recordHtml(tab,i,back=false,slide){
   content=heading+relations('上级分类',r[2].map(k=>d.byCode.get(k)))+relations('下级分类',d.children.get(r[0])||[])+'<p>FoodOn 2026-09-20，提取食物材料分支中显式的直接上下级关系。分类记录不代表可食性。</p>'+link('https://www.ebi.ac.uk/ols4/ontologies/foodon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FFOODON_'+r[0],'FoodOn 术语与关系')
  }else if(tab==='food'){
   title=r[1];sub=foodGroups[r[2]]+' · USDA SR Legacy · FDC '+r[0]
-  content='<p>以下为每 100 克可食部分的数据，缺失值保留为空缺。请留意原记录中的生熟状态和加工方式。</p><dl class="nutri">'+labels.map((s,j)=>shortFact(s,r[j+3]==null?'—':String(r[j+3]))).join('')+'</dl>'+link(foodUrl+'food-details/'+r[0]+'/nutrients','USDA 原始营养记录')
+  content='<p>'+basisNote(r[0])+'缺失值保留为空缺。请留意原记录中的生熟状态和加工方式。</p>'+waterLine(tab,r[0])+'<dl class="nutri">'+labels.map((s,j)=>shortFact(s,r[j+3]==null?'—':String(r[j+3]))).join('')+'</dl>'+link(foodUrl+'food-details/'+r[0]+'/nutrients','USDA 原始营养记录')
  }else if(tab==='additives'){
   const note=kitchen.get(r[0])
   const chinese=note?.name||r[1]

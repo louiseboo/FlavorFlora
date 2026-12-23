@@ -1,88 +1,306 @@
 {
-  "oc5866db2f3ff9": {"C9":"cut"},
-  "o65d47f4863d0b": {"C17":""},
-  "o30a10414ad2ff": {"C19":"open"},
-  "o75edf9614a861": {"C25":"grain"},
-  "ob18848fc30057": {"C48":"air"},
-  "o1796f03abc329": {"C55":"raw"},
-  "o72d8c3064a7d6": {"C62":"sharen","C205":"ginseng","M14":"licorice","M17":"lablab","M48":"poria","M55":"balloon","M59":"lotus"},
-  "p59-u0": {"C74":""},
-  "p11-20": {"C76":""},
-  "o6f17208fb0a77": {"C93":"threads","G164":"clary"},
-  "p58-4": {"C98":""},
-  "p17-g0": {"C103":""},
-  "o101d5a12ab187": {"C107":""},
-  "o8363fc306378c": {"C107":"columns"},
-  "o4eddd05f07c70": {"C143":""},
-  "o098bda8aef77a": {"C176":""},
-  "o8d14837863aec": {"C242":""},
-  "o9d6a0fbe9532e": {"C242":"pressure"},
-  "o6530ea8370e6d": {"M2":"raw"},
-  "w806452b74b606": {"M5":""},
-  "o9395b4fbfaafd": {"M5":"larger"},
-  "o178879957e8a4": {"M19":"surface"},
-  "od42949e4f715f": {"M27":""},
-  "o7717776a7f3d5": {"M40":"coat"},
-  "o5f79a5237a223": {"M41":"dry"},
-  "o21ea6a70b43da": {"M44":"skin"},
-  "oacff0ac0a818e": {"M50":""},
-  "obac8827b76d6f": {"M59":"flour"},
-  "o5fdbf13471d0a": {"M63":"texture"},
-  "o1f87f76816947": {"M76":"before"},
-  "o146516779c905": {"M82":""},
-  "o49cc52bbcd106": {"M87":"powder"},
-  "odbe518e96dde2": {"M93":"pores"},
-  "ob62004086884a": {"M99":"embryo"},
-  "o4111721bb3ca8": {"M100":""},
-  "o4bf8bd0999df1": {"M100":"cold"},
-  "o9678d824ea7d3": {"M101":"powder"},
-  "od3e4e6215490a": {"M103":"middle"},
-  "o042b9f2f2b2fc": {"M104":"dry"},
-  "oc2e3ac49c7ac5": {"M105":"lens"},
-  "o2be756c43c65b": {"G164":"net"},
-  "wb7fef3048a6c6": {"K151":""},
-  "i535765009": {"K170":"","B443":""},
-  "i53140072": {"K170":""},
-  "p87-4": {"K170":"","K408":""},
-  "o7b0c2839c5b41": {"K235":""},
-  "p85-g0": {"P85":""},
-  "p86-g1": {"P86":""},
-  "w7828c152b7403": {"F27":""},
-  "o7bdb24380f9b1": {"R78":""},
-  "o186f43d5c7016": {"R298":""},
-  "of85e40b714760": {"S43":""},
-  "i13638668": {"S51":""},
-  "oe6033b5809d9a": {"S57":""},
-  "o5d36069806944": {"S125":""},
-  "wc731bf132a490": {"S179":""},
-  "wce6d14bf9a143": {"S179":""},
-  "w4c02ff97ab742": {"T24":""},
-  "o2ba4b469432e4": {"T100":""},
-  "o80a989e3e0ebc": {"T100":""},
-  "w2aab248c77093": {"B23":""},
-  "wbcc6e5988db0a": {"B81":""},
-  "wca8e9d484fe84": {"B91":""},
-  "w0ae5ac6297968": {"B52":""},
-  "p88-0": {"B46":"","P88":""},
-  "w79e35ed73fb84": {"B143":""},
-  "o285d40abaffa7": {"C7":"greater","C9":"black","C85":"green","C261":"white","M90":"tsaoko","G61":"katsumada"},
-  "obc37b1fa94f07": {"C9":"bottom-cut","C67":"top-cut"},
-  "o1f57f761a929f": {"C24":"top-cut","C25":"bottom-cut"},
-  "oe2e8dd6e1785b": {"C61":"bottom-cut","C103":"top-cut"},
-  "o55534ce8f1d44": {"C73":"bottom-cut","C305":"top-cut"},
-  "o8f16522a44273": {"C79":"top-cut","C81":"bottom-cut"},
-  "o9203c52a1111c": {"C82":"top-cut","C85":"bottom-cut"},
-  "o6e3a02d3f002f": {"C86":"top-cut","C88":"bottom-cut"},
-  "o66cfcffa4d593": {"C90":"top-cut","M24":"bottom-cut"},
-  "oeecb848114fff": {"C91":"top-cut"},
-  "ob52c41250aa2b": {"C99":"top-cut","G24":"bottom-cut"},
-  "o39ce12972dfe7": {"C106":"top-cut","C109":"bottom-cut"},
-  "p64-7": {"C71":""},
-  "o6e44607caa1ea": {"C82":"root","C109":"ginger","C37":"sand","C16":"finger","C7":"galangal"},
-  "oad31a5fb01b1b": {"C85":"light"},
-  "o579364b66a581": {"C25":"true","C23":"saigon"},
-  "o90bbd4c0bda26": {"C99":"starch","C52":"cluster"},
-  "o10643d65609c1": {"C103":"clove","C91":"nutmeg","C84":"grass","C79":"coriander"},
-  "o93dea1fc14111": {"C82":"turmeric","C109":"ginger","C7":"galangal","C99":"pepper","C91":"group","C85":"cardamom","C79":"coriander"},
-  "o1bcece68899ae": {"M85":"layered"}
+  "oc5866db2f3ff9": {
+    "C9": "cut"
+  },
+  "o65d47f4863d0b": {
+    "C17": ""
+  },
+  "o30a10414ad2ff": {
+    "C19": "open"
+  },
+  "o75edf9614a861": {
+    "C25": "grain"
+  },
+  "ob18848fc30057": {
+    "C48": "air"
+  },
+  "o1796f03abc329": {
+    "C55": "raw"
+  },
+  "o72d8c3064a7d6": {
+    "C62": "sharen",
+    "C205": "ginseng",
+    "M14": "licorice",
+    "M17": "lablab",
+    "M48": "poria",
+    "M55": "balloon",
+    "M59": "lotus"
+  },
+  "p59-u0": {
+    "C74": ""
+  },
+  "p11-20": {
+    "C76": ""
+  },
+  "o6f17208fb0a77": {
+    "C93": "threads",
+    "G164": "clary"
+  },
+  "p58-4": {
+    "C98": ""
+  },
+  "p17-g0": {
+    "C103": ""
+  },
+  "o101d5a12ab187": {
+    "C107": ""
+  },
+  "o8363fc306378c": {
+    "C107": "columns"
+  },
+  "o4eddd05f07c70": {
+    "C143": ""
+  },
+  "o098bda8aef77a": {
+    "C176": ""
+  },
+  "o8d14837863aec": {
+    "C242": ""
+  },
+  "o9d6a0fbe9532e": {
+    "C242": "pressure"
+  },
+  "o6530ea8370e6d": {
+    "M2": "raw"
+  },
+  "w806452b74b606": {
+    "M5": ""
+  },
+  "o9395b4fbfaafd": {
+    "M5": "larger"
+  },
+  "o178879957e8a4": {
+    "M19": "surface"
+  },
+  "od42949e4f715f": {
+    "M27": ""
+  },
+  "o7717776a7f3d5": {
+    "M40": "coat"
+  },
+  "o5f79a5237a223": {
+    "M41": "dry"
+  },
+  "o21ea6a70b43da": {
+    "M44": "skin"
+  },
+  "oacff0ac0a818e": {
+    "M50": ""
+  },
+  "obac8827b76d6f": {
+    "M59": "flour"
+  },
+  "o5fdbf13471d0a": {
+    "M63": "texture"
+  },
+  "o1f87f76816947": {
+    "M76": "before"
+  },
+  "o146516779c905": {
+    "M82": ""
+  },
+  "o49cc52bbcd106": {
+    "M87": "powder"
+  },
+  "odbe518e96dde2": {
+    "M93": "pores"
+  },
+  "ob62004086884a": {
+    "M99": "embryo"
+  },
+  "o4111721bb3ca8": {
+    "M100": ""
+  },
+  "o4bf8bd0999df1": {
+    "M100": "cold"
+  },
+  "o9678d824ea7d3": {
+    "M101": "powder"
+  },
+  "od3e4e6215490a": {
+    "M103": "middle"
+  },
+  "o042b9f2f2b2fc": {
+    "M104": "dry"
+  },
+  "oc2e3ac49c7ac5": {
+    "M105": "lens"
+  },
+  "o2be756c43c65b": {
+    "G164": "net"
+  },
+  "wb7fef3048a6c6": {
+    "K151": ""
+  },
+  "i535765009": {
+    "K170": "",
+    "B443": ""
+  },
+  "i53140072": {
+    "K170": ""
+  },
+  "p87-4": {
+    "K170": "",
+    "K408": ""
+  },
+  "o7b0c2839c5b41": {
+    "K235": ""
+  },
+  "p85-g0": {
+    "P85": ""
+  },
+  "p86-g1": {
+    "P86": ""
+  },
+  "w7828c152b7403": {
+    "F27": ""
+  },
+  "o7bdb24380f9b1": {
+    "R78": ""
+  },
+  "o186f43d5c7016": {
+    "R298": ""
+  },
+  "of85e40b714760": {
+    "S43": ""
+  },
+  "i13638668": {
+    "S51": ""
+  },
+  "oe6033b5809d9a": {
+    "S57": ""
+  },
+  "o5d36069806944": {
+    "S125": ""
+  },
+  "wc731bf132a490": {
+    "S179": ""
+  },
+  "wce6d14bf9a143": {
+    "S179": ""
+  },
+  "w4c02ff97ab742": {
+    "T24": ""
+  },
+  "o2ba4b469432e4": {
+    "T100": ""
+  },
+  "o80a989e3e0ebc": {
+    "T100": ""
+  },
+  "w2aab248c77093": {
+    "B23": ""
+  },
+  "wbcc6e5988db0a": {
+    "B81": ""
+  },
+  "wca8e9d484fe84": {
+    "B91": ""
+  },
+  "w0ae5ac6297968": {
+    "B52": ""
+  },
+  "p88-0": {
+    "B46": "",
+    "P88": ""
+  },
+  "w79e35ed73fb84": {
+    "B143": ""
+  },
+  "o285d40abaffa7": {
+    "C7": "greater",
+    "C9": "black",
+    "C85": "green",
+    "C261": "white",
+    "M90": "tsaoko",
+    "G61": "katsumada"
+  },
+  "obc37b1fa94f07": {
+    "C9": "bottom-cut",
+    "C67": "top-cut"
+  },
+  "o1f57f761a929f": {
+    "C24": "top-cut",
+    "C25": "bottom-cut"
+  },
+  "oe2e8dd6e1785b": {
+    "C61": "bottom-cut",
+    "C103": "top-cut"
+  },
+  "o55534ce8f1d44": {
+    "C73": "bottom-cut",
+    "C305": "top-cut"
+  },
+  "o8f16522a44273": {
+    "C79": "top-cut",
+    "C81": "bottom-cut"
+  },
+  "o9203c52a1111c": {
+    "C82": "top-cut",
+    "C85": "bottom-cut"
+  },
+  "o6e3a02d3f002f": {
+    "C86": "top-cut",
+    "C88": "bottom-cut"
+  },
+  "o66cfcffa4d593": {
+    "C90": "top-cut",
+    "M24": "bottom-cut"
+  },
+  "oeecb848114fff": {
+    "C91": "top-cut"
+  },
+  "ob52c41250aa2b": {
+    "C99": "top-cut",
+    "G24": "bottom-cut"
+  },
+  "o39ce12972dfe7": {
+    "C106": "top-cut",
+    "C109": "bottom-cut"
+  },
+  "p64-7": {
+    "C71": ""
+  },
+  "o6e44607caa1ea": {
+    "C82": "root",
+    "C109": "ginger",
+    "C37": "sand",
+    "C16": "finger",
+    "C7": "galangal"
+  },
+  "oad31a5fb01b1b": {
+    "C85": "light"
+  },
+  "o579364b66a581": {
+    "C25": "true",
+    "C23": "saigon"
+  },
+  "o90bbd4c0bda26": {
+    "C99": "starch",
+    "C52": "cluster"
+  },
+  "o10643d65609c1": {
+    "C103": "clove",
+    "C91": "nutmeg",
+    "C84": "grass",
+    "C79": "coriander"
+  },
+  "o93dea1fc14111": {
+    "C82": "turmeric",
+    "C109": "ginger",
+    "C7": "galangal",
+    "C99": "pepper",
+    "C91": "group",
+    "C85": "cardamom",
+    "C79": "coriander"
+  },
+  "o1bcece68899ae": {
+    "M85": "layered"
+  },
+  "ob50f613c0bff2": {
+    "C119": "field"
+  },
+  "oc048f24a6a10d": {
+    "C119": "field"
+  }
 }

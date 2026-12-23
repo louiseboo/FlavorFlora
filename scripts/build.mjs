@@ -1,10 +1,17 @@
+import {folder} from './folder.mjs'
+import {library} from './offline.mjs'
+import {coverPhoto} from '../src/portraits.js'
+import {stories} from '../src/stories.js'
+import {picturePath} from '../src/picture-path.js'
 import {openPlates} from './fieldguide/plates.mjs'
 import {build} from 'vite'
 import fs from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {medicineCSV} from '../src/medicine-csv.js'
 
-await build()
+const desktop=process.argv.includes('--folder')
+if(desktop)fs.mkdirSync('.cache',{recursive:true})
+else await build()
 fs.writeFileSync('dist/data/food-medicine-cn.csv',medicineCSV(JSON.parse(fs.readFileSync('src/regulations.json','utf8'))))
 const read=p=>fs.readFileSync('dist/'+p,'utf8')
 const file=ext=>{
@@ -17,35 +24,22 @@ const css=read(file('.css')).replace(/url\((?:["'])?[^)]*?fonts\/([a-z]+\.woff2)
 const js=read(file('.js'))
 // Keep bulk media out of the JS parser and avoid constructing one giant string.
 // Each block is inert base64, with file offsets for on-demand access under file://.
-const images={},inline={},chunkSize=512*1024
-let chunk='',ordinal=0
+const {pack,bookmark,write}=desktop?folder():library()
+const images={}, remaining=[]
+const front=new Set(stories.flatMap(s=>s.shots.map(k=>'photos/'+k+'.webp')))
+const rows=JSON.parse(fs.readFileSync('src/folios/index.json','utf8'))
+for(const row of rows){
+ if(row[9])front.add('photos/'+coverPhoto({id:row[9]})+'.webp')
+}
+for(const row of rows.slice(0,40))front.add(picturePath(row[6]))
+for(const [id] of JSON.parse(read('data/dossiers.json')).C79.photos)front.add(picturePath(id))
 const html=read('index.html')
  .replace('./sprout.svg',data('sprout.svg','image/svg+xml'))
  .replace('./apple-touch-icon.png',data('apple-touch-icon.png','image/png'))
  .replace(/<script type="module"[^>]*><\/script>/g,'')
  .replace(/<link rel="stylesheet"[^>]*>/g,()=>'<style>'+css+'</style>')
 if(!html.includes('<style>')||html.includes('src="./assets/')||html.includes('href="./')||/url\([\x22\x27]?(?!data:)[^)]*fonts\//.test(css))throw Error('Unexpected network dependency')
-const [intro,outro]=html.split('</body>')
 const out='食趣园.html'
-fs.writeFileSync(out,intro)
-// Move inert media to an off-document fragment in bounded batches. This keeps
-// browser text/accessible-name traversal and page.find off hundreds of MB of
-// base64 without converting the payload to a giant JS string. All lookups
-// still work synchronously with the network disabled.
-function shelve(){
- fs.appendFileSync(out,'<script>{const vault=window.FLORA_BIN??=document.createDocumentFragment();for(const part of document.querySelectorAll(\'script[type="application/octet-stream"]\'))vault.append(part);document.currentScript.remove()}</script>\n')
-}
-function flush(){
- if(!chunk)return
- fs.appendFileSync(out,'<script type="application/octet-stream" id="ff'+ordinal+'">'+chunk+'</script>\n')
- chunk='';ordinal++
- if(ordinal%32===0)shelve()
-}
-function pack(path,uri){
- if(chunk.length+uri.length>chunkSize)flush()
- inline[path]=[ordinal,chunk.length,uri.length]
- chunk+=uri
-}
 const credited=JSON.parse(read('data/credits.json'))
 const visual=JSON.parse(read('data/plateCredits.json'))
 for(const dir of ['art','photos','journal','structures','botany','cabinet','aromatics','licenses','data']){
@@ -58,16 +52,18 @@ for(const dir of ['art','photos','journal','structures','botany','cabinet','arom
   const p=dir+'/'+f
   if(dir==='data'&&p.endsWith('.json')&&f!=='additives.json'){
    images[p]='data:application/gzip;base64,'+gzipSync(fs.readFileSync('dist/'+p),{level:9}).toString('base64')
-  }else if(['botany','photos','cabinet','aromatics','journal','art'].includes(dir))pack(p,data(p,'image/webp'))
+  }else if(['botany','photos','cabinet','aromatics','journal','art'].includes(dir)){
+   if(dir==='journal'||dir==='art'||front.has(p))pack(p,'dist/'+p)
+   else remaining.push(p)
+  }
   else images[p]=data(p,p.endsWith('.csv')?'text/csv;charset=utf-8':dir==='structures'?'image/svg+xml':dir==='licenses'?'text/plain;charset=utf-8':'application/json')
  }
 }
+bookmark()
+for(const p of remaining)pack(p,'dist/'+p)
 for(const collection of ['portraits','helpings'])for(const {id,image} of openPlates('dist',collection)){
- pack('specimens/'+id+'.webp','data:image/webp;base64,'+image.toString('base64'))
+ pack('specimens/'+id+'.webp',image)
 }
-flush()
-shelve()
 images['sprout.svg']=data('sprout.svg','image/svg+xml')
-fs.appendFileSync(out,'<script type="module">window.FLORA='+JSON.stringify(images)+';\nwindow.FLORA_INDEX='+JSON.stringify(inline)+';\n')
-fs.appendFileSync(out,js.replaceAll('</script','<\\/script')+'</script></body>'+outro)
-console.log('Offline HTML ready, '+(fs.statSync(out).size/1024/1024).toFixed(1)+' MiB')
+write(out,html,images,js)
+if(!desktop)console.log('Offline HTML ready, '+(fs.statSync(out).size/1024/1024).toFixed(1)+' MiB')

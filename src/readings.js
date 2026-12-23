@@ -1,3 +1,5 @@
+import { waterChart } from './moisture'
+import { isExtract, sampleBasis, comparisonNote } from './sample-basis'
 import { labels } from './data'
 import { esc, btn, icon, link } from './ui'
 import namesakes from './folios/matched.json'
@@ -101,7 +103,9 @@ export function startingPair(rows, tab, id) {
   const current = usable.find(i=>rows[i][0]===tab && rows[i][1]===id)
   const first = current ?? usable.find(i=>isUS(rows[i])) ?? usable[0]
   const left = rows[first]
-  const right = usable.filter(i=>i!==first)
+  const all = usable.filter(i=>i!==first)
+  const sameBasis = all.filter(i=>sampleBasis(rows[i][1])===sampleBasis(left[1]))
+  const right = sameBasis.length ? sameBasis : all
   const sameNumber = i=>isUS(left)&&isUS(rows[i])&&crosswalk.get(left[1])?.[0]===rows[i][1]
   const second = right.find(i=>current!=null && sameNumber(i)) ??
     right.find(i=>current!=null && equalName(left,rows[i])) ??
@@ -115,7 +119,7 @@ export function compareMeasurements(key, samples, tab, id) {
   const pair = startingPair(samples, tab, id)
   if (!pair) return ''
   return `<details class="samplePair" data-measure-pair="${key}" data-start="${pair.join(',')}">
-    <summary>并排看两份样本 · 每 100 克</summary>
+    <summary>并排看两份样本 · ${samples.some(([,id])=>isExtract(id))?'核对计量对象':'每 100 克'}</summary>
     <div class="pairBody"></div></details>`
 }
 function chooser(rows, n, other, side) {
@@ -169,18 +173,24 @@ export function readingTable(topic, rows, picked, items) {
     ? '两条记录共用食品编号 NDB '+numbers[chosen[0][1]]+'。' : ''
   const methods = chosen.some(r=>area(r)==='local') ? '台湾地区原表列粗蛋白与粗脂肪。' : ''
   const notes = chosen.some(r=>area(r)==='jp') ? '括号为推定值，Tr 为微量。' : ''
-  const comparison=compareValues(...records)
+  const basis = chosen.map(([,id])=>sampleBasis(id))
+  const mixed = basis[0]!==basis[1]
+  const comparison = mixed ? labels.map(()=>'unknown') : compareValues(...records)
+  const head = side => '样本 '+(side?'B':'A')+(mixed?' · '+basis[side]:'')
+  const hint = comparisonNote(...basis)
+  const legend = mixed ? '缺项以 — 表示。' : '只比较两边都有明确数值的项目，缺项以 — 表示。数值相同也可能来自不同样本，请核对编号、部位与加工方式。'
   const body = labels.map((label, i) => {
     const split = label.lastIndexOf(' ')
     const name = label.slice(0, split), unit = label.slice(split+1)
     return `<tr data-comparison="${comparison[i]}"><th scope="row">${esc(name)} <small>${esc(unit)}</small></th>${records.map(r=>'<td>'+value(r[i])+'</td>').join('')}</tr>`
   }).join('')
   return `<div class="matchColumns">${names}</div>
-    ${tally(comparison)}
-    <table aria-label="每 100 克可食部分的样本数据">
-     <thead><tr><th scope="col">每 100 g</th><th scope="col">样本 A</th><th scope="col">样本 B</th></tr></thead>
+    ${waterChart(chosen)}
+    ${mixed?`<p>${hint}</p>`:tally(comparison)}
+    <table aria-label="每 100 克${mixed?"（计量对象不同）":basis[0]}的样本数据">
+     <thead><tr><th scope="col">每 100 g</th><th scope="col">${head(0)}</th><th scope="col">${head(1)}</th></tr></thead>
      <tbody>${body}</tbody>
-    </table><p>${intro}${commonId}${methods}${notes}只比较两边都有明确数值的项目，缺项以 — 表示。数值相同也可能来自不同样本，请核对编号、部位与加工方式。</p>`
+    </table><p>${intro}${commonId}${methods}${notes}${legend}</p>`
 }
 const versions = new WeakMap()
 export async function showPair(panel, rows, loader) {

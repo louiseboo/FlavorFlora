@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import { createServer } from 'vite'
 import sharp from 'sharp'
 
@@ -53,6 +54,52 @@ for (const address of Object.keys(json('src/folios/sample-captions.json'))) {
 }
 
 const institutePages = json('scripts/folios/specimen-editions.json')
+const maff = json('scripts/folios/maff-images.json')
+assert.equal(maff.terms,'https://www.maff.go.jp/j/use/link.html')
+assert.equal(maff.license,'https://www.digital.go.jp/resources/open_data/public_data_license_v1.0')
+assert.equal(Object.keys(maff.images).length,9)
+for(const [id,entry] of Object.entries(maff.images)){
+  assert.equal(new URL(entry.source).hostname,'www.maff.go.jp')
+  assert.equal(new URL(entry.download).hostname,'www.maff.go.jp')
+  assert.match(entry.author,/農林水産省/)
+  assert.match(entry.original,/^[a-f0-9]{64}$/)
+  assert.equal(createHash('sha256').update(fs.readFileSync('public/cabinet/'+id+'.webp')).digest('hex'),entry.asset)
+  assert.deepEqual(media[id],[entry.title,entry.author,'CC BY 4.0','https://creativecommons.org/licenses/by/4.0/',entry.source])
+  assert.ok(Object.values(book).some(t=>t.photos.some(p=>p[0]===id)))
+}
+const agriculture = json('scripts/folios/moa-images.json')
+assert.equal(agriculture.terms, 'https://kmweb.moa.gov.tw/ws.php?id=260')
+assert.equal(agriculture.license,'https://creativecommons.org/licenses/by/4.0/')
+assert.ok(Object.keys(agriculture.images).length >= 8)
+for(const [id,entry] of Object.entries(agriculture.images)){
+  const source=new URL(entry.source)
+  assert.equal(source.hostname,'kmweb.moa.gov.tw')
+  assert.match(source.hash,/^#page=[1-9]\d*$/)
+  assert.match(entry.author,/農業知識入口網/)
+  assert.ok(entry.xref > 0)
+  assert.ok(entry.dimensions.every(n=>n>60))
+  for(const hash of [entry.document,entry.original])assert.match(hash,/^[a-f0-9]{64}$/)
+  assert.equal(createHash('sha256').update(fs.readFileSync('public/cabinet/'+id+'.webp')).digest('hex'),entry.asset)
+  assert.deepEqual(media[id],[entry.title,entry.author,'CC BY 4.0',agriculture.license,entry.source])
+  assert.ok(Object.values(book).some(t=>t.photos.some(p=>p[0]===id)))
+}
+const guideImages = json('scripts/folios/guide-photos.json')
+assert.equal(guideImages.agency, '衛生福利部中醫藥司')
+assert.equal(guideImages.terms, 'https://www.mohw.gov.tw/www/cp-81-155-1.html')
+assert.equal(guideImages.site, 'https://dep.mohw.gov.tw/DOcMAP/cp-7592-87320-108.html')
+assert.equal(guideImages.volumes[1].url, 'https://www.mohw.gov.tw/dl-101540-51a2f507-9f42-483e-9d22-dc1f823536a5.html')
+assert.equal(guideImages.volumes[2].url, 'https://www.mohw.gov.tw/dl-101542-ae6386c1-92d9-46a7-b935-6b4d1fda9959.html')
+const plates = Object.entries(guideImages.plates)
+assert.equal(plates.length, 58)
+assert.equal(new Set(plates.map(([,image])=>image.key)).size, 39)
+assert.equal(new Set(plates.map(([,image])=>image.sha256)).size, plates.length)
+for (const [id,image] of plates) {
+  assert.equal(id, 'tw'+image.part+'p'+image.page+'x'+image.xref)
+  assert.match(image.sha256, /^[0-9a-f]{64}$/)
+  assert.ok(image.page>0 && image.page<=[0,76,85][image.part])
+  assert.ok(book[image.key].photos.some(([photo])=>photo===id),id)
+  assert.ok(media[id])
+}
 const researchImages = new Map()
 for (const [code, source] of Object.entries(institutePages)) {
   assert.match(source.sha256, /^[a-f0-9]{64}$/)
@@ -175,6 +222,18 @@ try {
     }
   }
   const ingredientView = (k,id,t='composition')=>portionGuide(k,book[k].samples,t,id)
+  const jellyBeanViews = ingredientView('B981','J15108')
+  assert.match(jellyBeanViews,/糖衣的投料/)
+  assert.match(jellyBeanViews,/成品重量比 5 ∶ 6/)
+  assert.match(jellyBeanViews,/阿拉伯胶 少量/)
+  assert.match(jellyBeanViews,/条状琼脂 9 份/)
+  assert.doesNotMatch(jellyBeanViews,/少量 份|这块饼|NaN/)
+  assert.equal(ingredientView('B981','167991','food'),'')
+  for(const [key,id,needle] of [
+    ['B978','J15109','上白糖约占 100%'],['B980','J15107','条状琼脂约占 1.23%'],
+    ['B830','J15110','水饴约占 45%'],['B982','J15111','合计 130.5 份'],
+    ['B983','J15112','合计 305.6 份'],['B984','J15113','明胶粉约占 2.34%']
+  ]) assert.ok(ingredientView(key,id).includes(needle),id)
   assert.match(ingredientView('B934','J15136'), /琼脂粉约占 0.54%/)
   assert.match(ingredientView('B347','J15087'), /还原橙汁/)
   assert.match(ingredientView('B936','J15088'), /明胶粉约占 1.47%/)
@@ -673,6 +732,10 @@ try {
     assert.ok(outside.C52.some(([kind,,url]) => kind === '种皮与果皮' && url.endsWith('#page=6')))
     assert.deepEqual(nj.M72.map(([id,type])=>[id,type]), [[138,1],[138,2],[430,2]])
     assert.deepEqual(nj.M15, [[25,1,'白芷'],[25,2,'白芷与切片']])
+    assert.ok(outside.M47.some(([kind,note,url])=> kind==='鲜果发育' && note.includes('1、2、6、7 周') &&
+      url.endsWith('/91631/71889#page=12')))
+    assert.ok(outside.M18.some(([kind,note,url])=> kind==='干花对照' && note.includes('未注明品种') &&
+      url.endsWith('/biandouhua.html')))
     assert.equal(nj.M78[0][2], '白茅根干品对照')
     assert.deepEqual([...new Set(Object.values(bySource.med))].filter(k => !indexedSources.has(k)).sort(), ['M8','M80'])
     assert.match(notes.M43, /Hovenia dulcis.*Hovenia acerba/)
@@ -1099,6 +1162,19 @@ try {
         '衛生福利部國家中醫藥研究所（NRICM）','OGDL-Taiwan-1.0',
         'https://data.gov.tw/license/',researchImages.get(id)
       ])
+    } else if (id.startsWith('tw')) {
+      const source=guideImages.plates[id]
+      const {part,page,title}=source
+      const {url,sha256}=guideImages.volumes[part]
+      assert.match(sha256, /^[0-9a-f]{64}$/)
+      assert.deepEqual(row, [
+        '《飲片與炮製藥材鑑別指南》第'+part+'部 · 第 '+page+' 页 · '+title,
+        guideImages.agency,'OGDL-Taiwan-1.0','https://data.gov.tw/license/',url+'#page='+page
+      ])
+      const img=fs.readFileSync('public/'+picturePath(id))
+      assert.equal(createHash('sha256').update(img).digest('hex'),source.asset,id)
+      const {width,height}=await sharp(img).metadata()
+      assert.deepEqual([width,height],[source.width,source.height])
     } else if (Object.hasOwn(seedMounts, id)) {
       const frame = seedMounts[id]
       assert.ok(['15111059','15111051','15111063','15111031','15111052','15160463'].includes(frame.collection))
@@ -1156,7 +1232,12 @@ try {
   const priority = set([...spices, ...Object.values(bySource.med)])
   assert.equal(priority.size, 641)
   const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
-  assert.equal(taggedSpices.length,593)
+  assert.equal(taggedSpices.length,595)
+  for(const [key,id] of [['B994','8297'],['B995','23735']]){
+    assert.ok(taggedSpices.some(row=>row.key===key))
+    assert.equal(bySource.world[id],key)
+    assert.ok(book[key].photos.some(([id])=>id.startsWith('y1902p')))
+  }
   for(const p of taggedSpices) assert.ok(observations[p.key], 'missing tagged spice comparison for '+p.key)
   for (const key of priority) {
     assert.ok(observations[key], 'missing visual comparison for ' + key)
@@ -1317,6 +1398,150 @@ try {
     set([...rawTables.get('food').keys(), ...[...rawTables.get('composition').keys()].filter(id=>id.startsWith('F'))])
   )
   assert.equal(shared.length,212)
+  const {isExtract, basisNote} = await server.ssrLoadModule('/src/sample-basis.js')
+  for(const id of ['J15118','J15119','J15120']){
+    assert.ok(isExtract(id))
+    assert.match(basisNote(id),/溶出物/)
+    assert.match(sampleNote('composition',id),/分母不同/)
+  }
+  for(const id of ['168771','169882','J15117','J15121'])assert.ok(!isExtract(id))
+  // Every row of the local MEXT and Foundation editions has an identified
+  // topic. Form/serving state and raw ID survive translation and grouping.
+  const japan = [...rawTables.get('composition').keys()].filter(id=>id.startsWith('J'))
+  assert.equal(japan.length,2538)
+  assert.equal(rawTables.get('composition').size,2962)
+  for(const id of rawTables.get('composition').keys())assert.ok(bySource.composition[id],id)
+  assert.equal(book.B1018.caution,'hijiki')
+  assert.equal(bySource.composition.J18037,'B1018')
+  const mealComparison = (key,a,b)=>{
+    const rows=book[key].samples
+    const picks=[a,b].map(id=>rows.findIndex(row=>row[1]===id))
+    assert.ok(picks.every(i=>i>=0),key)
+    const entries=picks.map(i=>rawTables.get(rows[i][0]).get(rows[i][1]))
+    return readingTable(key,rows,picks,entries)
+  }
+  // A zero, a missing result, a trace and an estimate are four separate observations.
+  const { waterValue, waterLine } = await server.ssrLoadModule('/src/moisture.js')
+  const water = json('src/folios/water.json')
+  let nulls = 0
+  const measures = json('public/data/measures.json')
+  for (const tab of ['food', 'composition', 'local']) {
+    for (const id of rawTables.get(tab).keys()) {
+      const amount = waterValue(tab,id)
+      assert.ok(Object.hasOwn(water,tab+'/'+id))
+      assert.equal(water[tab+'/'+id], amount)
+      if (amount === null) {
+        nulls++
+        assert.match(waterLine(tab,id),/未列/)
+        assert.doesNotMatch(waterLine(tab,id),/width:/)
+      } else if (amount !== 'Tr') {
+        assert.match(amount,/^(?:\d+(?:\.\d+)?|\(\d+(?:\.\d+)?\))$/)
+        const grams = Number(amount.replace(/[()]/g,''))
+        assert.ok(grams>=0 && grams<=100)
+        if(tab==='food')assert.equal(grams,measures[id][0])
+      }
+    }
+  }
+  assert.equal(Object.keys(water).length,12968)
+  assert.equal(nulls,9)
+  assert.equal(waterValue('food','170921'),'7.30')
+  assert.equal(waterValue('food','169997'),'92.2')
+  assert.equal(waterValue('food','170922'),'8.86')
+  assert.equal(waterValue('composition','F324317'),'43.4')
+  assert.match(waterLine('composition','J03005'),/微量 Tr/)
+  assert.doesNotMatch(waterLine('composition','J03005'),/width:/)
+  assert.match(waterLine('composition','J18005'),/86\.0 g（推定）/)
+  assert.match(waterLine('composition','J15118'),/咀嚼溶出物/)
+  assert.equal(waterLine('world','J04006'),'')
+  const collisions=[...rawTables.get('local').keys()].filter(id=>rawTables.get('composition').has(id))
+  assert.deepEqual(collisions.sort(),['J04006','J04010','J04024','J04031','J04044','J04099'])
+  for (const id of collisions) {
+    assert.notEqual(bySource.composition[id],bySource.local[id])
+    assert.notEqual(waterValue('composition',id),waterValue('local',id))
+  }
+  assert.equal(waterValue('composition','J04006'),'39.3')
+  assert.equal(waterValue('local','J04006'),'64.6')
+  const flaked=mealComparison('B1074','R6800101','R6800201')
+  assert.match(flaked,/waterChart[\s\S]*?69\.6 g[\s\S]*?1\.3 g/)
+  assert.match(flaked,/蒸后翻炒/)
+  assert.doesNotMatch(flaked,/comparisonSummary/)
+  assert.match(basisNote('P0400301'),/颗粒鸡精/)
+  assert.match(basisNote('R9901101'),/瓶装鸡精/)
+  // Every local sample opens its own source-specific view within a topic.
+  assert.equal(rawTables.get('local').size,2213)
+  for (const id of rawTables.get('local').keys()) {
+    const key=bySource.local[id]
+    assert.ok(key && book[key].samples.some(s=>s[0]==='local'&&s[1]===id), id)
+  }
+  for (const id of ['E9900501','E9900601','F0910101','G9000101','G9000301','G9000401']) {
+    const entry=book[bySource.local[id]]
+    assert.equal(entry.caution,'names')
+    assert.equal(entry.photos[0][0],'vassay'+id)
+    assert.ok(entry.photos[0][1].includes('图'))
+    assert.ok(entry.photos.slice(1).every(p=>p[3]==='源'))
+  }
+  assert.notEqual(bySource.local.G0500101, bySource.local.G9000101)
+  assert.notEqual(bySource.local.R9901101, bySource.local.P0400301)
+  assert.notEqual(bySource.local.R6800101, bySource.local.R6800401)
+  assert.notEqual(bySource.food['171151'], bySource.food['171547'])
+  assert.match(mealComparison('L43','171563','174566'),/干汤块[\s\S]*冲调后/)
+  assert.match(mealComparison('L45','171542','174551'),/浓缩原汤[\s\S]*加水成汤/)
+  for(const [key,before,after] of [
+    ['B1028','J18008','J18019'],['B1029','J18010','J18021'],
+    ['B326','J18009','J18020'],['B331','J18016','J18022'],
+    ['B311','J18006','J18043'],['B311','J18007','J18018']
+  ]){
+    assert.match(basisNote(before),/下锅前/)
+    assert.match(basisNote(after),/炸好/)
+    for(const [a,b] of [[before,after],[after,before]]){
+      const table=mealComparison(key,a,b)
+      assert.match(table,/吸油量/)
+      assert.match(table,/油炸前/)
+      assert.match(table,/油炸后/)
+      assert.doesNotMatch(table,/comparisonSummary|口香糖/)
+    }
+  }
+  const corn = mealComparison('B1027','J18005','J18004')
+  assert.match(corn,/成品汤/)
+  assert.match(corn,/干汤粉/)
+  assert.match(corn,/<td>62<\/td><td>425<\/td>/)
+  assert.doesNotMatch(corn,/comparisonSummary|溶出物/)
+  assert.match(mealComparison('B1027','R8100201','J18005'),/含水/)
+  assert.match(mealComparison('B1029','169024','169846'),/comparisonSummary/)
+  for(const id of ['J18030','J18031'])assert.match(basisNote(id),/不含米饭/)
+  for(const id of ['J18040','J18041','J18001'])assert.match(basisNote(id),/米饭另计/)
+  const milk = mealComparison('B1037','R1310101','R1300101')
+  assert.match(milk,/粉量和加水量/)
+  assert.match(milk,/<td>444<\/td><td>62<\/td>/)
+  assert.doesNotMatch(milk,/comparisonSummary/)
+  const rings = mealComparison('B1045','170414','170415')
+  assert.match(rings,/复热可能改变含水量/)
+  assert.doesNotMatch(rings,/comparisonSummary/)
+  assert.match(mealComparison('B1045','169027','170697'),/comparisonSummary/)
+  assert.match(mealComparison('B1045','R4400501','170697'),/裹料/)
+  assert.match(mealComparison('B1036','R0700101','R0700201'),/只把差异归/)
+  assert.equal(book.B1045.samples.length,10)
+  assert.equal(bySource.composition.F324317,'B1045')
+  for(const id of ['170414','170415'])assert.equal(bySource.food[id],'B1045')
+  for(const [id,desc] of [['R4500401',/沥/],['R2100401',/去汤/],['R2000601',/干面/],['R4100501',/未煮/]])assert.match(basisNote(id),desc)
+  const gumRows = book.B986.samples
+  const gumPair = (...ids)=>{
+    const picks=ids.map(id=>gumRows.findIndex(a=>a[1]===id))
+    const items=picks.map(i=>rawTables.get(gumRows[i][0]).get(gumRows[i][1]))
+    return readingTable('B986',gumRows,picks,items)
+  }
+  assert.deepEqual(startingPair(gumRows,'food','168771').map(i=>gumRows[i][1]),['168771','169882'])
+  assert.match(gumPair('168771','169882'),/comparisonSummary/)
+  for(const ids of [['J15118','169882'],['168771','J15118']]){
+    const html=gumPair(...ids)
+    assert.doesNotMatch(html,/comparisonSummary|隐藏相同项|NaN/)
+    assert.match(html,/计量对象不同/)
+    assert.match(html,/100 克指不同/)
+    assert.match(html,/咀嚼溶出物/)
+    assert.match(html,/可食部分/)
+    assert.equal((html.match(/data-comparison="unknown"/g)||[]).length,10)
+    assert.equal((html.match(/<td>/g)||[]).length,20)
+  }
   const checkedNumbers = new Set()
   for(const [before,after] of shared){
     assert.equal(numbers[before[0]],numbers[after[0]])
@@ -1395,7 +1620,7 @@ try {
     overlapCounts[1] + overlapCounts[2] - overlapCounts[3],
   )
   assert.ok(overlapCounts[0] >= 322)
-  assert.deepEqual(overlapCounts,[429,336,356,263,281])
+  assert.deepEqual(overlapCounts,[436,336,363,263,281])
   assert.equal(bySource.food['172706'],'B882')
   assert.equal(bySource.local.Q0900201,'B882')
   assert.equal(bySource.composition.J15074,'B882')

@@ -205,3 +205,24 @@
 .sourceReview { border-left: 2px solid var(--green); background: var(--sand); margin-block: 14px; padding: 10px 14px; }
 .sourceReview span { color: var(--muted); font-size: 14px; }
 .folioText .sourceReview p { margin: 4px 0 0; }
+
+.waterChart {
+  margin: 16px 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.waterChart figcaption,
+.waterChart > div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 10px 0;
+}
+.waterChart figcaption { font-weight: 600; color: var(--deep); }
+.waterChart small { color: var(--muted); font-size: 13px; font-weight: 400; }
+.waterChart b { font-weight: 550; }
+.waterChart .waterScale { grid-column: 1/-1; margin-top: 0; }
+.waterChart > div + div .waterScale span { background: #94652e; }

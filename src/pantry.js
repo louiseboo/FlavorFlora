@@ -317,7 +317,7 @@ export function pantryScreen() {
       <span>物种、商品和样品分别计数。名称收录不表示安全或准入，请勿据此采食。</span>
       <a data-act="go:atlas" href="#atlas">按资料来源查 ${icon('ArrowRight', 15)}</a>
     </div>
-    ${topic === 'protein' ? '<p class="meta numericNote">成分按每 100 克可食部分列示。括号为推定值，Tr 表示微量，缺测不当作零。鲜品、干品和提取物含水量不同，请先看原样品名称。</p>' : ''}
+    ${topic === 'protein' ? '<p class="meta numericNote">成分通常按每 100 克可食部分列示，日本口香糖按咀嚼溶出物计。括号为推定值，Tr 表示微量，缺测不当作零。鲜品、干品和提取物含水量不同，请先看原样品名称。</p>' : ''}
     <div id="shelfRecords"><p class="loading">正在查找${topics[topic]}…</p></div>
   </div>`
 }

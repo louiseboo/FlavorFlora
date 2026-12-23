@@ -1,0 +1,115 @@
+{
+  "terms": "https://www.maff.go.jp/j/use/link.html",
+  "license": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "edition": "日本农林水产省提供下载的图像。按公共データ利用規約（第1.0版）的 CC BY 4.0 兼容条款收录，等比缩放并转换为 WebP。",
+  "images": {
+    "jpkochi17": {
+      "title": "高知県 · ぜんまいの炒め煮",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/zemmainoitameni_kochi.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/kochi_17_2.zip",
+      "original": "dc2237de3825bf3edd937162e3bac2ba1cd20cb8a843c3c2641fd8284b4a823e",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "asset": "ffc14c1b5862891d8e42f20875fb39076776906547bddd88bed2648682899cf8"
+    },
+    "jpniigata8": {
+      "title": "新潟県 · ぜんまいの煮物",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/zenmaino_nimono_niigata.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/niigata_8_1.zip",
+      "original": "7982208a9cb6ac4fb53d0f78f9707e701b64d7562f002ebeab2a2134a7548a20",
+      "dimensions": [
+        6023,
+        4009
+      ],
+      "asset": "0b77387c4b6fbd79c91d76313e2a455a29e06a3c84ba78d1cd31deccc74449ec"
+    },
+    "jpgunma8": {
+      "title": "群馬県 · ねぎぬた",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_8_gunma.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/gunma_8_2.zip",
+      "original": "2090c19589dc8feeca258d4dc83bec5e2b90c064bc9c241a3102976095b9c9dd",
+      "dimensions": [
+        3328,
+        1872
+      ],
+      "asset": "8ddf2dc563fd888b6dc0f51b5c0f167c5667ae189b2153b5539e4c9ebd3c764a"
+    },
+    "jptokyo27": {
+      "title": "東京都 · きんぴら",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_27_tokyo.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/tokyo_27_1.zip",
+      "original": "fb462e1241aabe2ebec510d2027e366b4782198923b9bd154c77cb8ab70097e3",
+      "dimensions": [
+        2218,
+        1469
+      ],
+      "asset": "dac2f1aa4fb85c77d93295455dbfaf18b33e417de819bc551f52b2834c9f504f"
+    },
+    "jphokkaido6": {
+      "title": "北海道 · 松前漬",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/matsumaezuke_hokkaido.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/hokkaido_6_3.zip",
+      "original": "5374542914fd4d56e46ce5a73496620ab68e2d41823607fe93a4b2ac964778ac",
+      "dimensions": [
+        2422,
+        1615
+      ],
+      "asset": "3ebc24879f93bcb5f727d59b0671318accbaeeb089418a58de9aef8950a9ad1e"
+    },
+    "jpmiyagi19": {
+      "title": "宮城県 · きしゃず炒り",
+      "author": "農林水産省「うちの郷土料理」 · 画像提供元：宮城県食生活改善推進員協議会",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/kishazu_iri_miyagi.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/miyagi_19_1.zip",
+      "original": "531b496fce8b138007dfe86042014583762df87dc188d462dc09b0524bd2d3fc",
+      "dimensions": [
+        2459,
+        1637
+      ],
+      "asset": "1ce45aab09afe8580d31f06b43300edd3a4b0222b7bbf6c62177ed30c75d7980"
+    },
+    "jpkagoshima18": {
+      "title": "鹿児島県 · 豚汁",
+      "author": "農林水産省「うちの郷土料理」",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/butajiru_kagoshima.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/kagoshima_18_2.zip",
+      "original": "984d513ee93c9dad90d11cf9c26e17c6fde9ce9b89524fcd3c7e7999d0a5bf3e",
+      "dimensions": [
+        640,
+        427
+      ],
+      "asset": "e5872fca9fa5013b8460822dd89e5a35133e190a228bd1b86b34bc38e4dda3c7"
+    },
+    "jptochigi25": {
+      "title": "栃木県 · 白あえ",
+      "author": "農林水産省「うちの郷土料理」 · 画像提供元：『ふる里の和食　宇都宮の伝統料理』（柏村祐司／半田久江）",
+      "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/31_25_tochigi.html",
+      "download": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/img/tochigi_25_2.zip",
+      "original": "db6c0771afa567932368e7b60f7d9bc22b5b0f5cafc0e1c64f147f365d4aeab9",
+      "dimensions": [
+        1024,
+        681
+      ],
+      "asset": "a4e0b044c19bf5be2e9a4bb260498c6c76f4d29dc982115dd3146f6dc6c4f5e6"
+    },
+    "vmaffpilaf": {
+      "title": "No.6 エビピラフ",
+      "author": "農林水産省「自由に使える料理イラスト集」",
+      "source": "https://www.maff.go.jp/j/syokuiku/zissen_navi/yun/illust.html",
+      "download": "https://www.maff.go.jp/j/syokuiku/zissen_navi/yun/img/illust_img_006.png",
+      "original": "081f1f6c807be497259bb1df69cb3a34f1737e709775e5879920249917f7fb7f",
+      "dimensions": [
+        600,
+        600
+      ],
+      "asset": "93774f8b989a1e4c3cb6d04dbf45ebacacae6077a213d6f1df58cd22909f3a1f"
+    }
+  }
+}

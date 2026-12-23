@@ -59,3 +59,8 @@ python scripts/pantry/cxa.py .cache/sources/CXA_004e.pdf
 脚本更新 `public/data/chemistry-*.json`、`src/folios/chemistry-missing.json` 和 `src/folios/us-reference.json`。四份报告均以每 100 克为基准。美国旧库、美国基础库、台湾地区、日本分别有 7,363、280、2,208、2,260 个样本列出所选成分，共 332,503 个值。列定义含分组、名称、单位和原表字段。每个样本按“列号、数值原文、推算标记”连续存放。美国有些 0 值为假定值或推算值，保留方法说明。空项不补零，微量、括号估计值和实列的 0 分别显示。糖酸组成和氨基酸总量不作为感官打分。
 
 `node scripts/folios/coverage.mjs` 同时生成 `public/data/foodLabels.json`。中文短名和状态取自已经核对的图文主题样本。尚未整理的行显示原表名称。使用 `npm test` 验证样本编号和图文关联，`npm run verify` 另测联网与离线版中的选择、原表检索及缺项表现。
+
+
+## 样品水分
+
+用 `python scripts/pantry/water.py DIR` 从同版数据重建 `src/folios/water.json`。DIR 内放 `sr_legacy_food_json_2018-04.zip`、`foundation_food_json_2026-10-29.zip`、`tw.csv`（保留下载的压缩文件）与 `mextJP.xlsx`（上文日本主表）。脚本核对四份原件的 SHA-256、来源、样品名称、单位及美国历史库的分量表。日本表保留推定值与微量。六个商品名的成分图可再用 `node scripts/folios/assay-plates.mjs` 绘制。

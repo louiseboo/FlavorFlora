@@ -1,3 +1,5 @@
+import { waterLine } from './moisture'
+import { isExtract, sampleBasis, weightNote } from './sample-basis'
 import {esc, link} from './ui'
 import {rollImage} from './fieldguide'
 
@@ -77,31 +79,25 @@ function result(values, g) {
     return `<div><small>${label}</small><strong>${esc(value)}</strong>${value==='—'||value.includes('Tr')?'':'<i>'+scales[i]+'</i>'}</div>`
   }).join('')
 }
-function line(water) {
-  if (water == null) return ''
-  const number=decimal.format(water)
-  return `<div class="waterLine">每 100 克样本中含水 <b>${number} g</b>
-    <div aria-hidden="true"><span style="width:${water}%"></span></div></div>`
-}
 export function servingPanel(tab, row, cache, collapsed=true) {
   if(!Object.hasOwn(portions,tab)) return ''
   const values = portions[tab](row)
-  const [water, measures] = tab==='food'?cache.measures[row[0]]:[null,[]]
+  const measures = tab==='food'?cache.measures[row[0]][1]:[]
   const selected = measures.find(m=>m[1].startsWith('tsp')) || measures[0]
   const gram = selected?.[2] ?? 100
   const label = selected ? nameOf(selected[0],selected[1]) : ''
   const switches = measures.map(m=>`<option value="${m[2]}"${m===selected?' selected':''}>${esc(nameOf(m[0],m[1]))} · ${m[2]} g</option>`).join('')
   const dropdown = measures.length ? `<label>原表分量<select data-mass-option>${switches}<option value="100">每 100 克</option><option value="">自填克数</option></select></label>` : ''
   const defined=selected&&label.length<=14
-  const summary=defined ? label+'约 '+gram+' 克' : '按实际分量换算'
-  const unitRef=measures.length?'分量和克重来自 USDA SR Legacy，原记录可在成分表下方查阅。':''
+  const summary=isExtract(row[0]) ? '按溶出物重量换算' : defined ? label+'约 '+gram+' 克' : '按实际分量换算'
+  const unitRef=weightNote(row[0]) || (measures.length?'分量和克重来自 USDA SR Legacy，原记录可在成分表下方查阅。':'')
   const explanation=tab==='composition'&&row[4]==='MEXT'?'括号保留推定值，Tr 表示微量。':''
   return `<details class="further measurePanel"${collapsed?'':' open'}>
     <summary>${esc(summary)}${defined?' · 换算':''}</summary>
     ${tab==='food'?renderGallery(cache.helpings,row[0]):''}
-    ${line(water)}
+    ${waterLine(tab,row[0])}
     <div class="weighForm">${dropdown}
-      <label>可食部分（克）<input type="number" inputmode="decimal" step="any" min="0.001" max="1000000" value="${gram}" data-mass></label>
+      <label>${sampleBasis(row[0])}（克）<input type="number" inputmode="decimal" step="any" min="0.001" max="1000000" value="${gram}" data-mass></label>
     </div>
     <div class="portionResult" data-basis="${esc(JSON.stringify(values))}" aria-live="polite">${result(values,gram)}</div>
     <p>${unitRef}按本条每 100 克数据等比估算，缺项保留为 —。${explanation}仅作量感参考，不作摄入建议。</p>

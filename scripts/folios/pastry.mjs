@@ -1,65 +1,8 @@
 // Original food studies for the atlas. Read the shape, ingredients and
 // sources on the named folios. No scale or photographic provenance implied.
 // Regenerate with node scripts/folios/pastry.mjs [output directory].
-import sharp from 'sharp'
-import { join } from 'node:path'
-import { mkdir } from 'node:fs/promises'
+import { sin, cos, PI, round, repeat, random, choose, paint, dot, move, wash, clip, ink, common, shadow, speckle, hatch, render } from './studio.mjs'
 
-const directory = process.argv[2] || 'public/cabinet'
-await mkdir(directory, {recursive:true})
-const { sin, cos, PI, sqrt } = Math
-const round = v => Math.round(v * 100) / 100
-const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('')
-let seed
-const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-const choose = a => a[Math.floor(random() * a.length)]
-const color = hue => hue[0]==='#' || hue==='none' ? hue : `url(#${hue})`
-const paint = (d, fill, edge='none', width=1, opacity=1) =>
-  `<path d="${d}" fill="${color(fill)}" stroke="${edge}" stroke-width="${width}" opacity="${opacity}"/>`
-const dot = (x,y,r,h,c,a=1,angle=0) =>
-  `<ellipse transform="translate(${round(x)} ${round(y)}) rotate(${round(angle)})" rx="${round(r)}" ry="${round(h)}" opacity="${a}" fill="${color(c)}"/>`
-const move = (x,y,a,marks,sx=1,sy=sx) =>
-  `<g transform="translate(${round(x)} ${round(y)}) rotate(${round(a)}) scale(${round(sx)} ${round(sy)})">${marks}</g>`
-function wash(id, colors, radial=false, spread=0.84) {
-  const stops = colors.split(' ')
-  const inside = stops.map((col,i) =>
-    `<stop offset="${i/(stops.length-1)}" stop-color="#${col}"/>`).join('')
-  return radial
-    ? `<radialGradient id="${id}" cx=".33" cy=".24" r="${spread}">${inside}</radialGradient>`
-    : `<linearGradient id="${id}" x1="0" y1="0" x2=".08" y2="1">${inside}</linearGradient>`
-}
-const clip = (id,d,marks) =>
-  `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${marks}</g>`
-const ink = '#543a2b'
-const common = [
-  wash('paper','fffdf3 faf7ee f4efe3',true,1.2),
-  wash('anko','ab7366 8d514a 63302f 4c2328',true),
-  wash('rice','fffbed f3e8d1 d7c2a0 b29c77',true),
-  wash('bean','bd7662 934339 703029 501f20 32171a',true),
-  wash('tea','c2b264 b5a556 888340 605f32 423c1b'),
-  wash('roast','e4b76b cc9041 b7762f 925022 6c3619',true),
-  wash('soy','e8e8aa dbdb8a bdc066 9fa355 818843 676e36',true),
-  wash('sugar','fffef6 f9f5e3 dcd2bb ae9982',true),
-  wash('shadow','6b573c 817056 c7bfa5',true),
-  '<filter id="blur" x="-25%" y="-80%" width="160%" height="250%"><feGaussianBlur stdDeviation="10"/></filter>'
-]
-const shadow = (x,y,w,h) =>
-  `<g filter="url(#blur)">${dot(x+10,y,w,h,'shadow',0.27)}</g>`+
-  dot(x,y-7,w*.78,h*.49,'#584225',.13)
-function speckle(n, x,y,w,h, palette, scale=1, strength=0.4) {
-  return repeat(n, () => {
-    const a = random()*2*PI, r = sqrt(random()), size=scale*(random()*1.3+.3)
-    return dot(x+cos(a)*r*w, y+sin(a)*r*h,size,size*(.3+.6*random()),
-      choose(palette),round(strength*(.22+random()*.78)),random()*180)
-  })
-}
-function hatch(n,x,y,w,h,angle=-33,stroke=ink) {
-  const lines=repeat(n,i => {
-    const xx=round(x+i*w/n)
-    return `M${xx} ${round(y+random()*5)}v${round(h*(.82+random()*.19))}`
-  })
-  return move(0,0,angle,paint(lines,'none',stroke,.86,.25))
-}
 // A cut face with a narrow, uneven ring of dough and granules of bean paste.
 function cut(id, outside, filling, size, edge='rice', center='anko') {
   return paint(outside,edge,'#7e693b',1.4)+
@@ -505,15 +448,125 @@ function filo(){
   return shadow(426,411,261,41)+move(454,274,-3,table+sheet+stack+fold+pin,1.13)
 }
 
-const plates = {vanillaPie,filo,toastbean,thinchoco,uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll,shiogama,mishima,onoroke,matsukaze,maki}
-for (const [name,draw] of Object.entries(plates)) {
-  seed = Array.from(name).reduce((s,l) => s * 31 + l.charCodeAt(0), 410)
-  const scene=draw()
-  const grain=speckle(7800,430,270,555,378,['#846940','#3e3729','#fff'],.98,.105)
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1080" viewBox="0 0 860 540">
-    <defs>${common.join('')}</defs>
-    <rect width="860" height="540" fill="url(#paper)"/>
-    <g stroke-linecap="round" stroke-linejoin="round">${scene}${grain}</g></svg>`
-  await sharp(Buffer.from(svg)).resize(1000).webp({quality:89,effort:5})
-    .toFile(join(directory, 'vpastry'+name+'.webp'))
+// Confectionery cross-sections. Form and ingredient relationships only.
+// The composition tables provide ingredients, not proportions or a colour chart.
+common.push(
+  wash('malt','f4d995 eabe62 cc7e24 a4581d 723d1e',true),
+  wash('nut','ffefb0 e3b568 b46927 7f391c',true),
+  wash('walnut','fbdf9f eebd72 bf773d 9b542e',true),
+  wash('date','995036 723323 522021 30120e 1f1010',true),
+  wash('cocoa','975745 753a32 53241b 2d160e',true),
+  wash('milk','fffef9 fdf4dc f0debc c5a67e a88a6f',true),
+  wash('burst','fffadd fcd776 e89930 d2710d b64409 84370e',true),
+  wash('mash','e6c889 d5aa69 c5914a 8b5c32',true)
+)
+function fragment(x, y, size, spin, filling) {
+  const piece='M-36 -14 Q-28 -25 -15 -20 L4 -29 Q28 -23 29 -4 Q30 10 13 15 L0 22 Q-25 20 -36 -14Z'
+  return move(x, y, spin,
+    paint(piece, filling, '#6f432a',1.4) +
+    paint('M-32 -11Q-14 -26 13 -20L3 -27 -15 -21 -27 -21Z','#fff8db','none',1,.6)+
+    paint('M-25 3Q-11 -1 5 -14 M-14 8Q10 9 18 -12','none','#ab6b33',1.1,.5)+
+    speckle(48,0,-2,23,15,['#934910','#faf1c0','#d1833a'],1.5),size)
 }
+function walnutSection(x,y,r,a) {
+  let shell='M-53 3Q-48 -17 -33 -12 Q-43 -36 -19 -36 Q-12 -53 6 -37 Q29 -41 28 -24Q49 -32 45 -8Q59 -6 50 14Q46 27 31 22C31 37 13 39 5 22L-3 0Q-15 37 -37 25 Q-55 27 -53 3Z'
+  let inner='M-44 9Q-39 -10 -29 -2 Q-29 -24 -15 -27 Q-14 -35 2 -29Q17 -34 16 -13Q36 -27 36 -6Q47 0 40 11Q40 17 25 12Q20 33 13 14L6 -4Q-1 -16 -9 -4Q-19 19 -32 12 Q-49 21 -44 9Z'
+  return move(x,y,a,paint(shell,'walnut','#5c2a17',2)+paint(inner,'#f5d9a0','#fff0c9',1.3)+
+    paint('M-51 7Q-42 3 -32 20M-31 -27Q-24 -28 -21 -16M-8 -34L3 -15M40 15L21 4M26 -21L19 -10','none','#8b461d',2,.86)+
+    speckle(120,0,-4,42,25,['#fdf0b4','#784739','#fcf0db'],1.14,.56),r)
+}
+function nougatBlock(dark,slug,light) {
+  const base=dark?'date':'mash'
+  const rim=dark?'#461819':'#91633c'
+  const side='M132 -25L179 -84Q188 -85 185 -71L181 37Q183 42 173 49L129 105Z'
+  const top='M-173 -32L-124 -87Q-123 -95 -100 -92L175 -89Q191 -85 176 -72L134 -22Z'
+  const face='M-175 -26L-167 -34L128 -30Q137 -31 137 -21L134 94L126 101L-167 96Q-179 95 -177 81Z'
+  const paste=()=>speckle(2980,-7,5,240,151,dark?['#f2b568','#871a11','#fff0bf','#b2462b','#130d02']:['#fff7dd','#8e4e0f','#66250d','#faf1a4'],1.36,.5)
+  const layers=(x,y,width,rows)=>repeat(rows,i=>{
+    const v=round(y+i*4+random()*2)
+    return paint('M'+x+' '+v+' q84 '+round(13*random()-9)+' 171 1t'+(width-171)+' 5','none',
+      choose(['#fee0a6','#cf8d47','#652e0d','#fff0c2']),.4+random()*3,.72)
+  })
+  const bits=dark
+    ? walnutSection(-145,44,1.03,-40)+walnutSection(-83,-20,.88,35)+walnutSection(-9,47,.97,-7)+
+      walnutSection(71,10,.82,155)+walnutSection(120,78,.98,25)+walnutSection(-77,105,.75,55)
+    : layers(-180,-39,350,39)+speckle(1740,-17,23,239,106,['#864422','#fcc47e','#fff4d2'],1.97,.59)
+  const scuff=dark?'#f5cea4':'#fcf5c9'
+  return paint(side,base,rim,1.3)+clip(slug+'side',side,paint(side,'#42200e','none',1,.33)+paste()+
+      (dark?walnutSection(173,-12,.57,41):hatch(81,66,22,117,183,-31,rim)))+
+    paint(top,base,rim,1.3)+clip(slug+'top',top,
+      (dark?walnutSection(-76,-51,1.3,-2)+walnutSection(119,-80,1.13,15):
+        layers(-183,-99,392,20)+speckle(1570,9,-62,245,56,['#8e511e','#fef4c1'],1.59,.63))+
+      paint(top,scuff,'none',1,dark?.15:.31)+paste())+
+    paint(face,base,rim,1.8)+clip(slug+'front',face,bits+
+      (dark?'':repeat(92,()=>paint('M-181 '+round(random()*150-47)+'l332 5','none','#c17a42',.84,.34)))+
+      paste()+paint(face,scuff,'none',1,light))+
+    paint('M-160 -31L128 -26L178 -83 M-176 70 L-174 -23 L-142 -65','none',scuff,1.7,.79)
+}
+function walnutCake() {
+  return shadow(453,331,328,73)+shadow(508,416,219,34)+
+    move(331,199,-12,nougatBlock(true,'back',.15),1.17)+
+    move(528,309,9,nougatBlock(true,'front',.02),1.1)+
+    walnutSection(222,395,.74,28)+speckle(112,255,408,92,24,['#975732','#7d3f2c','#e7c382'],2,.61)
+}
+function peanutCake() {
+  return shadow(412,323,288,71)+shadow(495,421,236,38)+
+    move(362,224,-9,nougatBlock(false,'base',.04),1.21)+
+    move(372,144,-9,nougatBlock(false,'upper',.04),1.21)+
+    move(513,325,11,nougatBlock(false,'cut',.13),1.04)+
+    repeat(18,i=>fragment(145+random()*157,353+random()*76,.06+random()*.12,i*12,'nut'))+
+    speckle(344,230,393,144,62,['#e4c17c','#80441c','#b27035'],2,.64)
+}
+function boiledSweet() {
+  const whole='M-143 23Q-151 -66 -64 -90C44 -127 144 -79 148 -23Q171 75 72 103C-53 135 -139 97 -143 23Z'
+  const face='M-118 -32C-99 -101 91 -109 118 -29Q146 48 58 77C-58 116 -144 56 -118 -32Z'
+  const filling='M-74 -16Q-50 -68 38 -45C91 -32 79 18 52 32Q27 53 -8 50C-56 47 -89 17 -74 -16Z'
+  const glint=paint('M-120 -31Q-91 -94 28 -86 Q-45 -82 -77 -55L-107 -21Z','#fff5c8','none',1,.74)+
+      paint('M-117 -44Q-66 -102 46 -93','none','#fff9cc',3.4,.91)
+  return shadow(331,344,223,67)+shadow(581,383,192,58)+
+    move(307,229,-26,paint(whole,'burst','#945423',1.4)+
+      clip('amber',whole,glint+paint('M-148 37Q-29 160 162 16','none','#fff4c1',6,.42)+
+      speckle(640,5,8,153,103,['#fff9c1','#9d4d09'],1.15,.38)),1.27)+
+    move(545,291,10,paint('M-124 6C-142 -101 -14 -145 99 -118Q188 -96 154 -20L112 39Z','burst',ink,1.6)+
+      paint(face,'malt','#b1581a',1.9)+clip('core',face,hatch(61,-192,-116,361,118,28,'#fffbd8')+
+      speckle(740,0,0,129,93,['#fff4be','#cd8f30'],1.31,.69))+
+      paint(filling,'cocoa','#65271a',1.62)+clip('chocolate',filling,
+      speckle(820,0,0,88,60,['#3c1b0d','#da8a54','#52201d'],1.3,.52)+
+      paint('M-62 14Q-35 -46 23 -22M-29 -27Q10 -47 47 -16','none','#eeb996',1.82,.49))+
+      paint('M-115 -35Q-65 -99 42 -81 M-82 63Q1 113 84 59','none','#ffefc1',3.4,.87),1.23)+
+    repeat(7,i=>fragment(333+random()*130,408+random()*33,.12+random()*.23,i*36,'malt'))
+}
+function pearl(skin,core,index) {
+  const shape='M-81 2C-87 -51 -50 -83 6 -84C49 -84 83 -45 84 1Q81 78 8 83Q-69 88 -81 2Z'
+  const line='#614028'
+  const dust=()=>speckle(1490,0,0,101,94,['#f8e4a0','#492314','#fff9dc','#6c462b'],1.54,core?.68:.27)
+  const inner='M-49 7C-54 -42 -15 -77 31 -70Q96 -58 93 7Q90 67 28 77Q-38 77 -49 7Z'
+  return paint(shape,skin,line,1.1,.99)+clip('round'+index,shape,dust()+
+      hatch(110,-65,6,186,94,-34,line)+
+      paint('M-67 -21Q-46 -71 6 -74 M-59 -13Q-46 -60 -5 -67','none','#fffbe9',3.2,.54))+
+    (core?paint(inner,core,line,1.22)+clip('fracture'+index,inner,dust()+hatch(114,-94,26,245,89,32,line)+
+      speckle(592,26,3,78,81,['#fff2c6','#53271c','#f1da9e'],2.55,.5)):'')
+}
+function pearls(milk=false){
+  const table=shadow(412,363,293,74)+shadow(609,394,166,33)
+  const a=milk?'milk':'bean',b=milk?'sugar':'tea'
+  return table+move(405,173,2,pearl(a,null,0),1.42)+
+    move(224,279,-21,pearl(b,null,1),1.17)+move(604,252,11,pearl(b,null,2),1.24)+
+    move(381,336,7,pearl(a,milk?'milk':'anko',3),1.4)+move(575,359,2,pearl(b,milk?'sugar':'soy',4),.94)+
+    speckle(174,647,406,94,42,milk?['#b8a076','#bfa380']:['#987146','#97793b'],1.91,.69)
+}
+function milkDrops(){ return pearls(true) }
+function beanDrops(){ return pearls(false) }
+function herbCandy(){
+ const form='M-126 -9 Q-123 -50 -64 -64 Q44 -93 111 -39 Q141 -7 118 41Q67 97 -37 78Q-125 67 -126 -9Z'
+ const bonbon=(id,hue)=>paint(form,hue,'#663316',1.4)+
+   clip(id,form,speckle(990,0,0,148,98,['#f3d289','#7a3e1d','#fff3ae'],1.3,.37)+
+     paint('M-141 25Q-36 110 130 16','none','#f5bd6d',2.6,.67)+
+     paint('M-111 -8C-101 -40 -70 -51 5 -61Q-45 -49 -68 -30L-96 0Z','#fff7dc','none',1,.7)+
+     paint('M-87 -37Q-43 -77 60 -58M50 50Q109 42 123 16','none','#fffacc',3,.8))
+ return shadow(447,332,315,83)+move(401,191,-15,bonbon('dark','date'),1.46)+
+   move(292,301,14,bonbon('honey','burst'),1.36)+move(574,309,-28,bonbon('brown','malt'),1.31)
+}
+
+const plates = {walnutCake,peanutCake,boiledSweet,beanDrops,milkDrops,herbCandy,vanillaPie,filo,toastbean,thinchoco,uguisu,kanoko,chatsu,taro,yam,phoenix,radish,waterroll,shiogama,mishima,onoroke,matsukaze,maki}
+await render('vpastry',plates)

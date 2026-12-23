@@ -53,6 +53,10 @@ mix(15101, 311, '小麦粉霰', {低筋面粉:100,起酥油:20,食盐:2}, '低�
 // MEXT lists the three parts of a baked biscuit by weight, then a separate
 // formula for each part. There is no common denominator across the formulas.
 const layers = new Map([
+  ['J15108', {page:312, title:'软心糖豆', heading:'一粒糖豆有多少糖衣？', parts:[
+    ['糖衣', 5, {上白糖:100,阿拉伯胶:'少量'}],
+    ['软心', 6, {水饴:200,上白糖:100,马铃薯淀粉:90,条状琼脂:9}],
+  ]}],
   ['J15100', { page:311, title:'日式双烤曲奇', parts:[
     ['饼干底', 4, {低筋面粉:60,上白糖:20,起酥油:18.5,全脂奶粉:1.2,食盐:0.7,膨松剂:0.3}],
     ['坚果蛋白层', 2, {糖粉:90,蛋白:45,扁桃仁:45}],
@@ -65,21 +69,28 @@ function layerGuide(key,samples,tab,uid) {
     (!uid || (tab===source && id===uid)))
   if(index<0) return ''
   const id = samples[index][1]
-  const {page,title,parts} = layers.get(id)
+  const {page,title,parts,heading='这块饼分几层？'} = layers.get(id)
   const total = parts.reduce((n,[,weight]) => n + weight,0)
   const bars = parts.map(([name,w])=>`<span class="mixItem"><span>${esc(name)}</span>
     <span aria-hidden="true"><i style="width:${100*w/total}%"></i></span><span>${w} 份</span></span>`).join('')
   const body = `<span class="partName"><b>${esc(title)}</b><span>成品重量比 ${parts.map(r=>r[1]).join(' ∶ ')}</span></span>
     <span class="mixBars">${bars}</span><span class="partCaption">日本 ${id.slice(1)} · ${uid?'本条':'查看样本'}</span>`
   const details = parts.map(([name,,input])=>`<details><summary>${esc(name)}的投料</summary>
-    <p>${Object.entries(input).map(([n,x])=>esc(n)+' '+x+' 份').join('，')}。</p></details>`).join('')
+    <p>${Object.entries(input).map(([n,x])=>esc(n)+' '+(typeof x==='number'?x+' 份':esc(x))).join('，')}。</p></details>`).join('')
   return `<section class="portionGuide mixGuide layeredGuide">
-    <h3>这块饼分几层？</h3>
-    <p>图中按成品各部分的重量画。展开看每一层的投料，三份配方各自计量。</p>
+    <h3>${esc(heading)}</h3>
+    <p>图中按成品各部分的重量画。展开看每一层的投料，${parts.length===3?'三':'两'}份配方各自计量。</p>
     <div>${uid ? `<div aria-current="true" class="partRow">${body}</div>` : btn('sample:'+key+':'+index,body,'partRow')}${details}</div>
     <p>日本文部科学省 · 配方说明　${link(portionSource+page,'第 '+page+' 页')}</p>
   </section>`
 }
+
+mix(15109, 312, '层层彩糖', {上白糖:100}, '上白糖')
+mix(15107, 312, '琼脂软糖', {水饴:300,上白糖:100,条状琼脂:5}, '条状琼脂')
+mix(15110, 312, '硬糖', {上白糖:55,水饴:45}, '水饴')
+mix(15111, 312, '奶油硬糖', {上白糖:100,水饴:20,黄油:10,食盐:0.5}, '黄油')
+mix(15112, 312, '花生脆糖', {炒花生:150,上白糖:100,水饴:50,起酥油:5,食盐:0.4,小苏打:0.2}, '炒花生')
+mix(15113, 313, '棉花软糖', {上白糖:55,水饴:50,水:20,明胶粉:3}, '明胶粉')
 
 const portionSource = 'https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page='
 function inputGuide(key, samples, tab, uid) {

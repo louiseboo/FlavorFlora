@@ -1,3 +1,4 @@
+import {picturePath} from './picture-path.js'
 import {partMatch, partTerms} from './part-names'
 import {originGuide} from './origin-checks'
 import {auditOverview} from './readings'
@@ -54,7 +55,7 @@ export function fromSource(tab,row){
  if(!row)return
  return volume.get(bySource[tab]?.[sourceUid(tab,row)])
 }
-export const picturePath=id=>id.startsWith('u')?'aromatics/'+id+'.webp':id.startsWith('p')?'photos/'+id.slice(1)+'.webp':id.startsWith('b')?'botany/'+id.slice(1)+'.webp':'cabinet/'+id+'.webp'
+export {picturePath}
 export const picture=id=>url(picturePath(id))
 export const sourcePhoto=(tab,row,p=fromSource(tab,row))=>p&&(thumbnail[tab]?.[sourceUid(tab,row)]||p.cover)
 export const thumbHtml=id=>id?'<img loading="lazy" class="recordPhoto" alt="" src="'+picture(id)+'">':''

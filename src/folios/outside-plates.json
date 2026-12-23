@@ -1,7 +1,7 @@
 {
   "M2": [["原植物", "新加坡国家公园局 · 刀豆", "https://www.nparks.gov.sg/florafaunaweb/flora/5/2/5203"]],
   "C27": [["果实", "加州大学河滨分校 · Dulcia 香橼", "https://citrusvariety.ucr.edu/crc3654"], ["种子", "格罗宁根大学与德国考古研究院 · 香橼·种子 · MI_08907", "https://p-atlas.app.rug.nl/item/Photo/83656"]],
-  "M18": [["原植物", "新加坡国家公园局 · 白花扁豆品种 Alba", "https://www.nparks.gov.sg/florafaunaweb/flora/5/8/5870"], ["种子", "格罗宁根大学与德国考古研究院 · 白扁豆花 · 同种植物的种子，未细分品种 · DF_02344", "https://p-atlas.app.rug.nl/item/Photo/73245"]],
+  "M18": [["原植物", "新加坡国家公园局 · 白花扁豆品种 Alba", "https://www.nparks.gov.sg/florafaunaweb/flora/5/8/5870"], ["种子", "格罗宁根大学与德国考古研究院 · 白扁豆花 · 同种植物的种子，未细分品种 · DF_02344", "https://p-atlas.app.rug.nl/item/Photo/73245"], ["干花对照", "《中药材大全》扁豆花 · 看第二张图里皱缩、折叠的花瓣。首图为紫花植株，干品未注明品种，仅比较干后形态。", "https://img.zhongyaocai360.com/b/biandouhua.html"], ["干品性状", "江西中医药大学 · 扁豆花的花萼、折叠的花瓣和干后形态，配合上方干品图阅读。", "https://qhsy.jxutcm.edu.cn/info/1022/1037.htm"]],
   "C52": [["原植物", "新加坡国家公园局 · 荜茇", "https://www.nparks.gov.sg/florafaunaweb/flora/6/4/6405"], ["整穗与粉末", "Sutariya 等 · 第 5 页图 1 · 整穗和粉末", "https://storage.googleapis.com/innctech/wjpps/article_issue/1751285935.pdf#page=5"], ["种皮与果皮", "Sutariya 等 · 第 6 页图 2 · 小果的横切面", "https://storage.googleapis.com/innctech/wjpps/article_issue/1751285935.pdf#page=6"], ["穗与小果", "International Journal of Ayurvedic Medicine · 第 2 页图 1 · 果穗与小果横切面", "https://www.ijam.co.in/index.php/ijam/article/download/1718/648#page=2"], ["单果", "格罗宁根大学与德国考古研究院 · 荜茇·单果 · MI_09640", "https://p-atlas.app.rug.nl/item/Photo/84327"], ["果穗", "格罗宁根大学与德国考古研究院 · 荜茇·果穗 · MI_06350", "https://p-atlas.app.rug.nl/item/Photo/81405"]],
   "C145": [["原植物", "冈山理科大学 · 代代的果实与枝叶", "https://www1.ous.ac.jp/garden/hada/plantsdic/angiospermae/dicotyledoneae/choripetalae/rutaceae/daidai/daidai.htm"], ["花与果", "熊本大学药用植物园 · 酸橙同种对照，白花、青果和宿果", "https://www.pharm.kumamoto-u.ac.jp/yakusodb/detail/003398.php"], ["种子", "格罗宁根大学与德国考古研究院 · 酸橙·种子 · MI_08144", "https://p-atlas.app.rug.nl/item/Photo/82986"]],
   "M75": [["蜂产品", "香港理工大学 · 蜂蜜", "https://herbaltcm.sn.polyu.edu.hk/tc/herbal/honey"]],
@@ -256,5 +256,13 @@
   "M37": [["种子", "格罗宁根大学与德国考古研究院 · 罗汉果 · 一颗果实内的种子 · DF_03187", "https://p-atlas.app.rug.nl/item/Photo/74156"], ["果实", "格罗宁根大学与德国考古研究院 · 罗汉果 · 完整果实对照 · DF_01401", "https://p-atlas.app.rug.nl/item/Photo/72298"]],
   "M29": [["种子", "格罗宁根大学与德国考古研究院 · 芡 · 仁外还有种皮 · DF_02284", "https://p-atlas.app.rug.nl/item/Photo/73172"]],
   "M76": [["种子", "格罗宁根大学与德国考古研究院 · 榧 · 种子的长短轴 · DF_03227a", "https://p-atlas.app.rug.nl/item/Photo/74197"]],
-  "C91": [["种子", "格罗宁根大学与德国考古研究院 · 肉豆蔻 · 与巴布亚肉豆蔻同属 · DF_00166", "https://p-atlas.app.rug.nl/item/Photo/70828"], ["果实", "格罗宁根大学与德国考古研究院 · 肉豆蔻 · 外面的整果 · DF_04911", "https://p-atlas.app.rug.nl/item/Photo/75824"]]
+  "C91": [["种子", "格罗宁根大学与德国考古研究院 · 肉豆蔻 · 与巴布亚肉豆蔻同属 · DF_00166", "https://p-atlas.app.rug.nl/item/Photo/70828"], ["果实", "格罗宁根大学与德国考古研究院 · 肉豆蔻 · 外面的整果 · DF_04911", "https://p-atlas.app.rug.nl/item/Photo/75824"]],
+  "M47": [["鲜果发育", "泰国农业研究期刊 · 第 251 页图 5，a 至 d 是花后第 1、2、6、7 周的果实，e 是第 7 周种子遇水形成的胶层，f 是幼苗。", "https://li01.tci-thaijo.org/index.php/thaiagriculturalresearch/article/download/91631/71889#page=12"]],
+  "C285": [["种子实拍", "瓦赫宁根大学 · Couvreur 的非洲番荔枝科研究，原书第 119 页图 6.9。第三排最右 g 为细叶非洲肉豆蔻种子两面，f 是另一种，黑色标尺长 10 毫米。", "https://edepot.wur.nl/16321#page=128"]],
+  "C196": [["种子实拍", "瓦赫宁根大学 · 原书第 119 页图 6.9，第三排中间的 f 是非洲肉豆蔻种子的两面。与同排 g 比较大小和种脊，标尺长 10 毫米。", "https://edepot.wur.nl/16321#page=128"]],
+  "B994": [["果实与种子", "阿根廷火地岛省 · 第 10 页图 3，横切青果、熟果，对照直尺旁的深色种子。下方一幅是树皮。", "https://prodyambiente.tierradelfuego.gob.ar/wp-content/uploads/2023/04/Informe-Tecnico-Pimienta-de-Drimys-winteri-canelo.pdf#page=10"]],
+  "B995": [["采收现场", "巴哈马政府 · 第 32 页案例一，左幅为采收加工现场，右幅为枝上的果实与叶。", "https://opm.gov.bs/wp-content/uploads/2023/12/BahamasIPPlan.pdf#page=32"]],
+  "B989": [["贡糖成品", "金门观光旅游网 · 猪脚贡糖的外形，以及传统贡糖和七饼搭配的照片。", "https://kinmen.travel/zh-tw/Shop/Details/3257"]],
+  "B990": [["牛轧糖成品", "点心圆 · 夏威夷豆牛轧糖成品。与台湾地区成分表的花生版本对照，坚果种类不同。", "https://www.housebakery.com.tw/product_446582.html"]],
+  "B991": [["南枣核桃糕", "吗哪食品 · 由制作者展示的南枣核桃糕，原料有黑枣、核桃、麦芽糖和葛根粉。", "https://www.mannafood.com.tw/?CID=7&FID=2&category="]]
 }
