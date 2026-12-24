@@ -1,0 +1,997 @@
+/* Index. What is pictured and which part is used are independent facets. */
+#options {
+  margin: clamp(18px, 1.75vw, 34px) 0 clamp(22px, 2.1vw, 39px);
+  --gap: clamp(16px, 2.15vw, 43px);
+  --size: clamp(14px, 1.07vw, 17px);
+  border-block: 1px solid var(--divider);
+}
+.illustratedIndex,
+.atlasBrowse,
+.subjectLinks,
+#options .categories,
+.plateGroup,
+.partTools,
+.supplement,
+.subjectLinks > div,
+#options .categories > div,
+.plateGroup > div {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--gap);
+}
+.illustratedIndex,
+.atlasBrowse,
+.subjectLinks {
+  justify-content: space-between;
+  min-height: 53px;
+  padding: 3px 0;
+}
+.illustratedIndex,
+.atlasBrowse {
+  border-bottom: 1px solid var(--line);
+}
+.atlasLabel {
+  font: 480 0.93em/1.5 var(--sans);
+  letter-spacing: 0.065em;
+  color: var(--brass);
+  white-space: nowrap;
+  flex: none;
+}
+.plateGroup,
+#options .categories,
+.subjectLinks > div,
+.supplement {
+  font-size: var(--size);
+}
+.supplement {
+  margin-right: clamp(20px, 4vw, 78px);
+}
+#options .supplement .cat {
+  color: var(--muted);
+}
+.subjectLinks .allSources {
+  min-height: 38px;
+  gap: 5px;
+  font-weight: 450;
+}
+.subjectLinks .allSources:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#options .categories {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow: visible;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#options .categories > div,
+.plateGroup > div {
+  flex-wrap: wrap;
+}
+#options .categories .cat,
+#options .subjectLinks .cat,
+#options .supplement .cat,
+.plateGroup button {
+  background: none;
+  color: var(--ink);
+  position: relative;
+  font: 450 1em/1.5 var(--sans);
+  min-height: 39px;
+  padding: 5px 0;
+  white-space: nowrap;
+}
+#options button[aria-pressed='true']:not(.photoMode),
+#options :is(.cat, .plateGroup button):hover,
+#options .linkCT:hover,
+.plantPicker:hover,
+.lensChoice:hover,
+.photoMode:hover {
+  color: var(--deep);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.5em;
+}
+#options button[aria-pressed='true']:not(.photoMode) {
+  font-weight: 640;
+}
+#options .cat:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+#options .subjectLinks .cat span {
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.subjectLinks .linkCT,
+.plantPicker,
+.photoMode,
+.sharePlant,
+.lensChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 430 14px/1.5 var(--sans);
+  color: var(--muted);
+  position: relative;
+  min-height: 39px;
+  white-space: nowrap;
+  padding: 0;
+}
+.lensChoice::before {
+  display: none;
+}
+.plantPicker {
+  cursor: pointer;
+}
+.plantPicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.plantPicker:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.plantPicker.inUse,
+.photoMode[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--green);
+}
+.photoMode {
+  font-size: 13px;
+}
+#options .filters {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+#list .partHelp .textbutton {
+  display: inline-flex;
+  margin-left: 1em;
+}
+.trailLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 40px;
+  font: 470 14px/1.6 var(--sans);
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+.trailLink:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.card .trailLink {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.card:has(> .trailLink) {
+  display: flex;
+  flex-direction: column;
+}
+.card:has(> .trailLink) > .opencard {
+  flex-grow: 1;
+  justify-content: flex-start;
+}
+.detail .trailLink,
+.folioText .trailLink {
+  margin-block: 0.15em 0.6em;
+  color: var(--brass);
+}
+.explore .indexLine {
+  margin: 42px 0 0;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+}
+@media (max-width: 1150px) {
+  #options {
+    --gap: clamp(13px, 1.67vw, 19px);
+  }
+  .illustratedIndex,
+  .atlasBrowse,
+  .subjectLinks {
+    min-height: 48px;
+  }
+}
+@media (max-width: 939px) {
+  #options {
+    --gap: clamp(14px, 2vw, 21px);
+  }
+  .illustratedIndex,
+  .atlasBrowse {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+  }
+  .plateGroup:first-child,
+  #options .categories {
+    grid-column: 1/-1;
+  }
+  .atlasBrowse .partTools {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .partTools .takePart {
+    margin-left: auto;
+  }
+  .supplement {
+    margin: 0;
+  }
+  .supplement .atlasLabel {
+    min-width: calc(3.2 * var(--size));
+  }
+  .atlasBrowse .partTools {
+    gap: 0 var(--gap);
+  }
+}
+@media (max-width: 700px) {
+  #options {
+    --gap: clamp(11px, 3vw, 19px);
+    --size: 14px;
+    margin: 17px 0 21px;
+  }
+  #options .categories,
+  .plateGroup {
+    display: grid;
+    grid-template-columns: 3.2em 1fr;
+    align-items: start;
+    gap: 0 var(--gap);
+  }
+  .atlasLabel {
+    line-height: 39px;
+  }
+  #options .categories > div,
+  .plateGroup > div {
+    gap: 0 var(--gap);
+  }
+  .partTools {
+    flex-wrap: wrap;
+  }
+  .subjectLinks {
+    flex-wrap: wrap;
+  }
+  .subjectLinks > div:first-child > span:first-child {
+    min-width: calc(3.2 * var(--size));
+  }
+  .subjectLinks .specialBooks {
+    gap: 0 var(--gap);
+  }
+  .subjectLinks .linkCT,
+  .plantPicker,
+  .photoMode,
+  .lensChoice {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .card .trailLink {
+    font-size: 12px;
+    min-height: 36px;
+    margin-top: 10px;
+  }
+  .explore .indexLine {
+    margin-top: 25px;
+  }
+}
+@media (max-width: 700px) {
+  .subjectLinks .specialBooks {
+    margin-left: calc(3.2 * var(--size) + var(--gap));
+  }
+  #options .categories > div {
+    justify-content: space-between;
+  }
+  .plateGroup:first-child > div {
+    justify-content: space-between;
+  }
+  #options .categories .cat {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 459px) {
+  #options {
+    --gap: clamp(8px, 2.6vw, 12px);
+    --size: 13px;
+  }
+  .plateGroup > div {
+    gap: 0 var(--gap);
+  }
+  .lensChoice {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .plateGroup button,
+  #options .categories .cat,
+  #options .supplement .cat,
+  #options .subjectLinks .cat {
+    min-height: 37px;
+  }
+  .atlasLabel {
+    font-size: 12px;
+    line-height: 37px;
+    letter-spacing: 0.025em;
+  }
+  .illustratedIndex,
+  .atlasBrowse,
+  .subjectLinks {
+    padding-block: 4px;
+  }
+  .subjectLinks .specialBooks {
+    flex-grow: 1;
+    justify-content: space-between;
+  }
+  #list .partHelp .textbutton {
+    margin-left: 0;
+  }
+}
+@media (max-width: 364px) {
+  #options {
+    --gap: 8px;
+  }
+  .subjectLinks .linkCT {
+    font-size: 12px;
+  }
+  .illustratedIndex,
+  .atlasBrowse {
+    grid-template-columns: 1fr;
+  }
+  .illustratedIndex .lensChoice {
+    margin-left: calc(3.2 * var(--size) + var(--gap));
+    justify-self: start;
+  }
+  .plateGroup:first-child > div {
+    justify-content: flex-start;
+  }
+  .subjectLinks .specialBooks {
+    margin-left: 0;
+    width: 100%;
+  }
+  .subjectLinks .allSources svg {
+    display: none;
+  }
+  .partTools .photoMode svg {
+    display: none;
+  }
+}
+
+/* One subject per spread. These controls flip the plate in place. */
+.plantReader {
+  padding: 0 0 1.75em;
+}
+.plantLoading {
+  padding: 4rem 0;
+}
+.readerLine,
+.readerLine > div,
+.chapterFeet,
+.growingPager,
+.growingLead figcaption,
+.plantRelated > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.readerLine {
+  padding: clamp(12px, 1.23vw, 23px) 0;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.readerLine > div {
+  gap: clamp(16px, 2.4vw, 44px);
+}
+.returnToIndex,
+.fullProfile,
+.openAlbum {
+  min-height: 42px;
+}
+.plantAddress {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+.growingSheet {
+  --bookgap: clamp(32px, 4.4vw, 88px);
+  overflow-wrap: anywhere;
+}
+.growingLead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  scroll-margin-top: calc(var(--head-height) + 18px);
+  gap: var(--bookgap);
+  align-items: start;
+}
+.growingPrint {
+  width: 100%;
+  position: relative;
+  background: var(--sand);
+  overflow: hidden;
+  cursor: zoom-in;
+  height: clamp(365px, min(36vw, 55svh), 630px);
+}
+.growingPrint img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.growingPrint.referencePrint img {
+  object-fit: contain;
+}
+.growingPrint > span {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 440;
+  align-items: center;
+  position: absolute;
+  z-index: 1;
+  bottom: 13px;
+  right: 13px;
+  padding: 7px 12px;
+  color: var(--paper);
+  background: #0c291fd9;
+}
+.growingLead figcaption {
+  padding: 0.77em 0;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.65;
+  flex-wrap: wrap;
+  gap: 0.55em 1em;
+  color: var(--muted);
+}
+.plantSource {
+  min-width: 0;
+}
+.plantSource[open] {
+  width: 100%;
+}
+.plantSource summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.plantSource p {
+  margin-top: 0.45em;
+}
+.plantSource a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.growingNotes {
+  border-top: 1px solid var(--ink);
+  padding: clamp(17px, 1.55vw, 35px) 0 0;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(365px, min(36vw, 55svh), 630px);
+}
+.leafTitle {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1em;
+}
+.leafTitle h1 {
+  font-size: clamp(41px, 4.35vw, 79px);
+  text-wrap: balance;
+  line-height: 1.13;
+  font-weight: 600;
+  margin-left: -0.035em;
+}
+.leafTitle p {
+  margin-top: 8px;
+  display: flex;
+  gap: 4px 20px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.leafTitle p i {
+  font-size: clamp(21px, 1.9vw, 36px);
+  line-height: 1.25;
+}
+.plantNarrative {
+  padding: clamp(18px, 1.6vw, 32px) 0 12px;
+}
+.plantNarrative small {
+  display: block;
+  font: 475 13px/1.7 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+.plantNarrative h2 {
+  margin: 0.22em 0 0.42em;
+  font-size: clamp(27px, 2.55vw, 45px);
+}
+.plantNarrative p {
+  font: 480 clamp(18px, 1.55vw, 25px)/1.77 var(--display);
+  letter-spacing: 0.025em;
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.growthCaution,
+.plantNarrative p.secondaryNote,
+.plantDisclaimer,
+.plantRelated p {
+  font: 400 14px/1.85 var(--sans);
+  color: var(--muted);
+  text-wrap: pretty;
+  letter-spacing: 0;
+}
+.plantNarrative p.secondaryNote {
+  margin-top: 0.6em;
+  max-width: none;
+}
+.growthCaution {
+  font-size: 13px;
+}
+.chapterFeet {
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.growingPager {
+  gap: 1em;
+  font-size: 14px;
+}
+.growingPager button {
+  width: 42px;
+  height: 42px;
+  border-block: 1px solid var(--divider);
+}
+.growingPager button:disabled {
+  opacity: 0.38;
+}
+.growingPager button:not(:disabled):hover {
+  background: var(--green);
+  color: var(--paper);
+}
+.growingPager span {
+  white-space: nowrap;
+}
+.growingPager span > span {
+  margin: 0 0.32em;
+  color: var(--brass);
+}
+.branches {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(19px, 2.7vw, 54px);
+  margin: clamp(20px, 2vw, 40px) 0 clamp(30px, 3.5vw, 65px);
+}
+.branch {
+  min-width: 0;
+  flex: var(--count) 1 0;
+  border-top: 1px solid var(--ink);
+}
+.branch h2 {
+  font: 470 14px/1.6 var(--sans);
+  -webkit-text-stroke: 0;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  margin: 0.9em 0 0.86em;
+}
+.branch > div {
+  display: grid;
+  gap: 0.86vw;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.branches .bud {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  font: 440 14px/1.5 var(--sans);
+  padding-bottom: 0.55em;
+  gap: 8px;
+  white-space: normal;
+  border-bottom: 2px solid var(--line);
+  text-wrap: pretty;
+}
+.branches .bud::after {
+  display: none;
+}
+.branches .bud:hover {
+  color: var(--brass);
+  border-color: var(--divider);
+}
+.branches .bud[aria-current] {
+  color: var(--deep);
+  border-color: currentColor;
+  font-weight: 650;
+}
+.budPrint {
+  aspect-ratio: 1.58;
+  width: 100%;
+  max-height: clamp(73px, 8.2vw, 130px);
+}
+.partsRead,
+.nextPlant > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.7vw;
+}
+.partsRead > div,
+.nextPlant,
+.plantRelated {
+  padding-top: clamp(16px, 1.5vw, 34px);
+  border-top: 1px solid var(--divider);
+}
+:is(.partsRead, .nextPlant, .plantRelated) h2 {
+  font-size: clamp(23px, 1.85vw, 37px);
+  margin-bottom: 0.63em;
+}
+.partsRead p {
+  color: var(--label-ink);
+  font: 400 clamp(15px, 1.13vw, 19px)/1.95 var(--sans);
+  text-wrap: pretty;
+}
+.partsRead .openAlbum {
+  font-size: 14px;
+  color: var(--green);
+  margin-top: 0.75em;
+}
+.plantRelated > div {
+  flex-wrap: wrap;
+  gap: 2px 24px;
+}
+.plantRelated a {
+  min-height: 44px;
+}
+.plantDisclaimer,
+.plantRelated,
+.nextPlant {
+  margin-top: 2em;
+}
+.plantDisclaimer {
+  font-size: 13px;
+}
+.pickPlant {
+  justify-content: flex-start;
+  gap: clamp(15px, 1.5vw, 25px);
+  font: 590 clamp(19px, 1.55vw, 26px)/1.5 var(--display);
+}
+.pickPlant img {
+  width: 25%;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+}
+.pickPlant i {
+  font-size: 0.95em;
+  color: var(--muted);
+  display: block;
+  line-height: 1.22;
+}
+.pickPlant > .ic {
+  margin-left: auto;
+}
+@media (max-width: 1080px) {
+  .growingLead {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 3.2vw;
+  }
+  .growingPager {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .chapterFeet {
+    font-size: 14px;
+  }
+  .branches {
+    gap: 2vw;
+  }
+  .branches .bud {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .growingLead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .growingNotes {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+  .growingPrint {
+    height: clamp(223px, min(65vw, 40svh), 385px);
+  }
+  .leafTitle {
+    display: flex;
+    gap: 8px 19px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    padding-bottom: 13px;
+  }
+  .leafTitle h1 {
+    font-size: clamp(34px, 7.5vw, 47px);
+  }
+  .leafTitle p {
+    font-size: 13px;
+    margin: 0;
+    gap: 5px 11px;
+  }
+  .leafTitle p i {
+    font-size: 20px;
+  }
+  .plantNarrative {
+    padding: 13px 0 8px;
+  }
+  .plantNarrative h2 {
+    font-size: 25px;
+    display: inline;
+    margin-left: 0.6em;
+  }
+  .plantNarrative small {
+    display: inline;
+    font-size: 12px;
+  }
+  .plantNarrative p {
+    max-width: 100%;
+    line-height: 1.65;
+    font-size: 18px;
+    margin-top: 0.5em;
+  }
+  .growingLead figcaption {
+    font-size: 12px;
+  }
+  .chapterFeet {
+    padding-top: 10px;
+  }
+  .branches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    border: 0;
+  }
+  .branch > div {
+    gap: clamp(6px, 1.75vw, 12px);
+  }
+  .budPrint {
+    max-height: 102px;
+    aspect-ratio: 1.3;
+  }
+  .branch h2 {
+    margin: 0.82em 0;
+    font-size: 13px;
+  }
+  .partsRead,
+  .nextPlant > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .pickPlant img {
+    width: 22%;
+    max-width: 105px;
+  }
+  .pickPlant {
+    font-size: 22px;
+  }
+}
+@media (max-width: 520px) {
+  .readerLine {
+    padding: 7px 0;
+  }
+  .readerLine > div {
+    gap: 14px;
+  }
+  .sharePlant {
+    min-width: 33px;
+    justify-content: end;
+  }
+  .sharePlant span {
+    display: none;
+  }
+  .sharePlant .ic {
+    width: 18px;
+    height: 18px;
+  }
+  .branches .bud {
+    font-size: 12px;
+  }
+  .growingPrint > span {
+    font-size: 12px;
+    padding: 6px 9px;
+    bottom: 8px;
+    right: 8px;
+  }
+  .budPrint {
+    aspect-ratio: 1.08;
+  }
+}
+@media (max-width: 354px) {
+  .readerLine,
+  .readerLine .plantPicker,
+  .readerLine .photoMode {
+    font-size: 12px;
+  }
+  .readerLine > div {
+    gap: 11px;
+  }
+  .growingPager button {
+    width: 36px;
+  }
+}
+
+/* Captions align with the plate, even when the credit folds open. */
+.growingLead .plantSource {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.plantSource summary {
+  font-weight: 450;
+  padding: 3px 0;
+}
+.plantRelated small {
+  display: block;
+  margin-top: 1.15em;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.plantRelated > div {
+  margin-top: 2px;
+}
+.card .trailLink {
+  justify-content: flex-start;
+  gap: clamp(7px, 0.8vw, 14px);
+  padding-top: 10px;
+}
+.trailLink img {
+  width: 39px;
+  height: 33px;
+  object-fit: cover;
+}
+.trailLink img:not([data-print]) {
+  object-fit: contain;
+  background: var(--sand);
+}
+.trailLink small {
+  font-size: 0.93em;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.card .trailLink small {
+  margin-left: auto;
+}
+.originChapters {
+  border-block: 1px solid var(--line);
+  margin: 5px 0 clamp(22px, 2.5vw, 48px);
+  padding-block: 12px;
+}
+.originChapters,
+.originChapters > div {
+  display: flex;
+  align-items: center;
+  gap: 6px clamp(16px, 2vw, 45px);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.originChapters h2 {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+.originChapters a {
+  font-size: 14px;
+  min-height: 40px;
+}
+@media (max-width: 940px) {
+  .originChapters > div {
+    width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .originChapters > div {
+    display: grid;
+    gap: 0;
+  }
+  .originChapters a {
+    justify-content: space-between;
+    gap: 17px;
+  }
+  .card .trailLink img {
+    width: 28px;
+    height: 28px;
+  }
+  .card .trailLink {
+    gap: 6px;
+  }
+  .card .trailLink .ic {
+    width: 14px;
+  }
+}
+@media (max-width: 410px) {
+  .card .trailLink small {
+    display: none;
+  }
+  .card .trailLink .ic {
+    margin-left: auto;
+  }
+}
+
+.leafTitle .traceParent {
+  width: fit-content;
+  min-height: 36px;
+  margin-top: 5px;
+  font: 480 14px/1.4 var(--sans);
+  color: var(--brass);
+}
+.leafTitle .traceParent:hover,
+.sibling:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.plantRelated .siblingRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 15px clamp(18px, 3.1vw, 46px);
+  margin: 1.1em 0 0.5em;
+}
+.sibling {
+  max-width: 345px;
+  justify-content: flex-start;
+  gap: 13px;
+}
+.sibling img {
+  width: clamp(68px, 6.6vw, 106px);
+  aspect-ratio: 1.24;
+  object-fit: cover;
+}
+.sibling img:not([data-print]) {
+  object-fit: contain;
+  background: var(--sand);
+}
+.sibling span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 540 19px/1.4 var(--display);
+}
+.plantRelated details {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.plantRelated summary {
+  font-size: 14px;
+  line-height: 2.6;
+  font-weight: 460;
+}
+.plantRelated details > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 21px;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .plantRelated .siblingRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sibling {
+    gap: 9px;
+  }
+  .sibling img {
+    width: 39%;
+    aspect-ratio: 1.1;
+  }
+  .sibling span {
+    font-size: 17px;
+  }
+  .sibling .ic {
+    display: none;
+  }
+}

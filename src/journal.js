@@ -1,10 +1,12 @@
+import { printAttrs } from './print'
+import { titleLink, inlineRail } from './growing'
 import { byId, photoInfo, url } from "./data";
 import { btn, esc, icon, link, read, save } from "./ui";
 import { stories } from "./stories";
 
 const lemonSeries = { lemon: "3.jpg", baskets: "4.jpg", orchard: "8.png" };
 const number = (id) => String(id).padStart(2, "0");
-const issues = stories.map((story) => ({
+export const issues = stories.map((story) => ({
   ...story,
   photos: story.shots.map((key, i) => {
     const description = story.captions[i];
@@ -67,7 +69,7 @@ const photo = (i, cls) => {
   const shot = issue.photos[i];
   return btn(
     "print:" + i,
-    `<img src="${url(shot.src)}" alt="${esc(shot.description)}" ${i === 0 ? 'fetchpriority="high"' : ""}>`,
+    `<img ${printAttrs(shot.src.startsWith("journal/")?shot.src:"p"+issue.shots[i])} src="${url(shot.src)}" alt="${esc(shot.description)}" ${i === 0 ? 'fetchpriority="high"' : ""}>`,
     cls + " pressPhoto",
     "放大查看" + shot.description,
   );
@@ -79,7 +81,7 @@ const credit = (p) =>
   " · " +
   link(p.licenseUrl, p.license);
 export const journalCredits = () =>
-  `<h3>食材特写 · 摄影</h3><p>图片按版面裁切显示，转为 WebP。点开图片可查看完整画面和署名。</p>${issues.map((s) => `<details><summary>${s.title} · Nº ${number(s.id)}</summary>${s.photos.map((p) => `<p class="credit">${credit(p)}</p>`).join("")}</details>`).join("")}`;
+  `<h3>食材特写 · 摄影</h3><p>图片转为 WebP，预览按版面裁切。柔光模式会微调部分照片的明暗与饱和度。点开图片可查看原色全图和署名。</p>${issues.map((s) => `<details><summary>${s.title} · Nº ${number(s.id)}</summary>${s.photos.map((p) => `<p class="credit">${credit(p)}</p>`).join("")}</details>`).join("")}`;
 export const movePrint = (i, d) =>
   (i + d + issue.photos.length) % issue.photos.length;
 export function printZoom(i) {
@@ -98,7 +100,7 @@ export const wordmark =
 export function cover() {
   const [front, second] = issue.photos;
   return `<section class="hero wrap" aria-label="食趣园 · 食材特写" data-issue="${issue.id}">
-    <div class="masthead">${wordmark}</div>
+    <div class="folioMast"><div class="masthead">${wordmark}</div>${titleLink()}</div>
     <div class="coverSpread">
       <figure class="openingPhoto">
         ${photo(0, "coverPhoto")}
@@ -120,6 +122,7 @@ export function cover() {
         </figure>
       </div>
     </div>
+    ${inlineRail(issue.id)}
   </section>`;
 }
 function illustration(i) {

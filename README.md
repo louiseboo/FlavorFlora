@@ -1,12 +1,18 @@
 <a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora · 西西里枝头的柠檬。写给大人和孩子的食物图鉴。懂得吃，是一种高级的审美。"></a>
 
 <p align="center">
-  <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线图鉴</a></strong> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">玩天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">离线版</a> · <a href="README.en.md">English</a>
+  <strong><a href="https://louiseboo.github.io/FlavorFlora/">在线图鉴</a></strong> · <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed">从一粒种子开始</a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">玩天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">离线版</a> · <a href="README.en.md">English</a>
 </p>
 
 # 为什么香菜叶和芫荽籽闻起来这么不像？
 
 切开一把香菜，有股鲜明的青草气。再把香料罐里的芫荽籽轻轻压碎，闻到的却像橘子皮。它们长在同一株植物上。更有意思的是，厨房里叫作「籽」的那一小颗，其实是[果实](https://louiseboo.github.io/FlavorFlora/#food/1)。
+
+[翻开香菜的九幅图](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)，先认一认贴近地面的宽叶，再看花茎顶端的小白伞。花落了，枝头留下的青色小球，正是香料罐里那一粒的前身。
+
+<a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img src="docs/coriander.png" width="100%" alt="香菜的生长与取用。五幅观察图从芫荽籽排到青果，四幅厨房图比较鲜茎叶、干叶、整粒香料与芫荽籽粉。"></a>
+
+[图中九幅照片的作者与许可](SOURCES.md#香菜图版)
 
 点开[香菜干叶与芫荽籽的对照图](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=guide)，再看三种样本，先猜猜哪一个每百克的能量最高。
 
@@ -19,6 +25,12 @@
 **懂得吃，是一种高级的审美。** 能尝出两种相似的味道差在哪儿，也能说清楚自己为什么喜欢这一口。
 
 [读卷首语](https://louiseboo.github.io/FlavorFlora/#letter)　·　[Louise Lu](https://github.com/louiseboo)
+
+## 一株植物，能在餐桌上遇见几次？
+
+[从一粒大豆看起](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed)。豆荚还青时摘下来，是毛豆。把成熟的大豆磨成浆，又遇见豆浆、豆渣和豆腐。打开豆腐的分步图版，还可以回到最初那颗豆。
+
+[看植物开花](https://louiseboo.github.io/FlavorFlora/#plates/all/flower)和[按取用部位找花](https://louiseboo.github.io/FlavorFlora/#parts/blossoms)是两种找法。前者看花长什么样，后者看资料里用到了哪一部分。试试[南瓜](https://louiseboo.github.io/FlavorFlora/#plant/P67/flower)、[茉莉](https://louiseboo.github.io/FlavorFlora/#plant/C35/flower)和[西红花](https://louiseboo.github.io/FlavorFlora/#plant/C80/origin)。图版供观察，请勿据图采食。
 
 ## 先遮住名字，认得出这两排叶子吗？
 
@@ -131,6 +143,10 @@
 
 ## 这本图鉴收了多少？
 
+每个主题都可以分步翻图。775 个主题从籽或核开始，27 个主题有逐幅导读。其余按现有图注呈现原株、部位、原料或加工对照。同一组照片可以来自不同样本，菌藻和复配原料另按各自形态编排。
+
+在图鉴里切换「柔光 / 原色」，或点开一幅图查看原色全图。页脚「资料来源」可下载署名表，按主题查找原图网址与许可。
+
 | 可以翻到的内容 | 本版收录 |
 | --- | --- |
 | [图文主题](docs/folios.tsv) | 1,861 个，其中 577 个标有香草或香辛料 |
@@ -178,6 +194,7 @@ npm test
 npm run build
 npm run verify
 npm run verify:a11y
+npm run verify:photos
 ```
 
 本地运行 `npm run build:folder` 会在 `.cache/` 下生成独立文件夹，终端最后一行会列出位置。常规构建同时生成静态网站 `dist/` 和离线单文件 `食趣园.html`。用 `npm run preview` 预览静态站。触控测试可另运行 `npx playwright install webkit` 和 `ENGINE=webkit npm run verify`。

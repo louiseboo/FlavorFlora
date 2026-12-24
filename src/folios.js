@@ -1,3 +1,4 @@
+import { printAttrs, frontPlates } from './print'
 import {picturePath} from './picture-path.js'
 import {partMatch, partTerms} from './part-names'
 import {originGuide} from './origin-checks'
@@ -164,7 +165,7 @@ export function sampleCard(p,lazy,query){
  const region=match.source?.startsWith('food/')?'美国成分表':match.source?.startsWith('local/')?'台湾地区成分表':'形态对照'
  const action=match.source?'openSample:'+p.key+':'+match.source.replace('/',':'):'openPart:'+p.key+':'+id
  return `<button type="button" class="opencard expandedCard" data-act="${action}">
-   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(id)}"></span>
+   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" ${printAttrs(id)} src="${picture(id)}"></span>
    <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${region}</span>
    <span class="cardtext"><strong>${esc(match.title)}</strong><span class="en" lang="en">${esc(match.original || p.en || p.sci)}</span></span>
    <span class="tags"><span>${esc(p.name)} · 同一详卡</span></span>
@@ -176,14 +177,15 @@ export function cardBody(p,lazy,medicine=false){
  const title=med||p.name
  // A sauce may be illustrated with a raw ingredient or a related dish.
  // Keep the qualifier next to the image and tied to that particular photo.
- const context=coverContext[p.key]
- const caption=context?.[0]===p.cover?`<span class="coverContext">${esc(context[1])}</span>`:''
+ const context=frontPlates[p.key]||coverContext[p.key]
+ const photo=frontPlates[p.key]?.[0]||p.cover
+ const caption=context?.[0]===photo?`<span class="coverContext">${esc(context[1])}</span>`:''
  const species=p.en||p.sci
  const sub=studyLabel(p.sci)||p.family||p.groups.find(n=>n!=='药食同源')||p.group
  const labels=p.notes.length?p.notes:p.parts.slice(0,3)
  const line=labels.length?labels:[(p.count+illustrations(p).length)+' 幅图版']
- return `<button type="button" class="opencard expandedCard" data-act="${attr}" title="查看${esc(title)}">
-   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" src="${picture(p.cover)}">${caption}</span>
+ return `<button type="button" class="opencard expandedCard" data-act="${attr}" ${photo!==p.cover?`data-image-key="${photo}"`:''} title="查看${esc(title)}">
+   <span class="art"><img ${lazy?'loading="lazy"':''} alt="" ${printAttrs(photo)} src="${picture(photo)}">${caption}</span>
    <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${esc(sub)}</span>
    <span class="cardtext"><strong>${esc(title)}</strong>${species?`<span class="en" lang="${p.en?'en':'la'}">${esc(species)}</span>`:''}</span>
    <span class="tags">${line.map(n=>'<span>'+esc(n)+'</span>').join('')}</span>

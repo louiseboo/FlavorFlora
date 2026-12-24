@@ -19,8 +19,9 @@ for (const line of notes.trim().split('\n')) {
   const name = volume.get(key)?.sci
   if (!name || families.has(name) || !title || !note || byName.get(name).length < 2)
     throw new Error('核对来源对照 ' + key)
-  families.set(name, { title, note, subjects: byName.get(name) })
+  families.set(name, { key, title, note, subjects: byName.get(name) })
 }
+export const originText=p=>families.get(p.sci)
 export function peerPlates(p) {
   return families.get(p.sci)?.subjects.filter(other => other !== p) || []
 }

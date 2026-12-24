@@ -1,3 +1,9 @@
+import {trail, setPlant, plantShell, plantAddress, plantView, pageHeading} from './growing'
+import {options as atlasOptions, referenceBar, takeAddress, readTaking, filterHint} from './atlas-controls'
+import {belongs,partName,trailLink,pathsFor} from './plant-map'
+import {plantRecords,plateArchive} from './reader'
+import {downloadSources} from './credit-list'
+import {website} from './edition'
 import {changePowder} from './powder'
 import {blendMatch,jumpBlend} from './blends'
 import './blends.css'
@@ -28,7 +34,7 @@ import './lens.css'
 import {sectionTeaser,showScan,loadScan,pickSlice,moveSlice,scanPath} from './sections'
 import {nutletCatalog,changeNutlet,restoreNutlets,currentNutlets} from './nutlets'
 import {seedRuler,measureSeed} from './seed-size'
-import {plateChoices,lensControl,matchingPlate,mediumControl,formCard,plateAddress,readPlateAddress} from './lens'
+import {plateChoices,matchingPlate,mediumControl,formCard,plateAddress,readPlateAddress} from './lens'
 import './chemistry.css'
 import './portion.css'
 import './sections.css'
@@ -48,22 +54,26 @@ import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
 import {diagramChange,data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,nutrientTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,attachedFolio,recordByUid,recordPath,taxonIndex} from './atlas'
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
+import './print.css'
+import './growing.css'
 import {recoverImages} from './image-recovery'
 recoverImages()
+document.documentElement.dataset.photos=read('original-photos',false)?'original':'print'
 const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
 const saved=new Set(read('stars',[]).filter(i=>savedPlate(i)))
 const savedCount=()=>saved.size+markCount()
-const pages={pantry:'食材总索引',home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
-const categories=['全部','香草','香辛料','蔬菜','水果','谷豆','菌藻','饮品','辅料','药食同源',sharedKey]
+const pages={plant:'生长与取用',pantry:'食材总索引',home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
 const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
 const terms=new Map(folios.map(p=>[p.key,[...fields(p),...p.groups,...searchFields(p)].map(norm)]))
-const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',look:'',art:'any',panel:false,limit:20})
+const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',take:'',look:'',art:'any',panel:false,limit:20})
 let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,request=0
 const pageHash=()=>location.hash.slice(1).split(/[/?]/)[0]
 function address(){
+ if(page==='plant')return plantAddress()
  if(page==='home'&&f.look)return plateAddress(f)
  if(page==='home'&&f.group===sharedKey)return regionAddress(f)
+ if(page==='home'&&f.take)return takeAddress(f)
  const base=page==='journal'?issueRoute():page==='pantry'&&shelf.topic?'pantry/'+shelf.topic:page==='atlas'&&atlas.tab!=='crops'?'atlas/'+atlas.tab:page
  const q=page==='pantry'?shelf.query:page==='atlas'?atlas.query:''
  return '#'+base+(q?'?'+new URLSearchParams({q}):'')
@@ -89,7 +99,7 @@ const saveQuery=()=>writeAddress(address(),true)
 const brand='<a href="#home" class="brand" data-act="go:home" aria-label="食趣园，回到封面"><span>食趣园</span></a>'
 const inLab=()=>['lab','wheel','balance','molecules'].includes(page)
 function nav(){
- const section=inLab()?'lab':page==='board'?'home':page==='pantry'?'atlas':page
+ const section=inLab()?'lab':['board','plant'].includes(page)?'home':page==='pantry'?'atlas':page
  const sections=['home','atlas','lab','quiz'].map(id=>{
    const cmd=id==='home'?'browse':'go:'+id
    return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
@@ -120,10 +130,10 @@ $('footer').innerHTML=`<div class="wrap foot">
 function home(){
  return cover()+`<section class="wrap explore" id="explore" aria-labelledby="catalogTitle">
    <div class="sectionbar">
-    <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${amount(folios.length)}</small></h2>
+    <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${amount(folios.length)} 张</small></h2>
     <form class="finder" role="search">
       ${icon('Search',20)}
-      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜香草、蔬菜、香气或学名" value="${esc(f.q)}">
+      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜植物、食用部位、风味或学名" value="${esc(f.q)}">
       <button class="submit" aria-label="搜索">${icon('ArrowRight',20)}</button>
     </form>
     <div class="tools">
@@ -132,12 +142,8 @@ function home(){
       ${btn('filter','筛选'+icon('SlidersHorizontal',16),'filter '+(f.panel?'on':''))}
     </div>
    </div>
-   <div class="indexLine">
-     <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(catalogTotal)} 条</small> ${icon('ArrowRight',16)}</a>
-     <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/detail" data-act="visitDetails">局部放大${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/micro" data-act="visitMicro">显微镜${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/model" data-act="visitModels">3D 标本${icon('ArrowRight',14)}</a></div>
-     <a href="#atlas/med" data-act="topic:med">食药物质选录 <small>${herbs.length} 项</small> ${icon('ArrowRight',16)}</a>
-   </div>
    <div id="options"></div><div id="list"></div>
+   ${referenceBar(catalogTotal)}
  </section>`
 }
 const namesView=()=>f.group===sharedKey&&f.names&&!f.look
@@ -145,7 +151,7 @@ function getList(){
  const q=norm(f.q)
  const a=folios.filter(p=>
   (f.group==='全部'||(f.group===sharedKey?overlap(p.key,f.market):p.groups.includes(f.group)))&&
-  (!f.look||matchingPlate(p,f))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
+  belongs(p,f.take)&&(!f.look||matchingPlate(p,f))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
   (!q||terms.get(p.key).some(t=>t.includes(q))||(f.look==='blends'&&blendMatch(p.key,q))||(namesView()&&nameMatch(p,samplesOf(p.key),f.q))))
  if(q){
   const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
@@ -156,7 +162,7 @@ function getList(){
 function filters(){
  const field=(k,items,title)=>select(k,title,unique(folios.flatMap(items)).filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh')),f[k])
  const last=$('.categories')?.scrollLeft||0
- $('#options').innerHTML='<div class="categories" aria-label="食材分类">'+categories.map(n=>'<button data-act="group:'+n+'" aria-pressed="'+(n===f.group)+'" class="cat">'+n+'</button>').join('')+lensControl(f)+'</div>'+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'所有部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
+ $('#options').innerHTML=atlasOptions(f)+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'细分部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
  $('.categories').scrollLeft=last
  const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family))
 }
@@ -177,8 +183,8 @@ function openForm(p){
 }
 function homeCards(rows){
  const med=f.group==='药食同源'
- if(!f.look)return cards(rows,saved,med,f.q)
- return rows.map((p,i)=>`<article class="card">${heart(p,saved)}${formCard(p,matchingPlate(p,f),i>7,med)}</article>`).join('')
+ if(!f.look)return cards(rows,saved,med,f.q,true)
+ return rows.map((p,i)=>`<article class="card">${heart(p,saved)}${formCard(p,matchingPlate(p,f),i>7,med)}${med?"":trailLink(p.key,true)}</article>`).join('')
 }
 function list(){
  clearTimeout(searchWait)
@@ -196,19 +202,19 @@ function list(){
    })
    return
   }
- }else if(pageHash()==='plates'||pageHash()==='regions'||f.group===sharedKey)writeAddress(address(),true)
- const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.family||f.look)
- const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model','blends'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
+ }else if(['plates','regions','parts'].includes(pageHash())||f.group===sharedKey||f.take)writeAddress(address(),true)
+ const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.take||f.family||f.look)
+ const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model','blends'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,partName(f.take),f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
  const advisory=f.look==='blends'?'<p class="partHelp">选一份调味料，点开原料图看它来自植物的哪个部位。也可以在搜索框里输入「丁香」或「芫荽籽」，查有哪些配方用到它。每份配料图都标明出处，同名产品用料可能不同。</p>':isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'?
   (f.art==='study'?'':seedRuler(ps,findImage)+sectionTeaser(ps))+
   (f.art==='source'?'':nutletCatalog(ps)):''
- const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
+ const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.take&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
  const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">选录中国食药物质目录中的植物、菌藻及其制品。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列 '+otherSpiceCount+' 张辨名与相关食材卡。'+btn('visitBlends','拆开香料包 '+icon('ArrowRight',16),'textbutton')+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
- $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
+ $('#list').innerHTML=results+filterHint(f)+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
  (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 食药物质选录 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
@@ -224,10 +230,56 @@ function refreshSaved(){
  nav()
  if(page==='saved'){main.innerHTML=savedScreen();showMarks(refreshSaved)}
 }
+// A plant address points to an observed stage. Changing an image updates the
+// link in place. Back returns to the previous plant or filtered index.
+let returnTo=null
+function enterPlant(key,stage){
+ if(!volume.has(key))return
+ if(page!=='plant')returnTo=page==='home'?{state:{...f},top:window.scrollY,key}:null
+ setPlant(key,stage)
+ go('plant')
+}
+async function paintPlant(){
+ const host=$('#journey'),key=trail.key
+ if(!host)return
+ if(!foliosReady()){
+  try{await loadFolios(getCatalog)}catch{
+   if(host.isConnected)host.innerHTML=empty('这组图版还没载入','请检查网络，或打开离线版。',btn('retryPlant','重新加载','textbutton'))
+   return
+  }
+ }
+ if(!host.isConnected||page!=='plant'||trail.key!==key)return
+ host.innerHTML=plantView(...plantRecords(key))
+}
+function changePlantStep(position,target){
+ if(!Number.isInteger(position)||!pathsFor(trail.key)[position]||!foliosReady())return
+ trail.at=position
+ writeAddress(plantAddress(),true)
+ document.title=pageHeading()+' · 食趣园 FlavorFlora'
+ $('.plantAddress')?.remove()
+ paintPlant()
+ const which=target?.closest?.('.growingPager')?(target.getAttribute('aria-label')||''):''
+ const button=which?$('.growingPager [aria-label="'+which+'"]:not(:disabled)'):null
+ const next=button||$('.bud[aria-current="step"]')
+ next?.focus({preventScroll:true})
+ const lead=$('.growingLead')
+ if(lead&&lead.getBoundingClientRect().top<-70)lead.scrollIntoView({block:'start',behavior:'instant'})
+}
+async function copyPlant(){
+ const share=website+plantAddress()
+ try{await navigator.clipboard.writeText(share);toast('已复制这幅图版的链接')}
+ catch{
+  $('.plantAddress')?.remove()
+  $('.readerLine').insertAdjacentHTML('afterend','<input readonly class="plantAddress" aria-label="复制图版地址">')
+  const input=$('.plantAddress')
+  input.value=share;input.select()
+ }
+}
 function render(){
  document.body.dataset.page=page
- nav();main.innerHTML=({home,pantry:pantryScreen,journal:feature,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
+ nav();main.innerHTML=({home,plant:plantShell,pantry:pantryScreen,journal:feature,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
  if(page==='home'){filters();list()}
+ if(page==='plant'){pages.plant=pageHeading();paintPlant()}
  if(page==='balance')moveScale(balance.count)
  if(page==='atlas')atlasResults(true)
  if(page==='pantry'&&shelf.topic)pantryResults()
@@ -552,6 +604,42 @@ document.addEventListener('click',async e=>{
  e.preventDefault()
  const [act,k,b,right]=el.dataset.act.split(':'),i=Number(k)
  switch(act){
+ case 'plant':enterPlant(k,b);break
+ case 'plantStep':changePlantStep(i,el);break
+ case 'backFromPlant':{
+  const prev=returnTo
+  returnTo=null
+  f=prev?.state||base()
+  go('home',false)
+  if(prev&&prev.top>document.querySelector('.hero').offsetHeight*.52){
+   window.scrollTo({top:prev.top,behavior:'instant'})
+   const anchor=$('.grid [data-act="plant:'+prev.key+'"]')
+   if(anchor)anchor.focus({preventScroll:true})
+   else $('#catalogTitle').focus({preventScroll:true})
+  }else{
+   scrollExplore();$('#catalogTitle').focus({preventScroll:true})
+  }
+  break
+ }
+ case 'openGrowth':{
+  const pos=findImage(k,b)
+  if(pos!=null)zoomFolio(k,pos)
+  break
+ }
+ case 'copyPlant':await copyPlant();break
+ case 'retryPlant':await paintPlant();break
+ case 'album':if(volume.has(k))openPanel({type:'folio',id:k,forms:true,imageKey:pathsFor(k)[trail.at]?.[1]});break
+ case 'light':{
+  const original=document.documentElement.dataset.photos!=='original'
+  document.documentElement.dataset.photos=original?'original':'print'
+  save('original-photos',original)
+  for(const control of document.querySelectorAll('[data-act="light"]')){
+    control.setAttribute('aria-pressed',String(original))
+    $('span',control).textContent=original?'原色':'柔光'
+  }
+  toast(original?'预览已切换为原色':'预览已切换为柔光')
+  break
+ }
  case 'showScan':showScan(dialog);break
  case 'retryScan':loadScan(el.closest('[data-scan]'),getCatalog);break
  case 'scanStep':case 'scanAxis':case 'scanCenter':case 'scanLine':moveSlice(el,act,k);break
@@ -613,6 +701,16 @@ document.addEventListener('click',async e=>{
   break
  case 'print':showPrint(i);break
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break
+ case 'photoSources':{
+  el.disabled=true
+  el.setAttribute('aria-busy','true')
+  try{
+   if(!foliosReady())await loadFolios(getCatalog)
+   if(el.isConnected&&dialog.open)downloadSources(...plateArchive())
+  }catch{toast('图册署名暂时无法载入，请重试')}
+  finally{el.disabled=false;el.removeAttribute('aria-busy')}
+  break
+ }
  case 'about':openPanel({type:'about'});break
  case 'letter':openPanel({type:'letter'});break
  case 'copyPlate':if(byId(i))await copyPlate(byId(i),el);break
@@ -627,7 +725,7 @@ document.addEventListener('click',async e=>{
  case 'close':hide();break
  case 'back':openPanel(historyStack.pop(),false);break
  case 'heart':toggle(volume.has(k)?k:i);break
- case 'folio':if(volume.has(k))openPanel({type:'folio',id:k});break
+ case 'folio':if(volume.has(k))openPanel({type:'folio',id:k,imageKey:el.dataset.imageKey});break
  case 'material':{
   const p=volume.get(k), slide=+b
   if(p&&Number.isInteger(slide)&&slide>=0&&slide<p.count)openPanel({type:'folio',id:k,slide})
@@ -782,8 +880,25 @@ document.addEventListener('click',async e=>{
  case 'exploreEarth':setTab('world');atlas.geo=true;go('atlas');break
  case 'mark':toggleMark(active.tab,active.id);refreshSaved();break
  case 'fetchMarks':showMarks(refreshSaved);break
- case 'group':f.group=k;f.market='';f.names=false;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
+ case 'group':{
+  f.group=k;f.market='';f.names=false;f.limit=20
+  if(k===sharedKey)f.take=''
+  filters();list()
+  const selected=$('.cat[aria-pressed=true]')
+  selected?.focus({preventScroll:true})
+  selected?.scrollIntoView({block:'nearest',inline:'nearest'})
+  break
+ }
  case 'filter':f.panel=!f.panel;filters();break
+ case 'observe':
+  if(Object.hasOwn(plateChoices,k)){
+   setLook(f.look===k?'':k)
+   $('[data-act="observe:'+k+'"]')?.focus({preventScroll:true})
+  }
+  break
+ case 'takeFlower':
+  f.take='blossoms';f.look='';f.art='any';f.limit=20
+  filters();list();$('#takePart').focus({preventScroll:true});break
  case 'random':{
   const p=rnd(getList().filter(canExplore))
   if(p&&f.look)openForm(p)
@@ -823,7 +938,7 @@ document.addEventListener('click',async e=>{
  case 'moreAtlas':atlas.limit+=36;atlasResults();break
  case 'resetAtlas':setTab(atlas.tab);saveQuery();render();break
  case 'formRoot':openPanel({type:'record',tab:'forms',id:formRoot()});break
- case 'quick':openPanel({type:'record',tab:k,id:+b});break
+ case 'quick':openPanel({type:'record',tab:k,id:+b,imageKey:el.dataset.imageKey});break
  case 'record':openPanel({type:'record',tab:active?.tab||atlas.tab,id:i});break
  case 'retryAtlas':atlasResults(true);break
  case 'family':switchAtlas('world','',k);break
@@ -905,6 +1020,12 @@ document.addEventListener('change',({target})=>{
   if(id==='shelfGroup')shelf.section=value
   shelf.limit=36;pantryResults()
  }
+ if(id==='plantPicker'&&volume.has(value))enterPlant(value)
+ if(id==='takePart'){
+  if(f.group===sharedKey){f.group='全部';f.market='';f.names=false}
+  f.take=partName(value)?value:''
+  f.limit=20;filters();list();$('#takePart').focus({preventScroll:true})
+ }
  if(id==='look')setLook(value)
  if(['part','family','flavor'].includes(id)){f[id]=value;f.limit=20;filters();list()}
  if(id==='cat'||id==='reg'||id==='area'){atlas[id]=value;if(id==='reg')atlas.area='';atlas.limit=36;atlasResults()}
@@ -980,6 +1101,10 @@ window.addEventListener('keydown',e=>{
   }
  }
  if(dialog.open||zoom.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+ if(page==='plant'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)&&!e.target.closest?.('details')){
+  const pos=e.key==='Home'?0:e.key==='End'?pathsFor(trail.key).length-1:trail.at+(e.key==='ArrowRight'?1:-1)
+  e.preventDefault();changePlantStep(pos,e.target);return
+ }
  if(e.key==='/'){e.preventDefault();$('.findNav').click()}
  if(page==='quiz'&&/^[1234]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
 })
@@ -1018,11 +1143,27 @@ function openAddress(event){
  request++
  const route=pageHash()
  if(route==='main')return
+ if(route==='plant'){
+  const [,key,stage]=location.hash.split('/')
+  if(dialog.open)hide(false)
+  setPlant(key||'C79',stage)
+  page='plant';writeAddress(plantAddress(),true)
+  render();window.scrollTo({top:0,behavior:'instant'})
+  return
+ }
+ if(route==='parts'){
+  if(dialog.open)hide(false)
+  const state=readTaking(location.hash)
+  page='home';f={...base(),...state}
+  f.panel=Boolean(f.part||f.flavor||f.family)
+  writeAddress(address(),true);render();scrollExplore();return
+ }
  if(route==='plates'){
   const restored=readPlateAddress(location.hash)
   if(dialog.open)hide(false)
   page='home'
   f={...base(),...restored}
+  if(!partName(f.take)||f.group===sharedKey)f.take=''
   if(!markets.includes(f.market))f.market=''
   f.panel=Boolean(f.part||f.flavor||f.family)
   render();scrollExplore();return
@@ -1073,6 +1214,20 @@ function openAddress(event){
  }
  go(route||'home')
 }
+let growthTouch
+main.addEventListener('touchstart',e=>{
+ growthTouch=e.target.closest?.('.growingPrint')&&e.touches.length===1?e.touches[0]:null
+},{passive:true})
+main.addEventListener('touchcancel',()=>{growthTouch=null})
+main.addEventListener('touchend',e=>{
+ const start=growthTouch
+ growthTouch=null
+ if(!start||e.touches.length||!e.changedTouches.length||page!=='plant')return
+ const finger=e.changedTouches[0],dx=finger.clientX-start.clientX,dy=finger.clientY-start.clientY
+ if(Math.abs(dx)<Math.max(48,Math.abs(dy)*1.6))return
+ if(e.cancelable)e.preventDefault()
+ changePlantStep(trail.at+(dx>0?-1:1))
+},{passive:false})
 window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
 if(!pageHash()||['home','main'].includes(pageHash()))nextIssue(true)

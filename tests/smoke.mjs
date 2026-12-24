@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {preview} from 'vite'
 import {medicineCSV} from '../src/medicine-csv.js'
 import fs from 'node:fs'
+import {walk} from './plant-reader.mjs'
 import {retryPhotos} from './image-recovery.mjs'
 const engine=process.env.ENGINE||'chromium'
 // macOS WebKit is exercised via touch. Chrome and Firefox use mouse input.
@@ -1455,6 +1456,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
   assert.equal(await page.locator('.grid .card').count(),1)
   assert.doesNotMatch(await page.locator('main').innerText(),/动物食材|牛奶|牛肉|牡蛎|蜂蜜|找不到原记录/)
  }
+ await walk(page,interact)
  await page.close()
 }
 assert.deepEqual(errors,[])

@@ -1,3 +1,4 @@
+import {trailLink} from './plant-map'
 import {powderStudy} from './powder'
 import { waterLine } from './moisture'
 import { sampleState } from './sample-basis'
@@ -34,6 +35,15 @@ import {illustrations,drawStudy} from './studies'
 
 let book,registry,chemistry,constituents
 export const ready=()=>!!book
+export const plateArchive=()=>[book,registry]
+export function plantRecords(key) {
+ const p=volume.get(key),d=book[key]
+ // A species-level use flag cannot diagnose a particular food or photograph.
+ const caution=d.risk&&!d.caution&&!seedWarning(p.sci)&&!studyLabel(p.sci)
+   ?'用途资料也收录了这种植物的非食用风险。请核对品种、部位和处理方式，勿依据图版采食。'
+   :warningFor(p,d)
+ return [book,registry,caution]
+}
 export const samplesOf=key=>book?.[key]?.samples
 export const galleryOf=key=>book?.[key]?.photos
 export async function loadFolios(load){
@@ -368,6 +378,9 @@ function legal(p,tab){
  const line=`中国食药物质 · ${esc(r.name)} · ${r.year} 年`
  return `<div class="articleLaw">${same?`<b>${line}</b>`:btn('quick:med:'+p.medIndex,line+icon('ChevronRight',15),'textbutton')}<p>${advice}列名不延伸至其他部位、提取物或所有加工形态。</p></div>`
 }
+function warningFor(p,d){
+ return seedWarning(p.sci)||(d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
+}
 export function folioHtml(p,{record,close,back,heart,slide}){
  const d=book[p.key],old=byId(p.legacy)
  const {tab,row,title,sub,body,source,mark}=record||{}
@@ -386,7 +399,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
  const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis','Plukenetia volubilis','Prunus mira','Prunus × dasycarpa','Xanthoceras sorbifolium'].includes(p.sci)||['husk','hijiki'].includes(d.caution)
  const naturalHistory=hazard||study==='作物观察'
- const note=hazard|| (d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
+ const note=warningFor(p,d)
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
  <div class="folioTop">
@@ -404,6 +417,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${current&&['food','composition','local'].includes(tab)?`<p class="sampleArtNote">${esc(sampleCaptions[tab+'/'+uid]||'图像用于认识食材。营养数值对应原表所列样品。')}</p>`:''}
   ${record?.quantity||''}
   ${sampleNote(tab,uid,volume,p.key)}
+  ${trailLink(p.key)}
   <div class="paperNav">${rowBtn}${samplesBtn}${blendJump(p.key)}${sectionButton(p.key)}${nutletJump(p.key)}${old?btn('item:'+old.id,'互动图鉴 · '+esc(old.name)+icon('ArrowRight',14),'paperJump'):''}</div>
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}

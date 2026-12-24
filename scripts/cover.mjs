@@ -17,7 +17,7 @@ const browser = await chromium.launch(
 )
 const page = await browser.newPage({
   viewport: { width: 1280, height: 640 },
-  deviceScaleFactor: 2,
+  deviceScaleFactor: 1,
   reducedMotion: 'reduce',
 })
 const css = `
@@ -29,9 +29,10 @@ const css = `
   .spread img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 47%}
   .jacket .intro{border-top:2px solid;display:flex;flex-direction:column;
     align-items:start;justify-content:center;gap:1.25vw;padding-bottom:.9vw}
-  .intro h1{font:610 6vw/1.25 var(--display);margin:0 0 .35vw -.04em}
+  .intro h1{font:610 6vw/1.25 var(--display);margin:0 0 .15vw -.04em}
+  .intro .seedmark{width:100%;max-width:12vw;margin-bottom:.5vw}
   .intro p{font:500 2.1vw/1.4 var(--display)}
-  .intro small{font:470 1.48vw/1.5 var(--display);letter-spacing:.02em}
+  .intro small{font:450 1.36vw/1.5 var(--sans);letter-spacing:.05em;color:var(--brass)}
   .jacket figcaption{display:flex;justify-content:space-between;align-items:center;
     height:3.8vw;font:500 1.32vw/1 var(--roman)}
 `
@@ -42,7 +43,10 @@ async function render(file, width, height) {
     await document.fonts.ready
     if (document.documentElement.scrollHeight > innerHeight) throw Error('Cover text overflow')
   })
-  const image = await page.screenshot({ animations: 'disabled' })
+  const image = await page.screenshot({ animations: 'disabled', scale:'css' })
+  // Catch duplicated GPU tiles after resizing the repository preview.
+  const tile = left=>sharp(image).extract({left,top:0,width:width/2,height:height/2}).raw().toBuffer()
+  if ((await tile(0)).equals(await tile(width/2))) throw Error('Repeated preview tile in '+file)
   const info = await sharp(image).resize(width, height).png({ compressionLevel: 9 }).toFile(file)
   console.log(file, info.width, info.height, info.size)
 }
@@ -52,6 +56,17 @@ async function renderExamples(address) {
     viewport: { width: 1440, height: 1110 },
     reducedMotion: 'reduce',
   })
+  await demo.goto(address + '#plant/C79/seed')
+  const opening=demo.locator('.growingSheet')
+  await opening.waitFor()
+  const shot=await opening.evaluate(async node=>{
+    await document.fonts.ready
+    await Promise.all([...node.querySelectorAll('.growingLead img,.branches img')].map(img=>img.decode()))
+    const {x,y,width}=node.getBoundingClientRect()
+    const bottom=node.querySelector('.branches').getBoundingClientRect().bottom
+    return {x:x-18,y:y-18,width:width+36,height:bottom-y+36}
+  })
+  await demo.screenshot({path:'docs/coriander.png',clip:shot})
   await demo.goto(address + '#board')
   const board = demo.locator('.board')
   await board.waitFor()
@@ -116,9 +131,10 @@ try {
   const paper = await page.evaluate(() => {
     const masthead = document.querySelector('.masthead')
     const fruit = document.querySelector('.coverPhoto img')
+    const seed = document.querySelector('.seedmark')
     document.body.innerHTML = `<figure class="jacket">
       <div class="spread"><div class="intro">
-        <small>写给大人和孩子的食物图鉴</small>
+        <small>从一粒种子开始，认识餐桌上的植物</small>
         <h1>食趣园</h1>
         <p>懂得吃，是一种高级的审美。</p>
       </div></div>
@@ -126,6 +142,7 @@ try {
     </figure>`
     document.querySelector('.jacket').prepend(masthead)
     document.querySelector('.spread').prepend(fruit)
+    document.querySelector('.intro').prepend(seed)
     return getComputedStyle(document.body).getPropertyValue('--paper').trim()
   })
   await render('public/social.png', 1280, 640)
@@ -137,7 +154,7 @@ try {
     ${sprout.replace('<svg ', '<svg x="25" y="25" width="130" height="130" ')}
   </svg>`
   await sharp(Buffer.from(icon)).png().toFile('public/apple-touch-icon.png')
-  await renderExamples(address)
+  if(!process.argv.includes('--cover-only')) await renderExamples(address)
 } finally {
   await browser.close()
   await server.close()

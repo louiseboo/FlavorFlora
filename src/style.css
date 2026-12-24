@@ -11,8 +11,27 @@
   font-display: swap;
   font-weight: 420 680;
 }
+@font-face {
+  font-family: 'Flora Leaf';
+  src: url('/fonts/leaf.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400 750;
+}
+@font-face {
+  font-family: 'Flora Sans';
+  src: url('/fonts/sans.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: 'Flora Italic';
+  src: url('/fonts/italic.woff2') format('woff2');
+  font-weight: 400 650;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
-  --paper: #f8f5ea;
+  --paper: #f9f7ef;
   --surface: #fcfaf2;
   --line: #d4d4c3;
   --divider: #b5beac;
@@ -29,9 +48,12 @@
   --heart: #af3431;
   --gutter: clamp(15px, 4.4vw, 26px);
   --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
-  --display: 'Journal Song', var(--serif);
-  --roman: 'Journal Roman', Georgia, serif;
-  --sans: 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --display: 'Flora Leaf', 'Journal Song', var(--serif);
+  --sans: 'Flora Sans', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --roman: var(--sans);
+  --mast: 'Journal Roman', Georgia, serif;
+  --italic: 'Flora Italic', Georgia, var(--display);
+  --brass: #79562e;
   --focus: 0 0 0 3px #19433420;
   --head-height: 68px;
 }
@@ -43,7 +65,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 body.locked,
@@ -524,9 +546,11 @@ input::placeholder {
 }
 .sectionbar h2 small,
 .sectionbar h1 small {
-  font: 500 0.48em/0.95 var(--roman);
-  vertical-align: super;
-  letter-spacing: 0.02em;
+  font: 450 0.4em/1.5 var(--sans);
+  color: var(--muted);
+  vertical-align: baseline;
+  letter-spacing: .015em;
+  white-space: nowrap;
 }
 .finder {
   border-bottom: 1px solid var(--divider);
@@ -681,7 +705,7 @@ input::placeholder {
   font: 600 clamp(24px, 1.95vw, 35px)/1.2 var(--display);
 }
 .en {
-  font: 500 clamp(16px, 1.3vw, 22px)/1.16 var(--roman);
+  font: italic 500 clamp(17px, 1.4vw, 24px)/1.16 var(--italic);
   overflow-wrap: anywhere;
   letter-spacing: -0.02em;
 }

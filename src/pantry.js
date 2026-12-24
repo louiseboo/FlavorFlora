@@ -228,6 +228,14 @@ function indexPage() {
       <p>全库 ${amount(catalogTotal)} 条记录，另有 ${amount(folios.length)} 张图文详卡。<br>其中 ${amount(nutrientTotal)} 份成分样本可在 ${amount(nutrientTopics)} 张卡里按地区、部位和做法对照。</p>
       <a data-act="go:atlas" href="#atlas">浏览 ${Object.keys(tabs).length} 个资料库 ${icon('ArrowRight', 16)}</a>
     </div>
+    <section class="originChapters" aria-label="从一粒种子开始">
+      <h2>从一粒种子开始</h2>
+      <div>
+        <a href="#plant/C79/seed" data-act="plant:C79:seed">香菜的叶与籽 ${icon('ArrowRight',16)}</a>
+        <a href="#plant/P67/seed" data-act="plant:P67:seed">南瓜的花与果 ${icon('ArrowRight',16)}</a>
+        <a href="#plant/C87/seed" data-act="plant:C87:seed">一粒大豆的去向 ${icon('ArrowRight',16)}</a>
+      </div>
+    </section>
     <div class="indexGrid">${Object.entries(topics)
       .map(([t, title]) => {
         const [, id] = copy[t],

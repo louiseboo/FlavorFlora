@@ -10,6 +10,16 @@ I work in food R&D. Questions like this are my favorite part of the job. I built
 
 The atlas is in **Simplified Chinese**. You can search by an English name or a scientific name, such as *Coriandrum sativum*.
 
+## Follow one plant from the field to the kitchen
+
+[Open the nine coriander plates](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed). Follow the leaves up the stem to the white flowers, then look for the tiny green fruits. Compare a sprig of cilantro with the dried leaves and ground spice.
+
+<a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img src="docs/coriander.png" width="100%" alt="Coriander fruits, leaves and flowers alongside fresh and dried cilantro and ground coriander."></a>
+
+[Image credits](SOURCES.md#香菜图版) · [Squash blossoms](https://louiseboo.github.io/FlavorFlora/#plant/P67/flower) · [Soybeans and tofu](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed) · [Saffron corms](https://louiseboo.github.io/FlavorFlora/#plant/C80/origin)
+
+Every illustrated topic has a sequence of related plates. Of these, 775 open with a seed, kernel or seed-like fruit. Twenty-seven have individual captions written for each stop. [Flowers in the field](https://louiseboo.github.io/FlavorFlora/#plates/all/flower) and [ingredients that use flowers](https://louiseboo.github.io/FlavorFlora/#parts/blossoms) are separate searches. Tap an image to see the full frame in its original colors. The sources dialog offers a downloadable CSV of album and feature credits.
+
 ## How much water is in 100 grams of coriander?
 
 [Fresh leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997) contain 92.2 grams of water per 100 grams. [Dried leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921) contain 7.30 grams. Try comparing both with [coriander fruits](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922) in the same table.
@@ -49,7 +59,7 @@ npm ci
 npm run dev
 ```
 
-Install a browser with `npx playwright install chromium` if Chrome is unavailable. Run `npm test`, `npm run build`, `npm run verify` and `npm run verify:a11y` in order. The build produces `dist/` and the self-contained `食趣园.html`.
+Install a browser with `npx playwright install chromium` if Chrome is unavailable. Run `npm test`, `npm run build`, `npm run verify` and `npm run verify:a11y` in order. Run `npm run verify:photos` to check image decoding, attribution records and preview settings locally. The build produces `dist/` and the self-contained `食趣园.html`.
 
 [Source code under MIT](LICENSE) · [Credits and separate data licenses](SOURCES.md) · [Contributing](CONTRIBUTING.md)
 

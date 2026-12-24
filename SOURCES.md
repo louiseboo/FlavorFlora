@@ -217,11 +217,33 @@ The MIT license covers original software and developer documentation. Data, edit
 - 896 种植物的观测性状来自 SAGHAS 转录的 [Joswig 等（2022）](https://doi.org/10.1038/s41559-021-01616-8)生态区观测汇总，未采用估算补值。
 - [Flora Codex, LLC](https://github.com/floracodex/wgsrpd-geojson/releases/tag/v1.0.0) 的植物地理区边界，CC BY 4.0，基于 [TDWG WGSRPD](https://www.tdwg.org/standards/wgsrpd/) 与 [Natural Earth](https://www.naturalearthdata.com/)。项目对边界做了简化、投影和小岛标点，以 367 个区码关联分布。地理分布、驯化地点与当代产区分别解读。
 
+### 香菜图版
+
+[九幅图导读](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)与 [README 中的页面截图](docs/coriander.png)按下面的次序展示。图像缩放后转为 WebP。网页可以裁切预览，柔光模式对部分照片微调明暗、对比度和饱和度。放大时保留完整构图，不套用预览滤镜。各图分别遵循原许可。
+
+| 原作 | 作者或机构 | 许可 |
+| --- | --- | --- |
+| [Coriander Seeds.jpg](https://commons.wikimedia.org/wiki/File:Coriander_Seeds.jpg) | Sanjay Acharya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [A scene of Coriander leaves.JPG](https://commons.wikimedia.org/wiki/File:A_scene_of_Coriander_leaves.JPG) | Thamizhpparithi Maari | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Coriandrum sativum (coriander), closer view of small white flower umbels (SaatPilot).jpg](https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_%28coriander%29,_closer_view_of_small_white_flower_umbels_%28SaatPilot%29.jpg) | Steffen Bauer Saatpilot.de / Steffen Bauer SaatPilot | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Coriandrum sativum 003.JPG](https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_003.JPG) | H. Zell | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Coriander Green Seeds (Coriandrum sativum) in Shimla.jpg](https://commons.wikimedia.org/wiki/File:Coriander_Green_Seeds_%28Coriandrum_sativum%29_in_Shimla.jpg) | Sapna Sony | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Coriander Leaves - മല്ലിയില.jpg](https://commons.wikimedia.org/wiki/File:Coriander_Leaves_-_%E0%B4%AE%E0%B4%B2%E0%B5%8D%E0%B4%B2%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2.jpg) | Shijan Kaakkara | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Dried coriander in bamboo basket.jpg](https://commons.wikimedia.org/wiki/File:Dried_coriander_in_bamboo_basket.jpg) | Fumikas Sagisavas | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [EdibleSeed · Root/Coriander/S20241130_0002.jpg](https://data.mendeley.com/datasets/9xgk2vc3sv/2/files/e197944a-fea6-43bb-81f6-6a258ce1b406) | Mohammad Manzurul Islam, Shairin Akter Hashi, Swarna Rani Dey, Maisha Rahman, Md Rakibul Hasan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Echter Koriander (ganz und gemahlen).jpg](https://commons.wikimedia.org/wiki/File:Echter_Koriander_%28ganz_und_gemahlen%29.jpg) | Bangin | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+
+### 查阅和校验
+
+页脚「资料来源」导出的 CSV 逐条列出主题图册、初版详卡照片及食材特写的出处与许可。表中同一图像可对应多个不同主题。名录照片、CT 切片和份量对照另随各自的条目注明。
+
+`npm run verify:photos` 在本地检查图像能否解码、署名与许可字段、来源网址格式及预览设置，不向来源网站发起批量请求。少部分公有领域图像的原始元数据没有个人署名。新增照片时，可先用 `node tests/photos.mjs --measure .cache/measurements.json` 输出测量记录，再用 `node scripts/print-profiles.mjs .cache/measurements.json` 更新预览设置。图版顺序来自 [分步图注](src/seed-stories.js) 与原始图片标签。使用 `node scripts/plant-index.mjs` 更新索引。
+
 ## 字体和图标
 
-中文标题与特写正文使用 [Noto Serif SC](public/licenses/NotoSerifSC.txt)。刊名、英文题签与图版编号使用 [Fraunces](public/licenses/Fraunces.txt)。[子集脚本](scripts/typography.py) 提取字形并为子集重新命名，中文保留 420 至 680 的可变字重。两套字体均随网站和离线文件提供。界面和资料表格优先使用系统字体。
+中文标题与特写使用[朱雀仿宋 v0.212](https://github.com/TrionesType/zhuque/releases/tag/v0.212)（[许可](public/licenses/ZhuqueFangsong.txt)），缺字回退到 [Noto Serif SC](public/licenses/NotoSerifSC.txt) 与系统字体。正文、界面和数字使用 [Noto Sans SC](public/licenses/AtlasSans.txt)，学名斜体使用 [Cormorant Garamond](public/licenses/Cormorant.txt)，刊名使用 [Fraunces](public/licenses/Fraunces.txt)。[子集脚本](scripts/typography.py) 提取并重命名字形子集。网站与离线文件不依赖在线字体。
 
-早期版面使用的[霞鹜文楷](public/licenses/LXGWWenKai.txt)、[Cormorant Garamond](public/licenses/Cormorant.txt)、[Noto Sans SC](public/licenses/NotoSansSC.txt) 与 [Fredoka](public/licenses/Fredoka.txt) 仍保留在仓库中。各字体遵循 SIL Open Font License 1.1。界面图标使用 [Lucide](public/licenses/Lucide.txt)。
+早期版面使用的[霞鹜文楷](public/licenses/LXGWWenKai.txt)、[Noto Sans SC](public/licenses/NotoSansSC.txt) 与 [Fredoka](public/licenses/Fredoka.txt) 仍保留在仓库中。各字体遵循 SIL Open Font License 1.1。界面图标使用 [Lucide](public/licenses/Lucide.txt)。
 
 ## 如何纠错
 

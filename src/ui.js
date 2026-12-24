@@ -1,3 +1,4 @@
+import { printAttrs } from './print'
 import { coverPhoto } from './portraits'
 import {
   ArrowRight,
@@ -152,7 +153,7 @@ export const image = (p, cl = '', lazy = true) =>
 export function portrait(p, lazy = true) {
   const key = coverPhoto(p)
   const label = esc(p.name + ' · ' + photoInfo[key][0])
-  return `<img alt="${label}" src="${url('photos/' + key + '.webp')}" ${lazy ? 'loading="lazy"' : ''} draggable="false">`
+  return `<img ${printAttrs('p'+key)} alt="${label}" src="${url('photos/' + key + '.webp')}" ${lazy ? 'loading="lazy"' : ''} draggable="false">`
 }
 export const rnd = (arr) => arr[Math.floor(Math.random() * arr.length)]
 export function shuffle(arr) {

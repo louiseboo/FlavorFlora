@@ -46,7 +46,7 @@ const groups = {
 export function plateAddress(state) {
   const group = Object.keys(groups).find(k => groups[k] === state.group) || 'all'
   const query = new URLSearchParams()
-  for (const k of ['art', 'q', 'flavor', 'part', 'family', 'market']) {
+  for (const k of ['art', 'q', 'flavor', 'part', 'family', 'market','take']) {
     if (state[k] && !(k === 'art' && state[k] === 'any')) query.set(k, state[k])
   }
   return '#plates/' + group + '/' + state.look + (query.size ? '?' + query : '')
@@ -59,6 +59,7 @@ export function readPlateAddress(hash) {
   if (!Object.hasOwn(groups, group) || !Object.hasOwn(plateChoices, look)) return
   const art = Object.hasOwn(lenses, look) && Object.hasOwn(kinds, q.get('art')) ? q.get('art') : 'any'
   const state = { group: groups[group], look, art }
+  if(q.has('take'))state.take=q.get('take')
   for (const k of ['q', 'flavor', 'part', 'family', 'market']) state[k] = q.get(k) || ''
   return state
 }
@@ -66,7 +67,7 @@ export function readPlateAddress(hash) {
 export function lensControl(state) {
   const options = Object.entries(plateChoices).map(([key, [title]]) =>
     `<option value="${key}"${key === state.look ? ' selected' : ''}>${title}</option>`).join('')
-  const title = plateChoices[state.look]?.[0] || '看形态'
+  const title = plateChoices[state.look]?.[0] || '更多图版'
   return `<label class="lensChoice${state.look ? ' looking' : ''}"><span>${title}</span>${icon('ChevronDown', 14)}
     <select id="look" aria-label="${title}，按图像形态浏览"><option value="">默认图版</option>${options}</select></label>`
 }

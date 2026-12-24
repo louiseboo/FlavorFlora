@@ -19,7 +19,8 @@ export function firstPlate(photos, roles, diagram = false, skip) {
 }
 
 const stops = [
-  ['株', '原株'], ['部', '取材'], ['籽核', '籽实'], ['孢', '孢子'], ['芽', '芽苗'],
+  ['籽核', '籽实'], ['孢', '孢子'], ['芽', '芽苗'], ['株', '原株'], ['部', '取材'],
+  ['叶', '茎叶'], ['花穗', '花'], ['果壳', '果实'],
   ['鲜', '鲜品'], ['干', '干品'], ['粉', '研磨'], ['制', '加工'], ['微', '显微']
 ]
 
@@ -34,6 +35,13 @@ export function stopsFor(photos) {
     const { slide, role } = landing
     represented.add(slide)
     links.push({ slide, role, name })
+  }
+  // Reserve the dedicated harvest photo before matching secondary leaf roles.
+  const harvest = links.findIndex(item => item.name === '取材')
+  if(harvest !== -1){
+    const [item]=links.splice(harvest,1)
+    const firstUse=links.findIndex(item=>['鲜品','干品','研磨','加工','显微'].includes(item.name))
+    links.splice(firstUse<0?links.length:firstUse,0,item)
   }
   return links
 }
