@@ -33,6 +33,10 @@ export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,l
 // Original catalogue fields stay searchable. Identification records have an
 // explicit warning on every route and are left out of the random picker.
 const seedWarnings = new Map([
+ ['Alocasia cucullata','尖尾芋有毒，不可食用，避免接触汁液。误食后请立即就医。'],
+ ['Alocasia macrorrhizos','海芋全株有毒，勿食，避免接触汁液。误食可能导致口咽肿胀和呼吸困难，请立即就医。'],
+ ['Arum italicum','全株有毒，尤其注意鲜红果实。勿采食、尝味或触碰汁液，误食应立即就医。'],
+ ['Arum maculatum','全株有毒，切勿采食。误食可能导致舌和咽喉肿胀，应立即就医。'],
  ['Agave lechuguilla','仅供植物辨识和地方名查考。不可食用、榨汁或以家畜资料推算人体安全量。'],
  ['Cardiospermum halicacabum','根、叶和种子有中毒风险。仅供辨识，请勿采食、榨油或尝味。'],
  ['Catha edulis','恰特草在中国属于受管制的精神药品。请勿购买、携带入境或食用。'],
@@ -56,6 +60,13 @@ export const seedWarning = sci => seedWarnings.get(sci)
 // A crop-use index can list a forage, a wild relative or a research
 // ingredient. Keep those records searchable and out of the random tasting pool.
 const cropStudies = new Set([
+ 'Abelmoschus crinitus', 'Acorus gramineus', 'Actinoscirpus grossus', 'Adenophora pereskiifolia',
+ 'Allium canadense', 'Amorphophallus albus', 'Amorphophallus krausei', 'Amorphophallus muelleri',
+ 'Amorphophallus paeoniifolius', 'Amorphophallus yuloensis', 'Aponogeton distachyos', 'Arenga engleri',
+ 'Asparagus racemosus', 'Bistorta officinalis', 'Bolbostemma paniculatum', 'Bomarea edulis',
+ 'Bunium bulbocastanum', 'Butomus umbellatus', 'Canna glauca', 'Ceiba aesculifolia',
+ 'Coccinia abyssinica', 'Coleus barbatus', 'Commelina benghalensis', 'Cordyline fruticosa',
+ 'Cordyline pumilio', 'Corypha utan',
  'Arachis glabrata', 'Arachis pintoi', 'Dipogon lignosus', 'Lathyrus cicera',
  'Canavalia brasiliensis', 'Mucuna pruriens', 'Teramnus labialis',
  'Leucaena collinsii', 'Leucaena pallida', 'Leucaena trichandra',

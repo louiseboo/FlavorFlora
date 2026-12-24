@@ -1342,5 +1342,19 @@
     "panel": "plants-12-02453-f002",
     "sha256": "ae8324813331637c0b31f8dcd0442ae58718f785cd7e3e51de535f53a86b0c90",
     "asset": "fbb899a91323ee118ff3a46c6738116a0da0564b7ffce050a52f6d2af7101bd7"
+  },
+  "jmedanchote": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8907710/figure/fsn32687-fig-0001/",
+    "original": "10.1002/fsn3.2687",
+    "panel": "fsn32687-fig-0001",
+    "sha256": "b0881ef7269c2df7bf2599bed5cee7bdf88ca06e1661dfeec44deb6aeb1f6137",
+    "asset": "49bc417fc41183af1ee658e083ef4d8822b143e494c0d760fe332077a8949800"
+  },
+  "jmedceiba": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8038808/figure/molecules-26-02097-f006/",
+    "original": "10.3390/molecules26072097",
+    "panel": "molecules-26-02097-f006",
+    "sha256": "857ce32edab15a0ebde81af9fa747387064ef264443ef1bda4fc2ed857d2dcfb",
+    "asset": "c06f8f33b61c28116c711016f3e2cdf849858a9c11e4ff898bd830b26a119d6a"
   }
 }

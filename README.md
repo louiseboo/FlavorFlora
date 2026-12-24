@@ -190,10 +190,10 @@
 
 ## 这本图鉴收了多少？
 
-- **3,073 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
+- **3,107 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
 - **[中美对照](https://louiseboo.github.io/FlavorFlora/#regions)**。451 个主题可以做地区对照。美国资料与大陆资料有 341 个共同主题，与台湾地区有 377 个。三地共有的 267 个只计一次。其中 284 个可对照美国的成分样本和大陆的[食物成分表](https://nlc.chinanutri.cn/fq/)原页。414 个主题还列出了 932 条中国疾控中心食物成分表的样本链接。
 - **同一种食物，为什么有两个数？**　美国两份成分表里，有 212 对记录共用食品编号 NDB。其中 95 对英文原名完全一样，但这 95 对里有 76 对每百克能量不同。图鉴把它们放在同一页，分别保留 FDC 编号、单位和加工状态。试试[按食品编号检索](https://louiseboo.github.io/FlavorFlora/#regions/names?q=NDB+11116)。
-- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 14,075 个图像编号，合计 17,811 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。2,754 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
+- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 14,207 个图像编号，合计 17,943 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。2,759 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
 - **按形态翻页**　只看[研磨后的香辛料](https://louiseboo.github.io/FlavorFlora/#plates/spices/powder?art=source)，或一起看[食药物质的干品](https://louiseboo.github.io/FlavorFlora/#plates/med/dry)。[同一株莲](https://louiseboo.github.io/FlavorFlora/#folio/T136)的藕与籽，也能沿着部位阅读。
 - **图片怎么读**　有的材料只在特定部位或加工状态下使用。原株、种子、取材部位、鲜干品和粉末按现有证据分开标注，部分形态暂无可靠照片。示意图不按比例，同属对照仅说明近缘植物的结构。初版 96 张互动卡、142 条风味笔记与 45 种代表性分子仍可使用。
 - **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 14 个资料库，共 71,848 条记录。同一物种的叶、果、种子、制品和成分样本可能分别收录，记录数不能当作独立食材数。

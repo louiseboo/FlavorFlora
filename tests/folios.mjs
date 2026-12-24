@@ -841,7 +841,7 @@ try {
     assert.equal(bySource.world['12113'],'R16')
     assert.equal(volume.get('R16').sci, 'Lens culinaris')
     assert.match(volume.get('R16').alias, /兵豆.*Vicia lens/)
-    for (const key of ['B1638','B1646','B1649','B1656','B1776','B1796','B1798','B1801','B1805','B1808','B1813','B1849','B1852','B1856','B1859','B1878','B1883','B1897']) {
+    for (const key of ['B1910','B1911','B1920','B1921','B1638','B1646','B1649','B1656','B1776','B1796','B1798','B1801','B1805','B1808','B1813','B1849','B1852','B1856','B1859','B1878','B1883','B1897']) {
       const p=volume.get(key)
       const warning=seedWarning(p.sci)
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -853,7 +853,7 @@ try {
       assert.match(detail,/样本观察 · 香气与味道未列/)
       assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
     }
-    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685','B1698','B1700','B1705','B1708','B1709','B1710','B1713','B1716','B1717','B1720','B1721','B1734','B1736','B1739','B1743','B1744','B1745','B1746','B1748','B1749','B1750','B1751','B1753','B1754','B1756','B1759','B1760','B1762','B1765','B1766','B1767','B1768','B1770','B1771','B1774','B1777','B1779','B1785','B1790','B1794','B1795','B1806','B1816','B1817','B1822','B1827','B1848','B1860','B1873','B1879','B1880','B1885','B1889','B1896']) {
+    for (const key of ['B1904','B1905','B1906','B1907','B1908','B1912','B1913','B1914','B1915','B1916','B1917','B1918','B1922','B1923','B1924','B1925','B1926','B1927','B1929','B1930','B1931','B1932','B1933','B1934','B1935','B1936','B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685','B1698','B1700','B1705','B1708','B1709','B1710','B1713','B1716','B1717','B1720','B1721','B1734','B1736','B1739','B1743','B1744','B1745','B1746','B1748','B1749','B1750','B1751','B1753','B1754','B1756','B1759','B1760','B1762','B1765','B1766','B1767','B1768','B1770','B1771','B1774','B1777','B1779','B1785','B1790','B1794','B1795','B1806','B1816','B1817','B1822','B1827','B1848','B1860','B1873','B1879','B1880','B1885','B1889','B1896']) {
       const p=volume.get(key)
       const study=key==='B1683'?'实验样品':'作物观察'
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -1346,7 +1346,7 @@ try {
   const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
   // The 612 earlier spice & herb cards retain their coverage. Additions
   // from the crop census have independent identities and visual guides.
-  const newlyTagged=['B1711','B1763','B1800','B1822','B1889','B1835','B1879']
+  const newlyTagged=['B1711', 'B1763', 'B1800', 'B1822', 'B1889', 'B1835', 'B1879', 'B1908', 'B1909', 'B1926', 'B1932', 'B1937']
   assert.equal(taggedSpices.filter(p=>!newlyTagged.includes(p.key)).length,612)
   assert.deepEqual(taggedSpices.filter(p=>newlyTagged.includes(p.key)).map(p=>p.key),newlyTagged)
   assert.equal(volume.get('B1711').sci,'Etlingera hemisphaerica')
