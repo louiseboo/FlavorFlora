@@ -101,6 +101,10 @@ export const wordmark =
 export function cover() {
   const subject = volume.get(folioFromPlate(issue.id))
   return `<section class="hero wrap" aria-label="${esc(issue.title)}" data-issue="${issue.id}">
+    <div class="folioMast">
+      <div class="masthead">${wordmark}</div>
+      ${inlineRail(issue.id)}
+    </div>
     <div class="coverSpread">
       <figure class="openingPhoto">${photo(0, "coverPhoto")}</figure>
       <div class="coverCopy">
@@ -110,8 +114,7 @@ export function cover() {
         </div>
         <p class="deck">${issue.lead.map(esc).join("<br>")}</p>
         <div class="coverLinks">
-          ${inlineRail(issue.id)}
-          ${btn("go:journal", "读故事", "readFeature", "读故事 · " + issue.title)}
+          ${btn("go:journal", "读故事 " + icon("MoveRight", 23), "readFeature", "读故事 · " + issue.title)}
           ${btn("changeIssue", icon("RotateCcw", 15) + "换一种", "swapCover", "换一种食材")}
         </div>
       </div>

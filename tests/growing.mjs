@@ -40,6 +40,8 @@ try {
     assert.match(inlineRail(article.id), new RegExp('#plant/' + key + '/'))
     selectIssue(article.id)
     const screen = cover()
+    assert.equal((screen.match(/class="masthead"/g) || []).length, 1)
+    assert.match(screen, /class="folioMast"[^]*class="masthead"[^]*class="seedIntro"[^]*class="coverSpread"/)
     assert.equal((screen.match(/<img /g) || []).length, 1)
     assert.ok(screen.includes('<h1>' + article.title + '</h1>'))
     assert.ok(screen.includes('#plant/' + key + '/'))

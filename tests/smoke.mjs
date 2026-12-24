@@ -63,6 +63,12 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  assert.doesNotMatch(await page.locator('.hero').innerText(),/摄影|Nº|香菜|采摘篮/)
  assert.doesNotMatch(await page.locator('#options').innerText(),/另册|饮品|辅料|查专题|看生长|看形态/)
  await check('.footLine','懂得吃，也是一种高级的审美。')
+ assert.equal(await page.locator('header .masthead').count(),0)
+ assert.ok(await page.locator('.hero .folioMast .masthead').evaluate(el=>{
+  const box=el.getBoundingClientRect(),hero=el.closest('.hero')
+  return box.width>=hero.clientWidth*(innerWidth<=700 ? .92 : .56)
+    && box.bottom<=hero.querySelector('.coverPhoto').getBoundingClientRect().top+1
+ }))
  assert.ok(await page.locator('.masthead').evaluate(el=>{
   const mark=el.querySelector('.wordmark')
   return mark.offsetWidth<=el.clientWidth+1 && mark.offsetWidth>el.clientWidth*.92

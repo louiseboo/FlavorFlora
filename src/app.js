@@ -105,8 +105,10 @@ function nav(){
    const cmd=id==='home'?'browse':'go:'+id
    return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
  }).join('')
+ const runningTitle=page==='home'?'':`<a href="#home" class="masthead" data-act="go:home" aria-label="FlavorFlora 首页">${wordmark}</a>`
+ const letterTitle=page==='home'?'<span>写给大人和孩子</span><span>卷首语</span>':'卷首语'
  $('header').innerHTML=`<div class="wrap navbar">
-    <div class="identity">${brand}<a href="#home" class="masthead" data-act="go:home" aria-label="FlavorFlora 首页">${wordmark}</a>${btn('letter','卷首语','letterLink','卷首语 · 写给大人和孩子')}</div>
+    <div class="identity">${brand}${runningTitle}${btn('letter',letterTitle,'letterLink','卷首语 · 写给大人和孩子')}</div>
     <nav aria-label="主导航">${sections}</nav>
     <div class="navUtility">
       ${btn('find',icon('Search',20),'findNav','搜索食材')}
