@@ -1,11 +1,10 @@
 import { herbs } from './data'
 
 export const topics = {
-  spice: '香辛料',
-  fruit: '水果',
+  spice: '香草与香辛料',
   vegetable: '蔬菜',
+  fruit: '水果',
   grain: '谷物',
-  protein: '蛋白来源',
   ingredients: '食品辅料',
   med: '药食同源',
 }
@@ -17,7 +16,6 @@ export const topicFor = {
   水果: 'fruit',
   谷豆: 'grain',
   菌藻: 'vegetable',
-  动物食材: 'protein',
   辅料: 'ingredients',
   药食同源: 'med',
 }

@@ -14,6 +14,8 @@ if(desktop)fs.mkdirSync('.cache',{recursive:true})
 // A standalone folder build must include the current source, even after
 // a previous release. Only reuse dist when explicitly bundling it twice.
 if(!desktop || !process.argv.includes('--reuse-dist')) await build()
+// Keep the legacy artwork in the source archive, outside both published editions.
+for(const id of [89,90,91,92,'garden'])fs.rmSync('dist/art/'+id+'.webp',{force:true})
 fs.writeFileSync('dist/data/food-medicine-cn.csv',medicineCSV(JSON.parse(fs.readFileSync('src/regulations.json','utf8'))))
 const read=p=>fs.readFileSync('dist/'+p,'utf8')
 const file=ext=>{
@@ -45,8 +47,7 @@ const out='食趣园.html'
 const credited=JSON.parse(read('data/credits.json'))
 const visual=JSON.parse(read('data/plateCredits.json'))
 for(const dir of ['art','photos','journal','structures','botany','cabinet','aromatics','licenses','data']){
- const inputs=fs.readdirSync('public/'+dir).sort()
- if(dir==='data')inputs.push('food-medicine-cn.csv')
+ const inputs=fs.readdirSync('dist/'+dir).sort()
  for(const f of inputs){
   if(f.startsWith('.')||/\s\d+\.\w+$/.test(f))continue
   const key=f.split('.')[0]

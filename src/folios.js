@@ -9,10 +9,17 @@ import mainland from './folios/mainland.json'
 import previous from './folios/previous.json'
 import coverContext from './folios/cover-context.json'
 import concordance from './folios/lookup.json'
-import {byId,herbs,norm,url} from './data'
+import {byId,herbs,medOffset,norm,url} from './data'
 import {esc,btn,icon} from './ui'
 
 const {bySource,thumbnail,common,spices} = concordance
+// Only fully mapped catalogues can validate old bookmarks before the data loads.
+const fullyIndexed = new Set(['med','guide','food','local','composition'])
+export function hasCatalogueKey(mark){
+ const split=mark.indexOf('|')
+ const tab=mark.slice(0,split)
+ return split>0&&(!fullyIndexed.has(tab)||Object.hasOwn(bySource[tab],mark.slice(split+1)))
+}
 // Mainland composition entries are links only. Do not treat a classification
 // name as a nutrient sample, or fetch the linked tables in the offline edition.
 const usTopics=new Set(Object.values(bySource.food))
@@ -25,9 +32,10 @@ for(const [key,items] of Object.entries(mainland)){
 }
 export const mainlandLinks=key=>Object.hasOwn(mainland,key)?mainland[key]:[]
 // Folio keys survive reordering. Classic plate numbers also remain the saved keys.
-export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,legacy,medIndex,parts,notes],offset)=>{
+export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,legacy,originalMed,parts,notes],offset)=>{
  const plate=legacy&&byId(legacy)
- return {...plate,key,id:legacy||key,number:offset+1,name,en,sci,alias,family,cover,count,legacy,medIndex,
+ const medIndex=originalMed==null?null:medOffset(originalMed)
+ return {...plate,key,id:legacy||key,number:offset+1,name,en,sci,alias,family,cover,count,legacy,medIndex,originalMed,
    med:herbs[medIndex]?.name,group:groups[0],groups,parts,notes}
 })
 // Original catalogue fields stay searchable. Identification records have an
@@ -106,7 +114,7 @@ export function searchFields(p){
  const [names,chemical,aroma,part,compounds]=searchIndex.topics[p.key]
  return [names,...partTerms(p.key),...(sampleNames.get(p.key)||[]),part,aroma,chemical,...compounds.flatMap(k=>[k,searchIndex.compounds[k]])]
 }
-export const sourceUid=(tab,row)=>String(tab==='med'?row.name:tab==='sea'?row[5]:row[0])
+export const sourceUid=(tab,row)=>String(tab==='med'?row.name:row[0])
 export function fromSource(tab,row){
  if(!row)return
  return volume.get(bySource[tab]?.[sourceUid(tab,row)])
@@ -146,7 +154,7 @@ for(const p of folios){
  }
 }
 export function regionalMatches(tab,term){
- if(!['food','local','cn','composition','sea','forms'].includes(tab))return
+ if(!['food','local','cn','composition','forms'].includes(tab))return
  return nameIndex.get(norm(term))
 }
 export function sampleCard(p,lazy,query){

@@ -14,32 +14,32 @@ export const extraTitles = {
   notices: '原料公告',
 }
 export const extraCounts = {
-  guide: 409,
-  cn: 478,
-  codex: 2556,
-  composition: 2962,
-  gb: 2362,
-  notices: 529,
+  guide: 366,
+  cn: 439,
+  codex: 1980,
+  composition: 1669,
+  gb: 2333,
+  notices: 480,
 }
 export const hints = {
-  guide: '如 草豆蔻、五香粉、乳清蛋白、藜麦',
-  cn: '如 油麦菜、羽衣甘蓝、乳双歧杆菌、乳铁蛋白',
-  codex: '如 柑橘、罗勒、海鱼、Macadamia',
-  composition: '如 牛奶、鸡蛋、とうもろこし、Salmon',
+  guide: '如 草豆蔻、五香粉、芫荽籽、藜麦',
+  cn: '如 油麦菜、羽衣甘蓝、香菇、罗勒',
+  codex: '如 柑橘、罗勒、胡椒、Macadamia',
+  composition: '如 香菜、胡萝卜、とうもろこし、Basil',
   gb: '如 小苏打、INS 500(ii)、N229、丁香叶油',
-  notices: '如 人参、酵母蛋白、阿洛酮糖、2026年第7号',
+  notices: '如 人参、蛹虫草、阿洛酮糖、2026年第7号',
 }
 export const descriptions = {
   guide:
-    '按厨房里的名字找原料。香辛料从印度香料局的 52 个编号展开，另收各地调味、蛋白原料、谷物和辅料。笔记用来辨名，不能判断准入。',
-  cn: '中国文件中的名称示例。分别索引 GB 2763 的食品类别、GB 14880 的营养强化剂及 2022 年第 4 号公告附件 1 的菌种。各自适用范围不同。',
+    '按厨房里的名字找原料。香辛料从印度香料局的 52 个编号展开，另收各地调味、果蔬、谷物和辅料。笔记用来辨名，不能判断准入。',
+  cn: '中国文件中的名称选录。分别索引 GB 2763 的食品类别、GB 14880 的营养强化剂及 2022 年第 4 号公告附件 1 的菌种。各自适用范围不同。',
   codex:
-    'FAO / WHO 食品法典。农残库选录 1,510 条商品记录，另按 CXA 4-1989 分类文件补查 1,046 条。含组名、别名及仅供核对的非食用线索，不能据此判断安全或准入。',
+    'FAO / WHO 食品法典。农残库选录 1,103 条植物商品记录，另按 CXA 4-1989 分类文件补查 877 条。含组名、别名及仅供核对的非食用线索，不能据此判断安全或准入。',
   composition:
     '美国 USDA Foundation Foods 与日本文部科学省成分表。中文是检索提示，样品以原名为准。通常按每 100 克可食部分列示，日本口香糖按咀嚼溶出物计。各来源的测定方法有差异。',
-  gb: 'GB 2760—2024 名称索引。按表 A.1、B.2、B.3、C.1 至 C.3 分列。只提供定位线索，品种组、食品类别、用量、工艺和后续公告须查原文。',
+  gb: 'GB 2760—2024 名称选录。按表 A.1、B.2、B.3、C.1 至 C.3 分列。只提供定位线索，品种组、食品类别、用量、工艺和后续公告须查原文。',
   notices:
-    '国家卫生健康委 20 份公告。含 2009—2021 汇总目录的两张表及 2022 年至 2026 年第 7 号的相关公告。保留历次调整，同名可重复。食药物质请另查专录。',
+    '国家卫生健康委公告选录。含 2009—2021 汇总目录的两张表及 2022 年至 2026 年第 7 号的相关公告。保留历次调整，同名可重复。食药物质请另查专录。',
 }
 const groupNames = {
   'A.1': '食品添加剂（含品种组）',
@@ -75,8 +75,6 @@ const cropsNotice = 'https://nyncw.sh.gov.cn/ncpaqnybz/20260814/4f267e467b904868
 const commonTerms = {
   蛹虫草: '虫草花 北虫草',
   甜叶菊: '甜菊',
-  鸡蛋清: '蛋清 卵白',
-  酸奶: '酸牛奶',
   酸奶酪: '酸乳',
   花椒油: '藤椒油',
   西兰花: '青花菜 西蓝花 绿花椰菜',
@@ -134,10 +132,7 @@ const commonTerms = {
   薏仁: '薏米 薏苡仁',
   小苏打: '碳酸氢钠',
   食盐: '食用盐',
-  全脂奶粉: '全脂乳粉 全脂牛奶粉',
-  脱脂奶粉: '脱脂乳粉 脱脂牛奶粉',
   豌豆苗: '豌豆尖 豌豆头',
-  鲐鱼: '日本鲭 青花鱼',
   牛至: '牛至叶',
   辣椒干: '干辣椒',
   橘皮: '橘子皮',
@@ -154,7 +149,6 @@ const commonTerms = {
   香兰素: '香草醛 vanillin',
   大茴香: '八角茴香 大料',
   核桃: '胡桃',
-  乳清蛋白: 'whey protein',
   大豆蛋白: 'soy protein',
 }
 const related = new Map()
@@ -197,8 +191,6 @@ export function extraMeta(t, r, d) {
       spiceSearch(r[0]),
       guidePlate(r)?.family,
       {
-        DA: '乳制品 乳蛋白',
-        AN: '动物来源',
         PL: '植物蛋白',
         KA: '厨房辅料',
         IN: '香辛料 香料 印度',
@@ -333,13 +325,6 @@ function reading(r) {
       'https://gernot-katzers-spice-pages.com/engl/spice_mix.html',
       'Gernot Katzer · 混合香辛料索引',
     )
-  if (id === 'AN09')
-    return link(
-      'https://food.ec.europa.eu/food-safety/novel-food/authorisations/approval-insect-novel-food_en',
-      '欧盟委员会 · 昆虫来源原料',
-    )
-  if (id === 'AN07' || id === 'AN10')
-    return link('https://pmc.ncbi.nlm.nih.gov/articles/PMC6060893/', '鱼糜的凝胶与乳化')
   if (id === 'KA46')
     return link(
       'https://www.mawei.gov.cn/xjwz/zwgk/zfxxgkzdgz/spypaq/spaqbz/202012/P020201228518798404594.pdf',
@@ -399,11 +384,9 @@ function reading(r) {
     : link('https://pmc.ncbi.nlm.nih.gov/articles/PMC3551143/', '主题阅读 · 增稠与凝胶')
 }
 export const guideNotices = {
-  DA10: '初乳碱性蛋白',
   FU01: '蛹虫草',
   MI01: '酵母蛋白',
   MI02: '镰刀菌蛋白',
-  MI03: '乳球蛋白',
   MI04: '蛋白核小球藻',
   PL22: '小麦低聚肽',
 }
@@ -512,8 +495,6 @@ export function extraDetail(t, i, d, fact) {
         fact('原用名称', info[0]) +
         fact('原用拉丁名', info[1]) +
         '</dl>'
-      if (section.includes('Bifidobacterium animalis'))
-        content += '<p>附件中的两个动物双歧杆菌亚种共用原名称栏。</p>'
       content += warning(
         '原表是 2022 年第 4 号公告附件 1，后续增补另见原料公告。婴幼儿食品另有名单与菌株要求，不能按本记录推断。',
       )

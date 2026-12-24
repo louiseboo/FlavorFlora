@@ -12,7 +12,7 @@ try{
  const {kitchen,noteReadings}=await s.ssrLoadModule('/src/additives.js')
  const {herbs}=await s.ssrLoadModule('/src/data.js')
  const addons=await data('additives')
- assert.equal(kitchen.size,80)
+ assert.equal(kitchen.size,77)
  for(const [code,n]of kitchen){
   const i=addons.byCode.get(code)
   assert.ok(Number.isInteger(i),code)
@@ -28,11 +28,10 @@ try{
   const ids=new Set()
   for(let i=0;i<rows.length;i++){
    const r=rows[i]
-   const id=tab==='med'?r.name:tab==='sea'?r[5]:r[0]
+   const id=tab==='med'?r.name:r[0]
    assert.ok(id!==''&&id!=null&&!ids.has(id),'Duplicate or missing ID '+tab+' '+i+' '+id)
    ids.add(id)
-   // FoodOn 03541964 literally uses the word "undefined" for an unspecified mix.
-   const html=recordHtml(tab,i).replaceAll("19640 - undefined mixed poultry fresh meat (efsa foodex2)","FOODON:03541964")
+   const html=recordHtml(tab,i)
    if(/\bundefined\b|\[object Object\]|data-act="record:NaN"|<script|<h2 id="dialogTitle"><\/h2>|href="javascript:/i.test(html)){
     const ix=html.search(/\bundefined\b|\[object Object\]|data-act="record:NaN"|<script|<h2 id="dialogTitle"><\/h2>|href="javascript:/i)
     throw Error(tab+' '+i+' '+id+' '+html.slice(Math.max(0,ix-50),ix+90))
@@ -52,7 +51,7 @@ try{
   assert.deepEqual(hits.map(i=>gb.rows[i][0]),[code])
  }
  let linked=0
- for (const [i,h] of herbs.entries())if(h.example&&!['动物来源','藻菌'].includes(h.kind)){
+ for (const [i,h] of herbs.entries())if(h.example&&h.kind!=='藻菌'){
   const item=await relatedHerb(i)
   if(item){const d=await data(item.tab)
    assert.equal(d.rows[item.id][item.tab==='world'?1:0],h.example)

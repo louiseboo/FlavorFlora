@@ -1,5 +1,5 @@
 import { waterChart } from './moisture'
-import { isExtract, sampleBasis, comparisonNote } from './sample-basis'
+import { sampleBasis, comparisonNote } from './sample-basis'
 import { labels } from './data'
 import { esc, btn, icon, link } from './ui'
 import namesakes from './folios/matched.json'
@@ -119,7 +119,7 @@ export function compareMeasurements(key, samples, tab, id) {
   const pair = startingPair(samples, tab, id)
   if (!pair) return ''
   return `<details class="samplePair" data-measure-pair="${key}" data-start="${pair.join(',')}">
-    <summary>并排看两份样本 · ${samples.some(([,id])=>isExtract(id))?'核对计量对象':'每 100 克'}</summary>
+    <summary>并排看两份样本 · 每 100 克</summary>
     <div class="pairBody"></div></details>`
 }
 function chooser(rows, n, other, side) {

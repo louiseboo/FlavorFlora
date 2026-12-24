@@ -1,7 +1,6 @@
 import {powderStudy} from './powder'
-import { surveyChart } from './sodium-range'
 import { waterLine } from './moisture'
-import { isExtract, gumNote, sampleState } from './sample-basis'
+import { sampleState } from './sample-basis'
 import {blendSheet,blendJump} from './blends'
 import sampleCaptions from './folios/sample-captions.json'
 import {historical,microscopeRoles} from './microscope'
@@ -44,32 +43,20 @@ export async function loadFolios(load){
 }
 const fmt=n=>String(n).padStart(2,'0')
 export const labels={剖:'组织切片',末:'粉末显微',微:'显微镜',谱:'粉末图谱',单:'单品显微',混:'混合粉',细:'局部放大',层:'CT 断层',部:'取用部位',株:'原株',花:'花与花序',叶:'茎叶',穗:'穗',籽:'种子与果',果:'果实',鲜:'鲜品',干:'干品',粉:'粉与碎粒',制:'加工',用:'应用',源:'原料',图:'图版',芽:'芽苗',核:'果核',孢:'孢子',田:'生境',壳:'果皮与壳'}
-const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',sea:'水产名录',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
+const origin={world:'物种与分布',crops:'作物用途',guide:'厨房笔记',codex:'国际分类',gb:'食品添加剂国标',notices:'原料公告',forms:'食物分类',additives:'辅料索引'}
 const sources={cn:'中国大陆 · 分类名称',local:'台湾地区 · 食品成分',food:'美国 · USDA 历史库',us:'美国 · USDA 基础库',jp:'日本 · 食品成分'}
 const regions=['cn','local','food','us','jp']
 const region=([t,u])=>t==='composition'?u[0]==='F'?'us':'jp':t
 const caution={
- whelk:'部分峨螺的唾液腺含有四甲基铵，普通烹煮不能去毒，还可能进入肉和汤汁。请勿自行采集、处理或试吃。',
- mudSnail:'部分海域的泥螺曾检出麻痹性贝类毒素。请关注产地风险通告，不采食来源不明的螺类，也不要生食。食用后若出现口唇麻木等不适，应尽快就医并告知饮食史。',
- snail:'生食或食用未熟的螺肉有感染寄生虫的风险。成分表的「生」指检测时的样品状态。',
  husk:'中国大陆公告的使用范围不包括婴幼儿食品。子壳吸水后会膨胀，勿直接干吞，应按产品标示配足量水。吞咽困难或对车前子过敏者勿食。',
- sting:'这种鱼的硬棘可能造成毒刺伤。请勿徒手接触或自行处理，样本仅供识别和资料对照。',
- ciguatera:'部分热带海域的这类鱼有雪卡毒素中毒记录。外观、气味和肉质无法辨毒，高温烹煮也不能可靠破坏毒素。请勿自行采食。',
- oilfish:'这种鱼的脂质含有难以消化的蜡酯，食用后可能排油、腹泻。请勿当作鳕鱼食用。这里只记录物种、样本与风险。',
- finRecord:'本页保留美国旧样本作饮食史资料，原表没有说明鲨鱼物种和来源。请关注鲨鱼保育，仿翅示例与原样品分开阅读。',
- fishArchive:'原始鱼类资料注明有毒性。这里只记录名称、形态和样本数据，请勿据此采捕、食用或试味。',
- puffer:'河鲀有致命中毒风险，普通烹调不能可靠去毒。请勿自行鉴别、加工或试吃。成分表收录样本不代表中国大陆允许经营。',
  apricotDrink:'未处理的苦杏仁有中毒风险。请勿凭图采食、试尝或自制饮料。食品标签上的原料名称和来源请分开核对。',
  soymeal:'食用大豆粕和饲用原料应分开。成分表里的生样只作数据对照，不表示可以直接食用。',
  locust:'洋槐花来自刺槐。食药目录里的槐花和槐米另有图版。刺槐的叶、树皮和种子有毒性风险，请勿据图采食。',
  energy:'能量饮料可能含较多咖啡因，不适合儿童和青少年。一罐的摄入量还取决于容量。',
  alcohol:'仅作食品文化和原表样本对照。儿童青少年、孕妇和乳母不应饮酒。',
- mercury:'美国 FDA 与 EPA 的鱼类消费建议将此类鱼列入高汞组，建议备孕、孕期及哺乳期人群和儿童避免食用。见下方资料。',
  botanical:'仅供核对植物基原和历史资料，请勿据图采集、试吃或添加。',
  protected:'蒙古口蘑列入中国国家二级重点保护野生植物名录。请勿采挖。市售白蘑菇的名称见下方对照。',
  poison:'有毒性风险。成分表保留原始样本名称，仅供辨名，请勿据图采集、加工或试吃。',
- tigerFrog:'虎纹蛙是中国国家二级重点保护野生动物。勿捕捉或食用野生个体。其他地区的成分表不能作为来源、许可或食用合规的凭证。',
- wildgame:'仅收录各地原始名称。中国大陆《野生动物保护法》第三十一条禁止食用陆生野生动物。',
  bracken:'蕨菜含原蕨苷，存在潜在致癌风险。请查阅食物安全中心的风险说明，勿凭图采食。',
  hijiki:'羊栖菜可能含有较高水平的无机砷。香港食物安全中心建议避免食用，详见下方资料。',
  forbidden:'中国大陆禁止采集、收购、加工、销售和出口发菜。仅作历史名录与生态资料对照。',
@@ -77,13 +64,8 @@ const caution={
  names:'这个名称可能指不同原料。请结合品种、产地和部位核对。',
  class:'这是一个商品类别或通名。配图仅示例，不能单凭名称认定具体物种。',
  archive:'仅作境外名录与植物学对照，请勿据此采食或添加。',
- animalArchive:'仅供核对动物名称与原始资料。历史记录不代表当地现行许可，请勿据此猎捕或食用野生动物。',
  babyFood:'美国历史产品样本。细泥型和带颗粒型描述原表质地，不代表适用月龄。图版只作原料和同类制品对照，不能据此选择产品或安排喂养。',
  babyJuice:'美国历史产品样本，仅供核对原表。美国疾控中心提醒，未满一岁的婴儿不应饮用果汁或蔬菜汁。图版展示同类制品。',
- babyCereal:'美国历史产品样本，不能用来调配或安排喂养。美国疾控中心提醒，未满一岁不要喂蜂蜜或把牛奶当饮品。图版展示原料和同类制品。',
- rehydration:'历史成分样本，不能据此自行配制、选用或确定补液量。照片仅作包装对照，具体请咨询医务人员。',
- infant:'仅供阅读成分表，不用于选择产品、调配或确定喂养量。请留意原表中的样品状态和计量单位。',
- supplement:'仅作历史样本和配料对照，不作为疾病饮食、产品选择或用量建议。'
 }
 // Only name a medium when the catalogue, the credit or the caption identifies it.
 // A digitised herbarium sheet and a photo of a standing plant serve different purposes.
@@ -254,18 +236,6 @@ function moleculeLinks(key){
  return '<div class="chemLinks">'+ms.map(m=>btn('mol:'+m.cid,m.name+icon('ArrowRight',14),'pill','查看'+m.name+'的结构式与风味')).join('')+'</div>'
 }
 const para=(title,content)=>content?`<div class="essay"><h3>${title}</h3><p>${esc(content)}</p></div>`:''
-function waterNames(p,d,tab){
- if(!d.seaNames)return ''
- const [zh,english,variants]=d.seaNames
- const pos=d.references.findIndex(([source])=>source==='sea')
- const nameRow=(label,value)=>value?`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`:''
- const inspect=tab==='sea'?'jump:sourceDetails':'refer:'+p.key+':'+pos
- return `<section class="marketNames"><h3>同一学名，各地叫法</h3>
-  <dl>${nameRow('中文名录',zh)}${nameRow('美国 FDA 俗名',english)}
-   ${nameRow('台湾地区',variants.join('、'))}</dl>
-  <p>这里按学名对照。俗名可能指向多种水产，食材图版可含相关商品示例。</p>
-  ${btn(inspect,'看水产名录与名称限制 '+icon('ArrowRight',15),'textbutton')}</section>`
-}
 function mainlandSources(key){
  const entries=mainlandLinks(key)
  if(!entries.length)return ''
@@ -368,7 +338,7 @@ function sampleGroup(p,d,tab,uid){
   const more=rows.length>4?`<details${rows.slice(3).some(s=>s.includes('aria-current="true"'))?' open':''}><summary>另看 ${rows.length-3} 条记录</summary>${rows.slice(3).join('')}</details>`:''
   return `<div class="sampleGroup"><h4>${sources[g]} <span>${rows.length}</span></h4>${rows.slice(0,more?3:4).join('')}${more}</div>`
  }).join('')
- return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。${samples.some(([,id])=>isExtract(id))?gumNote+'其余记录按各自注明的称重状态列出。':'能量按每 100 克可食部分列出。'}各库样本与算法有别，请先分清鲜、干、生、熟。</p>${sampleReviews(volume,p.key,samples,tab,uid)}${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
+ return `<section class="folioSamples" tabindex="-1" id="regional"><h3>各地叫法与样本</h3><p>同一主题下保留各地的原名、部位和加工方式。能量按每 100 克可食部分列出。各库样本与算法有别，请先分清鲜、干、生、熟。</p>${sampleReviews(volume,p.key,samples,tab,uid)}${compareMeasurements(p.key,samples,tab,uid)}${sampleFinder(samples.length+mainlandLinks(p.key).length)}<div id="regionList">${china}${output}</div></section>`
 }
 function discover(p,d,tab,uid){
  const refs=(d.references||[]).map(([t,u,title],i)=>t==='notices'||(tab===t&&u===uid)?'':btn('refer:'+p.key+':'+i,`<span><small>${origin[t]||'名录'}</small>${esc(title)}</span>${icon('ChevronRight',16)}`,'folioRef')).filter(Boolean)
@@ -411,11 +381,11 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const hazard=seedWarning(p.sci)
  const study=studyLabel(p.sci)
  const tag=study?[study,source].filter(Boolean).join(' · '):source||p.groups.join(' · ')
- const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
+ const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis','Plukenetia volubilis','Prunus mira','Prunus × dasycarpa','Xanthoceras sorbifolium'].includes(p.sci)||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
- const naturalHistory=hazard||study==='作物观察'||['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
+ const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis','Plukenetia volubilis','Prunus mira','Prunus × dasycarpa','Xanthoceras sorbifolium'].includes(p.sci)||['husk','hijiki'].includes(d.caution)
+ const naturalHistory=hazard||study==='作物观察'
  const note=hazard|| (d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
@@ -453,7 +423,6 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${para('前世今生',d.history)}
   ${para('观察形态',d.shape)}
   ${blendSheet(p.key,current)}
-  ${surveyChart(p.key,tab,uid,book)}
   ${portionGuide(p.key,d.samples,tab,uid)}
   ${nutletEntry(p.key)}
   ${sectionChapter(p.key)}
@@ -466,7 +435,6 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${nameContrast(p,book)}
   ${sameOrigin(p,book)}
   ${body?`<section id="sourceDetails" tabindex="-1" class="sheet folioOriginal"><h3>${esc(source)} · 原始条目</h3>${body}</section>`:''}
-  ${waterNames(p,d,tab)}
   ${sampleGroup(p,d,tab,uid)}
   ${discover(p,d,tab,uid)}
   <p class="folioCaveat">图版展示原料与形态实例，非特定批次的检验样品。感官记录受品种和处理影响，不作为采食、用药或食品准入依据。</p>

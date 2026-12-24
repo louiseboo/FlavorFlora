@@ -33,8 +33,7 @@ for (const [name, prefix] of [['portraits','p'], ['helpings','r']]) {
 assert.deepEqual(new Set(fs.readdirSync('public/roll').filter(n => n.endsWith('.bin'))), packs)
 const crops = new Set(read('crops').map(r => r[0]))
 const flora = new Set(read('world').rows.map(r => r[1]))
-const sea = new Set(read('sea').map(r => r[2]))
-const labels = new Set([...crops, ...flora, ...sea])
+const labels = new Set([...crops, ...flora])
 const scanned = new Set()
 for (const [name, [id, alias, mode]] of Object.entries(index.subjects)) {
   assert.ok(labels.has(name), name)
@@ -56,7 +55,7 @@ for (const [name, ids] of Object.entries(index.citations)) {
   assert.ok(labels.has(name))
   for (const n of ids) assert.match(n, /^\d+$/)
 }
-assert.ok(size(index.subjects) >= 28470)
+assert.ok(size(index.subjects) === 26493)
 const register = load('scripts/fieldguide/specimen-register')
 const datasets = new Set()
 for (const [id, [name, occurrence, collection, scientific, species]] of Object.entries(register.records)) {
@@ -76,10 +75,10 @@ for (const [id, [name, occurrence, collection, scientific, species]] of Object.e
   }
 }
 assert.equal(datasets.size, size(register.datasets))
-assert.equal(index.subjects['Ammodytes spp.'][2], 'group')
+assert.equal(index.subjects['Ammodytes spp.'], undefined)
 assert.deepEqual(index.subjects['Polymnia sonchifolia'], [index.subjects['Smallanthus sonchifolius'][0], 'Smallanthus sonchifolius', 'synonym'])
 assert.deepEqual(index.subjects['Corchorus aspleniifolius'],[index.subjects['Corchorus asplenifolius'][0],'Corchorus asplenifolius','synonym'])
-assert.equal(index.subjects['Litopenaeus stylirostris'][1],'Penaeus stylirostris')
+assert.equal(index.subjects['Litopenaeus stylirostris'], undefined)
 assert.equal(index.subjects['Onoclea pensylvanica'][1],'Matteuccia struthiopteris pensylvanica')
 assert.deepEqual(index.parents['Citrus × lumia'],['Citrus maxima','Citrus medica'])
 assert.deepEqual(index.parents['Allium × cornutum'],['Allium cepa','Allium pskemense','Allium roylei'])
@@ -87,13 +86,11 @@ const taxonomy = read('nomenclature')
 assert.equal(taxonomy.records['Brassica carinata'][2][0], 'Mutarda carinata')
 assert.equal(taxonomy.records['Mutarda carinata'][0], 'Accepted')
 assert.ok(size(taxonomy.records) >= 26181)
-const aquatic = read('aquatic')
-for (const name of Object.keys(aquatic)) assert.ok(sea.has(name))
-assert.equal(aquatic['Acipenser multiscutatus'][3], 'Acipenser schrenckii')
-const names = read('otherNames')['Oreochromis niloticus']
-assert.ok(names[2].includes('尼罗吴郭鱼'))
-assert.ok(names[1].some(a => a[2] === '尼羅吳郭魚'))
 
+const names = read('otherNames')
+assert.equal(names['Oreochromis niloticus'], undefined)
+assert.equal(names['Coriandrum sativum'][2], '芫荽')
+assert.ok(Object.keys(names).every(key => labels.has(key)))
 const dossiers = read('dossiers')
 const phyto = read('phytochem')
 const natural = read('constituents')
@@ -102,8 +99,9 @@ const b2 = read('aromatics')
 const standard = read('gb')
 const reverse = load('src/folios/related-aromas')
 const entries = b2.entries
-assert.equal(size(entries), 388)
+assert.equal(size(entries), 380)
 assert.deepEqual(Object.keys(entries), standard.filter(row => row[2] === 'B.2').map(row => row[0]))
+for (const key of ['N115','N159','N239','N240','N272','N361','N379','N390']) assert.ok(!entries[key])
 let links = 0
 for (const [id, row] of Object.entries(entries)) {
   assert.equal(standard[row.index][0], id)
@@ -130,7 +128,7 @@ assert.equal(entries.N229.name, 'Pimpinella anisum')
 assert.equal(entries.N005.name, 'Illicium verum')
 assert.equal(entries.N106.kind, '辨名对照')
 assert.equal(entries.N210.name, 'Sambucus nigra')
-for(const n of ['N286','N377','N379']) assert.match(entries[n].title, /CO2\)提取物$/)
+for(const n of ['N286','N377']) assert.match(entries[n].title, /CO2\)提取物$/)
 const path = /<path d="[MLCZQAHVmlczqahvetsST0-9., +\-]+"(?: (?:stroke|fill)="#[\da-fA-F]{6}"| stroke-width="[\d.]+"| stroke-dasharray="[\d., ]+")+\/>/g
 for (const data of [natural, code, b2]) {
   for (const [id, [title, formula, weight, paths]] of Object.entries(data.diagrams)) {
@@ -151,9 +149,9 @@ assert.equal(code.substances.E330[0][1], 311)
 assert.ok(code.links.N001 && !code.substances.N001)
 assert.deepEqual(natural.entries, load('scripts/fieldguide/associations'))
 const medicine = load('src/folios/lookup').bySource.med
-assert.equal(size(medicine), 106)
-assert.deepEqual(Object.values(medicine).filter(key => !natural.entries[key]).sort(), ['M8','M80'])
-assert.ok(size(natural.diagrams) >= 347 && size(natural.entries) >= 919)
+assert.equal(size(medicine), 100)
+assert.deepEqual(Object.values(medicine).filter(key => !natural.entries[key]).sort(), [])
+assert.ok(size(natural.diagrams) === 387 && size(natural.entries) === 1324)
 assert.ok(natural.entries.M76.includes('2,5-二甲基吡嗪'))
 for (const [key, list] of Object.entries(natural.entries)) {
   assert.equal(new Set(list).size, list.length)
@@ -211,7 +209,7 @@ const matched=load('src/folios/matched')
 const grouped=[...samples.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).filter(([key,records])=>records.length>1)
 assert.deepEqual(matched,grouped.map(([,records])=>[records[0][1]===records[1][1]?'exact':'similar',...records]))
 const same=matched.filter(([rule])=>rule==='exact')
-assert.equal(matched.length,99)
+assert.equal(matched.length,53)
 for (const [, left, right] of matched) {
   const key = mappedUS.get(left[0])
   assert.ok(key, left[0])
@@ -219,9 +217,9 @@ for (const [, left, right] of matched) {
   const ids = dossiers[key].samples.map(([, id]) => id)
   assert.ok(ids.includes(left[0]) && ids.includes(right[0]), key)
 }
-assert.equal(sampleIDs.size,8217)
-assert.equal(same.length,95)
-assert.equal(same.filter(([,a,b])=>a[2]!==b[2]).length,76)
+assert.equal(sampleIDs.size,2838)
+assert.equal(same.length,52)
+assert.equal(same.filter(([,a,b])=>a[2]!==b[2]).length,43)
 const weights = read('measures')
 assert.equal(size(weights), food.length)
 for (const [id] of food) {

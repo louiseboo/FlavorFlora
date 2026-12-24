@@ -19,7 +19,6 @@ const contexts = new Map([
   ['留兰香', '目录中的“薄荷”不等于所有薄荷属植物。'],
   ['肉苁蓉', '2023 年公告明确列为“肉苁蓉（荒漠）”，部位为肉质茎。'],
   ['铁皮枫斗', '请核对来源、部位与制法，目录按“铁皮石斛”列名。'],
-  ['牡蛎', '目录的药材名与水产商品不能简单画等号。'],
   ['重瓣红玫瑰', '重瓣红玫瑰另有普通食品的文件依据。不要把观赏品种当成食品用花。'],
   ['玫瑰花', '重瓣红玫瑰另有普通食品的文件依据，不能由此延伸到所有玫瑰。'],
   ['五指毛桃', '国卫办食品函〔2014〕205 号另按有传统食用习惯的普通食品管理。请认清来源，警惕混入钩吻。'],
@@ -77,7 +76,7 @@ export function medSearchNote(query, compact = false) {
     ? '「' + esc(exact.name) + '」与文件列名一致。' + (exact.year === '2019' ? spiceOnly : '')
     : included.has(term)
       ? '文件把「' + esc(term) + '」列在「' + esc(included.get(term)) + '」中，合计为一项。'
-      : '目录未以「' +
+      : '本站选录未以「' +
         esc(term) +
         '」单独列名。' +
         (contexts.has(term) ? '' : '请核对匹配到的原名、部位和基原。')
@@ -96,15 +95,15 @@ export function medHeader(cat) {
     ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(medicineCSV(law))
     : url('data/food-medicine-cn.csv')
   return `<aside class="lawIntro" aria-label="中国食药物质目录依据">
-    <div class="lawTitle"><h2>按公告批次查找</h2><span>核对至 ${law.checked}</span></div>
+    <div class="lawTitle"><h2>按公告批次查选录</h2><span>核对至 ${law.checked}</span></div>
 
     <div class="lawYears" role="group" aria-label="选择公告批次">
       ${docSources.map(([year, , , names]) => `<button type="button" data-act="batch:${year}" aria-pressed="${cat === year}"><b>${year}</b> ${names.split(' ').length} 项</button>`).join('')}
     </div>
     <p class="useLimit">2019 年新增的当归、山柰、西红花、草果、姜黄、荜茇，仅作为香辛料和调味品使用。</p>
-    <a class="directoryDownload" href="${file}" download="中国食药物质目录-${law.checked}.csv">下载完整 ${herbs.length} 项 · CSV</a>
+    <a class="directoryDownload" href="${file}" download="中国食药物质-植物与菌藻选录-${law.checked}.csv">下载本站选录 ${herbs.length} 项 · CSV</a>
     <details><summary>四批原文、列名口径与管理规定</summary>
-      <p>仅收国家公布的「按照传统既是食品又是中药材的物质」。按原文件计数，括号内的名称不拆项。保健食品原料、新食品原料和试点不据此列入。</p>
+      <p>国家公布的「按照传统既是食品又是中药材的物质」共 ${law.entries.length} 项。这里按植物、菌藻及其制品选录 ${herbs.length} 项，完整目录见下列原文。按原文件计数，括号内的名称不拆项。保健食品原料、新食品原料和试点不据此列入。</p>
       <div class="lawLinks">${law.documents.map((d) => link(d.link, d.ref + (d.year >= '2023' ? ' · 附件' : ''))).join('')}
       ${link(law.management, '国卫食品发〔2021〕36 号 · 目录管理规定')}
       ${link(law.countSource, '市场监管总局 · ' + law.countDate + ' 公开的答复（106 项）')}</div>
@@ -138,5 +137,5 @@ export function medFacts(r, fact) {
     ${r.plate ? '<p>关联详卡「' + esc(r.plate.name) + '」　' + esc(r.plate.scope) + '。</p>' : ''}
     <div class="warning">列名不延伸到近似物种、其他部位或提取物。请核对适用人群、来源、制法与最新公告，不据此采食、用药或判断产品合规。</div>
     <div class="lawLinks">${link(r.link, r.doc + (r.limits ? ' · 附件' : ''))}${r.limits ? link(source.announcement, '公告正文 · 国家卫生健康委员会公报') : ''}${link(law.management, '食药物质目录管理规定')}</div>
-    <p class="meta">中国 · 核对至 ${law.checked}　${btn('medBrowse', '查全目录 ' + herbs.length + ' 项', 'textbutton')}</p>`
+    <p class="meta">中国 · 核对至 ${law.checked}　${btn('medBrowse', '查本站选录 ' + herbs.length + ' 项', 'textbutton')}</p>`
 }

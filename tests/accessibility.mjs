@@ -93,14 +93,15 @@ try{
   await click('spiceNote:CN21')
   await test('seasoning-note')
   await click('close')
-  await click('topic:protein')
-  await t.locator('.proteinValue').first().waitFor()
-  await test('protein')
-  await t.selectOption('#proteinOrder','all')
-  await t.locator('#shelfRecords').filter({hasText:'12,968'}).waitFor()
-  await test('protein-all')
+  await click('topic:vegetable')
+  await t.locator('#shelfRecords .record').first().waitFor()
+  await test('vegetables')
+  await t.fill('#pantryQuery','小白菜')
+  await t.locator('#shelfRecords .record').filter({hasText:'小白菜'}).first().waitFor()
+  await test('vegetable-search')
+  await click('clearShelf')
   await click('topic:med')
-  await t.locator('#records .record').nth(105).waitFor()
+  await t.locator('#records .record').nth(99).waitFor()
   await t.locator('.lawIntro summary').click()
   await test('national-catalog')
   await click('batch:2024')
@@ -165,8 +166,8 @@ try{
   await t.locator('.samplePair summary').click()
   await t.locator('.pairTable table').waitFor()
   await test('paired-readings')
-  await t.goto(url+'#folio/B189/food/171100')
-  await t.locator('.currentSource [data-uid="171100"]').waitFor()
+  await t.goto(url+'#folio/K215/food/169240')
+  await t.locator('.currentSource [data-uid="169240"]').waitFor()
   await t.locator('.samplePair summary').click()
   await t.locator('.comparisonSummary input').check()
   await test('different-measurements')
@@ -335,9 +336,9 @@ try{
    ['gb','S0012','4-己烯-1-醇','.appendixProfile select'],
    ['world','Borassus madagascariensis','Borassus madagascariensis','.scientificCard'],
    ['world','Brassica carinata','Brassica carinata','.sameTaxon'],
-   ['sea','Ammodytes spp.','Ammodytes spp.','.guidePicture'],
+   ['world','Coriandrum sativum','Coriandrum sativum','.scientificCard'],
    ['forms','FOODON:03000224','coriander seed','.termContext'],
-   ['sea','尼罗吴郭鱼','Oreochromis niloticus','.scientificCard']
+   ['forms','FOODON:03000223','coriander leaf','.termContext']
   ]){
    await t.goto(url+'#atlas/'+tab)
    await t.fill('#lookup',q)
@@ -349,12 +350,12 @@ try{
   await t.goto(url+'#folio/C109')
   await t.locator('.sampleReviews [data-review="169231"] summary').click()
   await test('powder-and-fresh-ginger')
-  await t.goto(url+'#folio/B664/food/170974')
-  await t.locator('.sourceReview [data-review="170974"] summary').click()
-  await test('rice-and-oats')
-  await t.locator('.sourceReview [data-act="evidence:173534"]').click()
-  await t.locator('.currentSource [data-uid="173534"]').waitFor()
-  await test('wet-cereal-reference')
+  await t.goto(url+'#folio/C109/food/169231')
+  await t.locator('.sourceReview [data-review="169231"] summary').click()
+  await test('fresh-ginger')
+  await t.locator('.sourceReview [data-act="evidence:170926"]').click()
+  await t.locator('.currentSource [data-uid="170926"]').waitFor()
+  await test('ground-ginger-reference')
   await t.goto(url+'#folio/G72?forms=1')
   await t.locator('.sourcePlates[open]').waitFor()
   await test('blend-gallery')

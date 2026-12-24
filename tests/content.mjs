@@ -4,16 +4,16 @@ import sharp from 'sharp'
 import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'})
 try{
-const {plates,herbs,photoInfo,byName,fieldNotes}=await server.ssrLoadModule('/src/data.js')
+const {plates,herbs,photoInfo,byId,byName,fieldNotes}=await server.ssrLoadModule('/src/data.js')
 const {allMolecules,moleculeDetail}=await server.ssrLoadModule('/src/molecule.js')
-assert.equal(new Set(allMolecules.map(m=>m.cid)).size,45)
+assert.equal(new Set(allMolecules.map(m=>m.cid)).size,43)
 for(const m of allMolecules){
  const path='public/structures/'+m.cid+'.svg'
  const svg=fs.readFileSync(path,'utf8')
  assert.match(svg,/viewBox='0 0 540 290'/)
  assert.doesNotMatch(svg,/<script|href=/i)
  assert.match(m.formula,/^C[0-9]+H[0-9]+/)
- assert.ok(m.plates.every(id=>plates[id-1]),m.name)
+ assert.ok(m.plates.every(id=>byId(id)),m.name)
  assert.doesNotMatch(moleculeDetail(m.cid,false,''),/undefined/)
 }
 const {sets}=await server.ssrLoadModule('/src/board.js')
@@ -23,7 +23,7 @@ const data=name=>JSON.parse(fs.readFileSync('public/data/'+name+'.json'))
 const world=data('world'),food=data('food')
 const sci=new Set(world.rows.map(r=>r[1]))
 const forms=data('forms'),formSet=new Set(forms.map(r=>r[0]))
-assert.equal(formSet.size,20149)
+assert.equal(formSet.size,5798)
 assert.ok(forms.every(r=>r[2].every(x=>formSet.has(x))))
 assert.equal(world.rows.length,26622)
 assert.equal(world.regions.length,51)
@@ -42,11 +42,24 @@ assert.equal(new Set(herbs.map(r=>r.name)).size,herbs.length)
 assert.equal(herbs.filter(r=>r.year==='2002'&&r.latin).length,0)
 assert.equal(new Set(world.rows.map(r=>r[0])).size,world.rows.length)
 assert.ok(world.rows.every(r=>r[7].length&&r[7].every(k=>world.refs[k])&&r[8].flat().every(k=>world.areas[k])))
-assert.equal(food.rows.length,7793)
-assert.equal(data('local').length,2213)
-assert.equal(data('sea').length,2129)
-assert.equal(data('additives').length,727)
-assert.equal(herbs.length,106)
+assert.equal(food.rows.length,2544)
+assert.equal(data('local').length,1195)
+// Check by source ID, not by the presence of an animal character in a plant name.
+const retired=new Set(['172099','R7100301','R7101801','J16049','J05036','R2000401','R2001502'])
+for(const row of [...data('local'),...food.rows,...data('composition').rows]){
+ assert.ok(!retired.has(String(row[0])),row[0])
+}
+for (const row of data('cn')) assert.ok(!row[6]?.some(s=>s.includes('金枪鱼油')))
+const edition=JSON.parse(fs.readFileSync('src/folios/index.json','utf8'))
+assert.equal(edition.length,1861)
+assert.equal(edition[0][1],'香菜')
+const names=new Set(edition.map(r=>r[1]))
+for (const name of ['牛油果','鱼腥草','罗勒','小白菜','欧芹','花椒']) assert.ok(names.has(name),name)
+for (const name of ['鸡蛋','蜂蜜','牛奶','牛肉','鱼露','蚝油','明胶','猪油','牡蛎','阿胶']) assert.ok(!names.has(name),name)
+for(const row of edition)assert.ok(!row[8].some(g=>/动物|水产|蛋白/.test(g)),row[1])
+for(const file of ['sea','aquatic'])assert.ok(!fs.existsSync('public/data/'+file+'.json'))
+assert.equal(data('additives').length,716)
+assert.equal(herbs.length,100)
 assert.equal(herbs.filter(h=>h.part&&h.from&&h.latin).length,19)
 assert.equal(herbs.find(h=>h.name==='化橘红').part,'外层果皮')
 assert.equal(herbs.find(h=>h.name==='西红花').part,'柱头')
@@ -144,7 +157,7 @@ for(let i=0;i<allImages.length;i+=15)await Promise.all(allImages.slice(i,i+15).m
  await img.resize(16,16).raw().toBuffer()
 }))
 console.log('Checked',allImages.length,'WebP images;',Object.keys(cx).length,'botanical credits;',fieldNotes.size,'field notes;',groups.length,'flavor tags')
-assert.equal(plates.length,96)
+assert.equal(plates.length,92)
 assert.equal(new Set(plates.map(p=>p.name)).size,plates.length)
 const ids=new Set()
 for(const p of plates){
@@ -183,5 +196,5 @@ for(let i=0;i<40;i++)for(let mode of ['seed','leaf','story']){
  answer(q.p.id);assert.equal(quiz.score,j+1);quiz.answer=0;quiz.current++
  }
 }
-console.log('OK · 96 profiles, '+ids.size+' credited images, 8 base catalogs, '+Object.keys(sets).length+' trays, 600 quiz questions')
+console.log('OK · 92 profiles, '+ids.size+' credited images, 7 base catalogs, '+Object.keys(sets).length+' trays, 600 quiz questions')
 }finally{await server.close()}

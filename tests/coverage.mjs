@@ -32,7 +32,7 @@ try {
     relatedGuide,
     relatedCommodity,
   } = await server.ssrLoadModule('/src/atlas.js')
-  const { pantryHits, totals, proteinGrams } = await server.ssrLoadModule('/src/pantry.js')
+  const { pantryHits, totals } = await server.ssrLoadModule('/src/pantry.js')
   const { medSearchNote } = await server.ssrLoadModule('/src/medicine.js')
   const { guideNotices } = await server.ssrLoadModule('/src/catalogs.js')
   const catalogs = {}
@@ -47,23 +47,23 @@ try {
     catalogs[key] = d
   }
   const { med, guide, gb, cn, codex, composition, notices } = catalogs
-  assert.equal(Object.keys(tabs).length, 14)
-  assert.equal(catalogTotal, 71848)
+  assert.equal(Object.keys(tabs).length, 13)
+  assert.equal(catalogTotal, 47055)
   const lookup = (tab, q) => collate(tab, catalogs[tab], q).hits.map((i) => catalogs[tab].rows[i])
   const groups = (d, col) =>
     Object.fromEntries(Object.entries(Object.groupBy(d.rows, (r) => r[col])).map(([k, v]) => [k, v.length]))
-  assert.deepEqual(groups(cn, 5), { A: 355, B: 85, M: 38 })
+  assert.deepEqual(groups(cn, 5), { A: 326, B: 78, M: 35 })
   assert.deepEqual(groups(gb, 2), {
-    'A.1': 287,
-    'B.2': 388,
+    'A.1': 275,
+    'B.2': 380,
     'B.3': 1504,
     'C.1': 37,
-    'C.2': 80,
-    'C.3': 66,
+    'C.2': 77,
+    'C.3': 60,
   })
   assert.deepEqual(groups(notices, 2), {
-    新食品原料: 158,
-    食品添加剂公告: 371,
+    新食品原料: 147,
+    食品添加剂公告: 333,
   })
   assert.equal(Object.keys(notices.sources).length, 20)
   for (const [, name, , key, i, p] of notices.rows) {
@@ -72,12 +72,12 @@ try {
     assert.match(row[2 + i], /^https:\/\/(www|zwfw)\.nhc\.gov\.cn\//, name)
     assert.ok(Number.isInteger(p) && p > 0, name)
   }
-  assert.deepEqual(groups(composition, 4), { USDA: 424, MEXT: 2538 })
+  assert.deepEqual(groups(composition, 4), { USDA: 294, MEXT: 1375 })
   assert.ok(composition.rows.every((r) => r[1] && r[3] && r[5].length === 10))
   assert.equal(codex.groups.length, 64)
   const baseCodes = new Set(codex.rows.filter((r) => !r[5]).map((r) => r[4]))
   const additions = codex.rows.filter((r) => r[5])
-  assert.equal(additions.length, 1046)
+  assert.equal(additions.length, 877)
   assert.equal(additions.filter((r) => r[5] <= 126).length, 684)
   assert.ok(additions.every((r) => r[1] && r[4] && r[5] > 6 && !baseCodes.has(r[4])))
   assert.ok(codex.rows.every((r) => (r[3] || r[1]) && codex.groups[r[2]]))
@@ -106,7 +106,7 @@ try {
     [...indian].sort((a, b) => a - b),
     Array.from({ length: 52 }, (_, i) => i + 1),
   )
-  assert.equal(guide.rows.length, 409)
+  assert.equal(guide.rows.length, 366)
   const readingList = JSON.parse(fs.readFileSync('src/guide-sources.json', 'utf8'))
   const byId = new Map(guide.rows.map((row, i) => [row[0], i]))
   for (const [names, url, label] of readingList) {
@@ -117,7 +117,7 @@ try {
       assert.ok(html.includes(label) && html.includes(url.replaceAll('&', '&amp;')), label)
     }
   }
-  for (const id of ['SC47', 'PL22', 'US03', 'AN12', 'DA18', 'VE25', 'KA52', 'FR34']) {
+  for (const id of ['SC47', 'PL22', 'US03', 'SC37', 'SC38', 'VE25', 'FR21', 'FR34']) {
     assert.ok(
       readingList.some(([ids]) => ids.split(' ').includes(id)),
       id,
@@ -138,7 +138,7 @@ try {
   }
   assert.equal(lookup('med', '黄芥子')[0].example, 'Brassica juncea')
   assert.equal(lookup('med', '白芥子').length, 0)
-  console.log('OK ·', catalogTotal, 'records in 14 catalogs, 52 spice headings and 20 NHC announcements')
+  console.log('OK ·', catalogTotal, 'records in 13 catalogs, 52 spice headings and 20 NHC announcements')
 
   // Preserve the literal file names and order. Independent source comparison:
   // python scripts/check-medicine.py
@@ -149,12 +149,15 @@ try {
     .trimEnd()
     .split('\r\n')
     .map((line) => line.slice(1, -1).split('","'))
-  assert.equal(rows.length, 106)
-  assert.equal(med.rows.length, 106)
+  assert.equal(law.entries.length, 106)
+  assert.equal(rows.length, 100)
+  assert.equal(med.rows.length, 100)
   assert.equal(med.rows.filter((r) => r.limits).length, 13)
-  assert.equal(med.rows.filter((r) => r.plate).length, 28)
+  assert.equal(med.rows.filter((r) => r.plate).length, 27)
   for (const [year, [n, sha]] of Object.entries(expectedBatches)) {
-    const names = collate('med', med, '', year).hits.map((i) => med.rows[i].name)
+    const names = law.entries.filter(r => r.year === year).map(r => r.name)
+    const subset = collate('med', med, '', year).hits.map(i => med.rows[i].name)
+    assert.deepEqual(subset, names.filter(n => !['乌梢蛇','蝮蛇','牡蛎','阿胶','鸡内金','蜂蜜'].includes(n)))
     assert.equal(names.length, n)
     assert.equal(createHash('sha256').update(names.join('、')).digest('hex'), sha, year)
   }
@@ -208,7 +211,7 @@ try {
   }
   assert.match(medSearchNote('藏红花'), /柱头，仅作为香辛料/)
   assert.doesNotMatch(medSearchNote('<img src=x>'), /<img/)
-  console.log('OK · 106 literal names and CSV rows, 6 spice restrictions, 13 dry-limit tables')
+  console.log('OK · 106 official names, 100 published CSV rows, 6 spice restrictions, 13 dry-limit tables')
 
   const hits = async (topic, settings = {}) => {
     const { results, errors } = await pantryHits({
@@ -216,22 +219,21 @@ try {
       query: '',
       source: '',
       section: '',
-      order: '',
       ...settings,
     })
     assert.deepEqual(errors, [])
     return results
   }
-  const identification = await hits('protein', {source:'crops',section:'辨识档案 · 勿食'})
-  assert.deepEqual(identification.map(({d,i})=>d.rows[i][0]).sort(),['Joannesia princeps','Lathyrus odoratus','Lecythis minor'])
+  const identification = await hits('grain', {source:'crops',section:'辨识档案 · 勿食'})
+  assert.deepEqual(identification.map(({d,i})=>d.rows[i][0]).sort(),['Alocasia cucullata','Alocasia macrorrhizos','Arum italicum','Arum maculatum','Cucurbita foetidissima','Joannesia princeps','Lathyrus odoratus','Lecythis minor'])
   // Ricinus retains a warning in the complete crop register. Keep it
   // out of the culinary selection, even with a direct name search.
   for (const topic of ['spice','vegetable','ingredients'])
     assert.deepEqual(await hits(topic, {source:'crops',query:'Ricinus communis'}), [])
-  const studies = await hits('protein', {source:'crops',section:'作物观察'})
+  const studies = await hits('grain', {source:'crops',section:'作物观察'})
   const studyNames = studies.map(({d,i})=>d.rows[i][0])
   for(const name of ['Vigna glabrescens','Arachis pintoi','Vicia articulata']) assert.ok(studyNames.includes(name), name)
-  const research = await hits('protein', {source:'crops',section:'实验样品'})
+  const research = await hits('grain', {source:'crops',section:'实验样品'})
   assert.deepEqual(research.map(({d,i})=>d.rows[i][0]), ['Vicia ervilia'])
   for (const [topic, terms] of Object.entries({
     spice: [
@@ -263,28 +265,15 @@ try {
       '鸡油菌',
     ],
     grain: ['皮大麦', '斯佩尔特', '水果玉米', '黑麦', '高粱', '薏米', '藜麦', '莜麦粉'],
-    protein: [
-      '全脂乳粉',
-      '小麦低聚肽',
-      '青花鱼',
-      '冻豆腐',
-      '乳清蛋白',
-      '豌豆蛋白',
-      '酵母蛋白',
-      '牛肉',
-      '武昌鱼',
-      '鸡蛋清',
-    ],
     ingredients: [
       '食用盐',
-      '吉利丁片',
-      '植脂末',
-      '全脂奶粉',
+      '小麦低聚肽',
+      '豌豆蛋白',
+      '酵母蛋白',
       '发酵剂',
       '小苏打',
       '酵母',
       '果胶',
-      '乳铁蛋白',
       'INS 415',
       '枫树汁',
     ],
@@ -303,27 +292,12 @@ try {
     assert.equal((await hits(topic, { query: '罂粟籽' })).length, 0, topic)
     for (const query of terms) assert.ok((await hits(topic, { query })).length, topic + ' ' + query)
   }
-  assert.deepEqual([null, undefined, '', 'Tr', '(Tr)', '-', 0, '(0)', '(0.1)'].map(proteinGrams), [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    0,
-    0,
-    0.1,
-  ])
-  assert.equal(nutrientTotal, 12968)
-  for (const order of ['high', 'all']) {
-    const result = await hits('protein', { order })
-    if (order === 'all') {
-      assert.equal(result.length, nutrientTotal)
-      assert.ok(result.some((r) => r.grams === 0) && result.at(-1).grams === null)
-    } else assert.ok(result.length > 5000 && result.every((r) => r.grams != null))
-    assert.ok(result.every((r, i) => !i || (r.grams ?? -1) <= (result[i - 1].grams ?? -1)))
-    assert.equal(result.find((r) => r.t === 'composition' && r.d.rows[r.i][0] === 'J11198').grams, 87.6)
-  }
+  assert.equal(nutrientTotal, 5408)
+  assert.equal(nutrientTotal, catalogs.food.rows.length + composition.rows.length + catalogs.local.rows.length)
+  assert.deepEqual(Object.keys(totals).sort(), ['fruit','grain','ingredients','med','spice','vegetable'])
+  assert.equal((await hits('protein')).length, 0)
+  for (const id of ['AN12','DA18','KA52','KA34','KA38','KA26']) assert.ok(!byId.has(id))
+  for (const code of ['E120','E428','E901','E904']) assert.equal(catalogs.additives.byCode.has(code), false)
   const filtered = await hits('spice', {
     source: 'guide',
     section: '复合调味',

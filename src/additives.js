@@ -6,7 +6,6 @@ const paper=(id,title)=>['https://pmc.ncbi.nlm.nih.gov/articles/PMC'+id+'/',titl
 const monograph=(id,title)=>['https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-'+id+'.pdf',title]
 export const noteReadings={
  color:paper(8834239,'食用色素的化学性质与应用'),
- cochineal:monograph(137,'FAO / JECFA · 胭脂虫提取物'),
  preserve:paper(9776543,'食物中的着色与保藏'),
  acids:paper(9654595,'食物中有机酸的滋味'),
  gas:paper(3749224,'气泡与碳酸的刺激感'),
@@ -26,7 +25,6 @@ export const noteReadings={
  polyols:paper(9443796,'甜味剂晶体和溶解热'),
  sweet:paper(12639530,'甜味的时间变化与口感'),
  surface:paper(13817845,'蜡质材料与食物表面涂层'),
- shellac:paper(11292212,'紫胶的来源和特性'),
  powder:['https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-silicon-dioxide-e-551-food-additive-foods-infants-below-16','EFSA · 食品用二氧化硅'],
  salt:paper(9563062,'不同盐的感官体验'),
 }

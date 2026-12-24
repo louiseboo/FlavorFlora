@@ -1,5 +1,7 @@
-// This export uses the legal snapshot directly. Editorial glosses, plant examples,
-// home-page plates and the currently selected filters never add or remove rows.
+// The archive retains its official numbering. Both the on-screen selection
+// and the CSV exclude the same six entries, independent of search filters.
+const outsideEdition = new Set(['乌梢蛇', '牡蛎', '阿胶', '鸡内金', '蜂蜜', '蝮蛇'])
+export const inEdition = row => !!row && !outsideEdition.has(row.name)
 export const interpretation = {
   2023: 'https://www.samr.gov.cn/xw/sj/art/2023/art_8d005589c2914083a4aa9442102babf8.html',
   2024: 'https://wsjk.ln.gov.cn/wsjk/index/syxwxx/zcjd/2024082618294573714/index.shtml',
@@ -43,7 +45,7 @@ export function medicineCSV(law) {
     '核对日期',
     '使用提示',
   ]
-  const rows = law.entries.map((r, i) => {
+  const rows = law.entries.filter(inEdition).map((r, i) => {
     const d = law.documents.find((d) => d.year === r.year)
     return [
       i + 1,
@@ -68,7 +70,7 @@ export function medicineCSV(law) {
       r.year === '2023' ? itemAdvice : '',
       law.management,
       law.checked,
-      '空白表示本表未列，不代表无限制。名单不延伸至其他物种、部位或提取物。具体要求以现行文件为准。',
+      '植物与菌藻选录。空白表示本表未列，不代表无限制。名单不延伸至其他物种、部位或提取物。具体要求以现行文件为准。',
     ]
   })
   const quote = (v) => '"' + String(v ?? '').replaceAll('"', '""') + '"'

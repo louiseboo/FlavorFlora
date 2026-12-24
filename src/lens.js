@@ -40,7 +40,7 @@ export const plateChoices = { ...lenses, model: ['3D 标本'], blends: ['拆开�
 const kinds = { any: '全部图像', source: '资料图', study: '示意图' }
 const groups = {
   all: '全部', spices: '香辛料', herbs: '香草', vegetables: '蔬菜', fruits: '水果', grains: '谷豆',
-  fungi: '菌藻', drinks: '饮品', animal: '动物食材', pantry: '辅料', med: '药食同源', regions: '中美对照',
+  fungi: '菌藻', drinks: '饮品', pantry: '辅料', med: '药食同源', regions: '中美对照',
 }
 
 export function plateAddress(state) {

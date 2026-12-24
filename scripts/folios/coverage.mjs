@@ -162,6 +162,6 @@ console.log({
   usAndMainlandComposition: linkedComposition.length,
   sharedNames: originLinks.size,
   spiceTopics: spices.length,
-  medicine: med.length,
+  medicine: Object.keys(bySource.med).length,
   shared: Object.values(bySource.med).filter((k) => c.has(k)).length,
 })

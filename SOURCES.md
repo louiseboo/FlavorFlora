@@ -4,6 +4,8 @@
 
 The MIT license covers original software and developer documentation. Data, editorial content, artwork, photographs, fonts and third-party assets are separate. Keep the original credits and applicable licenses when redistributing materials. A work with a ShareAlike license retains its individual license here.
 
+本版从香草、香辛料和蔬菜出发，另收水果、谷豆、菌藻和厨房辅料。下表数量均为本版选录记录数。排除动物来源条目及含相关配料的混合样本，保留植物样本的蛋白质等营养数据。图鉴按来源记录整理，不能用于判定商品是否纯素或排除过敏原。
+
 ## 跨地区名称与样本
 
 [辨名实例](src/folios/species-cases.json)以 USDA 食物编号指向原表，依次比对原名、学名、取材部位和加工状态。同一物种的叶、种子或汁液可在一页并读，能量等成分值随所选样本切换。地域俗名不足以认定物种。来源间有矛盾时保留原记录和辨识说明。旧版样本链接按[原主题、资料库与编号](src/folios/previous.json)查找新页。
@@ -50,7 +52,7 @@ The MIT license covers original software and developer documentation. Data, edit
 - [按部位列出的成分](public/data/phytochem.json)选自 USDA [Dr. Duke’s Phytochemical and Ethnobotanical Databases](https://catalog.data.gov/dataset/dr-dukes-phytochemical-and-ethnobotanical-databases)。保留原始成分名和可用的文献编号，另附中文译名。检出记录本身不能说明香气贡献或适用剂量。其他研究链接见各主题的文献栏。
 - [初版图鉴封面索引](src/portraits.js) 从每种食材原有的相册中选取一张照片。详情默认展示同一张照片和出处。
 
-- [详卡图片索引](src/photos.json) 对应 `public/photos/<编号>.webp`。365 张照片与图版来自 Wikimedia Commons。每行依次为用途、文件名、作者、许可名称、许可链接、原文件页面。
+- [详卡图片索引](src/photos.json) 对应 `public/photos/<编号>.webp`。354 张照片与图版来自 Wikimedia Commons。每行依次为用途、文件名、作者、许可名称、许可链接、原文件页面。
 - [名录图片索引](public/data/credits.json) 对应 `public/botany/<编号>.webp`。共 2,326 张缩略图。每行依次为标题、作者、许可名称、许可链接、原始页面。来自 Wikimedia Commons 及 [GBIF 收录的 iNaturalist 研究级观测](https://doi.org/10.15468/ab3s5x)。观察资料按学名关联，未逐一鉴定。
 - 上述文件按比例缩小并转换为 WebP。各自适用索引中的许可版本，包括 CC BY、CC BY-SA、CC0 及公有领域标注。CC BY-SA 图片的转换版沿用各自的相同许可。
 - `public/art/` 的食材与叶片观察示意图由 AI 生成。中文详卡和观察笔记由 AI 辅助编写，感官词、风味联想和搭配属于定性描述。图片间没有统一比例，不能用于鉴定。
@@ -66,54 +68,46 @@ The MIT license covers original software and developer documentation. Data, edit
 
 - [辨名条目](src/folios/species-cases.json)逐行保留美国原名与 FDC 编号。[地区对照](src/folios/case-links.json)以原表编号连接大陆、台湾地区、日本和美国的相关记录。同一物种的不同部位、同一配方的干样与湿样各自保留。错置条目的[旧链接](src/folios/previous.json)仍指向原始测定记录。
 - 美国 SR Legacy 的 Spices and Herbs 类共 63 行，42 行以 Spices 开头。原表学名与 [邱园的绿豆蔻](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A796556-1)和[肉桂](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A463288-1)对应。通名没有指定物种的产品在原来的通名页查阅。罂粟籽只作境外原始记录保留，遵循[原国家卫计委批复中对罂粟种子的排除](https://www.nhc.gov.cn/sps/c100087/201306/757c0cedc1504f4c924483368e3a1f0d.shtml)。
-- 美国历史表 Baby Foods 类的 345 行按产品、原料与状态分别索引。strained 和 junior 的质地译名参考[国际食品法典 CXS 73](https://www.fao.org/input/download/standards/289/CXS_073e_u.pdf)。旧配方和品牌仅用于辨认历史数据，不能据此选择产品或调配。另见[美国疾控中心的婴幼儿饮食提示](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html)。
+- 美国历史表 Baby Foods 类选录的 91 行按产品、原料与状态分别索引。strained 和 junior 的质地译名参考[国际食品法典 CXS 73](https://www.fao.org/input/download/standards/289/CXS_073e_u.pdf)。旧配方和品牌仅用于辨认历史数据，不能据此选择产品或调配。另见[美国疾控中心的婴幼儿饮食提示](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html)。
 - [原料关系](src/folios/materials.txt)用于展开同类原料和制品的图版。原植物、果实、粉末、显微图等保留原图署名与图注。原料研究只提供风味线索，具体样本的成分表不据此填值。
 
 ### 同一行里，学名和食品名也可能不一致
 
-- 日本文部科学省食品数据库的[榛子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05029_7)、[夏威夷果](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05031_7)、[生松子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=05_05032_6)、[牙鲆](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10234_7)及[生鹌鹑蛋](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=12_12002_7)的网页学名栏与品名有出入。以成分表食品编号和原始品名定位样本，参照同部公布的[原料物种对照表](https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu3/008/shiryo/__icsFiles/afieldfile/2015/02/24/1355447_3.pdf)。纠正显示名时保留原文、形态、数值和原表标识。
-- 「まあじ」和[「にしまあじ」](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10008_7)分别归到日本竹荚鱼和大西洋竹荚鱼。美国表罐装沥干样品 [FDC 175121](https://fdc.nal.usda.gov/food-details/175121/nutrients)按该表物种字段归到太平洋竹荚鱼。Pacific and jack 两份混合样仍在鲭类卡。
-- 三个河鲀条目只展示自然史和境外成分表的原始记录，列明中毒风险。境外取样与中国食品经营许可分开看。
+- 日本文部科学省食品数据库的[榛子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05029_7)、[夏威夷果](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=5_05031_7)、[生松子](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=05_05032_6)的网页学名栏与品名有出入。以成分表食品编号和原始品名定位样本，参照同部公布的[原料物种对照表](https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu3/008/shiryo/__icsFiles/afieldfile/2015/02/24/1355447_3.pdf)。纠正显示名时保留原文、形态、数值和原表标识。
 
 ### 部位、商品名和图像来源
 
-- 台湾地区成分表 J0702101 的中文名与英文部位不符。依据[食农教育资料](https://fae.moa.gov.tw/theme_data.php?id=4540&sub_theme=knowledge&theme=topics)说明乌鱼膘与鱼鳔的区别，保留原文和检测值。[水产试验所关于珠贝的说明](https://www.tfrin.gov.tw/theme_data.php?id=981&sub_theme=fishery&theme=qa)列出多种可能来源。样品没有原物种鉴定时，在图注中注明参照物种。
 - 圆苞车前子壳依据[2014 年第 10 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/xspylsp_225/201405/t20140530_1266.html)及[公告附件](https://www.nhc.gov.cn/bgt/2014dlq/201409/2f655512fe1a4b8f96322873c2f403fd/files/1745204497109_89643.pdf#page=4)单列新食品原料。该公告对应人工种植圆苞车前的种子外壳，使用范围不包括婴幼儿食品。此项不计入食药物质目录。
 - 山药种子参见[加拿大食品检验局](https://inspection.canada.ca/en/plant-health/seeds/seed-testing-and-grading/seeds-identification/dioscorea-polystachya)。桑属种子图像包括[美国陆军工程兵团植物名录](https://wetland-plants.usace.army.mil/plant/MOAL/)收录的 USDA ARS 摄影及 USDA 林务局 2008 年《[Woody Plant Seed Manual](https://rngr.net/publications/wpsm/genera/m/at_download/file#page=41)》中的桑属图版。联邦作者作品的使用说明见[林务局作者指南](https://research.fs.usda.gov/sites/default/files/2024-04/srs-authorsguide-2024.pdf#page=5)。[香薷属原研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC9848970/)的扫描电镜图保留左右两列，右列为本条的石香薷，放大位置和说明另记。
-- 大眼鲬的历史图版出自 1880 年[挑战者号考察报告](https://archive.org/details/reportonscientif16grea/page/n150/mode/1up)，取自史密森尼图书馆藏本，顺时针转向后转为 WebP。银狮鲳的历史图绘出自[新西兰国家博物馆藏品](https://collections.tepapa.govt.nz/object/1244791)。两件公版作品的作者、页码或馆藏编号随图列出。
-- `scripts/folios/coast.mjs` 与 `scripts/folios/littoral.mjs` 生成的鱼体、鳍条、耳石和加工示意按 CC BY 4.0 授权。示意只说明文献提到的形态，不能据图鉴毒。只提供站外链接的资料保留在原发布机构网站。
 
 ## 一百克样品里的水
 
-[水分原值](src/folios/water.json)以来源和样本编号共同定位。[提取脚本](scripts/pantry/water.py)逐条核对名称与单位，读取 USDA 营养项 1051、台湾地区「水分」和日本 WATER 栏。四份源文件的版本及校验值见脚本。12,968 份记录中，12,959 份保留水分值或微量标记。未列的 9 份不补零。日本成分表的括号表示推定，Tr 表示微量。两份表都有 J04006 等 6 个编号，分别指向不同食物。
+[水分原值](src/folios/water.json)以来源和样本编号共同定位。[提取脚本](scripts/pantry/water.py)逐条核对名称与单位，读取 USDA 营养项 1051、台湾地区「水分」和日本 WATER 栏。四份源文件的版本及校验值见脚本。5,408 份记录中，5,399 份保留水分值或微量标记。未列的 9 份不补零。日本成分表的括号表示推定，Tr 表示微量。不同资料库可能使用相同的样本编号，检索水分和成分记录时同时核对来源。
 
-- [台湾地区食品营养成分资料集](https://data.gov.tw/dataset/8543)的 2,213 条、[日本文部科学省成分表](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)的 2,538 条及美国 Foundation Foods 的 424 条均已关联图文主题。美国 SR Legacy 的 7,793 条也已逐条关联。四表共 12,968 份样本，对应 2,193 个图文主题。此处计原表记录，不代表不同物种的总数。鸡精、汤块、冲饮粉和油炸前后的冷冻样品分别注明取样状态。口香糖的特殊称重对象见[日本编表说明](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=313)。
-- [美国中餐馆菜肴钠含量调查](https://www.ars.usda.gov/ARSUserFiles/80400525/Articles/NDBC38_ChineseRest.pdf#page=1)表 1 列出 12 类菜肴的样本数、均值、标准差、最小值、最大值及变异系数。[范围图](src/sodium-range.js)按菜名与 SR Legacy 的记录互相参照。两份来源分开列示。每份的换算结果以每百克原值乘以份量克数再除以 100，不能据此推算某家餐馆的实际数值。
-- [中文辨名](src/folios/names.txt)和[地区样品对照](src/folios/species-cases.json)保留各地原名。[旧地址索引](src/folios/previous.json)将重新归类的样本带到对应的详卡。鸡蛋豆腐、茶叶蛋、皮蛋和咸鸭蛋分开，蛋白、蛋黄与整蛋按[取样说明](src/sample-basis.js)辨别。
+- [台湾地区食品营养成分资料集](https://data.gov.tw/dataset/8543)的 1,195 条、[日本文部科学省成分表](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)的 1,375 条及美国 Foundation Foods 的 294 条均已关联图文主题。美国 SR Legacy 的 2,544 条也已逐条关联。四表共 5,408 份样本，对应 969 个图文主题。此处计原表记录，不代表不同物种的总数。
+- [中文辨名](src/folios/names.txt)和[地区样品对照](src/folios/species-cases.json)保留各地原名。[旧地址索引](src/folios/previous.json)将重新归类的样本带到对应的详卡。鲜、干、熟及冲调前后的样本分别标注。
 - [六张样品图版](scripts/folios/assay-plates.mjs)按地方商品名和原始样品数据绘制，不推定物种。左侧一格一克水，右列为粗蛋白、膳食纤维和粗脂肪，各有独立量尺。[食物制品图解](scripts/folios/market.mjs)与[点心示意](scripts/folios/pastry.mjs)根据配料和形态绘制，不能据图推断精确比例。
 
 ## 本批标本与加工图
 
 - A. Schneider，[Powdered Vegetable Drugs](https://archive.org/details/powderedvegetabl00schnrich)，1902 年公版书，引用 23 幅图版。保留当年的商品名与图号。历史粉末插图用于比较组织，不能用于单独鉴定物种或判断食用安全。
-- [中医药司图鉴](https://dep.mohw.gov.tw/DOcMAP/cp-7592-87320-108.html)的 58 幅对照图，见[出处、页码和处理记录](scripts/folios/guide-photos.json)及[开放使用说明](https://www.mohw.gov.tw/www/cp-81-155-1.html)。图鉴中的药材部位用于比较形态，中国大陆食药物质范围另按国家部门公告核对。
+- [中医药司图鉴](https://dep.mohw.gov.tw/DOcMAP/cp-7592-87320-108.html)的 54 幅对照图，见[出处、页码和处理记录](scripts/folios/guide-photos.json)及[开放使用说明](https://www.mohw.gov.tw/www/cp-81-155-1.html)。图鉴中的药材部位用于比较形态，中国大陆食药物质范围另按国家部门公告核对。
 - [日本农林水产省图像](scripts/folios/maff-images.json)按[使用条款](https://www.maff.go.jp/j/use/link.html)标注出处和变更。地方食谱的成品用于辨形，成分值仍归各自样本。[农业知识入口网](scripts/folios/moa-images.json)的图片按[网站许可](https://kmweb.moa.gov.tw/ws.php?id=260)处理。每张图各有署名与原始来源。
 
 ## 香辛料与复合调味
 
 - [拆开香料包](src/folios/blends.json)逐条保留公开配料、厂商说明或食谱链接，每项只代表所列的例子。134 处原料指向 49 个主题中的 54 幅资料图，图中材料供辨形，不表示照片与厂商原料来自同一批。未列出的盐、油等配料及市场差异见各条说明和原始资料。营养样本与配方示例独立，不互相推算。
-- [日本饼干与小食](src/portion-guide.js)的参考重量与产品分类依据[文部科学省编表说明第 310 至 311 页](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=310)。饼底、装饰与夹馅分别记录，投料重量和组装成品时的占比不可混用。图版上的市售款用来辨别形态。
+- [糖衣与软心配比](src/portion-guide.js)据[日本文部科学省编表说明第 312 页](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=312)整理。投料重量和组装成品时的占比分开计算。
 - [地区名称对照](src/folios/species-cases.json)与[其他地区编号码](src/folios/case-links.json)以来源和样品编号关联。鲜干状态、食用部位、强化、加盐和工艺上的区别保留在各自样本下。未核实的同名物不因译名相似自动合并。
 
 ## 成分表中的名称和原料
 
 - [香辛料样品查找表](src/folios/spice-samples.json)由[原名和别名](scripts/folios/spice-queries.mjs)生成。英文长名、原表编号和指定中文别名可定位至特定样品。通用植物名仍打开整个主题。图鉴为实物形态举例，无法证明拍摄物与成分表送检批次相同。[补充图注](src/folios/sample-captions.json)说明工艺、配料或样品与照片的差异。
-- [六份日本凝冻配方](src/portion-guide.js)取自[文部科学省的编表说明第 308 至 309 页](https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_011.pdf#page=308)。比例是单项原料的重量份除以原料合计，保留至多两位小数。成品的营养成分仍取原表。蒟蒻果冻是市售口味取样，没有套用其他凝冻的配方。
 
 ## 显微图与历史图绘
 
 - 资料来源为台湾地区卫生福利部国家中医药研究所（National Research Institute of Chinese Medicine），[中药品质分析研究](https://www.nricm.edu.tw/p/16-1000-5566.php?Lang=zh-tw)及其[公开图版](https://qatcm.nricm.edu.tw/)。依[政府网站资料开放宣告](https://www.nricm.edu.tw/p/412-1000-340.php?Lang=zh-tw)和[政府资料开放授权条款第 1 版](https://data.gov.tw/license/)（OGDL-Taiwan-1.0）使用。该所没有参与或认可本应用。
 - [原始文献及校验值](scripts/folios/specimen-editions.json)对应 76 份文献的 234 页。用[导出脚本](scripts/folios/reference-pages.py)按页转为 WebP，保留原版页眉、文字、照片和比例尺。[局部选区](src/folios/closeups.json)、[简体图例转写](src/folios/figure-keys.json)与观察问题由食趣园编排。154 页图例共 1,486 条标注。切面与粉末显微图用于观察材料结构，不能作为物种鉴定、用药或可食性依据。中国大陆食药物质的列名和限制以本页所列国家正式文件为准。
-
 
 - [1904 年粉末图谱](https://archive.org/details/anatomicalatlaso00greeuoft)出自 Henry G. Greenish 与 Eugène Collin 合著的 *An Anatomical Atlas of Vegetable Powders*，伦敦 J. & A. Churchill 出版。多伦多大学 Gerstein Library 藏本，公有领域。选用 52 页历史图绘，原书印刷页码保存在逐图出处中。全页从扫描件等比例缩至 1600 像素宽，转为 WebP。页内不同物种各有入口。图绘不作实拍照片或食用许可的依据。
 - Weiwei Wang (2026), [Micro-morphological reference study of modern spices in Southeast Asia](https://doi.org/10.3389/fearc.2026.1961486)，*Frontiers in Environmental Archaeology*，图 1、3 至 7，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原图转存为 WebP，局部取景由网页完成，观察提示由图鉴编写。研究为每种香辛料选取一份商品样本。图 7 的混合粉盲测在七个有明确部位对应的主题中展示。同一张照片里的线索可比较，无法由此推定任意混合粉的配方或鉴别真伪。
@@ -148,7 +142,7 @@ The MIT license covers original software and developer documentation. Data, edit
 - [纽约植物园的花枝 NY 728224](https://www.gbif.org/occurrence/1931094560) 与[分存的果实 NY 728294](https://www.gbif.org/occurrence/1928290975) 都是 G. T. Prance 在哥伦比亚采集的 *Lecythis minor*，采集号 23155。另有[巴拿马采集的果盖和种子](https://www.gbif.org/occurrence/1927978108)。图像采用 CC BY 4.0，另列作者、出典和许可。辨识提示依据[小猴胡桃种子蛋白研究](https://pubmed.ncbi.nlm.nih.gov/25373701/)和[鹦鹉桐误食病例](https://pubmed.ncbi.nlm.nih.gov/9293118/)。名录用途按原始记录保存。
 - [非洲胡桃藤的青果与种子](https://pmc.ncbi.nlm.nih.gov/articles/PMC5849894/figure/fsn3570-fig-0001/)由 Fabrice Tonfack Djikeng 等拍摄。洪平杏的果、叶和果核分别来自[论文图 1 的 PHP 材料](https://pmc.ncbi.nlm.nih.gov/articles/PMC11059793/)。图版以 CC BY 4.0 收录，保留[论文、图号与校验记录](scripts/folios/microscopes-2026.json)。
 
-- 名录用邱园对读 [Alsophila leichhardtiana](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A17017450-1) 与 Sphaeropteris australis、[Diospyros austroafricana](https://powo.science.kew.org/taxon/322106-1) 与 Diospyros pubescens Pers.。水产记录中的 [Nesiarchus nasutus](https://www.gbif.org/occurrence/2248713128) 为鱼卵，[Scyllarides brasiliensis](https://www.gbif.org/occurrence/2434350490) 为浸制标本。两者都保留馆藏材料的性质。
+- 名录用邱园对读 [Alsophila leichhardtiana](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A17017450-1) 与 Sphaeropteris australis、[Diospyros austroafricana](https://powo.science.kew.org/taxon/322106-1) 与 Diospyros pubescens Pers.。
 
 - [馆藏登记表](scripts/fieldguide/specimen-register.json)记录新核对的 GBIF 图版、原鉴定名和数据集 DOI。可在 `https://doi.org/` 后加 DOI 查阅数据集。照片许可逐图核对，详见对应图注与原记录。
 - [图像索引](public/data/portraits.json)按学名指向一幅参考图，另列馆藏或文献入口。参考图可复用其他图册中的署名编号。`media` 每行依次为包名、偏移、字节数、来源类型、题名、作者或收藏机构、原许可、许可链接、原始记录。`record` 和 `existing` 表示名录配图，`synonym` 保留图源使用的不同学名，`group` 只展示该属的一个例种。杂交种缺图时列出已知亲本供对照。均不据此认定产地、可食部位或合法用途。
@@ -156,15 +150,13 @@ The MIT license covers original software and developer documentation. Data, edit
 - 香辛料、种子、菜蔬和加工状态的摄影还包括 [Sethy](https://data.mendeley.com/datasets/6cd8ysg63c/1)、[Islam 等](https://data.mendeley.com/datasets/9xgk2vc3sv/2)、[Thite 等](https://data.mendeley.com/datasets/vg77y9rtjb/3)、[Rahman 等](https://data.mendeley.com/datasets/xpvm6d6k6h/1)、[Partho 等](https://data.mendeley.com/datasets/h9pphm522g/2)、[Chin 等](https://doi.org/10.5281/zenodo.21537568)和 [Begum 与 Rahman](https://doi.org/10.5281/zenodo.21417053) 的开放数据集，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。部分原数据使用分割背景，研究样本不能代表所有批次。作者全名及文件标识见图注。
 - [植物名称与异名](public/data/nomenclature.json)来自 Govaerts R (ed.). 2026. [WCVP: World Checklist of Vascular Plants](https://doi.org/10.34885/egs6-cp24). Facilitated by the Royal Botanic Gardens, Kew. [2026 年 6 月版本](https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip)，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。筛选种级、同科且编号无冲突的记录，保留原名、命名人、发表文献、分类状态和异名。雪莲果另查 [Polymnia sonchifolia](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A206580-2)，近似拼写另核 [Dystaenia](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A837779-1)。
 - 名录中两个杂交名的亲本另查邱园 [Allium × cornutum](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A927863-1) 和 [Citrus × lumia](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A771964-1)。页内并列亲本照片时，仍把杂交名计入缺图。馆藏包括[柏林植物标本馆](https://doi.org/10.15468/dlwwhz)，逐图的许可和原编号见图片索引。
-- 蕨类 [Onoclea pensylvanica 的异名](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A154738-2)、对虾 [Penaeus (Litopenaeus) stylirostris](https://www.marinespecies.org/aphia.php?p=taxlist&tName=Penaeus+stylirostris)与原照片名称对照。两种黄麻拼写沿用同一条发表记录，可对读 [GRIN](https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomydetail?id=508768) 与 [POWO](https://powo.science.kew.org/taxon/833539-1)。
-- [水产名称](public/data/aquatic.json)来自 WoRMS Editorial Board (2026). [World Register of Marine Species](https://www.marinespecies.org/about.php), [doi:10.14284/170](https://doi.org/10.14284/170)。按学名与层级提取接受名、分类资料和水域标记，保留 AphiaID 及各记录的推荐引文。具体作者与 CC BY 条款见记录和原站。
-- [地区名](public/data/otherNames.json)使用 [TaiCOL 臺灣物種名錄](https://taicol.tw/static/upload/TaiCOL_taxon_20261030.zip) 2026-10-30 版（[CC BY 4.0](https://taicol.tw/zh-hant/policy)）及台湾地区政府开放资料 [134250](https://data.gov.tw/dataset/134250)、[24403](https://data.gov.tw/dataset/24403)（[政府资料开放授权条款第 1 版](https://data.gov.tw/license)）。原文用于核对，另以 OpenCC 转换简体检索词。市场名不参与物种归并。
+- 蕨类 [Onoclea pensylvanica 的异名](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A154738-2)与原照片名称对照。两种黄麻拼写沿用同一条发表记录，可对读 [GRIN](https://npgsweb.ars-grin.gov/gringlobal/taxon/taxonomydetail?id=508768) 与 [POWO](https://powo.science.kew.org/taxon/833539-1)。
+- [地区名](public/data/otherNames.json)使用 [TaiCOL 臺灣物種名錄](https://taicol.tw/static/upload/TaiCOL_taxon_20261030.zip) 2026-10-30 版（[CC BY 4.0](https://taicol.tw/zh-hant/policy)）。原文用于核对，另以 OpenCC 转换简体检索词。
 
 ## 样本、份量和食物化学
 
 - 「成分细读」沿用下表美国、日本、台湾地区的原始成分表与各自授权。美国以 [USDA 数据下载页](https://fdc.nal.usda.gov/download-datasets/)为入口。FDC 指向特定记录，[NDB 用于跨版本核对](https://fdc.nal.usda.gov/help/)。编号相同也保留新旧样本的数值、原名与推算标记。[字段说明](https://fdc.nal.usda.gov/docs/Download_Field_Descriptions_Oct2020.pdf#page=8)与 [Foundation Foods 文档](https://fdc.nal.usda.gov/Foundation_Foods_Documentation/)解释了采样、分析和派生数据的差异。牛肉切割名参阅 [USDA IMPS 100](https://www.ams.usda.gov/sites/default/files/media/IMPS_100_Fresh_Beef%5B1%5D.pdf)。中文短名、状态和辨名注由本项目整理，原始检索名保留。
-- 补表来自[文部科学省](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)（日本食品標準成分表（八訂）増補2023年から引用）与[台湾食品营养成分资料集](https://data.gov.tw/dataset/8543)。四份成分资料中有 12,111 份记录提供至少一项所选成分，包含表中明列的 0、微量与估计值。详见[逐表重建说明](scripts/pantry/README.md#按样本重建成分细读)。[氨基酸数据口径](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/sr27_doc.pdf#page=31)与[游离氨基酸的呈味](https://www.umamiinfo.com/images/publications/umami_leaflet_sample_201504.pdf#page=11)分开解释，未按总量计算鲜度。
-
+- 补表来自[文部科学省](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)（日本食品標準成分表（八訂）増補2023年から引用）与[台湾食品营养成分资料集](https://data.gov.tw/dataset/8543)。四份成分资料中有 4,896 份记录提供至少一项所选成分，包含表中明列的 0、微量与估计值。详见[逐表重建说明](scripts/pantry/README.md#按样本重建成分细读)。[氨基酸数据口径](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/sr27_doc.pdf#page=31)与[游离氨基酸的呈味](https://www.umamiinfo.com/images/publications/umami_leaflet_sample_201504.pdf#page=11)分开解释，未按总量计算鲜度。
 
 - [中国疾病预防控制中心营养与健康所的食物营养成分查询平台](https://nlc.chinanutri.cn/fq/)提供大陆食物成分表的[样品入口](src/folios/mainland.json)。站内保留便于辨认的短名与链接标识，营养数据与图片留在原站。大陆的分类标准条目与成分表样本分别标注。
 - [美国农业部 FoodData Central](https://fdc.nal.usda.gov/data-documentation.html) 的 SR Legacy 提供[每百克水分和家用量具的折算克数](public/data/measures.json)。同名的 SR Legacy 与 Foundation Foods 样本保留 FDC ID 和来源，缺项、微量与零分列。[样本对照索引](src/folios/matched.json)区分原名完全一致、大小写或标点差异。称量仅用于展示不同食物形态，不构成份量建议。
@@ -173,41 +165,40 @@ The MIT license covers original software and developer documentation. Data, edit
 - [天然成分](public/data/constituents.json)与[食品添加剂结构](public/data/substances.json)按 [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 的 CID、分子式和结构式关联，使用 [RDKit](https://www.rdkit.org/) 绘图。食材关联见[按部位的记录](public/data/phytochem.json)及[详卡文献](public/data/dossiers.json)。观察到的成分可能与气味无关。食品用合成香料优先按 [FEMA 号](https://www.femaflavor.org/fema-flavor-ingredient-library)核对，另按 [FAO 与 WHO 的 JECFA](https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/en/) 的 INS 注释核对编号和英文名。不同编号体系保留各自原文。
 - [天然香料观察笔记](scripts/fieldguide/natural.txt)据 GB 2760—2024 表 B.2 的编号逐条整理，引用[原料图](scripts/fieldguide/natural-photos.json)、上述各图册和[分子参考](scripts/fieldguide/natural-compounds.json)。原料实物、举例、辨名、结构和工艺示意分开标明。来源植物、萃取物和加工制品不能互代。以 N005 八角与 N229 大茴香油为例，须同时查原料学名和产品英文名。
 
-## 十四个资料库
+## 十三个资料库
 
-十四个资料库合计 71,848 条记录。食材总索引的七个主题是不同切面，主题之间可以重叠，不能相加。原始资料的分类口径与覆盖范围不同，学名、俗名和食用形式存在交叉。地区名和部分字段经简体中文整理。
+十三个资料库合计 47,055 条记录。食材总索引的六个主题是不同切面，主题之间可以重叠，不能相加。原始资料的分类口径与覆盖范围不同，学名、俗名和食用形式存在交叉。地区名和部分字段经简体中文整理。
 
 | 名录 | 记录 | 来源与整理方式 |
 | --- | ---: | --- |
 | 作物 | 2,813 | Davy 等的 [SAGHAS](https://doi.org/10.23708/LK5VUI) 与 van Zonneveld 等的 [Global Vegetable Species](https://doi.org/10.6084/m9.figshare.30556073.v1)，均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按学名合并，整理用途与分类。 |
 | 食用植物 | 26,622 | Diazgranados 等，[World Checklist of Food Plants 2026 v3](https://doi.org/10.6084/m9.figshare.31441615.v3)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。提取分类、生活型、用途、分布与食用记录文献。 |
-| 中文成分 | 2,213 | 台湾卫生福利部食品药物管理署[食品营养成分资料集](https://data.gov.tw/dataset/8543)，按样品编号整理俗名和营养字段并转为简体。[政府资料开放授权条款第 1 版](https://data.gov.tw/license) |
-| 美国成分 | 7,793 | [USDA FoodData Central](https://fdc.nal.usda.gov/)，SR Legacy 2018。取每 100 克可食部分的记录与营养字段。 |
-| 水产 | 2,129 | [FDA Seafood List](https://hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=SeafoodList)。保留英文名称和原有限制标记，按学名匹配中文检索名。 |
-| 食物分类 | 20,149 | [FoodOn](https://foodon.org/) 的食物材料分支，2026-09-20，CC BY 4.0。取名称、标识和显式分类关系。 |
-| 辅料 | 727 | [Open Food Facts](https://static.openfoodfacts.org/data/taxonomies/additives.json) 的 E 编码、类别、名称与功能，部分名称取自 Wikidata。[下载单独的改编数据库](public/data/additives.json)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 继续提供。 |
-| 中国食药物质 | 106 | [国家正式文件与核对快照](src/regulations.json)。括号内名称不拆分，生物观察与法规列名分开存放。 |
-| 厨房笔记 | 409 | [检索词、部位、物种举例与观察](public/data/guide.json)。AI 辅助整理。源于印度香料局 52 个编号的笔记有 54 则，另含各地调味、蔬果、蛋白原料、谷物和配料。 |
-| 国内分类 | 478 | [GB 2763—2026](https://nyncw.sh.gov.cn/ncpaqnybz/20260814/4f267e467b904868a83fd68fe239f661.html) 食品举例 355 项、[GB 14880—2012](https://www.nhc.gov.cn/sps/c100088/201203/100839a08ca743c298c6fcf9c7373680/files/1732844486534_52257.pdf) 营养强化剂相关表 85 行、[2022 年第 4 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202208/t20220829_2363.html) 附件 1 的 38 行食品菌种。 |
-| 国际商品 | 2,556 | [Codex 农残数据库](https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues/commodity-categories)的 1,510 条记录，另按 [CXA 4-1989 分类文件](https://openknowledge.fao.org/handle/20.500.14283/cd9135en)增补 1,046 条名称与页码。 |
-| 美日成分 | 2,962 | [USDA Foundation Foods](https://fdc.nal.usda.gov/download-datasets/) 2026 年 10 月版 424 项，CC0。[日本食品標準成分表（八訂）増補2023年から引用](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)，2026 年 3 月勘误版 2,538 项。保留样品编号和原文名称，节选 10 个字段，中文由本项目整理。 |
-| 添加剂国标 | 2,362 | [GB 2760—2024](https://gdgrain.gd.gov.cn/attachment/0/561/561845/4506199.pdf) 的表 A.1、B.2、B.3、C.1、C.2、C.3。按品种组或表内序号索引，不含具体使用条件。 |
-| 原料公告 | 529 | [20 份文件及附件](scripts/pantry/notices.json)，收录 158 条新食品原料和 371 条食品添加剂相关记录。以[2009—2021 年汇总](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202305/t20230515_2517.html)为起点，另查 2022 年至 [2026 年第 7 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202611/t20261127_3395.html)。同名调整分列，未纳入食品相关产品。 |
+| 中文成分 | 1,195 | 台湾卫生福利部食品药物管理署[食品营养成分资料集](https://data.gov.tw/dataset/8543)，按样品编号整理俗名和营养字段并转为简体。[政府资料开放授权条款第 1 版](https://data.gov.tw/license) |
+| 美国成分 | 2,544 | [USDA FoodData Central](https://fdc.nal.usda.gov/)，SR Legacy 2018。取每 100 克可食部分的记录与营养字段。 |
+| 食物分类 | 5,798 | [FoodOn](https://foodon.org/) 的食物材料分支，2026-09-20，CC BY 4.0。取名称、标识和显式分类关系。 |
+| 辅料 | 716 | [Open Food Facts](https://static.openfoodfacts.org/data/taxonomies/additives.json) 的 E 编码、类别、名称与功能，部分名称取自 Wikidata。[下载单独的改编数据库](public/data/additives.json)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 继续提供。 |
+| 中国食药物质 | 100 | [国家正式文件与核对快照](src/regulations.json)。选录国家目录 106 项中的植物、菌藻及其制品。括号内名称不拆分，生物观察与法规列名分开存放。 |
+| 厨房笔记 | 366 | [检索词、部位、物种举例与观察](public/data/guide.json)。AI 辅助整理。源于印度香料局 52 个编号的笔记有 54 则，另含各地调味、蔬果、菌藻、谷物和配料。 |
+| 国内分类 | 439 | [GB 2763—2026](https://nyncw.sh.gov.cn/ncpaqnybz/20260814/4f267e467b904868a83fd68fe239f661.html) 食品举例 326 项、[GB 14880—2012](https://www.nhc.gov.cn/sps/c100088/201203/100839a08ca743c298c6fcf9c7373680/files/1732844486534_52257.pdf) 营养强化剂相关表 78 行、[2022 年第 4 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202208/t20220829_2363.html) 附件 1 的 35 行食品菌种。 |
+| 国际商品 | 1,980 | [Codex 农残数据库](https://codex.fao.org/codex-texts/codex-online-databases/pesticides-residues/commodity-categories)的 1,103 条记录，另按 [CXA 4-1989 分类文件](https://openknowledge.fao.org/handle/20.500.14283/cd9135en)增补 877 条名称与页码。 |
+| 美日成分 | 1,669 | [USDA Foundation Foods](https://fdc.nal.usda.gov/download-datasets/) 2026 年 10 月版 294 项，CC0。[日本食品標準成分表（八訂）増補2023年から引用](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html)，2026 年 3 月勘误版 1,375 项。保留样品编号和原文名称，节选 10 个字段，中文由本项目整理。 |
+| 添加剂国标 | 2,333 | [GB 2760—2024](https://gdgrain.gd.gov.cn/attachment/0/561/561845/4506199.pdf) 的表 A.1、B.2、B.3、C.1、C.2、C.3。按品种组或表内序号索引，不含具体使用条件。 |
+| 原料公告 | 480 | [20 份文件及附件](scripts/pantry/notices.json)，收录 147 条新食品原料和 333 条食品添加剂相关记录。以[2009—2021 年汇总](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202305/t20230515_2517.html)为起点，另查 2022 年至 [2026 年第 7 号公告](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202611/t20261127_3395.html)。同名调整分列，未纳入食品相关产品。 |
 
 [国际分类增补索引](public/data/cxa.json)的原始文献为 FAO and WHO. 2026. *Classification of foods and animal feeds*. CXA 4-1989. Codex Alimentarius Commission, Rome. © FAO and WHO, 2026. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。本项目整理中文检索词、分组、编码与页码，按学名匹配物种，保留原许可。该索引为独立整理的检索辅助材料，未经两机构审定。食品分类包括有毒、受限或不能直接食用的品项。不能以分类或文献记录推定某种原料或其部位可食。
 
-[日本文部科学省数据引用说明](https://www.mext.go.jp/a_menu/syokuhinseibun/)及[使用条款](https://www.mext.go.jp/b_menu/1351168.htm)。三类成分索引共有 12,968 条样本。原表计量方法和处理条件有差异，营养素缺失、推定值和微量标记分开处理。
+[日本文部科学省数据引用说明](https://www.mext.go.jp/a_menu/syokuhinseibun/)及[使用条款](https://www.mext.go.jp/b_menu/1351168.htm)。三类成分索引共有 5,408 条样本。原表计量方法和处理条件有差异，营养素缺失、推定值和微量标记分开处理。
 
 ### 中国食药物质与调味名称
 
-- [卫法监发〔2002〕51 号附件 1](https://zwfw.nhc.gov.cn/kzx/zcfg/xspylsp_237/200202/t20020228_1316.html)的 87 项只按名称收录。未把附件 2 的保健食品原料并入。
+- [卫法监发〔2002〕51 号附件 1](https://zwfw.nhc.gov.cn/kzx/zcfg/xspylsp_237/200202/t20020228_1316.html)的 87 项中选录 81 项，原文件只列名称。未把附件 2 的保健食品原料并入。
 - [2019 年第 8 号](https://zwfw.nhc.gov.cn/kzx/tzgg/qt_235/202001/t20200106_1452.html)新增 6 项，均限香辛料和调味品用途。[2023 年第 9 号附件](https://www.nhc.gov.cn/sps/c100088/202311/5b062dd13fe646198b56c7d76a99aab4/files/1734002827682_24428.pdf) 9 项和[2024 年第 4 号附件](https://www.nhc.gov.cn/sps/c100088/202408/53150d0918ec40899b5293147ec0dd01/files/1743489816870_85520.pdf) 4 项均有按干品计的安全限量。人群说明另见 [2023 年官方说明](https://www.samr.gov.cn/xw/sj/art/2023/art_8d005589c2914083a4aa9442102babf8.html)和 [2024 年公告解读](https://wsjk.ln.gov.cn/wsjk/index/syxwxx/zcjd/2024082618294573714/index.shtml)。
 - 新食品原料索引与食药物质名录分开。图鉴按公告条目标识关联原文，[2026 年第 5 号公告解读](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202605/t20260528_3275.html)中的蛋白核小球藻名称沿用文件原文。历史公告单独保留，不把原料资格扩展至其他藻种。
-- [市场监管总局公布的总数](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_fcdb8ed8982e45ed8250cdb0adcdb586.html)与本次整理的 106 项一致。核对日期见快照。[目录管理规定](https://www.nhc.gov.cn/cms-search/downFiles/095988c378c549e28082c987d2ab0af2.pdf#page=10)明确动态管理。实际使用需继续查验现行文件。
+- [市场监管总局公布的总数](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tssps/art/2026/art_fcdb8ed8982e45ed8250cdb0adcdb586.html)与原始快照的 106 项一致。公开图鉴和 CSV 仅列其中 100 项。核对日期见快照。[目录管理规定](https://www.nhc.gov.cn/cms-search/downFiles/095988c378c549e28082c987d2ab0af2.pdf#page=10)明确动态管理。实际使用需继续查验现行文件。
 - [厨房笔记的分项阅读资料](src/guide-sources.json)按稳定标识关联文章。参考了[美国 21 CFR § 182.10（2025 版）](https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol3/xhtml/CFR-2025-title21-vol3-sec182-10.html)中的部分香草名、[农业部门的品种介绍](https://nyncw.cq.gov.cn/zwxx_161/mtbb/202209/t20220921_11127975.html)和 [Kew 的异名处理](https://powo.science.kew.org/)。美国文件仅供对读名称。普通食品另查各自依据，例如[五指毛桃复函](https://zwfw.nhc.gov.cn/kzx/tzgg/xspylsp_225/201403/t20140313_1277.html)。检索词覆盖亲缘植物、不同品种、加工品和易混名称，不能当作物种异名表或准入目录。
 - [印度香料局编号](https://www.indianspices.com/sites/default/files/spices%20list%20under%20purview%20of%20spices%20board.pdf)与中国调味名称是两套参考。中国部分以 [GB/T 12729.1—2008](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=340A4AF12A860FB365729480933AFDC8)、[2026 版实施信息](https://std.samr.gov.cn/gb/search/gbDetailed?id=5CB12E0EFAA02034E06397BE0A0A34FB)和[食品伙伴网的整理](https://yanfa.foodmate.net/news/show-2571.html)为检索参考。2026 版定于 2027 年 4 月 1 日实施。罂粟种子另见[卫计生函〔2013〕113 号](https://www.nhc.gov.cn/sps/c100087/201306/757c0cedc1504f4c924483368e3a1f0d.shtml)。
 
-新增资料的[复核与重建方法](scripts/pantry/README.md)独立于常规构建。网站与离线 CSV 使用同一份目录，检索时不改动正式列名。
+新增资料的[复核与重建方法](scripts/pantry/README.md)独立于常规构建。网站与离线 CSV 使用同一份选录，检索时不改动正式列名。
 
 [Wikidata 标签](https://www.wikidata.org/wiki/Wikidata:Licensing) 为 CC0。[iNaturalist 俗名索引](https://www.inaturalist.org/taxa/inaturalist-taxonomy.dwca.zip) 用于辅助检索。保留各来源的分类差异。
 

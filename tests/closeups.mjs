@@ -157,9 +157,9 @@ assert.equal(fields.jmedfivestarch.S174, 'maize')
 assert.equal(fields.jmedfivestarch.B1202, 'rice')
 assert.equal(fields.jmedfivestarch.K152, 'cassava')
 assert.equal(fields.jmedfivestarch.T96, 'wheat')
-assert.equal(fields.jmedrinda.B1246, 'air')
-assert.equal(fields.jmedrindb.B1246, 'close')
-assert.equal(fields.jmedmuffinsem.B1268, 'plain')
+for(const id of ['jmedrinda','jmedrindb','jmedmuffinsem','jmedhoney']) {
+ assert.ok(!fields[id] && !details[id] && !credits[id], id)
+}
 assert.equal(fields.jmedricemicrob.B1259, 'mid')
 assert.equal(fields.jmedricestarch.S180, 'flour')
 assert.equal(fields.jmedricebran.B1234, 'high')

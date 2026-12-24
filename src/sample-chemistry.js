@@ -1,4 +1,4 @@
-import { isExtract, basisNote } from './sample-basis'
+import { basisNote } from './sample-basis'
 import {esc,link} from './ui'
 import missing from './folios/chemistry-missing.json'
 import './sample-chemistry.css'
@@ -40,7 +40,7 @@ export function sampleChemistry(samples=[],tab,uid){
     return `<option value="${esc(id)}" data-bank="${k}" data-sample-name="${esc(detail)}"${i===selected?' selected':''}>${esc(text)}${values(k,id)?'':' · 未列'}</option>`
   }).join('')
   return `<details class="sampleChem" data-sample-chem>
-    <summary>成分细读<span>${size===rows.length?size:size+' / '+rows.length} 份样本 · ${rows.some(([,id])=>isExtract(id))?'按样本基准':'每 100 克'}</span></summary>
+    <summary>成分细读<span>${size===rows.length?size:size+' / '+rows.length} 份样本 · 每 100 克</span></summary>
     <label>按部位和加工方式选样本<select data-chem-source>${options}</select></label>
     <div class="chemProgress" role="status" aria-atomic="true"></div>
     <div class="chemReport"></div>

@@ -12,14 +12,13 @@ const catalogues = {
   fruit: ['guide', ...plants],
   vegetable: ['guide', ...plants],
   grain: ['guide', ...plants],
-  protein: ['guide', 'notices', 'cn', ...samples, 'sea', 'crops', 'codex'],
   ingredients: ['guide', 'cn', 'gb', 'notices', 'additives', 'codex', 'crops', ...samples],
 }
 const copy = {
-  med: ['Chinese Food & Medicine', 48, '只列中国国家公布的食药物质。', ''],
+  med: ['Chinese Food & Medicine', 48, '选录中国国家目录中的植物、菌藻及其制品。', ''],
   spice: [
-    'Spices & Herbs',
-    3,
+    'Herbs & Spices',
+    1,
     '香料、香草、复合调味和有调味记录的作物。食品用香料请到食品辅料里查。',
     '孜然、白胡椒、咖喱叶、五香粉',
   ],
@@ -41,17 +40,11 @@ const copy = {
     '谷物、拟谷物、杂豆和淀粉来源。各库保留原来分组，按厨房用途放在一起看。',
     '黑麦、高粱、薏米、藜麦、莜麦粉',
   ],
-  protein: [
-    'Sources of Protein',
-    42,
-    '查肉、鱼、蛋、奶、豆、籽仁与蛋白原料。也可以按每 100 克可食部分的蛋白质筛看成分表。',
-    '乳清蛋白、豌豆蛋白、酵母蛋白、牛肉',
-  ],
   ingredients: [
     'Ingredients',
-    89,
+    43,
     '从厨房的糖、盐、油、淀粉到发酵原料、添加剂和加工助剂。各来源分开统计，名称收录不等同于准入。',
-    '小苏打、酵母、果胶、乳铁蛋白、INS 415',
+    '小苏打、酵母、果胶、大豆油、INS 415',
   ],
 }
 
@@ -59,16 +52,14 @@ const cropGroups = {
   spice: ['调味'],
   fruit: ['水果'],
   vegetable: ['蔬菜', 'GVS'],
-  grain: ['谷物', '干豆'],
-  protein: ['干豆', '坚果', '种子'],
+  grain: ['谷物', '干豆', '坚果', '种子'],
   ingredients: ['辅料', '淀粉', '油料', '制糖'],
 }
 const domestic = {
   spice: ['调味料'],
   fruit: ['水果'],
   vegetable: ['蔬菜', '食用菌'],
-  grain: ['谷物'],
-  protein: ['动物源性食品', '坚果'],
+  grain: ['谷物', '坚果'],
   ingredients: ['调味料', '油料和油脂', '糖料', '营养强化剂', '食品菌种'],
 }
 const kitchen = {
@@ -76,43 +67,27 @@ const kitchen = {
   grain: ['谷物', '拟谷物', '杂粮与淀粉'],
   fruit: ['水果', '果蔬配料'],
   vegetable: ['蔬菜', '食用菌'],
-  protein: ['植物蛋白', '动物蛋白', '乳蛋白', '微生物蛋白', '蛋白制品'],
   ingredients: ['复合调味', '糖与盐', '淀粉与粉料', '油脂', '发酵与调味', '复配辅料', '果蔬配料'],
 }
 const codexGroups = {
   spice: [24, 25, 53],
   fruit: [15, 16, 17, 18, 19, 20, 21, 45, 52],
   vegetable: [30, 31, 32, 33, 34, 35, 37, 38, 39, 51, 54, 57, 62],
-  grain: [22, 36, 44, 50, 55],
-  protein: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 26, 29, 35, 36, 41, 43, 60, 61, 63],
+  grain: [22, 26, 29, 36, 44, 50, 55],
   ingredients: [8, 12, 23, 27, 28, 40, 42, 46, 47, 48, 49, 56, 58],
 }
 const usGroups = {
   spice: [22],
   fruit: [16],
   vegetable: [3],
-  grain: [13, 14, 17],
-  protein: [8, 9, 11, 12, 14, 15, 18, 19, 24],
+  grain: [13, 14, 17, 18],
   ingredients: [7, 22, 23],
 }
 const otherGroups = {
   spice: ['调味料与香辛料', '调味料及香辛料类'],
   fruit: ['水果', '水果类'],
   vegetable: ['蔬菜类', '蔬菜', '菌菇', '菇类', '藻类', '薯类与淀粉'],
-  grain: ['谷物类', '谷物', '豆类'],
-  protein: [
-    '豆类',
-    '坚果及种子类',
-    '坚果与种子',
-    '肉类',
-    '鱼贝类',
-    '蛋类',
-    '乳品类',
-    '水产',
-    '畜禽等肉类',
-    '蛋',
-    '乳制品',
-  ],
+  grain: ['谷物类', '谷物', '豆类', '坚果及种子类', '坚果与种子'],
   ingredients: [
     '调味料与香辛料',
     '调味料及香辛料类',
@@ -166,7 +141,6 @@ export function topicGroup(topic, t, d, i) {
       fruit: ['CN07', 'CN13', 'CN25', 'CN26', 'CN27', 'CN29', 'CN30', 'IN23', 'IN52'],
       vegetable: ['CN01', 'CN02', 'CN03', 'CN06', 'CN17', 'CN18', 'IN17', 'SC22', 'SC24', 'SC39', 'SC40'],
       ingredients: ['CN13', 'CN15', 'CN29', 'IN17', 'IN04', 'SC32'],
-      protein: ['CN15'],
     }
     if (
       topic === 'ingredients' &&
@@ -174,15 +148,12 @@ export function topicGroup(topic, t, d, i) {
     )
       return '调味配料'
     if (byUse[topic]?.includes(r[0]))
-      return topic === 'protein' ? '种子' : topic === 'ingredients' ? '果蔬及籽料' : '也可调味'
+      return topic === 'ingredients' ? '果蔬及籽料' : '也可调味'
     if (extra[topic]?.[r[0]]) return extra[topic][r[0]]
     if (topic === 'ingredients' && /蛋白$/.test(r[1])) return '蛋白配料'
     return kitchen[topic]?.includes(r[1]) ? r[1] : ''
   }
   if (t === 'cn') {
-    if (topic === 'protein' && (r[3].includes('杂粮类') || ['大豆', '花生仁', '葵花籽'].includes(r[1])))
-      return '豆类与籽仁'
-    if (topic === 'protein' && /脂肪/.test(r[1] + r[3])) return ''
     if (topic === 'ingredients' && /成品粮/.test(r[3]) && /粉|胚/.test(r[1])) return '淀粉与粉料'
     return domestic[topic].includes(r[2]) ? r[2] : ''
   }
@@ -198,50 +169,32 @@ export function topicGroup(topic, t, d, i) {
     const cat = d.meta[i].cat
     if (r[6] === 'ref' || ['零陵香豆', '胡薄荷', '菖蒲根', '罂粟籽'].includes(r[1])) return ''
     if (r[2] === 59) return topic === 'grain' ? '种仁及其他' : ''
-    if (topic === 'ingredients' && r[2] === 60 && /粉/.test(r[1])) return '蛋制品'
     if (topic === 'ingredients' && r[2] === 44 && /粉/.test(r[1])) return '淀粉与粉料'
-    if (cat === '树坚果') return topic === 'protein' ? cat : ''
+    if (cat === '树坚果') return topic === 'grain' ? cat : ''
     if (cat === '调味酱') return topic === 'ingredients' ? cat : ''
     return codexGroups[topic].includes(r[2]) ? cat : ''
   }
-  if (t === 'notices')
-    return topic === 'ingredients'
-      ? r[2]
-      : topic === 'protein' && r[2] === '新食品原料' && /蛋白|菌丝/.test(r[1])
-        ? '含蛋白关键词的公告'
-        : ''
+  if (t === 'notices') return topic === 'ingredients' ? r[2] : ''
   if (t === 'gb') return topic === 'ingredients' ? d.meta[i].cat : ''
   if (t === 'additives') return topic === 'ingredients' ? '国际编号索引' : ''
-  if (t === 'sea') return topic === 'protein' ? '水产' : ''
   if (t === 'food' || (t === 'composition' && r[4] === 'USDA')) {
     const name = t === 'food' ? r[1] : r[3]
     if (
       topic === 'ingredients' &&
-      ((r[2] === 2 && /sugar|syrup|molasses|honey/i.test(name)) ||
-        /leavening agents|yeast|starch|flour|gelatin|pectin/i.test(name))
+      ((r[2] === 2 && /sugar|syrup|molasses/i.test(name)) ||
+        /leavening agents|yeast|starch|flour|pectin/i.test(name))
     )
       return '其他配料'
-    if (topic === 'protein' && /protein (isolate|powder|concentrate)|isolated protein/i.test(name))
-      return '蛋白原料'
     return usGroups[topic].includes(r[2]) ? foodGroups[r[2]] : ''
   }
   const cat = t === 'local' ? r[2] : d.meta[i].cat
   return otherGroups[topic].includes(cat) ? cat : ''
-}
-export const sampleValue = (t, r) =>
-  t === 'local' ? r[8] : t === 'food' ? r[4] : t === 'composition' ? r[5][1] : null
-export function proteinGrams(v) {
-  const raw = String(v ?? '')
-    .trim()
-    .replace(/^\((.*)\)$/, '$1')
-  return /^(?:\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : null
 }
 const normal = () => ({
   topic: 'spice',
   query: '',
   source: '',
   section: '',
-  order: '',
   limit: 36,
 })
 export const shelf = normal()
@@ -251,21 +204,14 @@ export function setShelf(topic, query = '') {
     query,
   })
 }
-const orderOptions = [
-  ['', '常见蛋白来源'],
-  ['high', '按蛋白质含量从高到低'],
-  ['all', '所有成分样本 · ' + amount(nutrientTotal)],
-]
-const sourceLimit = (topic, order) => (order === 'all' ? samples : catalogues[topic])
 // Asserted against the live filters in tests/coverage.mjs. A topic is a
 // cross-section of the source catalogues, not another set of records.
 export const totals = {
-  spice: 1154,
+  spice: 1044,
   fruit: 2086,
-  vegetable: 4614,
-  grain: 1922,
-  protein: 8531,
-  ingredients: 5986,
+  vegetable: 4545,
+  grain: 2222,
+  ingredients: 5188,
   med: herbs.length,
 }
 function indexPage() {
@@ -273,10 +219,9 @@ function indexPage() {
     spice: '叶、根、种子与调味粉',
     fruit: '鲜果、果干与果汁',
     vegetable: '从嫩芽到根茎，也收菌藻',
-    grain: '稻麦、杂粮与拟谷物',
-    protein: '肉、蛋、奶、豆与蛋白配料',
+    grain: '稻麦、杂粮、坚果与籽仁',
     ingredients: '厨房配料、国标与原料公告',
-    med: '中国目录 · 四批官方文件',
+    med: '植物、菌藻及其制品',
   }
   return `<div class="wrap inner pantryIndex">
     <div class="indexHead"><h1>食材总索引</h1>
@@ -299,13 +244,13 @@ function indexPage() {
       .join('')}
     <div class="indexEnd"><h2>从名字出发</h2><p>同一株芫荽，叶子是香菜，干果是香料。同一件食材，在不同资料里也会有不同名字。</p>${btn('find', '搜索全站 ' + icon('Search', 17), 'textbutton')}${btn('about', '资料来源 ' + icon('ArrowRight', 17), 'textbutton')}</div>
     </div>
-    <p class="meta">七个主题有重叠，物种、产品和成分样本分别计数。名录仍在补充，收录不代表所有部位都可食用，也不表示已获当地食品准入。</p>
+    <p class="meta">六个主题有重叠，物种、产品和成分样本分别计数。收录不代表所有部位都可食用，也不表示已获当地食品准入。</p>
   </div>`
 }
 
 export function pantryScreen() {
   if (!shelf.topic) return indexPage()
-  const { topic, query, order } = shelf
+  const { topic, query } = shelf
   const [en, id, lead, hint] = copy[topic]
   return `<div class="wrap inner pantryPage">
     ${topHero(byId(id), en, topics[topic], lead)}
@@ -314,13 +259,11 @@ export function pantryScreen() {
     <div class="catalog">
       <div class="catalogSearch">${icon('Search')}<input id="pantryQuery" type="search" autocomplete="off" aria-label="在${topics[topic]}里查找" value="${esc(query)}" placeholder="${hint}"></div>
       <div id="pantryFilters"></div>
-      ${topic === 'protein' ? select('proteinOrder', '蛋白来源与排序', orderOptions, order, false) : ''}
     </div>
     <div class="shelfInfo">
       <span>物种、商品和样品分别计数。名称收录不表示安全或准入，请勿据此采食。</span>
       <a data-act="go:atlas" href="#atlas">按资料来源查 ${icon('ArrowRight', 15)}</a>
     </div>
-    ${topic === 'protein' ? '<p class="meta numericNote">成分通常按每 100 克可食部分列示，日本口香糖按咀嚼溶出物计。括号为推定值，Tr 表示微量，缺测不当作零。鲜品、干品和提取物含水量不同，请先看原样品名称。</p>' : ''}
     <div id="shelfRecords"><p class="loading">正在查找${topics[topic]}…</p></div>
   </div>`
 }
@@ -337,22 +280,19 @@ function classList(topic, t, d) {
   return classes.get(topic)
 }
 export async function pantryHits(state) {
-  const { topic, query, source, section, order } = state
-  const active = sourceLimit(topic, order)
+  const { topic, query, source, section } = state
+  const active = catalogues[topic] || []
   const packs = await Promise.all(
     active.map(async (t) => {
       try {
         const d = await data(t),
-          mapped = order === 'all' ? null : classList(topic, t, d)
+          mapped = classList(topic, t, d)
         const { hits } = collate(t, d, query)
         const rows = []
         for (const i of hits) {
-          const cat = mapped ? mapped[i] : '成分样本'
+          const cat = mapped[i]
           if (!cat) continue
-          const value = sampleValue(t, d.rows[i])
-          const grams = proteinGrams(value)
-          if (order === 'high' && grams == null) continue
-          rows.push({ d, t, i, cat, value, grams })
+          rows.push({ d, t, i, cat })
         }
         return { t, rows }
       } catch (error) {
@@ -366,11 +306,8 @@ export async function pantryHits(state) {
   const groups = unique(included.flatMap((p) => p.rows.map((x) => x.cat)))
   if (section && !groups.includes(section)) groups.unshift(section)
   const batches = included.map((p) => (section ? p.rows.filter((x) => x.cat === section) : p.rows))
-  let results = []
-  if (order) {
-    results = batches.flat().sort((a, b) => (b.grams ?? -1) - (a.grams ?? -1))
-  } else {
-    // Interleave to avoid burying smaller collections below thousands of samples.
+  const results = []
+  // Interleave to avoid burying smaller collections below thousands of samples.
     for (let j = 0, more = true; more; j++) {
       more = false
       for (const batch of batches)
@@ -379,17 +316,11 @@ export async function pantryHits(state) {
           more = true
         }
     }
-  }
   return { results, counts, groups, errors }
 }
 function resultCard(topic, entry) {
-  const { t, d, i, value } = entry
-  let html = inlineRecord(d, t, i)
-  if (topic === 'protein' && samples.includes(t)) {
-    const amount = value == null || value === '-' || value === '' ? '未测或缺失' : esc(value) + ' g'
-    html = html.replace('</small>', '</small><b class="proteinValue">蛋白质 ' + amount + '</b>')
-  }
-  return html
+  const { t, d, i } = entry
+  return inlineRecord(d, t, i)
 }
 function shelfNote(query, topic) {
   const term = query.trim()
@@ -405,7 +336,7 @@ function shelfNote(query, topic) {
   if (term === '橘红' || term === '桔红')
     return (
       '<p class="medMatch">果皮药材另见「桔红」和「化橘红」，两个名称分别列在不同批次。' +
-      btn('topic:med', '查食药物质目录', 'textbutton') +
+      btn('topic:med', '查食药物质选录', 'textbutton') +
       '</p>'
     )
   const suggestions = { 琵琶: '枇杷', 香草夹: '香草荚', 末茶: '抹茶' }
@@ -430,14 +361,14 @@ export async function pantryResults() {
   const mount = $('#shelfRecords')
   if (!mount) return
   const ticket = ++version
-  const { topic, query, source, section, order, limit } = shelf
+  const { topic, query, source, section, limit } = shelf
   const { results, counts, groups, errors } = await pantryHits({ ...shelf })
   if (ticket !== version || mount !== $('#shelfRecords')) return
   const filter = $('#pantryFilters'),
     focus = document.activeElement?.id
   filter.innerHTML =
     select('shelfSource', '全部来源', counts, source) +
-    (order === 'all' ? '' : select('shelfGroup', '全部分类', groups, section))
+    select('shelfGroup', '全部分类', groups, section)
   if (focus === 'shelfSource' || focus === 'shelfGroup') $('#' + focus)?.focus({ preventScroll: true })
   const issue = errors.length
     ? '<p class="warning">' +
@@ -448,8 +379,8 @@ export async function pantryResults() {
     : ''
   const more = results.length - limit
   const summary = `<div class="resultsHeading">
-      <span role="status">${errors.length ? '已加载' : '找到'} <b>${amount(results.length)}</b> 条${order === 'high' ? '有数值的成分样本' : order === 'all' ? '成分样本' : '记录'}</span>
-      <div class="actions">${query || section || source || order ? btn('clearShelf', '清空条件', 'textbutton') : ''}${norm(query) ? btn('shelfGlobal', '查全站 ' + icon('ArrowRight', 15), 'textbutton') : ''}</div></div>`
+      <span role="status">${errors.length ? '已加载' : '找到'} <b>${amount(results.length)}</b> 条记录</span>
+      <div class="actions">${query || section || source ? btn('clearShelf', '清空条件', 'textbutton') : ''}${norm(query) ? btn('shelfGlobal', '查全站 ' + icon('ArrowRight', 15), 'textbutton') : ''}</div></div>`
   mount.innerHTML =
     issue +
     shelfNote(query, topic) +

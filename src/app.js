@@ -54,8 +54,8 @@ const main=$('main'), dialog=$('#dialog'), zoom=$('#zoom')
 const saved=new Set(read('stars',[]).filter(i=>savedPlate(i)))
 const savedCount=()=>saved.size+markCount()
 const pages={pantry:'食材总索引',home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
-const categories=['全部','香辛料','香草','蔬菜','水果','谷豆','菌藻','饮品','动物食材','辅料','药食同源',sharedKey]
-const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','动物食材':'肉蛋奶鱼类动物食材','菌藻':'菌菇藻类蘑菇菌藻'}
+const categories=['全部','香草','香辛料','蔬菜','水果','谷豆','菌藻','饮品','辅料','药食同源',sharedKey]
+const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
 const terms=new Map(folios.map(p=>[p.key,[...fields(p),...p.groups,...searchFields(p)].map(norm)]))
 const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',look:'',art:'any',panel:false,limit:20})
@@ -115,7 +115,7 @@ $('footer').innerHTML=`<div class="wrap foot">
     ${githubLink('Star on GitHub')}
   </div>
   ${btn('top',icon('ArrowUp',19),'circle','回到顶部')}
-  <div class="footLine"><span>懂得吃，是一种高级的审美。</span><small>写给大人和孩子的食物图鉴。仅供科普，请勿据图采食。</small></div>
+  <div class="footLine"><span>懂得吃，是一种高级的审美。</span><small>写给大人和孩子的餐桌植物图鉴。仅供科普，请勿据图采食。</small></div>
 </div>`
 function home(){
  return cover()+`<section class="wrap explore" id="explore" aria-labelledby="catalogTitle">
@@ -123,7 +123,7 @@ function home(){
     <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${amount(folios.length)}</small></h2>
     <form class="finder" role="search">
       ${icon('Search',20)}
-      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、别名、香气或学名" value="${esc(f.q)}">
+      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜香草、蔬菜、香气或学名" value="${esc(f.q)}">
       <button class="submit" aria-label="搜索">${icon('ArrowRight',20)}</button>
     </form>
     <div class="tools">
@@ -135,7 +135,7 @@ function home(){
    <div class="indexLine">
      <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(catalogTotal)} 条</small> ${icon('ArrowRight',16)}</a>
      <div class="hot"><span>试试</span>${['香菜','八角','薄荷','姜黄'].map(t=>btn('try:'+t,t)).join('')}<a class="linkCT" href="#plates/all/detail" data-act="visitDetails">局部放大${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/micro" data-act="visitMicro">显微镜${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/ct" data-act="visitScans">CT 断层${icon('ArrowRight',14)}</a><a class="linkCT" href="#plates/all/model" data-act="visitModels">3D 标本${icon('ArrowRight',14)}</a></div>
-     <a href="#atlas/med" data-act="topic:med">中国食药物质 <small>${herbs.length} 项</small> ${icon('ArrowRight',16)}</a>
+     <a href="#atlas/med" data-act="topic:med">食药物质选录 <small>${herbs.length} 项</small> ${icon('ArrowRight',16)}</a>
    </div>
    <div id="options"></div><div id="list"></div>
  </section>`
@@ -205,12 +205,12 @@ function list(){
   (f.art==='source'?'':nutletCatalog(ps)):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.family&&!f.flavor
  const topic=topicFor[f.group]
- const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">依照中国正式目录逐项编排。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列 '+otherSpiceCount+' 张辨名与相关食材卡。'+btn('visitBlends','拆开香料包 '+icon('ArrowRight',16),'textbutton')+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">选录中国食药物质目录中的植物、菌藻及其制品。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列 '+otherSpiceCount+' 张辨名与相关食材卡。'+btn('visitBlends','拆开香料包 '+icon('ArrowRight',16),'textbutton')+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
  (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
- '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 中国食药物质 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
+ '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 食药物质选录 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.some(canExplore)
 }
@@ -222,7 +222,7 @@ function savedScreen(){
 }
 function refreshSaved(){
  nav()
- if(page==='saved'){main.innerHTML=savedScreen();showMarks()}
+ if(page==='saved'){main.innerHTML=savedScreen();showMarks(refreshSaved)}
 }
 function render(){
  document.body.dataset.page=page
@@ -231,7 +231,7 @@ function render(){
  if(page==='balance')moveScale(balance.count)
  if(page==='atlas')atlasResults(true)
  if(page==='pantry'&&shelf.topic)pantryResults()
- if(page==='saved')showMarks()
+ if(page==='saved')showMarks(refreshSaved)
  pages.journal=issueTitle()
  document.title=page==='home'?'食趣园 FlavorFlora · 食物的前世今生':(page==='pantry'&&shelf.topic?topics[shelf.topic]+' · ':page==='atlas'?tabs[atlas.tab]+' · ':'')+pages[page]+' · 食趣园 FlavorFlora'
 }
@@ -781,7 +781,7 @@ document.addEventListener('click',async e=>{
  case 'openArea':setTab('world');atlas.geo=true;atlas.area=k;atlas.occ=+b;go('atlas');break
  case 'exploreEarth':setTab('world');atlas.geo=true;go('atlas');break
  case 'mark':toggleMark(active.tab,active.id);refreshSaved();break
- case 'fetchMarks':showMarks();break
+ case 'fetchMarks':showMarks(refreshSaved);break
  case 'group':f.group=k;f.market='';f.names=false;f.limit=20;filters();list();$('.cat[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});break
  case 'filter':f.panel=!f.panel;filters();break
  case 'random':{
@@ -900,10 +900,9 @@ document.addEventListener('change',({target})=>{
  if(target.matches('[data-mass-option]'))return updatePortion(target)
  if(target.matches('.assayControl select'))return diagramChange(target)
  const {id,value}=target
- if(['shelfGroup','shelfSource','proteinOrder'].includes(id)){
+ if(['shelfGroup','shelfSource'].includes(id)){
   if(id==='shelfSource'){shelf.source=value;shelf.section=''}
   if(id==='shelfGroup')shelf.section=value
-  if(id==='proteinOrder'){shelf.source='';shelf.section='';shelf.order=value}
   shelf.limit=36;pantryResults()
  }
  if(id==='look')setLook(value)
@@ -1051,6 +1050,9 @@ function openAddress(event){
   }
   if(route==='atlas')setTab(Object.hasOwn(tabs,sub)?sub:'crops',q)
   else setShelf(sub,q)
+  if(sub && (route==='atlas' ? !Object.hasOwn(tabs,sub) : !shelf.topic)) {
+   writeAddress(route==='atlas'?'#atlas/crops':'#pantry',true)
+  }
   if(dialog.open)hide(false)
   page=route;render();window.scrollTo({top:0,behavior:'instant'})
   return

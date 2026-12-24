@@ -26,7 +26,7 @@ for(const row of rows.trim().split('\n')){
     return {role,also,name:relative?'同属对照':name,relative,shape,skin,inside,caption:text.join(' ')}
   }))
 }
-const studyKey=p=>p.medIndex!=null?'M'+p.medIndex:p.key
+const studyKey=p=>p.originalMed!=null?'M'+p.originalMed:p.key
 export const illustrations=p=>byIngredient.get(studyKey(p))||[]
 export const references=p=>studyReferences[studyKey(p)]||[]
 export function drawStudy(item,prefix,small=false) {

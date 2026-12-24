@@ -6,8 +6,8 @@ import {aromaticTerms,aromaticThumb,aromaticDetail} from './aromatics'
 import {guideThumb, guideImages} from './fieldguide'
 import {servingPanel,helpingThumb} from './portion'
 import {switchDiagram, recordStructureThumb, appendixDetail, substanceTerms, plantTerms, plantAssays} from './chemistry'
-import {relatedNames, botanicalNote, aquaticNote, fieldTerms} from './identities'
-import {studyLabel,sourceUid,fromSource,sourcePhoto,thumbHtml,regionalMatches,picture} from './folios'
+import {relatedNames, botanicalNote, fieldTerms} from './identities'
+import {hasCatalogueKey,studyLabel,sourceUid,fromSource,sourcePhoto,thumbHtml,regionalMatches,picture} from './folios'
 import {ready as hasFolios,folioHtml} from './reader'
 import {guidePlate,extraTitles,extraCounts,hints,descriptions,extraMeta,extraFacets,extraMatch,extraRank,extraDetail} from './catalogs'
 import {topicLinks} from './topics'
@@ -18,35 +18,32 @@ import {globe,rangeMap} from './earth'
 import {fieldNotes,plates,byId,herbs,norm,unique,amount,foodGroups,classNames,labels,url,docUrl,foodUrl,offUrl} from './data'
 import {btn,icon,link,select,esc,topHero,empty,$,image,read,save} from './ui'
 import {close} from './content'
-export const tabs={crops:'作物用途',world:'食用植物',local:'中文成分',food:'美国成分',sea:'水产名录',forms:'食物分类',additives:'辅料索引',med:'药食同源',...extraTitles}
-export const counts={crops:2813,world:26622,local:2213,food:7793,sea:2129,forms:20149,additives:727,med:herbs.length,...extraCounts}
+export const tabs={crops:'作物用途',world:'食用植物',local:'中文成分',food:'美国成分',forms:'食物分类',additives:'辅料索引',med:'药食同源',...extraTitles}
+export const counts={crops:2813,world:26622,local:1195,food:2544,forms:5798,additives:716,med:herbs.length,...extraCounts}
 export const catalogTotal=Object.values(counts).reduce((a,b)=>a+b,0)
 export const nutrientTotal=counts.local+counts.food+counts.composition
-const seaCats={V:'脊椎动物',I:'无脊椎动物','I(C)':'甲壳类'}
-const special={'♦':'有指定名称','†':'有禁用名称','IA':'涉及进口警示'}
 const localUrl='https://data.gov.tw/dataset/8543'
-const seaUrl='https://hfpappexternal.fda.gov/scripts/fdcc/index.cfm'
-const desc={...descriptions,crops:'SAGHAS × GVS · 按学名合并作物清单，含调味植物与全球蔬菜。只记录文献用途，不说明部位、处理或安全性。',sea:'FDA Seafood List · 美国水产商品名称索引。含命名限制和进口警示。中文俗名仅供定位，不表示允许进口、销售或食用。',forms:'FoodOn · 浏览食物原料、制品、部位与加工形态的英文分类关系。分类也包括中间产物与非人用条目，不表示可直接食用。',local:'台湾食品营养成分资料集 · 每 100 克可食部分。支持简体、原始品名、俗名和英文检索。与美国数据的样本及测定口径可能不同。',world:'WCFP 2026 · 记录有食用历史的分类单元，不能据此采食。可按地图切换原生和引入分布。存疑及已消失记录只在详情里显示。',food:'USDA SR Legacy · 同一食材的不同加工形态分别收录。中文名和形态为编辑标注。可查英文原名、原表学名、FDC 记录编号或 NDB 食品编号。',additives:'可搜中文、英文或 E 编码。原理笔记按食品科学主题分组，功能标签取自 Open Food Facts，含历史记录与类别编码。编号不代表当地准用。',med:'依据公告名目检索，形态分组为编辑观察。点选年份可只看该批。'}
-const foodKeys={'饼干':'cookies','纤维':'fiber','肉桂粉':'cinnamon','禽肉':'poultry','鸭肉':'duck','芝麻油':'sesame oil','麻油':'sesame oil','番茄酱':'tomato sauce','花生酱':'peanut butter','蛋白质':'protein','香菇':'shiitake','香草精':'vanilla extract','面包粉':'bread flour','紫薯':'sweet potato','杏鲍菇':'king oyster mushroom','红酒':'wine','辣椒酱':'chili sauce','味噌':'miso','芥末酱':'mustard','面':'noodle','蛋清':'egg white','蛋白':'protein','西红柿':'tomato','土豆':'potato','三文鱼片':'salmon','花椒粉':'sichuan pepper','豆干':'tofu','黑豆':'black beans','孜然':'cumin','豆奶':'soymilk','蛋白粉':'protein powder','乳清蛋白':'whey protein','牛腱':'beef','菠菜叶':'spinach','鸡腿':'chicken thigh','烘焙粉':'baking powder','苏打粉':'baking soda','小苏打':'baking soda','酱':'sauce','可乐':'cola','啤酒':'beer','牛排':'steak','培根':'bacon','火腿':'ham','净水':'water','鸡翅':'chicken wing','酸乳':'yogurt','柠檬汁':'lemon juice','蒜':'garlic','贝类':'mollusks','布丁':'pudding','燕麦片':'oats','肉桂棒':'cinnamon','榴莲':'durian','奇异果':'kiwifruit','椰子':'coconut','洋葱':'onion','红糖':'brown sugar','花生油':'peanut oil','食盐':'salt','棉花糖':'marshmallow','酥油':'ghee','炼乳':'condensed','鸡汤':'chicken broth','红茶':'black tea','绿茶':'green tea','茶叶':'tea','虾仁':'shrimp','牡蛎':'oyster','扇贝':'scallop','章鱼':'octopus','鱿鱼':'squid','墨鱼':'cuttlefish','燕窝':'bird nest','金针菇':'enoki','地瓜':'sweet potato','明胶':'gelatin','乳清':'whey','果酱':'jam','木薯':'cassava','芝麻':'sesame','饮料':'beverages','酱油':'soy sauce','葵花籽':'sunflower','花菜':'cauliflower','西蓝花':'broccoli','西兰花':'broccoli','山葵':'wasabi','辣根':'horseradish','鲜奶':'milk','牛奶':'milk','豆乳':'soy milk','面筋':'gluten','酵母':'yeast','烘焙':'baked','冰淇淋':'ice cream','乳酪':'cheese','麦芽':'malt','果糖':'fructose','棕榈油':'palm oil','白砂糖':'sugar','香辛料':'spices','调料':'seasoning','香草':'herb','鳕鱼':'cod','金枪鱼':'tuna','鸡胸肉':'chicken breast','猪肉':'pork','猪':'pork','牛肉':'beef','羊肉':'lamb','鱼':'fish','虾':'shrimp','海鲜':'shellfish','蟹':'crab','鸡':'chicken','鸡蛋':'egg','鸭':'duck','火鸡':'turkey','肉':'meat','鹅':'goose','蛋':'egg','蛋黄':'yolk','奶':'milk','酸奶':'yogurt','奶酪':'cheese','芝士':'cheese','黄油':'butter','奶油':'cream','盐':'salt','糖':'sugar','醋':'vinegar','米':'rice','米饭':'rice','水稻':'rice','大米':'rice','茶':'tea','油':'oil','橄榄油':'olive oil','面包':'bread','奶粉':'milk','豆腐':'tofu','豆浆':'soy milk','面粉':'flour','面条':'noodles','蘑菇':'mushroom','菌菇':'mushrooms','咖喱':'curry','胡椒':'pepper','可可':'cocoa','巧克力':'chocolate','咖啡':'coffee','三文鱼':'salmon','大豆':'soybean','辣椒':'pepper','柑橘':'citrus','橙子':'orange','橙':'orange','香蕉':'banana','梨':'pear','杏仁':'almond','核桃':'walnut','坚果':'nuts','树莓':'raspberries','西瓜':'watermelon','奶茶':'tea','龙虾':'lobster','意面':'pasta','贝':'mollusks','蛤蜊':'clam','鲑鱼':'salmon','蛇':'snake','水':'water','豆':'bean','碳水':'carbohydrate','黑芝麻':'sesame','莲藕':'lotus','萝卜':'radish','花椰菜':'cauliflower','蓝莓':'blueberries','蔬菜':'vegetables','水果':'fruit','果汁':'juice','豆类':'legumes','奶制品':'dairy','海带':'kelp','南瓜':'pumpkin','白菜':'cabbage','小白菜':'pak-choi','红枣':'jujube','绿豆':'mung','玉米':'corn','燕麦':'oat','茴香':'fennel','红豆':'adzuki','牛油果':'avocados','鳄梨':'avocados','豌豆':'peas','黑胡椒':'pepper, black','白蘑菇':'mushrooms, white','平菇':'oyster mushroom','鸡肉':'chicken','茄子':'eggplant','菠萝':'pineapple','菠萝蜜':'jackfruit','芒果':'mangos','哈密瓜':'melon','生菜':'lettuce','小葱':'onions, spring','大葱':'onions, spring','绿豆蔻':'cardamom','香草荚':'vanilla','肉桂':'cinnamon','肉豆蔻':'nutmeg','丁香':'cloves','红薯':'sweet potato'}
+const desc={...descriptions,crops:'SAGHAS × GVS · 按学名合并作物清单，含调味植物与全球蔬菜。只记录文献用途，不说明部位、处理或安全性。',forms:'FoodOn · 浏览食物原料、制品、部位与加工形态的英文分类关系。分类也包括中间产物与非人用条目，不表示可直接食用。',local:'台湾食品营养成分资料集 · 每 100 克可食部分。支持简体、原始品名、俗名和英文检索。与美国数据的样本及测定口径可能不同。',world:'WCFP 2026 · 记录有食用历史的分类单元，不能据此采食。可按地图切换原生和引入分布。存疑及已消失记录只在详情里显示。',food:'USDA SR Legacy · 同一食材的不同加工形态分别收录。中文名和形态为编辑标注。可查英文原名、原表学名、FDC 记录编号或 NDB 食品编号。',additives:'可搜中文、英文或 E 编码。原理笔记按食品科学主题分组，功能标签取自 Open Food Facts，含历史记录与类别编码。编号不代表当地准用。',med:'依据公告名目检索，形态分组为编辑观察。点选年份可只看该批。'}
+const foodKeys={'饼干':'cookies','纤维':'fiber','肉桂粉':'cinnamon','芝麻油':'sesame oil','麻油':'sesame oil','番茄酱':'tomato sauce','花生酱':'peanut butter','蛋白质':'protein','香菇':'shiitake','香草精':'vanilla extract','面包粉':'bread flour','紫薯':'sweet potato','杏鲍菇':'king oyster mushroom','红酒':'wine','辣椒酱':'chili sauce','味噌':'miso','芥末酱':'mustard','面':'noodle','蛋白':'protein','西红柿':'tomato','土豆':'potato','花椒粉':'sichuan pepper','豆干':'tofu','黑豆':'black beans','孜然':'cumin','豆奶':'soymilk','蛋白粉':'protein powder','菠菜叶':'spinach','烘焙粉':'baking powder','苏打粉':'baking soda','小苏打':'baking soda','酱':'sauce','可乐':'cola','啤酒':'beer','净水':'water','柠檬汁':'lemon juice','蒜':'garlic','燕麦片':'oats','肉桂棒':'cinnamon','榴莲':'durian','奇异果':'kiwifruit','椰子':'coconut','洋葱':'onion','红糖':'brown sugar','花生油':'peanut oil','食盐':'salt','红茶':'black tea','绿茶':'green tea','茶叶':'tea','金针菇':'enoki','地瓜':'sweet potato','果酱':'jam','木薯':'cassava','芝麻':'sesame','饮料':'beverages','酱油':'soy sauce','葵花籽':'sunflower','花菜':'cauliflower','西蓝花':'broccoli','西兰花':'broccoli','山葵':'wasabi','辣根':'horseradish','豆乳':'soy milk','面筋':'gluten','酵母':'yeast','烘焙':'baked','麦芽':'malt','果糖':'fructose','棕榈油':'palm oil','白砂糖':'sugar','香辛料':'spices','调料':'seasoning','香草':'herb','盐':'salt','糖':'sugar','醋':'vinegar','米':'rice','米饭':'rice','水稻':'rice','大米':'rice','茶':'tea','油':'oil','橄榄油':'olive oil','面包':'bread','豆腐':'tofu','豆浆':'soy milk','面粉':'flour','面条':'noodles','蘑菇':'mushroom','菌菇':'mushrooms','咖喱':'curry','胡椒':'pepper','可可':'cocoa','巧克力':'chocolate','咖啡':'coffee','大豆':'soybean','辣椒':'pepper','柑橘':'citrus','橙子':'orange','橙':'orange','香蕉':'banana','梨':'pear','杏仁':'almond','核桃':'walnut','坚果':'nuts','树莓':'raspberries','西瓜':'watermelon','意面':'pasta','水':'water','豆':'bean','碳水':'carbohydrate','黑芝麻':'sesame','莲藕':'lotus','萝卜':'radish','花椰菜':'cauliflower','蓝莓':'blueberries','蔬菜':'vegetables','水果':'fruit','果汁':'juice','豆类':'legumes','海带':'kelp','南瓜':'pumpkin','白菜':'cabbage','小白菜':'pak-choi','红枣':'jujube','绿豆':'mung','玉米':'corn','燕麦':'oat','茴香':'fennel','红豆':'adzuki','牛油果':'avocados','鳄梨':'avocados','豌豆':'peas','黑胡椒':'pepper, black','白蘑菇':'mushrooms, white','平菇':'oyster mushroom','茄子':'eggplant','菠萝':'pineapple','菠萝蜜':'jackfruit','芒果':'mangos','哈密瓜':'melon','生菜':'lettuce','小葱':'onions, spring','大葱':'onions, spring','绿豆蔻':'cardamom','香草荚':'vanilla','肉桂':'cinnamon','肉豆蔻':'nutmeg','丁香':'cloves','红薯':'sweet potato'}
 const form={caudex:'具膨大茎基',chamaephyte:'地上芽植物',epiphytic:'附生',helophyte:'沼生植物',hydroannual:'一年生水生植物',hydrogeophyte:'水生地下芽植物',hydroperennial:'多年生水生植物',hydrosubshrub:'水生亚灌木',lithophyte:'岩生植物',lithophytic:'岩生',monocarpic:'一生只结实一次',semisucculent:'半肉质',sometimes:'有时为',herbaceous:'草本','annual':'一年生','perennial':'多年生','tree':'乔木','shrub':'灌木','subshrub':'亚灌木','climber':'攀援植物','liana':'木质藤本','herb':'草本','biennial':'二年生','tuberous':'块茎型','geophyte':'地下芽植物','bulbous':'鳞茎型','rhizomatous':'根茎型','climbing':'攀援','scrambling':'蔓生','algae':'藻类','bamboo':'竹类','succulent':'多肉','epiphyte':'附生植物','aquatic':'水生','or':'或'}
 const habit=s=>s?.replace(/[a-z]+/g,x=>form[x]||x)||'未记录'
 const funcs=s=>s?s.split(/, */).map(k=>classNames[k]||k).join('、'):'功能未列明'
 const cropCats={调味:'调味用途',蔬菜:'蔬菜用途',种子:'种子用途',水果:'水果',坚果:'坚果',谷物:'谷物',淀粉:'淀粉来源',干豆:'干豆',饮料:'饮料',油料:'油料',制糖:'制糖',辅料:'辅料'}
 const cropTags=r=>unique(r[4].map(t=>t==='GVS'?'蔬菜':t))
-const localQueries={'香菜':'芫荽','西兰花':'青花菜','西蓝花':'青花菜','西红柿':'番茄','土豆':'马铃薯','红薯':'甘薯','牛油果':'酪梨','猕猴桃':'奇异果','小葱':'葱','大葱':'葱','凤梨':'菠萝','青柠':'莱姆','花生米':'花生','巴旦木':'扁桃','生菜':'莴苣','甜椒':'甜椒','香菇':'香菇','上海青':'青江菜','小白菜':'白菜','奇亚籽':'奇亚','西芹':'芹菜','西葫芦':'栉瓜','洋芋':'马铃薯','三文鱼':'鲑','金枪鱼':'鲔','青鱼':'青鱼'}
+const localQueries={'香菜':'芫荽','西兰花':'青花菜','西蓝花':'青花菜','西红柿':'番茄','土豆':'马铃薯','红薯':'甘薯','牛油果':'酪梨','猕猴桃':'奇异果','小葱':'葱','大葱':'葱','凤梨':'菠萝','青柠':'莱姆','花生米':'花生','巴旦木':'扁桃','生菜':'莴苣','甜椒':'甜椒','香菇':'香菇','上海青':'青江菜','小白菜':'白菜','奇亚籽':'奇亚','西芹':'芹菜','西葫芦':'栉瓜','洋芋':'马铃薯'}
 const varieties={'甜菊':'Stevia rebaudiana','紫苏叶':'Perilla frutescens','小葱':'Allium fistulosum','沙姜粉':'Kaempferia galanga','春笋':'Phyllostachys edulis','冬笋':'Phyllostachys edulis','水萝卜':'Raphanus raphanistrum','生菜球':'Lactuca sativa','青枣':'Ziziphus mauritiana','阿萨伊莓':'Euterpe oleracea','巴西莓':'Euterpe oleracea','沙果':'Malus asiatica','花红':'Malus asiatica','刺梨':'Rosa roxburghii','蛇果':'Malus domestica','油桃':'Prunus persica','桃驳李':'Prunus persica','黑小麦':'Triticum aestivum','芡实':'Euryale ferox','藕粉':'Nelumbo nucifera','阳光玫瑰':'Vitis vinifera','粉葛':'Pueraria montana','西蓝花':'Brassica oleracea','花椰菜':'Brassica oleracea','菜花':'Brassica oleracea','抱子甘蓝':'Brassica oleracea','球芽甘蓝':'Brassica oleracea','蒜苗':'Allium sativum','蒜薹':'Allium sativum','蒜苔':'Allium sativum','芫荽籽':'Coriandrum sativum','香菜籽':'Coriandrum sativum','酱油':'Glycine max','咖喱叶':'Bergera koenigii','夏威夷果':'Macadamia integrifolia','胡椒粉':'Piper nigrum','藤椒':'Zanthoxylum armatum','绿茶':'Camellia sinensis','红茶':'Camellia sinensis','乌龙茶':'Camellia sinensis','抹茶':'Camellia sinensis','草果':'Lanxangia tsao-ko','豆蔻':'Elettaria cardamomum','黄芥末':'Sinapis alba','肉桂':'Cinnamomum aromaticum','小苏打':'E500II','碳酸氢钠':'E500II','谷氨酸钠':'E621','瓜尔胶':'E412','可可粉':'cocoa powder','青柠':'Citrus × aurantiifolia','西兰花':'Brassica oleracea','花菜':'Brassica oleracea','大白菜':'Brassica rapa','西葫芦':'Cucurbita pepo','南姜':'Alpinia galanga','芥末':'Brassica juncea','青芥辣':'Eutrema japonicum','牛油果':'Persea americana','山葵':'Eutrema japonicum','百香果':'Passiflora edulis','腰果':'Anacardium occidentale','菠萝':'Ananas comosus','菠萝蜜':'Artocarpus heterophyllus','香蜂草':'Melissa officinalis','鼠尾草籽':'Salvia hispanica','奇亚籽':'Salvia hispanica','蝶豆花':'Clitoria ternatea','洛神花':'Hibiscus sabdariffa','紫包菜':'Brassica oleracea','白胡椒':'Piper nigrum','玫瑰茄':'Hibiscus sabdariffa','玉桂':'Cinnamomum aromaticum','红椒粉':'Capsicum annuum','肉蔻':'Myristica fragrans','红花椒':'Zanthoxylum bungeanum'}
 const aliases=new Map()
 for(const [name,source] of Object.entries(varieties))aliases.set(source,(aliases.get(source)||'')+' '+name)
 const container={med:{rows:herbs}}
 export const diagramChange=select=>switchDiagram(select,container)
 // Use source identifiers, never the position in the current search or filter.
-const keyFor=(t,r)=>t+'|'+(t==='med'?r.name:t==='sea'?r[5]:r[0])
+const keyFor=(t,r)=>t+'|'+(t==='med'?r.name:r[0])
 const marks=new Set()
 export const markCount=()=>marks.size
 export function readMarks(){
  marks.clear()
  const stored=read('bookmarks',[])
- if(Array.isArray(stored))for(const k of stored)if(typeof k==='string'&&Object.hasOwn(tabs,k.split('|')[0]))marks.add(k)
+ if(Array.isArray(stored))for(const k of stored)if(typeof k==='string'&&Object.hasOwn(tabs,k.split('|')[0])&&hasCatalogueKey(k))marks.add(k)
 }
 readMarks()
 function markControl(tab,row){
@@ -62,7 +59,7 @@ export function toggleMark(tab,id){
  $('#dialog .mark').focus({preventScroll:true})
  if(!stored)$('#dialog .mark').insertAdjacentHTML('afterend','<small>仅本页有效</small>')
 }
-export async function showMarks(){
+export async function showMarks(refresh){
  const target=$('#savedRecords')
  if(!target)return
  const bag=[...marks].reverse()
@@ -76,7 +73,14 @@ export async function showMarks(){
    const id=d.markIndex.get(key)
    return id===undefined?'':inlineRecord(d,t,id)
   })
-  target.innerHTML=results.join('')+(results.includes('')?'<p>有收藏在这个版本中找不到原记录。</p>':'')
+  // Only reconcile after a successful load. A dropped record must never
+  // point to the row that inherited its former position in the table.
+  const stale=bag.filter((_,i)=>!results[i])
+  if(stale.length){
+   for(const key of stale)marks.delete(key)
+   return refresh()
+  }
+  target.innerHTML=results.join('')
  }catch(e){target.innerHTML=btn('fetchMarks','重新加载名录收藏','pill')}
 }
 const inflight={}
@@ -119,7 +123,7 @@ function speciesLinks(sc){
 }
 const searchKey=(tab,text)=>tab==='additives'?norm(text).replace(/[()]/g,''):['food','forms'].includes(tab)?String(text??'').toLowerCase().normalize('NFKC').replace(/foodon[:_ ]?/g,'foodon').replace(/[·'’]/g,'').replace(/[-_ ]+/g,' ').trim():norm(text)
 const build=(tab,d)=>{
- const field=['world','crops','sea'].includes(tab)
+ const field=['world','crops'].includes(tab)
  if(field){
   d.relatedNames=relatedNames(d,tab,container)
   d.bySpecies=d.relatedNames.byName
@@ -147,11 +151,11 @@ const build=(tab,d)=>{
   d.idx=d.meta.map((x,i)=>searchKey(tab,x.search+(tab==='gb'?'¦'+substanceTerms(container.substances,d.rows[i][0])+'¦'+aromaticTerms(container.aromatics,d.rows[i][0]):'')))
   return d
  }
- d.idx=d.rows.map(r=>searchKey(tab,tab==='crops'?[r[0],r[1],translateFamily(r[1]),r[2],r[3],r[6],r[7],bio(r[0])?.[3]?.join(' '),habit(bio(r[0])?.[0]),aliases.get(r[0]),fieldNotes.get(r[0])?.names,fieldNotes.get(r[0])?.aroma,common(matches.get(r[0])),...lookup(r[0]).slice(2),...cropTags(r)].join('¦'):tab==='world'?[r[1],aliases.get(r[1]),fieldNotes.get(r[1])?.names,fieldNotes.get(r[1])?.aroma,...lookup(r[1]).slice(2),r[2],r[3],r[12],r[13],d.names[r[2]],d.names[r[1].split(' ')[0]],habit(r[4]),common(matches.get(r[1]))].join('¦'):tab==='food'?[r[1],...usWords(r[0]),...foodLabel(r)].join('¦'):tab==='local'?r.slice(0,7).join('¦'):tab==='sea'?r.join('¦'):tab==='forms'?'foodon'+r[0]+'¦'+r[1]:tab==='additives'?kitchenMatch(r[0])+'¦'+(aliases.get(r[0])||'')+'¦'+r.slice(0,4).join('¦')+'¦'+funcs(r[3]):[r.name,r.year,r.aliases,r.part,r.from,r.latin,r.kind,r.family,r.example,'药食同源','食药同源','食药物质',r.year==='2019'?'仅作香辛料和调味品':''].join('¦')))
+ d.idx=d.rows.map(r=>searchKey(tab,tab==='crops'?[r[0],r[1],translateFamily(r[1]),r[2],r[3],r[6],r[7],bio(r[0])?.[3]?.join(' '),habit(bio(r[0])?.[0]),aliases.get(r[0]),fieldNotes.get(r[0])?.names,fieldNotes.get(r[0])?.aroma,common(matches.get(r[0])),...lookup(r[0]).slice(2),...cropTags(r)].join('¦'):tab==='world'?[r[1],aliases.get(r[1]),fieldNotes.get(r[1])?.names,fieldNotes.get(r[1])?.aroma,...lookup(r[1]).slice(2),r[2],r[3],r[12],r[13],d.names[r[2]],d.names[r[1].split(' ')[0]],habit(r[4]),common(matches.get(r[1]))].join('¦'):tab==='food'?[r[1],...usWords(r[0]),...foodLabel(r)].join('¦'):tab==='local'?r.slice(0,7).join('¦'):tab==='forms'?'foodon'+r[0]+'¦'+r[1]:tab==='additives'?kitchenMatch(r[0])+'¦'+(aliases.get(r[0])||'')+'¦'+r.slice(0,4).join('¦')+'¦'+funcs(r[3]):[r.name,r.year,r.aliases,r.part,r.from,r.latin,r.kind,r.family,r.example,'药食同源','食药同源','食药物质',r.year==='2019'?'仅作香辛料和调味品':''].join('¦')))
  if(tab==='additives')d.idx=d.idx.map((text,i)=>text+'¦'+searchKey(tab,substanceTerms(container.substances,d.rows[i][0])))
  if(field){
-  const pos=tab==='sea'?2:tab==='world'?1:0
-  d.idx=d.idx.map((text,i)=>text+'¦'+searchKey(tab,fieldTerms(container,d.rows[i][pos],tab==='sea')+(tab==='sea'?'':'¦'+plantTerms(container.phytochem,d.rows[i][pos]))))
+  const pos=tab==='world'?1:0
+  d.idx=d.idx.map((text,i)=>text+'¦'+searchKey(tab,fieldTerms(container,d.rows[i][pos])+'¦'+plantTerms(container.phytochem,d.rows[i][pos])))
  }
  return d
 }
@@ -163,7 +167,6 @@ export async function data(tab){
   if(tab==='gb')await Promise.all(['substances','aromatics'].map(data))
   if(tab==='additives')await data('substances')
   if(['world','crops'].includes(tab))await Promise.all(['phytochem','constituents','wikilinks','credits','botNames','seedlinks','biology','fieldMedia','plateCredits','otherNames','nomenclature','portraits'].map(data))
-  if(tab==='sea')await Promise.all(['otherNames','aquatic','portraits','plateCredits'].map(data))
   if(tab==='world')await data('earth')
   const path='data/'+tab+'.json'
   let j
@@ -196,9 +199,9 @@ export function setTab(tab,q='',cat=''){
 export const recordName=(tab,i)=>(tab==='composition'?container[tab]?.rows[i]?.[1]:container[tab]?.meta?.[i]?.title)||''
 export function atlasScreen(){
  const {tab,query}=atlas
- const placeholder={...hints,crops:'如 孜然、豆科、Ocimum、Caraway',world:'中文名、英文名、科属或学名，如 伞形科',sea:'试试 大西洋鲑、Salmo salar',forms:'中英文关键词或 FoodOn 编号，如 孜然、coriander',local:'搜中文名、样品编号、俗名，如 芫荽',food:'中英文名、形态或 FDC 编号，如 香菜干叶、170921',additives:'试试 果胶、E440、增稠剂',med:'如 姜黄、枸杞子、2024、根茎'}
+ const placeholder={...hints,crops:'如 孜然、豆科、Ocimum、Caraway',world:'中文名、英文名、科属或学名，如 伞形科',forms:'中英文关键词或 FoodOn 编号，如 孜然、coriander',local:'搜中文名、样品编号、俗名，如 芫荽',food:'中英文名、形态或 FDC 编号，如 香菜干叶、170921',additives:'试试 果胶、E440、增稠剂',med:'如 姜黄、枸杞子、2024、根茎'}
  const picker='<div class="tabs" role="group" aria-label="按资料来源查名录">'+Object.entries(tabs).map(([t,n])=>'<button data-act="tab:'+t+'" aria-pressed="'+(t===tab)+'" class="'+(t===tab?'on':'')+'">'+n+' <small>'+amount(counts[t])+'</small></button>').join('')+'</div>'
- return '<div class="wrap inner catalogPage">'+(tab==='med'?topHero(byId(48),'Chinese Food & Medicine','中国食药物质目录','按国家正式文件核对 '+herbs.length+' 项，保留公告中的名称与限定。'):topHero(byId(3),'The World Pantry','全球名录',amount(catalogTotal)+' 条记录 · 同一食材可有多个来源、形态及样品。'))+
+ return '<div class="wrap inner catalogPage">'+(tab==='med'?topHero(byId(48),'Chinese Food & Medicine','中国食药物质目录','国家目录共 106 项，本站选录植物、菌藻及其制品 '+herbs.length+' 项。'):topHero(byId(3),'The World Pantry','全球名录',amount(catalogTotal)+' 条记录 · 同一食材可有多个来源、形态及样品。'))+
  topicLinks(tab==='med'?'med':'')+
  (tab==='med'?'<details class="medSwitch"><summary>切换资料库 · 原料公告、添加剂国标等</summary>'+picker+'</details>':picker)+
  '<div class="catalog"><div class="catalogSearch">'+icon('Search')+'<input id="lookup" aria-label="检索'+tabs[tab]+'" type="search" autocomplete="off" value="'+esc(query)+'" placeholder="'+placeholder[tab]+'"></div><div id="facets"></div></div>'+(tab==='med'?'':'<p class="meta">'+desc[tab]+'</p>')+'<div id="geomount">'+(tab==='med'?medHeader(atlas.cat):'')+'</div><div id="records"><p class="loading">正在整理 '+tabs[tab]+' …</p></div></div>'
@@ -221,7 +224,7 @@ function renderRow(d,t,i){
   if(study)out=out.replace('<small>','<small>'+esc(study)+' · ')
   const img=thumbHtml(sourcePhoto(t,r,p))
   out=out.includes('<img')?out.replace(/<img\b[^>]*>/,img):out.replace('><span>','>'+img+'<span>')
-  if((t==='food'&&!foodLabel(r)[0])||t==='forms'||(t==='sea'&&r[6]!==p.name))out=out.replace('<small>','<small>'+esc(p.name)+' · ')
+  if((t==='food'&&!foodLabel(r)[0])||t==='forms')out=out.replace('<small>','<small>'+esc(p.name)+' · ')
  }
  return out
 }
@@ -243,7 +246,6 @@ function recordBody(d,t,i){
   return recordBtn(i,r[12]||fieldNotes.get(r[1])?.label||lookup(r[1])[2]||p?.name||r[13]||lookup(r[1])[3]||r[1],r[12]||p||r[13]||lookup(r[1])[2]||lookup(r[1])[3]?r[1]:habit(r[4]),fieldTag(r[1],r[12])+txt(d.names[r[2]],r[2]),itemImage(r[1],p),risky(r[1],r[9]),r[1])
  }
  if(t==='local')return recordBtn(i,r[1],r[4]||r[0],r[2])
- if(t==='sea')return recordBtn(i,r[6]||r[4]||r[2],r[2],txt(seaCats[r[0]],special[r[1]]),guideThumb(container,r[2]),false,r[2])
  if(t==='forms')return recordBtn(i,r[1],r[2].length+' 个上级 · '+(d.children.get(r[0])?.length||0)+' 个下级','FOODON:'+r[0])
  if(t==='food'){
   const [label,state]=foodLabel(r),energy=r[3]==null?'能量暂无数据':r[3]+' kcal / 100 g'
@@ -259,7 +261,7 @@ function recordBody(d,t,i){
 }
 export const inlineRecord=(d,tab,i)=>renderRow(d,tab,i).replace('data-act="record:', 'data-act="quick:'+tab+':').replace('<small>', '<small>'+tabs[tab]+' · ')
 const foodTerm=q=>{const p=plates.find(x=>[x.name,...x.alias.split(' ')].includes(q));return Object.hasOwn(foodKeys,q)?foodKeys[q]:foodKeys[p?.name]||p?.en||q}
-const quickPriority=['crops','med','additives','local','sea','world','food','forms','guide','cn','codex','composition','gb','notices']
+const quickPriority=['crops','med','additives','local','world','food','forms','guide','cn','codex','composition','gb','notices']
 export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
  const user=query.trim()
  const isUS=tab==='food'||tab==='composition'
@@ -283,7 +285,7 @@ export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
    continue
   }
   if(onlyNotes&&!(tab==='additives'?kitchen.has(r[0]):fieldNotes.has(r[tab==='crops'?0:1])))continue
-  if(cat!==''&&(tab==='crops'?!cropTags(r).some(t=>t.split('·')[0]===cat):tab==='world'||tab==='local'?r[2]!==cat:tab==='sea'?r[0]!==cat:tab==='food'?r[2]!==+cat:tab==='med'?r.year!==cat:!r[3].split(/, */).includes(cat)))continue
+  if(cat!==''&&(tab==='crops'?!cropTags(r).some(t=>t.split('·')[0]===cat):tab==='world'||tab==='local'?r[2]!==cat:tab==='food'?r[2]!==+cat:tab==='med'?r.year!==cat:!r[3].split(/, */).includes(cat)))continue
   if(reg!==''&&(tab==='additives'?kitchen.get(r[0])?.topic!==reg:tab==='crops'?r[1]!==reg:tab==='med'?r.kind!==reg:!r[8][occ].some(x=>d.areas[x][1]===+reg)))continue
   if(ndb){
    if(referenceNumber(r[0])===ndb[1])hits.push(i)
@@ -311,7 +313,7 @@ export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
     if(n)return 4
    }
    if(!q)return fieldNotes.has(sci)&&container.credits?.[assetKey(sci)]?0:linked?1:container.credits?.[assetKey(sci)]?3:4
-   const primary=isBot?[sci,...(fieldNotes.get(sci)?.names.split(' ')||[]),...lookup(sci).slice(2),linked?.name,tab==='crops'?r[2]:r[12],tab==='crops'?r[3]:r[13]]:tab==='med'?[r.name]:tab==='sea'?[r[2],r[4],r[6],fromSource(tab,r)?.name]:tab==='additives'?[r[0],r[1],r[2]]:[r[1],r[0]]
+   const primary=isBot?[sci,...(fieldNotes.get(sci)?.names.split(' ')||[]),...lookup(sci).slice(2),linked?.name,tab==='crops'?r[2]:r[12],tab==='crops'?r[3]:r[13]]:tab==='med'?[r.name]:tab==='additives'?[r[0],r[1],r[2]]:[r[1],r[0]]
    if(primary.some(n=>n&&searchKey(tab,n)===q))return 0
    if(sci&&varieties[user]===sci||['food','forms'].includes(tab)&&searchKey(tab,r[1])===q+' food product')return 1
    if(linked)return 2
@@ -348,7 +350,7 @@ export async function atlasResults(facets=false){
  try{
  const d=await data(tab)
  if(el!==$('#records')||tab!==atlas.tab)return
- if(facets)$('#facets').innerHTML=d.meta?extraFacets(tab,d,cat,reg):tab==='crops'?select('cat','各类用途',Object.entries(cropCats),cat)+select('reg','全部科',d.families,reg):tab==='world'?select('cat','所有科',d.families,cat)+select('reg',occ===1?'引入地区':'原生地区',d.regions.map((x,i)=>[i,x]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),reg):tab==='local'?select('cat','全部样品类',unique(d.rows.map(r=>r[2])),cat):tab==='sea'?select('cat','全部水产类',Object.entries(seaCats),cat):tab==='forms'?btn('formRoot',icon('Shapes',17)+' 从总类浏览','pill'):tab==='food'?select('cat','所有食品类',foodGroups.map((x,i)=>[i,x]),cat):tab==='med'?select('cat','全部年份',unique(herbs.map(h=>h.year)),cat)+select('reg','所有形态',unique(herbs.map(h=>h.kind)),reg):select('reg','全部笔记主题',kitchenTopics,reg)+select('cat','全部功能标签',Object.entries(classNames),cat)
+ if(facets)$('#facets').innerHTML=d.meta?extraFacets(tab,d,cat,reg):tab==='crops'?select('cat','各类用途',Object.entries(cropCats),cat)+select('reg','全部科',d.families,reg):tab==='world'?select('cat','所有科',d.families,cat)+select('reg',occ===1?'引入地区':'原生地区',d.regions.map((x,i)=>[i,x]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),reg):tab==='local'?select('cat','全部样品类',unique(d.rows.map(r=>r[2])),cat):tab==='forms'?btn('formRoot',icon('Shapes',17)+' 从总类浏览','pill'):tab==='food'?select('cat','所有食品类',foodGroups.flatMap((x,i)=>x&&d.rows.some(r=>r[2]===i)?[[i,x]]:[]),cat):tab==='med'?select('cat','全部年份',unique(herbs.map(h=>h.year)),cat)+select('reg','所有形态',unique(herbs.map(h=>h.kind)),reg):select('reg','全部笔记主题',kitchenTopics,reg)+select('cat','全部功能标签',Object.entries(classNames),cat)
  if(query!==atlas.query||cat!==atlas.cat||reg!==atlas.reg||limit!==atlas.limit||notes!==atlas.notes||area!==atlas.area||occ!==atlas.occ||geo!==atlas.geo)return
  const {hits:all,term}=collate(tab,d,query,cat,reg,notes,occ)
  if(tab==='med')for(const el of document.querySelectorAll('.lawYears button'))el.setAttribute('aria-pressed',el.dataset.act==='batch:'+cat)
@@ -396,10 +398,6 @@ export function recordHtml(tab,i,back=false,slide){
   content='<div class="warning">'+(risky(sc,risk)?'该物种另有毒物用途记录，未指明部位。':'')+'用途仅为文献记录，可能涉及特定部位或工业处理。不可用于指导采食。</div>'+fieldHtml(sc)+speciesLinks(sc)+seedPanel(sc,container.seedlinks[sc])+'<dl>'+(bio(sc)?.[0]?shortFact('生活型',habit(bio(sc)[0])):'')+shortFact('科',txt(translateFamily(family),family))+shortFact('英文名',unique([en,eng,others].filter(Boolean)).join(' · '))+'</dl>'+observed(sc,container.biology)+'<h3>作物用途</h3>'+(id!=null?'<p>SAGHAS #'+id+' · '+(uses.filter(t=>t!=='GVS').join('、')||'本索引未细分')+'</p>'+link('https://doi.org/10.23708/LK5VUI','Davy 等，2026 · SAGHAS'):'')+
    botanicalNote(container,d,tab,sc)+(uses.includes('GVS')?'<p>列入全球蔬菜物种数据集。</p>'+link('https://doi.org/10.6084/m9.figshare.30556073.v1','van Zonneveld 等 · GVS'):'')+
    '<p class="meta">CC BY 4.0 · 字段节选并翻译，调味包括香气与其他调味用途，未指定用量。</p><div class="actions">'+(risk!=null?btn('cropWorld:'+i,'查分布与文献 '+icon('ArrowRight',16),'pill'):'')+btn('cropFamily:'+family,'同科作物','pill')+'</div>'
- }else if(tab==='sea'){
-  title=r[6]||r[4]||r[2];sub=r[2]+' · '+seaCats[r[0]]
-  const images=guideImages(container,r[2])
-  content='<div class="warning">'+(r[1]?esc(special[r[1]])+'（'+r[1]+'），请查看原始条目。':'')+'这里汇集 FDA 名称与分类资料，不能判断物种食用安全、准入或保护状态。</div>'+(images?'<div class="speciesLinks">'+images+'</div>':'')+'<dl>'+shortFact('英文市场名字段',r[3])+shortFact('英文俗名字段',r[4])+'</dl>'+aquaticNote(container,d,r[2])+link(seaUrl+r[5],'FDA · 核对名称限制与原始条目')+link('https://www.gbif.org/species/search?q='+encodeURIComponent(r[2]),'GBIF · 分类与观察记录')
  }else if(tab==='local'){
   title=r[1];sub=r[6]+' · '+r[0]+' · '+r[2]
   content='<p>'+esc(r[4])+'</p>'+(r[3]?'<p>俗名　'+esc(r[3])+'</p>':'')+'<p>'+esc(r[5])+'</p><p>'+basisNote(r[0])+'缺失保留为 —。</p>'+waterLine(tab,r[0])+'<dl class="nutri">'+labels.map((s,j)=>shortFact(({1:'粗蛋白 g',2:'粗脂肪 g'})[j]||s,r[j+7]??'—')).join('')+'</dl>'+link(localUrl,'食品营养成分资料集 · 原始数据')
@@ -425,7 +423,6 @@ export function recordHtml(tab,i,back=false,slide){
    '藿香':['https://anan.gov.cn/anan/yydg/202208/8acf4a3461154cb495794b8187c17fee.shtml','安安网 · 区分两种藿香'],
    '覆盆子':['https://zwy.njucm.edu.cn/2019/0507/c5052a72639/pagem.htm','南京中医药大学 · 掌叶覆盆子'],
    '杏仁（甜、苦）':['https://www.cfs.gov.hk/english/multimedia/multimedia_avr/files/fs13.pdf','香港食物安全中心 · 天然毒素'],
-   '蜂蜜':['https://www.cdc.gov/botulism/prevention/','CDC · 蜂蜜与婴儿食用安全']
   }
   const extra=['橘皮','桔红','化橘红'].includes(r.name)?['https://www.anan.gov.cn/anan/mrkpnew/202406/62109012ccf6444493f6cbc74a17449a.shtml','药品监管科普 · 柑橘类原料']:extraSources[r.name]
   content=medFacts(r,shortFact)
