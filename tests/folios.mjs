@@ -799,7 +799,7 @@ try {
   // multiple uses, and a reference for identification is still a record.
   {
     const crops = await data('crops')
-    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33],['调味',329],['干豆',65],['种子',263]]) {
+    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33],['调味',329],['干豆',65],['种子',263],['油料',128],['饮料',193]]) {
       const taxa = crops.rows.filter(r=>r[4].some(name=>name.split('·')[0]===use))
       assert.equal(taxa.length,total,use)
       for (const row of taxa) {
@@ -841,7 +841,7 @@ try {
     assert.equal(bySource.world['12113'],'R16')
     assert.equal(volume.get('R16').sci, 'Lens culinaris')
     assert.match(volume.get('R16').alias, /兵豆.*Vicia lens/)
-    for (const key of ['B1638','B1646','B1649','B1656']) {
+    for (const key of ['B1638','B1646','B1649','B1656','B1776','B1796','B1798','B1801','B1805','B1808','B1813','B1849','B1852','B1856','B1859','B1878','B1883','B1897']) {
       const p=volume.get(key)
       const warning=seedWarning(p.sci)
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -853,7 +853,7 @@ try {
       assert.match(detail,/样本观察 · 香气与味道未列/)
       assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
     }
-    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685','B1698','B1700','B1705','B1708','B1709','B1710','B1713','B1716','B1717','B1720','B1721','B1734','B1736','B1739','B1743','B1744','B1745','B1746','B1748','B1749','B1750','B1751','B1753','B1754','B1756','B1759','B1760','B1762','B1765','B1766']) {
+    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685','B1698','B1700','B1705','B1708','B1709','B1710','B1713','B1716','B1717','B1720','B1721','B1734','B1736','B1739','B1743','B1744','B1745','B1746','B1748','B1749','B1750','B1751','B1753','B1754','B1756','B1759','B1760','B1762','B1765','B1766','B1767','B1768','B1770','B1771','B1774','B1777','B1779','B1785','B1790','B1794','B1795','B1806','B1816','B1817','B1822','B1827','B1848','B1860','B1873','B1879','B1880','B1885','B1889','B1896']) {
       const p=volume.get(key)
       const study=key==='B1683'?'实验样品':'作物观察'
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -1346,7 +1346,7 @@ try {
   const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
   // The 612 earlier spice & herb cards retain their coverage. Additions
   // from the crop census have independent identities and visual guides.
-  const newlyTagged=['B1711','B1763']
+  const newlyTagged=['B1711','B1763','B1800','B1822','B1889','B1835','B1879']
   assert.equal(taggedSpices.filter(p=>!newlyTagged.includes(p.key)).length,612)
   assert.deepEqual(taggedSpices.filter(p=>newlyTagged.includes(p.key)).map(p=>p.key),newlyTagged)
   assert.equal(volume.get('B1711').sci,'Etlingera hemisphaerica')
@@ -1956,6 +1956,32 @@ try {
   assert.equal(bySource.notices['2517:3:15'],'B1729')
   assert.equal(bySource.notices['2579:r1'],'B1737')
   assert.equal(bySource.notices['2579:r2'],'B1737')
+  for (const [id,key] of [['3238:r5','B1793'],['2617:r2','B1807'],['2517:4:6','B1840'],['2517:4:4','B1893'],['3238:r2','B1903'],['3273:r1','B1902'],['2517:3:2','B1902']]) {
+    assert.equal(bySource.notices[id],key)
+    assert.ok(!Object.values(bySource.med).includes(key))
+  }
+  {
+    const notices=await data('notices')
+    const {extraDetail}=await server.ssrLoadModule('/src/catalogs.js')
+    for (const id of ['3273:r1','2517:3:2']) {
+      const i=notices.rows.findIndex(r=>r[0]===id)
+      const {content}=extraDetail('notices',i,notices,(a,b)=>a+b)
+      assert.match(content,/10 克的要求已取消/)
+      assert.match(content,/不包括婴幼儿食品/)
+      assert.match(content,/t20260528_3275/)
+      if(id==='2517:3:2')assert.match(content,/旧公告/)
+    }
+  }
+  assert.notEqual(bySource.crops['Lycium chinense'],bySource.crops['Lycium barbarum'])
+  assert.equal(volume.get('B1819').sci,'Lycium chinense')
+  assert.equal(volume.get('M44').sci,'Lycium barbarum')
+  assert.match(book.B1903.caution,/孕妇/)
+  assert.match(book.B1807.part,/块茎/)
+  assert.ok(nameNotesByKey.get('B1689').topics.includes(volume.get('B1769')))
+  for (const p of volume.values()) {
+    // Whole aliases may contain two repeated words, but never three copies of a phrase.
+    assert.doesNotMatch((p.alias||'')+' ',/(?<!\S)((?:\S+ ){1,64}?)\1{2,}/u,p.key)
+  }
   assert.equal(bySource.notices['3273:r6'],'B1589')
   assert.equal(bySource.notices['2517:3:9'],'B1589')
   assert.equal(bySource.notices['3273:r5'],'K117')

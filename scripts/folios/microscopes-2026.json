@@ -1216,5 +1216,131 @@
     "panel": "pharmaceuticals-19-00099-f001",
     "sha256": "eaf9d9314d21a6fb0b2fc7e794e1e1e70fa5f085a8936ebe2a4dc1d171ceb001",
     "asset": "f0ef7aacc1b4df15c84f3b56e41a29ac2f003c09ac03f5bc40e42a0bb9c7a114"
+  },
+  "jmedaind": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4177152/figure/Fig2/",
+    "original": "10.1186/1746-4269-10-66",
+    "panel": "Fig2",
+    "sha256": "4e249bbb415bf04106de8e8075d7b1964f144eff656c3609e8113e3a2af1c748",
+    "asset": "10250c566b76029fa8c9693247ddf05762af6f559afd21f8bc337ab145cc098f"
+  },
+  "jmedapulq": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7505951/figure/f2/",
+    "original": "10.3389/fpls.2020.524812",
+    "panel": "f2",
+    "sha256": "578671f80a280a56d4f3b7ec915fb6ba6a0ee5a6e5633e76473273c8eab7f756",
+    "asset": "a85ef55637db92d30366643b8732f2e851e00d946896852878ba33c233436a0f"
+  },
+  "jmedasalm": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11598643/figure/plants-13-03195-f001/",
+    "original": "10.3390/plants13223195",
+    "panel": "plants-13-03195-f001",
+    "sha256": "1a815c0da1ed7154f43f49318509dc3ad10fcfc58524c364b4be89725bcd9bf2",
+    "asset": "edd608228de91618f6cd25b304d78409404b23e4f69dffabaaf77598e4fb930e"
+  },
+  "jmedaang": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10799984/figure/F3/",
+    "original": "10.1093/aob/mcad072",
+    "panel": "F3",
+    "sha256": "f451f25e9224443a5eb89d547c2dc5f03052298d1f733c48b1679ff5cb62976a",
+    "asset": "0a8a2fccac2a8bd023efbcc5bfa50da73ae002441e3224581e3c6d85b5c6aaa7"
+  },
+  "jmedbutia": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840381/figure/Fig1/",
+    "original": "10.1007/s00425-026-05248-9",
+    "panel": "Fig1",
+    "sha256": "a17a6ed86335325b3fdf31d69b6608db9a2beb7b044c007f6b9b4686889cc8f4",
+    "asset": "dea9668cfa8e1f0b627ea1ad1701b9f505c5e1d03e7a8374e7f622caa77a51ae"
+  },
+  "jmedbutemi": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840381/figure/Fig5/",
+    "original": "10.1007/s00425-026-05248-9",
+    "panel": "Fig5",
+    "sha256": "49f5552f1597c5b0f4036839a83c77d9f68a22bba97e3fa032e0b0da5162ef42",
+    "asset": "555f3b7993a85712d37d34e1f9180466e05458e17522b73b211b0e33d5c514c5"
+  },
+  "jmedborassus": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5952639/figure/Fig2/",
+    "original": "10.1186/s13002-018-0233-8",
+    "panel": "Fig2",
+    "sha256": "ee8f8c43a712f96d162e97fdff302490c94b6dee881c774fa0f6eb7efa8569c3",
+    "asset": "a1bd666c9726f8df5629d02cc6dfc523d8f8d16be20155e48a27df64986c305e"
+  },
+  "jmedborassuse": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5952639/figure/Fig3/",
+    "original": "10.1186/s13002-018-0233-8",
+    "panel": "Fig3",
+    "sha256": "63dc52755a0457329ea82ac0106a12bb18e81f60b4326b1e99a213022038082f",
+    "asset": "3d4f0ba9b50f29628cd6b6ba655bab2812681c9765341533b5dc611abebec45a"
+  },
+  "jmedcamelino": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11241813/figure/foods-13-02027-f001/",
+    "original": "10.3390/foods13132027",
+    "panel": "foods-13-02027-f001",
+    "sha256": "a33feca8eb60d89d8929387f4253754e0c9be73fffec380376e005242e470448",
+    "asset": "ad5340aaaf06a31c3092b851a1ecd4ac5400b34a2b5d43f9e3946a7613e76fe5"
+  },
+  "jmedcoloc": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8821906/figure/F1/",
+    "original": "10.3389/fphar.2021.791049",
+    "panel": "F1",
+    "sha256": "ea48435e272fb4f51e3d3f7963fe42abff98abe4c0303f8498d03913a730330c",
+    "asset": "14a50000b8a7971a4f3e840793c8308728390ef927c4973ae3fb988410016d46"
+  },
+  "jmedopulus": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694363/figure/nutrients-12-03398-f001/",
+    "original": "10.3390/nu12113398",
+    "panel": "nutrients-12-03398-f001",
+    "sha256": "beb4f6a7f8ea76f9faab4f53d07ee1bb43367950323b9005d4dfde343f6ab06c",
+    "asset": "f85fcd835341a21b9f0ab6796790ed8b4003d387e95b31bfd1ca8d492a1fd3b5"
+  },
+  "jmedpeofruit": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8063412/figure/Fig1/",
+    "original": "10.1186/s12864-021-07594-2",
+    "panel": "Fig1",
+    "sha256": "b0da667f3bfcd921b8b347daa361ded6ae80617fcc02d59dedd0f2b0bbd55c96",
+    "asset": "dd5fde3b5a74a9c648b6fca0187040c325492c32a6dbccd015d6061486e37089"
+  },
+  "jmedpeoseeds": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8684281/figure/Fig1/",
+    "original": "10.1186/s12870-021-03373-z",
+    "panel": "Fig1",
+    "sha256": "b7c7063441c60699fb8612c89dce26f1b88c1f79578d7f570172e3aaeb95de63",
+    "asset": "1c4a536889f2dc6bc4837022fe9d63d80f2e1102094486a33e21d8084ab9b109"
+  },
+  "jmedpeoembryo": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8684281/figure/Fig3/",
+    "original": "10.1186/s12870-021-03373-z",
+    "panel": "Fig3",
+    "sha256": "1dd97fd30068a8e84d9cdfd4ca753f6ed91a46bd5c6547b03a0c340bc130f890",
+    "asset": "170a7c1e64391c7487eb83e5a57fb7e434aa489dfc576a7f9db2e346b0df6eb3"
+  },
+  "jmedpeotypes": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7695507/figure/fig1/",
+    "original": "10.1155/2020/5271296",
+    "panel": "fig1",
+    "sha256": "fef40b3131e286e01c895586007f7f70a5edbc1582a5957f05b9a863c72af226",
+    "asset": "124aee7e63ba611e49759fb436eb15c61dd0cce77169348608143ad802e11b17"
+  },
+  "jmedpeoemulsion": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10453849/figure/foods-12-03017-f005/",
+    "original": "10.3390/foods12163017",
+    "panel": "foods-12-03017-f005",
+    "sha256": "67396d36c3745153ba8f0f84abdf9c70dde74a5fcce1a728885acf19fdb33aa4",
+    "asset": "5c0925d9f4469de3ac6f35e85a18205877b0a85858222061956664472d3b76af"
+  },
+  "jmedpeorockii": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5807371/figure/F2/",
+    "original": "10.3389/fpls.2018.00106",
+    "panel": "F2",
+    "sha256": "8287770f08e25b8400d84d0d12cfce17bb84ee2025fd605af7f4f2ec44edeaf4",
+    "asset": "d212317c1ab1ceab01549b78658269f9ebb04cc4a58c1164d74472233850a402"
+  },
+  "jmedpeoscent": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10346646/figure/plants-12-02453-f002/",
+    "original": "10.3390/plants12132453",
+    "panel": "plants-12-02453-f002",
+    "sha256": "ae8324813331637c0b31f8dcd0442ae58718f785cd7e3e51de535f53a86b0c90",
+    "asset": "fbb899a91323ee118ff3a46c6738116a0da0564b7ffce050a52f6d2af7101bd7"
   }
 }

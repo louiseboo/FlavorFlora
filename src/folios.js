@@ -33,6 +33,20 @@ export const folios=list.map(([key,name,en,sci,family,alias,cover,count,groups,l
 // Original catalogue fields stay searchable. Identification records have an
 // explicit warning on every route and are left out of the random picker.
 const seedWarnings = new Map([
+ ['Agave lechuguilla','仅供植物辨识和地方名查考。不可食用、榨汁或以家畜资料推算人体安全量。'],
+ ['Cardiospermum halicacabum','根、叶和种子有中毒风险。仅供辨识，请勿采食、榨油或尝味。'],
+ ['Catha edulis','恰特草在中国属于受管制的精神药品。请勿购买、携带入境或食用。'],
+ ['Citrullus colocynthis','药西瓜有毒，摄入可能引起严重胃肠道损伤。仅供辨识，切勿采尝、榨油或自行用药。'],
+ ['Cucurbita foetidissima','野葫芦有中毒风险。请勿采食或榨油，不要通过尝味判断安全性。'],
+ ['Echium plantagineum','植株含有毒性风险成分，请勿采食或自行榨油。海外成品规格不可作为中国准入依据。'],
+ ['Furcraea foetida','万年麻只供辨认。请勿取汁、品尝或模仿龙舌兰加工方法。'],
+ ['Senna occidentalis','全株有毒，尤以种子为甚。不可食用、泡饮或代替咖啡和决明子。若误食请立即就医。'],
+ ['Simmondsia chinensis','霍霍巴种子、护肤用油和工业用蜡不能当作食用坚果或烹调油，不要口服。'],
+ ['Strychnos cocculoides','马钱属有剧毒近缘种，本种的种子和树皮也有毒性报告。这里只介绍地方饮食史，切勿凭图采食、打汁或尝味。'],
+ ['Triadica sebifera','乌桕有毒，种子和乳汁均须避开，不可采食或自行榨油。误食请及时就医。'],
+ ['Caulophyllum thalictroides','根和种子有毒，切勿采食、煎服或泡饮。误食应及时就医。'],
+ ['Euphorbia lagascae','全株不作食品。乳汁有毒、可刺激皮肤，勿采食或折枝接触汁液，种子和工业用油不可入口。'],
+ ['Piper methysticum','有严重肝损伤和药物相互作用的风险。这里仅记录地方文化，切勿自行制作、尝饮或服用提取物。'],
  ['Lathyrus odoratus','观赏香豌豆的种子有毒。请勿采食，也请与食用豌豆分开放置。'],
  ['Ricinus communis','蓖麻子有毒，切勿采食或尝味。请勿让孩子捡拾、把玩种子。'],
  ['Joannesia princeps','种子有误食中毒记录。请勿采食、榨油或尝味。'],
@@ -50,7 +64,8 @@ const cropStudies = new Set([
  'Gossypium herbaceum', 'Leersia hexandra', 'Leucaena pulverulenta', 'Pachira aquatica', 'Pachira glabra',
  'Sterculia foetida', 'Trichilia dregeana',
  'Archidendron bigeminum', 'Canavalia africana', 'Canavalia plagiosperma', 'Ceratozamia mexicana', 'Erisma japura', 'Leucaena confertiflora', 'Leucaena esculenta', 'Leucaena lanceolata', 'Lupinus tauris', 'Neltuma juliflora', 'Omphalea diandra',
- 'Parkia nitida', 'Phaseolus polystachios', 'Phaseolus ritensis', 'Polygala butyracea', 'Theobroma microcarpum', 'Vicia graminea'
+ 'Parkia nitida', 'Phaseolus polystachios', 'Phaseolus ritensis', 'Polygala butyracea', 'Theobroma microcarpum', 'Vicia graminea',
+ 'Abutilon theophrasti', 'Acalypha siamensis', 'Afraegle paniculata', 'Afrocarpus falcatus', 'Agave fourcroydes', 'Agave mapisaga', 'Agave vivipara', 'Astrocaryum standleyanum', 'Bauhinia purpurea', 'Camellia reticulata', 'Capraria biflora', 'Cuphea lanceolata', 'Helianthus maximiliani', 'Hesperis matronalis', 'Mentha × dalmatica', 'Opuntia maxima', 'Senna auriculata', 'Viburnum opulus', 'Attalea funifera', 'Chloranthus officinalis', 'Citrus × insitorum', 'Leptobalanus sclerophyllus', 'Mentha × carinthiaca', 'Physaria fendleri'
 ])
 export function studyLabel(sci) {
  if (seedWarning(sci)) return '辨识档案 · 勿食'

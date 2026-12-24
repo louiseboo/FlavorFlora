@@ -297,3 +297,14 @@ B1596 B1597|Laurel / Laurel de la sierra|月桂叶这三个字，到了墨西哥
 B1598 B1599 B1600|Toronjil / Poleo|墨西哥的 toronjil 指哪一种草？|紫花墨西哥藿香在庭院里叫 toronjil morado。伊达尔戈和普埃布拉的 toronjil silvestre 还可能指墨西哥风轮菜。同属的长蕊风轮菜又有 nurité 和 poleo 这些叫法。
 B1603 B1604|Cilantro de monte / Sak hoben|两种大叶香草都和胡椒是亲戚吗？|墨西哥一些地区把有香菜气的斑叶椒草叫作 cilantro de monte。恰帕斯的 sak hoben 则对应大圆叶胡椒。两者同属胡椒科，一种长出细线般的穗，另一种叶脉从叶基放射。
 B1605 X62|Cherimole / Cardamomo|读到 cardamomo，先找果子来自哪里|墨西哥地方名录把雷内姜果也记作 cardamomo。普埃布拉北部山区的家庭剥取果实里的假种皮。香料罐里的绿豆蔻另属 Elettaria，常用的是蒴果和种子。
+B1689 B1769 B1865|Macaw palm / Macaúba|同叫 macaw palm，果仁也一样吗？|多米尼克岛的 gwigwi 属于 Aiphanes，当地有用仁做糖点的记载。巴西的 macaúba 属于 Acrocomia，果肉和仁各出一种油。巴拉圭叫 mbokaja 的托泰棕榈与后者更近，图鉴按邱园接受的两个种名分列。
+B1893 B1894 B1902 B1903|凤丹 / 紫斑 / 香玉|读牡丹的公告，先看花还是籽|丹凤牡丹花和香玉牡丹花各有对应的公告。翻到牡丹籽油这一页，原料写的是杨山牡丹（又名凤丹、丹凤牡丹）和紫斑牡丹的种子。这几项按新食品原料分别核对，不能把花和油的范围互换。
+B1819 M44|枸杞头 / 杞子 / Goji|一把青菜和一袋红果|在江南听到枸杞头，找的是嫩梢。华南菜市场还会写枸杞菜。这里的叶菜以枸杞 Lycium chinense 为例，枸杞子的红色果实则取宁夏枸杞 Lycium barbarum。找营养成分时还要区分鲜果和干果。
+B1800 B1879|鱼子兰 / 珠兰|谁给茶叶窨香？|珠兰花茶用的是金粟兰那一串串细小的花。东南亚旧资料里另有叫鱼子兰的低地金粟兰，记载了代茶的用法。两种香草查到同一个别名，还得往下读种名。
+B1835 C97|Bay rum / Allspice|加勒比香叶与多香果是同一棵树吗？|两者都属桃金娘科的 Pimenta。读到 bay rum，常会看到香叶多香果的叶。香料罐上若写 ground allspice，通常装的是多香果的干果磨成的粉。地中海菜谱里的月桂叶又属樟科。
+B1831 K208 B1724|Granadilla / Maracujá doce|“甜百香果”在市场上指哪一种？|南美常见的橙皮甜果叫 granadilla，巴西的 maracujá doce 也可能是茎上带翅的翅茎西番莲。用来榨汁的紫皮与黄皮百香果则同属 Passiflora edulis。按学名找果实，再按商品名看风味。
+B1862 B1863|山葡萄 / ヤマブドウ|从东北到蒜山，山葡萄换了种|东北山葡萄的种加词 amurensis 指向阿穆尔河。日本蒜山酒标上的山葡萄读作 yamabudō，当地使用的是叶片宽大的紫葛葡萄 Vitis coignetiae。
+B1881 B1704|Excelsa / Liberica|咖啡包装上的两个名字为什么常写在一起？|早些年的分类把埃克塞尔萨咖啡放在大果咖啡之下，当作一个变种。沿旧名 Coffea excelsa 查到今天的邱园名录，会转到 Coffea dewevrei。两条检索路径都保留，方便对照旧标签。
+B1886 T6|Lúcuma / Canistel|蛋黄果冰淇淋里是哪种果？|在秘鲁，lúcuma 多指卢库马果，旧文献常写作 Pouteria lucuma。热带水果摊上叫仙桃、蛋黄果的 canistel 又是另一种。切开都有金黄细粉的果肉，查原料时认准当地名称。
+B1839 B1900|Damson / Mirabelle|两瓶李子酱，为什么学名很像？|旧资料曾把乌荆子李和米拉贝尔李都放到欧洲李下面。邱园现把前者列作独立种，后者的名字里有表示杂交的乘号。读法文果酱标签时，mirabelle 常指一颗金黄的小李子。
+B1849 M20 B1848|Coffee senna / Ranawara|看到“决明”，先核对是哪一种|望江南又称咖啡决明，误食种子有严重中毒记录。它和决明子的来源有别。斯里兰卡的 ranawara 指耳叶决明，也不能凭相近的旧属名 Cassia 替换使用。

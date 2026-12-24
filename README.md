@@ -60,7 +60,7 @@
 
 从 [189 份标本记录](https://louiseboo.github.io/FlavorFlora/#plates/med/seed)里任挑两份。试试[荜茇的一整穗和一颗果](https://louiseboo.github.io/FlavorFlora/#folio/C52?nutlets=81405~84327)，或[国槐的花蕾与种子](https://louiseboo.github.io/FlavorFlora/#folio/M72?nutlets=81891~81883)。同尺图依照资料中的长宽绘制，切到分别放大就能看清小的一颗。标本原图和页码附在下方。
 
-站内 579 个香草与香辛料主题、106 项食药物质都能这样并排看图。有 44 项同时出现在两处，合起来是 641 个主题。遇到挤在一张图上的小样本，可以点[局部放大](https://louiseboo.github.io/FlavorFlora/#plates/all/detail)。试试先找[益智果里的种子](https://louiseboo.github.io/FlavorFlora/#folio/M56?image=o105eb924ca1e9&panel=seed)，再退回全图，找到它在植株上的位置。1,010 张资料图标出了 3,207 处细节，放大同一张图不重复计数。
+站内 579 个香草与香辛料主题、106 项食药物质都能这样并排看图。有 44 项同时出现在两处，合起来是 641 个主题。遇到挤在一张图上的小样本，可以点[局部放大](https://louiseboo.github.io/FlavorFlora/#plates/all/detail)。试试先找[益智果里的种子](https://louiseboo.github.io/FlavorFlora/#folio/M56?image=o105eb924ca1e9&panel=seed)，再退回全图，找到它在植株上的位置。1,059 张资料图标出了 3,322 处细节，放大同一张图不重复计数。
 
 ## 山药藤上的小圆球，是种子吗？
 
@@ -190,10 +190,10 @@
 
 ## 这本图鉴收了多少？
 
-- **2,938 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
+- **3,073 个图文主题**。先看形态，再读香气、滋味、分子与来历。站内香辛料与香草的 1,154 条记录归入 579 个主题，中国食药物质 106 项逐项有图文。两组有 44 个主题重合。物种、混合调料与需要辨名的商品各有专页。
 - **[中美对照](https://louiseboo.github.io/FlavorFlora/#regions)**。451 个主题可以做地区对照。美国资料与大陆资料有 341 个共同主题，与台湾地区有 377 个。三地共有的 267 个只计一次。其中 284 个可对照美国的成分样本和大陆的[食物成分表](https://nlc.chinanutri.cn/fq/)原页。414 个主题还列出了 932 条中国疾控中心食物成分表的样本链接。
 - **同一种食物，为什么有两个数？**　美国两份成分表里，有 212 对记录共用食品编号 NDB。其中 95 对英文原名完全一样，但这 95 对里有 76 对每百克能量不同。图鉴把它们放在同一页，分别保留 FDC 编号、单位和加工状态。试试[按食品编号检索](https://louiseboo.github.io/FlavorFlora/#regions/names?q=NDB+11116)。
-- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 13,538 个图像编号，合计 17,266 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。2,581 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
+- **[翻阅图版目录](docs/folios.tsv)**。图册共引用 14,075 个图像编号，合计 17,811 幅次。另有 1,366 幅形态示意，涵盖 656 个主题。每个主题至少有两幅图。2,754 组对照附观察提示，例如[鲜八角与干八角](https://louiseboo.github.io/FlavorFlora/#folio/C88?pair=harvest)和[整粒芫荽果与研磨粉](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=grind)。点「形态对照」，并排看[丁香花蕾与干品](https://louiseboo.github.io/FlavorFlora/#folio/C103?pair=guide)，或从[咖喱粉](https://louiseboo.github.io/FlavorFlora/#folio/G74)拆看姜黄、芫荽籽和孜然。
 - **按形态翻页**　只看[研磨后的香辛料](https://louiseboo.github.io/FlavorFlora/#plates/spices/powder?art=source)，或一起看[食药物质的干品](https://louiseboo.github.io/FlavorFlora/#plates/med/dry)。[同一株莲](https://louiseboo.github.io/FlavorFlora/#folio/T136)的藕与籽，也能沿着部位阅读。
 - **图片怎么读**　有的材料只在特定部位或加工状态下使用。原株、种子、取材部位、鲜干品和粉末按现有证据分开标注，部分形态暂无可靠照片。示意图不按比例，同属对照仅说明近缘植物的结构。初版 96 张互动卡、142 条风味笔记与 45 种代表性分子仍可使用。
 - **[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas)** 汇集 14 个资料库，共 71,848 条记录。同一物种的叶、果、种子、制品和成分样本可能分别收录，记录数不能当作独立食材数。
@@ -201,8 +201,14 @@
 - **[中国食药物质 106 项](https://louiseboo.github.io/FlavorFlora/#atlas/med)** 按四批国家正式文件核对，单独列出用途限制和出处。国家目录动态管理，资料日期和[核对方法](scripts/pantry/README.md)可查。
 - **一把香菜有多重？**　[从干叶开始](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)，选择原表的一茶匙，再比较鲜叶。1,313 个主题可并排比较样本，305 个美国样本另有份量参考图。
 - **成分细读**　美国、日本和台湾地区的 12,968 份成分记录已经逐条关联到 2,193 个图文主题。其中 12,182 份可继续查阅单项成分。12,959 份保留了水分原值、微量或推定记号，其余 9 份未列。这三种覆盖范围分别计算。点开[干香菜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)的「成分细读」，切换到鲜叶或果实，看看原表分别列了哪些糖、氨基酸或脂肪酸。
-- **[香榧](https://louiseboo.github.io/FlavorFlora/#folio/M76)炒过为什么更香？**　2,204 个图文主题附小分子结构。另有 5 个可以转动的蛋白质模型，例如[神秘果](https://louiseboo.github.io/FlavorFlora/#folio/K356)与[翅果竹芋](https://louiseboo.github.io/FlavorFlora/#folio/B108)。还可以从 [N229 大茴香油](https://louiseboo.github.io/FlavorFlora/#atlas/gb?q=N229)开始，看 388 种食品用天然香料的原料与工艺。
+- **[香榧](https://louiseboo.github.io/FlavorFlora/#folio/M76)炒过为什么更香？**　2,273 个图文主题附小分子结构。另有 5 个可以转动的蛋白质模型，例如[神秘果](https://louiseboo.github.io/FlavorFlora/#folio/K356)与[翅果竹芋](https://louiseboo.github.io/FlavorFlora/#folio/B108)。还可以从 [N229 大茴香油](https://louiseboo.github.io/FlavorFlora/#atlas/gb?q=N229)开始，看 388 种食品用天然香料的原料与工艺。
 - 名录有 28,525 个学名条目附参考图，含 101 个属级举例。另有 467 个名称暂缺可靠图片。名录与完整图文主题分开计数，异名不重复算作新食材。
+
+### 一朵牡丹，怎么读出两份原料？
+
+[剥开一枚青绿的蓇葖](https://louiseboo.github.io/FlavorFlora/#folio/B1893?pair=seed)，里面一排籽还很白。等到[果壁自己裂开](https://louiseboo.github.io/FlavorFlora/#folio/B1893?pair=split)，籽已经乌黑发亮。[牡丹籽油](https://louiseboo.github.io/FlavorFlora/#folio/B1902?pair=source)用的是种仁。[香玉牡丹花](https://louiseboo.github.io/FlavorFlora/#folio/B1903)则要单独查品种和部位。
+
+换一杯饮料试试，西班牙摊子上写着 [chufa](https://louiseboo.github.io/FlavorFlora/#folio/B1807?pair=market) 的一小把“豆”，其实长在土里，是油莎草的块茎。
 
 ### 榨走了油，粉又从哪里来？
 

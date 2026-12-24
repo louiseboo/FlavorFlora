@@ -257,6 +257,8 @@ export function extraMeta(t, r, d) {
     reg = d.sources[r[3]][0]
     key = joined(cat, reg)
     line = r[6] ? '原公告 ' + r[6] : '国家卫生健康委 · 附件第 ' + r[5] + ' 页'
+    if (r[0] === '2517:3:2') line += ' · 历史记录，另见 2026 年第 5 号'
+    if (r[0] === '3273:r1') line += ' · 更新基原名称和食用量要求'
     more = [reg, r[6], '三新食品']
   }
   return {
@@ -581,6 +583,13 @@ export function extraDetail(t, i, d, fact) {
         : '公告可能涉及扩大使用范围、加工助剂、酶制剂、营养强化剂或规格调整。须核对对应事项和现行标准。') +
         '此处只定位文件，同名记录按原公告分别保留。',
     )
+    if (id === '2517:3:2' || id === '3273:r1') {
+      content += warning(
+        (earlier ? '此页保留旧公告的出处。' : '') +
+        '2026 年第 5 号公告更新了牡丹籽油的基原名称。原料为杨山牡丹（凤丹、丹凤牡丹）和紫斑牡丹的种仁。原公告中每天不超过 10 克的要求已取消，使用范围仍不包括婴幼儿食品。'
+      )
+      content += refs(link('https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202605/t20260528_3275.html', '国家卫生健康委 · 2026 年第 5 号公告解读'))
+    }
     if (name === '人参（人工种植）')
       content += refs(
         link(

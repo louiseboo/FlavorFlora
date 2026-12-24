@@ -134,6 +134,10 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 标本、学名和地区名
 
+- 从[凤丹果实发育](https://pmc.ncbi.nlm.nih.gov/articles/PMC8063412/figure/Fig1/)看到[种皮转色](https://pmc.ncbi.nlm.nih.gov/articles/PMC8684281/figure/Fig1/)，两篇文章各自记录取样日龄。[紫斑牡丹图](https://pmc.ncbi.nlm.nih.gov/articles/PMC5807371/figure/F2/)只取第一行，[种子对照](https://pmc.ncbi.nlm.nih.gov/articles/PMC7695507/figure/fig1/)中的杭芍仅作辨认。[油体乳液](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453849/figure/foods-12-03017-f005/)是研究样品。
+- 国家卫生健康委[2026 年第 5 号公告解读](https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202605/t20260528_3275.html)更新牡丹籽油基原名称，取消 2011 年公告中每天不超过 10 克的要求。使用范围不包括婴幼儿食品。[香玉牡丹花](https://www.nhc.gov.cn/sps/c100088/202602/e40bebee31094d12aaad02043bf849a5/files/1.%E6%A0%80%E5%AD%90%E6%B2%B9%E7%AD%895%E7%A7%8D%E6%96%B0%E9%A3%9F%E5%93%81%E5%8E%9F%E6%96%99.pdf#page=2)另见第 1 号公告附件。这里收录的两种新食品原料均不计入食药物质。
+- [香港中药材标准第十一册](https://www.cmro.gov.hk/files/hkcmms/vol11/pdf_c/Lycii%20Fructus_v11_c.pdf)列宁夏枸杞的干燥成熟果实和种子图。[枸杞菜的嫩叶和嫩梢](https://prosea.prota4u.org/view.aspx?id=2181)另按 Lycium chinense 记录。
+
 - 瑞士苏黎世联邦理工学院图书馆藏 [1845 年图谱第二卷](https://www.e-rara.ch/zut/content/titleinfo/3630818)的逐页来源、图版号与公有领域标记收在 [图版清单](scripts/folios/eichelberg-1845.json)。例如[荜茇原图](https://www.e-rara.ch/download/pdf/3852326.pdf#page=3)的 g 与 h 是种子与放大图。历史图版和馆藏干标本均保留身份说明。
 - [美藤果从种子到油和饼粉](https://doi.org/10.3389/fnut.2025.1597300)与[种子发育分期](https://doi.org/10.3390/plants13162193)来自两项研究。中国原卫生部[2013 年第 1 号公告](https://www.nhc.gov.cn/bgt/s10914u/201311/975ccba2dbde4f70814657c98f429278/files/1745205162414_69565.pdf#page=4)对应美藤果油。[2023 年第 5 号公告的前两页](https://www.nhc.gov.cn/wjw/c100175/202308/929df974cf554b7da7d13430a3a61815/files/1734002769817_96850.pdf)分别列明文冠果种仁和文冠果叶的使用条件。这些新食品原料不计入食药物质 106 项。
 - [旧作物表](https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=7435)曾把 *Lupinus tauris* 列作多变羽扇豆异名。[邱园现行记录](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A505172-1)接受这个独立种，因此保留两份记录和双向链接。
