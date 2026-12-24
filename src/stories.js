@@ -27,7 +27,7 @@ export const stories = [
   },
   {
     id: 1,
-    title: "香菜籽",
+    title: "香菜",
     place: "Coriandrum sativum",
     lead: ["有人会把香菜一根根挑走，", "却喜欢咖喱里的芫荽籽。"],
     shots: ["1-7", "1-1", "1-0", "1-19"],
@@ -52,7 +52,7 @@ export const stories = [
   },
   {
     id: 2,
-    title: "辣椒籽",
+    title: "辣椒",
     place: "Capsicum annuum",
     lead: ["切开一只红辣椒，", "最辣的地方藏在哪里？"],
     shots: ["2-22", "2-24", "2-14", "2-34"],
@@ -227,9 +227,9 @@ export const stories = [
   },
   {
     id: 73,
-    title: "茶芽",
+    title: "茶树",
     place: "Camellia sinensis",
-    lead: ["同一棵茶树的叶子，", "怎么会泡出深浅不同的茶？"],
+    lead: ["同一片嫩叶，", "怎样做成绿茶或红茶？"],
     shots: ["73-10", "73-g2", "73-7", "73-31"],
     captions: ["新梢顶端的茶芽", "抹茶粉", "茶花与雄蕊", "传统的碾茶石磨"],
     pages: [

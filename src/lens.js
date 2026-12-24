@@ -64,12 +64,17 @@ export function readPlateAddress(hash) {
   return state
 }
 
+const viewGroups = [
+  ['生长阶段', ['seed','growth','plant','leaf','flower','fruit']],
+  ['取用与加工', ['fresh','dry','powder','prepared','kitchen','harvest','source']],
+  ['细节与结构', ['detail','micro','ct','model','powderphoto','tissue','spicescope','blend','powders','blends']],
+]
 export function lensControl(state) {
-  const options = Object.entries(plateChoices).map(([key, [title]]) =>
-    `<option value="${key}"${key === state.look ? ' selected' : ''}>${title}</option>`).join('')
-  const title = plateChoices[state.look]?.[0] || '更多图版'
+  const options = viewGroups.map(([group,keys])=>`<optgroup label="${group}">${keys.map(key =>
+    `<option value="${key}" data-act="observe:${key}"${key === state.look ? ' selected' : ''}>${plateChoices[key][0]}</option>`).join('')}</optgroup>`).join('')
+  const title = plateChoices[state.look]?.[0] || '生长与形态'
   return `<label class="lensChoice${state.look ? ' looking' : ''}"><span>${title}</span>${icon('ChevronDown', 14)}
-    <select id="look" aria-label="${title}，按图像形态浏览"><option value="">默认图版</option>${options}</select></label>`
+    <select id="look" aria-label="${title}，按图像形态浏览"><option value="">全部形态</option>${options}</select></label>`
 }
 
 export function mediumControl(state) {

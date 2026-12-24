@@ -29,7 +29,6 @@
 }
 .lensChoice.looking, .lensChoice:hover { text-decoration: underline; text-underline-offset: 6px; }
 .lensChoice:focus-within { outline: 2px solid var(--green); outline-offset: -2px; }
-#options .categories .cat { padding-inline: clamp(6px, .85vw, 15px); }
 #list .lensHeading {
   display: flex;
   align-items: center;
@@ -64,10 +63,6 @@
 }
 .card .formCard .art img { object-fit: contain; background: var(--sand); }
 .card .formCard.drawn .art img { padding: 6%; }
-@media(max-width: 1100px) {
-  #options .categories { justify-content: flex-start; }
-  #options .categories .cat { padding-inline: 7px; }
-}
 @media(max-width: 700px) {
   .lensChoice { min-height: 37px; font-size: 13px; padding-left: 9px; }
   #list .lensHeading { margin-block: 0 17px; gap: 3px 5px; justify-content: space-between; }
@@ -75,14 +70,6 @@
   .lensMedia { gap: 14px; }
   .lensMedia button { font-size: 13px; }
   .formCard .formCaption { font-size: 13px; }
-}
-@media(max-width: 520px) {
-  #options .categories .cat { padding-inline: 5px; font-size: 13px; }
-  #options .categories { gap: 2px 3px; }
-}
-@media(max-width: 364px) {
-  #options .categories .cat { padding-inline: 4px; }
-  #options .categories { gap: 1px; }
 }
 
 #list .partHelp {

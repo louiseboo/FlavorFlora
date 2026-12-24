@@ -31,9 +31,15 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
+- GitHub [封面](docs/cover.png)、[香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
+
+[图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,221 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。2026 年 12 月 24 日的核对中，30,026 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,847 条预览有柔光设置。
+
+爱丁堡皇家植物园的 584 条馆藏图像收录时标为 CC BY-SA 2.5。[园方说明](https://www.rbge.org.uk/science-and-conservation/preserved-collections/herbarium/using-the-herbarium/digitisation/)与核对时的 GBIF 馆藏记录标为 CC0 1.0。索引同时列出收录时和本次核对的标注。转载时请以原图页的具体条款为准。
+
 - [Dried Botanical ID](https://idtools.org/dried_botanical/) 由 A. O. Tucker、A. J. Redford、J. Scher 与 M. D. Trice 编制（2010，Delaware State University 和 USDA APHIS PPQ ITP，查阅于 2026 年 12 月）。按[使用说明](https://idtools.org/dried_botanical/index.cfm?pageID=1320)核对逐图署名。本地仅收录[美国农业部作者 Julia Scher](https://idtools.org/dried_botanical/index.cfm?pageID=1319)署名的照片。[逐图记录](scripts/folios/dried-botanicals.json)含物种页、图注、原图链接和转码前后校验值。另列原站链接的装饰用或染色材料只供形态对照。
 
-- 首页的柠檬特写、仓库封面与链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
+- 首页的柠檬特写与网站链接预览使用 Laila Pozzo 拍摄的西西里柠檬。`public/journal/` 下的 [枝头的柠檬](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_3.jpg)、[采摘篮](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_4.jpg)、[果园](https://commons.wikimedia.org/wiki/File:Limone_di_Siracusa_IGP_8.png) 均为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。网页图像缩放并转为 WebP，版面按需裁切。仓库封面和链接预览另有文字排版，导出为 PNG。特写《柠檬皮》的横切面摄影见详卡图源 `37-g3`。
 - 首页轮换的十篇[食材特写](src/stories.js)按照片编号对应 [署名表](src/photos.json) 和[柠檬组照](src/journal.js)。首幅为同源大图，缩放、转为 WebP，随版面裁切。
 - 新增[图文主题](public/data/dossiers.json)逐幅链接到[署名表](public/data/plateCredits.json)，含文件或材料名称、作者、许可、许可链接和原始页面。图中可包括同种其他品系、分类学对照或研究样本，见各幅图注。图像按原许可缩放、转为 WebP。研磨、种子和干燥状态分开标注。
 - 原图来源包括 Wikimedia Commons、iNaturalist、各馆藏机构经 GBIF 分发的开放记录、[SeedImages](https://idtools.org/seedimages/index.cfm?pageID=3760)、开放许可论文附图、Mendeley Data 和 Zenodo。检索图源、论文与 DOI 时请按具体记录核对。对照用的[布斯塔曼特牛至示意图](scripts/folios/bustamante.svg)是本项目按文献描述绘制，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
@@ -219,7 +225,14 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ### 香菜图版
 
-[九幅图导读](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)与 [README 中的页面截图](docs/coriander.png)按下面的次序展示。图像缩放后转为 WebP。网页可以裁切预览，柔光模式对部分照片微调明暗、对比度和饱和度。放大时保留完整构图，不套用预览滤镜。各图分别遵循原许可。
+README 中四张可点击的照片为下表第 1、2、4、5 项。各图分别居中取景、缩放，附中英文图签并转为 PNG。每张改编图沿用所对应原作的 CC BY-SA 许可。
+
+- [芫荽籽](docs/coriander-seed.png) · Sanjay Acharya · CC BY-SA 4.0
+- [鲜叶](docs/coriander-leaf.png) · Thamizhpparithi Maari · CC BY-SA 3.0
+- [白花](docs/coriander-flower.png) · H. Zell · CC BY-SA 3.0
+- [青果](docs/coriander-fruit.png) · Sapna Sony · CC BY-SA 4.0
+
+[九幅图导读](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)与 [阅读页中的图鉴截图](docs/coriander.png)按下面的次序展示。图像缩放后转为 WebP。网页可以裁切预览，柔光模式对部分照片微调明暗、对比度和饱和度。放大时保留完整构图，不套用预览滤镜。各图分别遵循原许可。
 
 | 原作 | 作者或机构 | 许可 |
 | --- | --- | --- |

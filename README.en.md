@@ -1,54 +1,96 @@
-<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora. Sicilian lemons on the branch, on the cover of a food atlas for children and adults."></a>
+<a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora, an illustrated atlas of plants at the dinner table"></a>
 
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open atlas</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">Seed scale</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html">Offline</a> · <a href="README.md">中文</a></p>
+<p align="center">
+  <a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open the atlas ↗</strong></a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest">Offline</a> · <a href="README.md">中文</a>
+</p>
 
-# One plant, two very different scents
+# FlavorFlora
 
-Chop fresh cilantro and you get a sharp green smell. Crush a few coriander seeds and you might think of orange peel. The two come from the [same plant](https://louiseboo.github.io/FlavorFlora/#food/1). The little round “seed” in the spice jar is actually a fruit.
+**A botanical atlas for the dinner table, for children and grown-ups.**
 
-I work in food R&D. Questions like this are my favorite part of the job. I built **FlavorFlora** for children and grown-ups who want to get to know what's on their plates. I think learning to taste is a way of developing an eye for beauty, too. Try naming the one small difference that makes you prefer one bowl of soup over another.
+I work in food R&D. Much of my job involves finding words for small differences in flavor. At dinner I like to start with a question anyone can ask. **What did this look like while it was growing?**
 
-The atlas is in **Simplified Chinese**. You can search by an English name or a scientific name, such as *Coriandrum sativum*.
+We all deserve to know what’s on our plates. Learning to taste those small differences is a way of appreciating beauty, too.
 
-## Follow one plant from the field to the kitchen
+[About the atlas](https://louiseboo.github.io/FlavorFlora/#letter) · [Louise Lu](https://github.com/louiseboo)
 
-[Open the nine coriander plates](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed). Follow the leaves up the stem to the white flowers, then look for the tiny green fruits. Compare a sprig of cilantro with the dried leaves and ground spice.
+The atlas is in **Simplified Chinese**. Search in English or by scientific name, such as *Coriandrum sativum*.
 
-<a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img src="docs/coriander.png" width="100%" alt="Coriander fruits, leaves and flowers alongside fresh and dried cilantro and ground coriander."></a>
+## One plant, four encounters
 
-[Image credits](SOURCES.md#香菜图版) · [Squash blossoms](https://louiseboo.github.io/FlavorFlora/#plant/P67/flower) · [Soybeans and tofu](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed) · [Saffron corms](https://louiseboo.github.io/FlavorFlora/#plant/C80/origin)
+Do you pick the cilantro out of your soup but love coriander in a curry? Crush a coriander seed. That hint of orange peel comes from the same plant as those sharp green leaves. And the little round “seed” in your spice jar is actually a fruit.
 
-Every illustrated topic has a sequence of related plates. Of these, 775 open with a seed, kernel or seed-like fruit. Twenty-seven have individual captions written for each stop. [Flowers in the field](https://louiseboo.github.io/FlavorFlora/#plates/all/flower) and [ingredients that use flowers](https://louiseboo.github.io/FlavorFlora/#parts/blossoms) are separate searches. Tap an image to see the full frame in its original colors. The sources dialog offers a downloadable CSV of album and feature credits.
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img width="23.25%" src="docs/coriander-seed.png" alt="Ribbed coriander fruits"></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/leaf"><img width="23.25%" src="docs/coriander-leaf.png" alt="Fresh cilantro leaves"></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/flower"><img width="23.25%" src="docs/coriander-flower.png" alt="White flowers"></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/fruit"><img width="23.25%" src="docs/coriander-fruit.png" alt="Green fruit"></a></p>
 
-## How much water is in 100 grams of coriander?
+Choose any photograph. Follow the tiny white flowers to the green fruit, then look for those same ridges on the dried spice. [Photo credits and licenses](SOURCES.md#香菜图版)
 
-[Fresh leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997) contain 92.2 grams of water per 100 grams. [Dried leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921) contain 7.30 grams. Try comparing both with [coriander fruits](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922) in the same table.
+Compare [fresh leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997), [dried leaves](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921) and [ground coriander](https://louiseboo.github.io/FlavorFlora/#plant/C79/powder). The fresh leaf sample has 92.2 g of water per 100 g. The dried one has 7.30 g.
 
-## Could you tell cilantro and parsley apart without the labels?
+**Pick another plant** [Chili peppers](https://louiseboo.github.io/FlavorFlora/#plant/C73/fruit) · [Tea shoots](https://louiseboo.github.io/FlavorFlora/#plant/C72/leaf) · [Coffee blossoms](https://louiseboo.github.io/FlavorFlora/#plant/C78/flower) · [Cacao pulp](https://louiseboo.github.io/FlavorFlora/#plant/C104/fresh)
 
-[Hide the names](https://louiseboo.github.io/FlavorFlora/#board) and pick two leaves. Look at the edges first, then follow the veins back to the stalk.
+## Which of these spices is an unopened flower?
 
-<a href="https://louiseboo.github.io/FlavorFlora/#board"><img src="docs/leaves.png" width="100%" alt="Twelve leaves on the specimen table"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/#pantry/spice"><img src="docs/spices.png" width="100%" alt="Star anise, black pepper, cinnamon, clove, cardamom, turmeric, nutmeg and Sichuan pepper"></a>
 
-## How many sesame seeds weigh as much as a soybean?
+<details>
+<summary><strong>Make a guess, then lift the lid</strong></summary>
 
-Try [the balance](https://louiseboo.github.io/FlavorFlora/#balance). For the samples shown, the closest whole number is **79**. Change the samples to see how the answer changes.
+**Clove**, at the top right. Look at the rounded head. Compare [a fresh bud](https://louiseboo.github.io/FlavorFlora/#plant/C103/fresh), [an open flower](https://louiseboo.github.io/FlavorFlora/#plant/C103/flower) and [cloves drying in the sun](https://louiseboo.github.io/FlavorFlora/#plant/C103/dry).
 
-<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="docs/balance.gif" width="100%" alt="Adding sesame seeds to balance a soybean"></a>
+For the next round, find the [bark](https://louiseboo.github.io/FlavorFlora/#food/11), the [rhizome](https://louiseboo.github.io/FlavorFlora/#plant/C82/origin) and the [star-shaped fruit](https://louiseboo.github.io/FlavorFlora/#plant/C88/fruit).
+
+</details>
+
+[Open a Chinese spice blend](https://louiseboo.github.io/FlavorFlora/#folio/G73?blend=1) · [Compare two ingredients](https://louiseboo.github.io/FlavorFlora/#lab) · [Follow the flavor wheel](https://louiseboo.github.io/FlavorFlora/#wheel) · [Explore aroma molecules](https://louiseboo.github.io/FlavorFlora/#molecules)
+
+## Can you tell cilantro and parsley apart?
+
+<a href="https://louiseboo.github.io/FlavorFlora/#board"><img src="docs/leaf-table.png" width="100%" alt="Twelve illustrated leaves with English and Chinese names, including cilantro and parsley"></a>
+
+At the [specimen table](https://louiseboo.github.io/FlavorFlora/#board), select **遮住名称** to hide the labels. Pick two leaves to compare their edges. Open the photographs to check your guess, or try a [five-question quiz](https://louiseboo.github.io/FlavorFlora/#quiz). [Browse the vegetable index](https://louiseboo.github.io/FlavorFlora/#pantry/vegetable).
+
+The jacket, spice plate and leaf plate use AI-generated illustrations. The illustrations are not to scale. [Browse image credits](https://louiseboo.github.io/FlavorFlora/photographs.html) for photographs, scans and specimens.
+
+## Look inside an apple without cutting it
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#folio/R140?scan=1"><img width="33%" src="public/cabinet/d9c0eebe255d48.webp" alt="Artichoke CT slice"></a> <a href="https://louiseboo.github.io/FlavorFlora/#folio/C301?scan=1"><img width="31.5%" src="public/cabinet/d9a391bb3fdac8.webp" alt="Ichang papeda CT slice"></a> <a href="https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1"><img width="31.25%" src="public/cabinet/df3fe0f0aeb024.webp" alt="Apple CT slice"></a></p>
+
+From left to right, an artichoke, an Ichang papeda and an apple. Open the apple, slide between slices 735 and 794 and find two seeds sharing one chamber.
+
+[Browse 410 CT slices](https://louiseboo.github.io/FlavorFlora/#plates/all/ct) · [Explore microscopy](https://louiseboo.github.io/FlavorFlora/#plates/all/micro) · [Rotate a 3D specimen](https://louiseboo.github.io/FlavorFlora/#plates/all/model)
+
+<sub>CT data by <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley and Margaret Frank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Grayscale adjusted, resized and converted to WebP.</sub>
+
+## How many sesame seeds balance a soybean?
+
+<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="docs/balance.gif" width="100%" alt="As sesame seeds land in one pan, the scale balances against a single soybean"></a>
+
+Guess a number and [try the scale](https://louiseboo.github.io/FlavorFlora/#balance). For this pair of samples, **79 sesame seeds** come closest. Switch samples to see how the answer changes.
+
+[Follow a soybean](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed) · [Measure a mint fruit](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106)
 
 ## Inside the atlas
 
-Start with [herbs and spices](https://louiseboo.github.io/FlavorFlora/#pantry/spice) or [vegetables](https://louiseboo.github.io/FlavorFlora/#pantry/vegetable). Examine [the ingredients in a spice blend](https://louiseboo.github.io/FlavorFlora/#folio/G73?blend=1), compare two [mint fruits](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106) on a millimetre scale, or [compare regional names](https://louiseboo.github.io/FlavorFlora/#regions/names).
+[1,861 illustrated topics](docs/folios.tsv) include 577 tagged as herbs or spices. In 775 of the sequences you can start with a seed, kernel or seed-like fruit. Twenty-seven have a written guide for each step. Photos can come from different specimens of the same plant.
 
-The [1,861 illustrated topics](docs/folios.tsv) include 577 tagged as herbs or spices. The [13 catalogues](https://louiseboo.github.io/FlavorFlora/#atlas) contain 47,055 records, including 5,408 food composition samples. A plant may have multiple entries by region, part and processing method. All three coriander samples keep their original names, IDs and measurements.
+| Question | Start here |
+| --- | --- |
+| How does the plant grow? Which part do we use? | [Flowers in the field](https://louiseboo.github.io/FlavorFlora/#plates/all/flower) · [Flowers used as ingredients](https://louiseboo.github.io/FlavorFlora/#parts/blossoms) |
+| Are two regional names the same ingredient? | [Regional names](https://louiseboo.github.io/FlavorFlora/#regions/names) · 300 topics with Chinese and U.S. records |
+| Can I look up the original samples? | [13 catalogues](https://louiseboo.github.io/FlavorFlora/#atlas) · 47,055 records including 5,408 food composition samples |
 
-This edition focuses on plant foods, fungi, algae and kitchen ingredients. It excludes animal-derived ingredients. The [Chinese food and medicine selection](https://louiseboo.github.io/FlavorFlora/#atlas/med) shows 100 of the 106 official entries. Consult the [original sources](SOURCES.md) for names and restrictions. Use product labels for dietary and allergen decisions.
+The collection focuses on herbs, spices and vegetables. It also includes fruit, grains, legumes, fungi, algae and selected kitchen ingredients. Animal-derived ingredients are excluded. The [Chinese food and medicine selection](https://louiseboo.github.io/FlavorFlora/#atlas/med) covers 100 of the 106 entries in the edition used here. Check the [source documents](SOURCES.md) for restrictions. For education only. Never use these illustrations as a foraging guide.
+
+[Further reading in Chinese](docs/field-notes.md) · [Photo index and lighting comparison](https://louiseboo.github.io/FlavorFlora/photographs.html) · [Sources and separate licenses](SOURCES.md)
 
 ## Take it offline
 
-[Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) and open the file in a modern browser. Images, data, games and fonts are bundled. External references need a connection. Favorites and scores stay in the current browser, with separate storage for the website and local file.
+[Download and unzip the folder edition](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip). Keep its images in place and open `index.html`. Prefer one file? [Download FlavorFlora.html](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html) and allow a little more time on first load.
 
-## Run from source
+Both editions contain the atlas, fonts, images and games. External references require a connection. No account is needed. Favorites and scores stay in your browser.
+
+<details>
+<summary><strong>Run from source and verify the build</strong></summary>
 
 Use Node.js 22 and npm. The repository includes the data and images.
 
@@ -63,4 +105,10 @@ Install a browser with `npx playwright install chromium` if Chrome is unavailabl
 
 [Source code under MIT](LICENSE) · [Credits and separate data licenses](SOURCES.md) · [Contributing](CONTRIBUTING.md)
 
-Have a local name for an ingredient, a source to share or a correction? [Open an issue](https://github.com/louiseboo/FlavorFlora/issues/new/choose). If the atlas made you look at dinner a little differently, a star helps other curious eaters find it.
+Run `npm run cover` to reproduce the jacket, plant plates and live examples with local assets.
+
+</details>
+
+---
+
+What do you call cilantro where you live? [Share a local name](https://github.com/louiseboo/FlavorFlora/issues/new?template=curiosity.md), [suggest a correction](https://github.com/louiseboo/FlavorFlora/issues/new?template=correction.md) or [contribute](CONTRIBUTING.md). If you brought a good question to dinner, a **[star on GitHub](https://github.com/louiseboo/FlavorFlora)** helps others discover the atlas.

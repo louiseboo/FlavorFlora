@@ -4,8 +4,7 @@
 h1,
 h2,
 .cardtext strong,
-#dialogTitle,
-.stripTitle span {
+#dialogTitle {
   -webkit-text-stroke: 0.014em currentColor;
 }
 .brand {
@@ -20,38 +19,19 @@ select,
   font-variant-numeric: lining-nums tabular-nums;
 }
 i[lang='la'],
-em[lang='la'],
-.openingPhoto figcaption [lang='la'] {
+em[lang='la'] {
   font-family: var(--italic);
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0.002em;
 }
-.openingPhoto figcaption [lang='la'] {
-  font-size: 1.42em;
-}
-.featureLabel span,
-.openingPhoto figcaption a,
-.openingPhoto figcaption [lang='it'],
-.basketPhoto figcaption span,
-.featureRow figcaption span,
-.openingPhoto .photoNumber {
+.featureRow figcaption span {
   font-size: 1em;
   letter-spacing: 0.015em;
   font-weight: 450;
 }
-.featureLabel span,
-.openingPhoto .photoNumber,
-.basketPhoto figcaption span,
 .featureRow figcaption span {
   color: var(--brass);
-}
-.featureLabel {
-  gap: 0.92em;
-}
-.deck {
-  font-size: clamp(18px, 1.64vw, 25px);
-  line-height: 1.6;
 }
 .sectionbar h2 small,
 .sectionbar h1 small {
@@ -125,7 +105,7 @@ img[data-print='high'] {
   --sat: 0.94;
 }
 html[data-photos='print']
-  :is(.art, .pressPhoto, .growingPrint, .budPrint, .stripFrames a > span):has(> img[data-print])::after {
+  :is(.art, .pressPhoto, .growingPrint, .budPrint):has(> img[data-print])::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -140,94 +120,19 @@ html[data-photos='print']
     filter: none;
   }
   html[data-photos='print']
-    :is(.art, .pressPhoto, .growingPrint, .budPrint, .stripFrames a > span):has(
+    :is(.art, .pressPhoto, .growingPrint, .budPrint):has(
       > img[data-print]
     )::after {
     display: none;
   }
 }
 
-/* A title page and a strip of photographs share the spread's two axes. */
-.folioMast {
-  display: grid;
-  grid-template-columns: 66fr 31fr;
-  gap: 3.3%;
-  align-items: center;
-  padding-block: clamp(7px, 1vw, 21px) clamp(10px, 1.15vw, 22px);
-}
-.folioMast > * {
-  min-width: 0;
-}
-.seedIntro {
-  justify-content: space-between;
-  gap: 5%;
-}
-.seedmark {
-  width: 44%;
-  max-width: 217px;
-  height: auto;
-}
-.seedIntro > span {
-  display: grid;
-  gap: 0.45em;
-  font: 500 clamp(17px, 1.66vw, 30px)/1.35 var(--display);
-  letter-spacing: 0.025em;
-  white-space: nowrap;
-}
-.seedIntro small,
-.stripTitle span {
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
-}
-.seedIntro small {
-  font: 450 clamp(13px, 1vw, 16px)/1.5 var(--sans);
-  color: var(--brass);
-}
-:is(.seedIntro, .stripTitle, .trailLink, .pickPlant, .fullProfile, .openAlbum) .ic {
+:is(.trailLink, .pickPlant, .fullProfile, .openAlbum) .ic {
   transition: transform 0.2s;
 }
-:is(.seedIntro, .stripTitle, .trailLink, .pickPlant, .fullProfile, .openAlbum):hover .ic {
+:is(.trailLink, .pickPlant, .fullProfile, .openAlbum):hover .ic {
   transform: translateX(4px);
 }
-.contactStrip {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) 3.15fr;
-  align-items: center;
-  gap: 3.3%;
-  margin-top: clamp(19px, 2.2vw, 37px);
-  padding-top: clamp(16px, 1.6vw, 28px);
-  border-top: 1px solid var(--line);
-}
-.stripTitle {
-  display: grid;
-  justify-content: start;
-  gap: 5px;
-}
-.stripTitle span {
-  font: 550 clamp(18px, 1.64vw, 28px)/1.5 var(--display);
-}
-.stripTitle i {
-  font-size: clamp(17px, 1.5vw, 25px);
-  line-height: 1.18;
-  color: var(--muted);
-}
-.stripFrames {
-  display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(6px, 1.05vw, 19px);
-}
-.stripFrames a {
-  display: grid;
-  justify-content: stretch;
-  text-align: left;
-  gap: 7px;
-}
-.stripFrames b {
-  font: 450 13px/1.5 var(--sans);
-}
-.stripFrames a > span,
 .budPrint {
   display: block;
   overflow: hidden;
@@ -235,157 +140,18 @@ html[data-photos='print']
   aspect-ratio: 1.65;
   background: var(--sand);
 }
-:is(.stripFrames, .budPrint) img {
+:is(.budPrint) img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.42s;
 }
-.stripFrames a:hover img,
 .bud:hover img {
   transform: scale(1.04);
 }
-:is(.stripFrames, .budPrint) img:not([data-print]) {
+:is(.budPrint) img:not([data-print]) {
   object-fit: contain;
-}
-.hero + .explore {
-  margin-top: clamp(32px, 3.5vw, 62px);
-}
-@media (min-width: 701px) {
-  .coverPhoto {
-    height: clamp(min(490px, 56vw), calc(100svh - 16vw - 151px), min(48vw, 775px));
-  }
-  .coverCopy {
-    gap: 16px;
-  }
-  .coverCopy h1 {
-    font-size: clamp(46px, 5.46vw, 91px);
-    margin-block: 0.14em 0.19em;
-    letter-spacing: 0.02em;
-  }
-  .coverCopy .readFeature {
-    margin-top: 4px;
-  }
-  .pickers {
-    height: clamp(140px, min(15vw, calc(100svh - 29vw - 267px)), 263px);
-  }
-}
-@media (min-width: 701px) and (max-width: 1140px) {
-  .folioMast {
-    grid-template-columns: 63fr 37fr;
-  }
-  .coverPhoto {
-    height: clamp(437px, 55vw, 597px);
-  }
-  .deck {
-    font-size: clamp(16px, 1.86vw, 20px);
-  }
-  .coverCopy {
-    padding-top: 15px;
-  }
-  .pickers {
-    height: 18vw;
-  }
-}
-@media (min-width: 701px) and (max-width: 940px) {
-  .folioMast {
-    grid-template-columns: 60fr 40fr;
-  }
-  .seedmark {
-    width: 42%;
-  }
-  .seedIntro > span {
-    font-size: 16px;
-  }
-  .stripFrames b {
-    font-size: 12px;
-  }
-  .contactStrip {
-    grid-template-columns: 165px 1fr;
-    gap: 2%;
-  }
-}
-@media (max-width: 700px) {
-  .folioMast {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 5px;
-    padding: 2px 0 12px;
-  }
-  .seedIntro {
-    gap: 4%;
-    min-height: 40px;
-  }
-  .seedmark {
-    width: 22%;
-    max-width: 102px;
-  }
-  .seedIntro > span {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: clamp(15px, 4.4vw, 21px);
-    letter-spacing: 0;
-  }
-  .seedIntro small {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .seedIntro small .ic {
-    width: 17px;
-  }
-  .coverPhoto {
-    height: clamp(236px, min(78vw, 39svh), 430px);
-  }
-  .deck {
-    font-size: clamp(14px, 3.98vw, 20px);
-  }
-  .contactStrip {
-    display: block;
-    margin-top: 19px;
-    padding-top: 9px;
-  }
-  .stripTitle {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6px;
-    min-height: 39px;
-  }
-  .stripTitle span {
-    gap: 0.4em;
-    font-size: clamp(15px, 4.38vw, 21px);
-  }
-  .stripTitle i {
-    font-size: clamp(14px, 4.3vw, 19px);
-    text-align: right;
-  }
-  .stripFrames a {
-    gap: 6px;
-  }
-  .stripFrames a > span {
-    aspect-ratio: 0.98;
-  }
-  .stripFrames b {
-    font-size: 12px;
-  }
-}
-@media (max-width: 375px) {
-  .seedIntro {
-    gap: 6px;
-  }
-  .seedIntro > span {
-    font-size: 15px;
-  }
-  .stripTitle i {
-    font-size: 13px;
-  }
-  .stripFrames {
-    gap: 4px;
-  }
-  .stripFrames b {
-    font-size: 11.5px;
-  }
 }
 
 /* Leave a paper margin around technical plates. Do not zoom through a scale

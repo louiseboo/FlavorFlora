@@ -48,7 +48,7 @@ import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
 import {topics,topicFor} from './topics'
 import {guideNotices} from './catalogs'
 import {githubLink,foreword,copyPlate,repository} from './edition'
-import {cover,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issueTitle} from './journal'
+import {cover,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issueTitle,wordmark} from './journal'
 import {plates,byId,unique,norm,herbs,amount} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
@@ -56,6 +56,7 @@ import {diagramChange,data as getCatalog,relatedGuide,relatedCommodity,recordNam
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
 import './print.css'
 import './growing.css'
+import './cover.css'
 import {recoverImages} from './image-recovery'
 recoverImages()
 document.documentElement.dataset.photos=read('original-photos',false)?'original':'print'
@@ -105,7 +106,7 @@ function nav(){
    return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
  }).join('')
  $('header').innerHTML=`<div class="wrap navbar">
-    <div class="identity">${brand}${btn('letter','<span>写给大人和孩子</span><span>卷首语</span>','letterLink','卷首语 · 写给大人和孩子')}</div>
+    <div class="identity">${brand}<a href="#home" class="masthead" data-act="go:home" aria-label="FlavorFlora 首页">${wordmark}</a>${btn('letter','卷首语','letterLink','卷首语 · 写给大人和孩子')}</div>
     <nav aria-label="主导航">${sections}</nav>
     <div class="navUtility">
       ${btn('find',icon('Search',20),'findNav','搜索食材')}
@@ -118,14 +119,14 @@ $('footer').innerHTML=`<div class="wrap foot">
   <div class="footTitle">${brand}<span lang="en">FlavorFlora</span></div>
   <div class="footLinks">
     ${btn('letter','写在卷首','textbutton')}
-    ${btn('issue:37','柠檬皮','textbutton')}
+    ${btn('go:journal','食材故事','textbutton')}
     <a href="#pantry" data-act="go:pantry" class="textbutton">食材总索引</a>
     ${btn('about','资料来源','textbutton','关于与资料来源')}
     <a href="${repository}/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>
     ${githubLink('Star on GitHub')}
   </div>
   ${btn('top',icon('ArrowUp',19),'circle','回到顶部')}
-  <div class="footLine"><span>懂得吃，是一种高级的审美。</span><small>写给大人和孩子的餐桌植物图鉴。仅供科普，请勿据图采食。</small></div>
+  <div class="footLine"><span>懂得吃，也是一种高级的审美。</span><small>写给大人和孩子的餐桌植物图鉴。仅供科普，请勿据图采食。</small></div>
 </div>`
 function home(){
  return cover()+`<section class="wrap explore" id="explore" aria-labelledby="catalogTitle">
@@ -133,7 +134,7 @@ function home(){
     <h2 id="catalogTitle" tabindex="-1">食材图鉴 <small>${amount(folios.length)} 张</small></h2>
     <form class="finder" role="search">
       ${icon('Search',20)}
-      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜植物、食用部位、风味或学名" value="${esc(f.q)}">
+      <input type="search" aria-label="搜索食材" autocomplete="off" id="search" placeholder="搜食材、风味或学名" value="${esc(f.q)}">
       <button class="submit" aria-label="搜索">${icon('ArrowRight',20)}</button>
     </form>
     <div class="tools">
@@ -164,7 +165,7 @@ function filters(){
  const last=$('.categories')?.scrollLeft||0
  $('#options').innerHTML=atlasOptions(f)+(f.panel?'<div class="filters">'+field('flavor',p=>p.notes,'所有风味')+field('part',p=>p.parts,'细分部位')+field('family',p=>p.family,'所有科属')+btn('reset','清空条件','textbutton')+'</div>':'')
  $('.categories').scrollLeft=last
- const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family))
+ const toggle=$('.filter');toggle.setAttribute('aria-expanded',f.panel);toggle.classList.toggle('on',!!(f.panel||f.flavor||f.part||f.family||f.take||f.look))
 }
 let searchWait
 function openForm(p){
@@ -596,6 +597,7 @@ function chooseTopic(topic){
 document.addEventListener('click',async e=>{
  if(e.target.closest('.sliceLarge'))return pickSlice(e)
  const el=e.target.closest('[data-act]')
+ if(el?.tagName==='OPTION')return // native selects dispatch change, including on touch
  if(e.target===dialog||e.target===zoom){
  const r=e.target.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target===zoom?zoom.close():hide()
@@ -697,7 +699,7 @@ document.addEventListener('click',async e=>{
   nextIssue()
   $('.hero').outerHTML=cover()
   $('.coverLinks .swapCover').focus({preventScroll:true})
-  toast('食材特写 · '+issueTitle())
+  document.title=issueTitle()+' · 食趣园 FlavorFlora'
   break
  case 'print':showPrint(i);break
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break
@@ -751,7 +753,7 @@ document.addEventListener('click',async e=>{
  case 'visitModels':
  case 'visitDetails':
  case 'visitScans':
-  f=base();$('#search').value=''
+  f={...base(),panel:f.panel};$('#search').value=''
   setLook({visitBlends:'blends',visitMicro:'micro',visitModels:'model',visitDetails:'detail',visitScans:'ct'}[act])
   scrollExplore()
   break
@@ -893,7 +895,7 @@ document.addEventListener('click',async e=>{
  case 'observe':
   if(Object.hasOwn(plateChoices,k)){
    setLook(f.look===k?'':k)
-   $('[data-act="observe:'+k+'"]')?.focus({preventScroll:true})
+   $('#look')?.focus({preventScroll:true})
   }
   break
  case 'takeFlower':

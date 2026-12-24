@@ -1,0 +1,247 @@
+/* A single photograph and the two ways into the same plant. */
+.identity {
+  gap: 14px;
+}
+.identity .masthead {
+  width: clamp(119px, 9.8vw, 153px);
+  margin: 1px 0 0;
+  padding: 0;
+  height: 44px;
+}
+.identity .masthead .wordmark {
+  font-size: 21.42cqw;
+  line-height: 1.1;
+}
+.identity .letterLink {
+  margin-left: 10px;
+}
+.hero {
+  padding-top: clamp(22px, 2.45vw, 44px);
+}
+.coverSpread {
+  display: grid;
+  grid-template-columns: 58fr 36fr;
+  align-items: center;
+  gap: 6%;
+}
+.openingPhoto,
+.coverCopy {
+  min-width: 0;
+}
+.coverPhoto {
+  width: 100%;
+  aspect-ratio: 1.88;
+}
+.coverPhoto img {
+  object-position: var(--focal,50% 52%);
+}
+.coverTopic h1 {
+  margin: 0 0 .11em -.036em;
+  font: 610 clamp(48px,5vw,86px)/1.2 var(--display);
+  letter-spacing: .02em;
+}
+.coverTopic i[lang='la'] {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(20px,1.62vw,28px);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.coverCopy .deck {
+  color: var(--ink);
+  font: 490 clamp(18px,1.6vw,27px)/1.7 var(--display);
+  margin: clamp(16px,1.8vw,35px) 0 clamp(20px,2vw,38px);
+}
+.coverLinks,
+.coverLinks .seedIntro,
+.coverLinks button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.coverLinks {
+  gap: clamp(18px,2.2vw,42px);
+  font-size: clamp(14px,1.1vw,17px);
+}
+.coverLinks .seedIntro,
+.coverLinks button {
+  padding: 0;
+  min-height: 42px;
+  font: 500 1em/1.4 var(--sans);
+}
+.coverLinks .seedIntro {
+  position: relative;
+  font-weight: 570;
+  gap: .8em;
+}
+.coverLinks .seedIntro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: currentColor;
+}
+.coverLinks .swapCover {
+  color: var(--muted);
+  gap: .36em;
+}
+.coverLinks a:hover,
+.coverLinks button:hover {
+  color: var(--brass);
+}
+.hero + .explore {
+  margin-top: clamp(26px,3.3vw,54px);
+  padding-top: clamp(22px,2.2vw,40px);
+}
+#options {
+  border-top: none;
+  margin: clamp(11px,1.45vw,24px) 0 clamp(19px,1.7vw,32px);
+}
+.atlasBrowse,
+#options .categories,
+.compactModes,
+.advancedViews:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+.atlasBrowse {
+  justify-content: space-between;
+  gap: 8px 16px;
+  align-items: stretch;
+}
+#options .categories {
+  border: none;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+  gap: clamp(18px,2.45vw,48px);
+  overflow: visible;
+  flex-wrap: nowrap;
+}
+#options .cat {
+  padding: 0;
+  min-height: 46px;
+  line-height: 1.45;
+  font-size: clamp(14px,1.1vw,17px);
+  font-weight: 470;
+  background: none;
+  color: var(--ink);
+}
+#options .categories .cat {
+  position: relative;
+  text-decoration: none;
+}
+#options .categories .cat[aria-pressed='true'] {
+  font-weight: 640;
+}
+#options .categories .cat[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background: var(--green);
+  inset: auto 0 -1px;
+}
+#options .categories .cat:hover,
+.advancedViews a:hover {
+  color: var(--brass);
+}
+.compactModes,
+.advancedViews {
+  gap: clamp(15px,2vw,38px);
+}
+.advancedViews {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding: 5px 0;
+}
+.advancedViews a {
+  line-height: 39px;
+}
+.advancedViews .photoMode {
+  margin-left: auto;
+}
+#options .filters {
+  gap: 14px;
+}
+.explore .indexLine {
+  justify-content: space-between;
+}
+@media (max-width: 1150px) {
+  .identity {gap: 10px}
+  .identity .letterLink {margin-left: 0}
+  .coverSpread {grid-template-columns: 55fr 40fr;gap:5%}
+  .coverPhoto {aspect-ratio:1.55}
+  .coverLinks {gap:20px}
+  .coverCopy .deck {margin: 16px 0}
+}
+@media (max-width: 970px) {
+  .identity .masthead {width:105px}
+  .coverSpread {grid-template-columns: 52fr 43fr;gap:5%}
+  .coverPhoto {aspect-ratio:1.35}
+  .coverLinks {gap:15px}
+  .coverTopic h1 {font-size:44px}
+  .coverCopy .deck {margin:13px 0}
+  .compactModes {gap:14px}
+  #options .categories {gap:18px}
+}
+@media (max-width: 815px) {
+  .compactModes:not(.showing) {display:none}
+  .atlasBrowse {flex-wrap:wrap;gap:0}
+  #options .categories {width:100%;justify-content:space-between;gap:6px}
+  .compactModes.showing {border-top:1px solid var(--line);width:100%;justify-content:space-between}
+  .coverLinks {font-size:13px;gap:13px}
+  .coverLinks .seedIntro {gap:6px}
+  .coverPhoto {aspect-ratio:1.2}
+}
+@media (max-width:700px) {
+  .identity {gap:9px}
+  .identity .letterLink {padding-left:14px}
+  .identity .masthead {width:101px;height:40px}
+  .hero {padding-top:18px}
+  .coverSpread {grid-template-columns:1fr;gap:0}
+  .coverPhoto {aspect-ratio:1.85}
+  .coverCopy {padding-top:17px}
+  .coverTopic {display:flex;align-items:baseline;column-gap:13px;flex-wrap:wrap}
+  .coverTopic h1 {font-size:clamp(32px,8.6vw,44px);margin-bottom:0}
+  .coverTopic i[lang='la'] {font-size:clamp(18px,4.85vw,22px)}
+  .coverCopy .deck {font-size:clamp(18px,4.55vw,22px);line-height:1.5;margin:12px 0}
+  .coverCopy .deck br {display:none}
+  .coverLinks {font-size:14px;gap:25px}
+  .coverLinks .swapCover {margin-left:auto}
+  .coverLinks .seedIntro,.coverLinks button {min-height:38px}
+  .hero+.explore {margin-top:22px;padding-top:19px}
+  #options {margin:10px 0 17px}
+  #options .categories {gap:3px}
+  #options .categories .cat {font-size:clamp(12px,3.44vw,15px);min-height:42px}
+  .advancedViews {gap:0 17px;font-size:13px}
+  .advancedViews .photoMode {margin-left:0}
+  #options .advancedViews .cat {font-size:13px}
+}
+@media (max-width:540px) {
+  .explore .sectionbar {gap:12px}
+  .explore .sectionbar h2 {font-size:clamp(22px,5.85vw,28px)}
+  .explore .sectionbar small {font-size:12px}
+  .explore .sectionbar .tools {gap:12px}
+  .explore .sectionbar .tools button {font-size:13px;white-space:nowrap}
+  .explore .indexLine {flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (max-width:389px){
+  .identity .masthead {width:86px}
+  .identity .letterLink {padding-left:10px}
+  .coverLinks {gap:18px;font-size:13px}
+  .coverTopic i[lang='la'] {font-size:17px}
+  .explore .sectionbar .tools {gap:9px}
+  .explore .sectionbar .tools button {font-size:12px}
+  .explore .sectionbar .tools .ic {display:none}
+}
+@media (max-width:350px){
+  .identity .masthead {width:76px}
+  .identity {gap:6px}
+  .coverLinks {gap:15px}
+  .explore .sectionbar small {display:none}
+}

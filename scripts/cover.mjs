@@ -1,4 +1,6 @@
-// Repository and link previews use the actual masthead, type and cover photograph.
+import {seedmark} from '../src/seedmark.js'
+import {renderGallery} from './gallery.mjs'
+// The website link preview uses the atlas type, seed study and lemon photograph.
 import fs from 'node:fs'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
@@ -128,25 +130,26 @@ try {
   await page.goto(address)
   await page.locator('.coverPhoto img').waitFor()
   await page.addStyleTag({ content: css })
-  const paper = await page.evaluate(() => {
+  const paper = await page.evaluate((drawing) => {
     const masthead = document.querySelector('.masthead')
     const fruit = document.querySelector('.coverPhoto img')
-    const seed = document.querySelector('.seedmark')
+    const seed = document.createElement('div')
+    seed.innerHTML = drawing
     document.body.innerHTML = `<figure class="jacket">
       <div class="spread"><div class="intro">
         <small>从一粒种子开始，认识餐桌上的植物</small>
         <h1>食趣园</h1>
-        <p>懂得吃，是一种高级的审美。</p>
+        <p>懂得吃，也是一种高级的审美。</p>
       </div></div>
       <figcaption><span>Siracusa, Sicilia</span><span>Photograph by Laila Pozzo · CC BY 3.0</span></figcaption>
     </figure>`
     document.querySelector('.jacket').prepend(masthead)
     document.querySelector('.spread').prepend(fruit)
-    document.querySelector('.intro').prepend(seed)
+    document.querySelector('.intro').prepend(seed.firstElementChild)
     return getComputedStyle(document.body).getPropertyValue('--paper').trim()
-  })
+  }, seedmark)
   await render('public/social.png', 1280, 640)
-  await render('docs/cover.png', 1560, 730)
+  await renderGallery(browser, address)
 
   const sprout = fs.readFileSync('public/sprout.svg', 'utf8')
   const icon = `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" width="180" height="180">

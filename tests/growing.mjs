@@ -33,10 +33,17 @@ try {
   assert.deepEqual(new Set(guideKeys), new Set(Object.keys(sequences)))
   assert.equal(guideKeys.length, Object.keys(sequences).length)
   assert.equal(volume.size, Object.keys(index).length)
+  const { selectIssue, cover } = await load('journal')
   for (const article of stories) {
     const key = folioFromPlate(article.id)
     assert.ok(sequences[key], article.title)
     assert.match(inlineRail(article.id), new RegExp('#plant/' + key + '/'))
+    selectIssue(article.id)
+    const screen = cover()
+    assert.equal((screen.match(/<img /g) || []).length, 1)
+    assert.ok(screen.includes('<h1>' + article.title + '</h1>'))
+    assert.ok(screen.includes('#plant/' + key + '/'))
+    assert.doesNotMatch(screen, /摄影|basketPhoto|contactStrip|Nº/)
   }
   let count = 0,
     starting = 0

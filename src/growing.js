@@ -2,7 +2,6 @@ import { esc, btn, icon, link } from './ui'
 import { picture, volume, studyLabel, seedWarning, folioFromPlate } from './folios'
 import { steps, addressFor, curated, organism, pathsFor, warned } from './plant-map'
 import { printAttrs, profileFor } from './print'
-import { seedmark } from './seedmark'
 import { peerPlates, originText } from './kinship'
 
 export const guideKeys = [
@@ -40,9 +39,6 @@ const ordinal = (n) => String(n).padStart(2, '0')
 const arrow = () => icon('MoveRight', 23)
 const choices = (key) => `<label class="plantPicker"><span>换一种</span>${icon('ChevronDown', 16)}
   <select id="plantPicker" aria-label="换一种食材">${[...new Set([...(curated(key) ? [] : [key]), ...guideKeys])].map((k) => `<option value="${k}"${key === k ? ' selected' : ''}>${esc(nameOf(volume.get(k)))}</option>`).join('')}</select></label>`
-export const titleLink = () => `<a class="seedIntro" href="#plant/C79" data-act="plant:C79">
- ${seedmark}<span>从一粒种子开始<small>香菜的一生 ${arrow()}</small></span></a>`
-
 export const stepAt = (key, stage) => {
   const i = steps(key).findIndex((item) => item.stage === stage)
   return Math.max(0, i)
@@ -61,34 +57,13 @@ export function pageHeading() {
   const p = volume.get(trail.key)
   return nameOf(p) + ' · ' + steps(p.key)[trail.at].title
 }
+// The cover, its beginning and the full story always refer to the same subject.
 export function inlineRail(issue) {
   const key = folioFromPlate(issue)
-  if (!curated(key)) return ''
-  const p = volume.get(key),
-    all = steps(key)
-  // Keep a biological sequence even on a six-frame cover. Never drop fruit
-  // in favour of a second recipe photo or extrapolate a stage we cannot show.
-  const omit = {
-    C79: ['plant', 'fresh', 'whole'],
-    C77: ['prep'],
-    C85: ['use'],
-    C78: ['fresh'],
-    C72: ['fresh'],
-    C109: ['prep'],
-  }
-  const displays = all.filter(({ stage }) => !omit[key]?.includes(stage)).slice(0, 6)
-  return `<section class="contactStrip" aria-label="${esc(p.name)}的生长与取用">
-  <a class="stripTitle" data-act="plant:${key}" href="${addressFor(key)}"><span>看${esc(nameOf(p))}怎么长 ${arrow()}</span>
-    <i lang="la">${esc(p.sci)}</i></a>
-  <div class="stripFrames" style="--n:${displays.length}">
-  ${displays
-    .map(
-      ({ title, stage, id }) => `<a href="${addressFor(key, stage)}" data-act="plant:${key}:${stage}">
-     <span><img loading="lazy" src="${picture(id)}" alt="" ${printAttrs(id)}></span><b>${esc(title)}</b></a>`,
-    )
-    .join('')}
-  </div>
- </section>`
+  const [start] = steps(key)
+  if (!start) return ''
+  const title = start.stage === 'seed' ? '从种子看起' : '从' + start.title + '看起'
+  return `<a class="seedIntro" href="${addressFor(key, start.stage)}" data-act="plant:${key}:${start.stage}">${esc(title)} ${arrow()}</a>`
 }
 export function photoMode() {
   const original = document.documentElement.dataset.photos === 'original'

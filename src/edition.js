@@ -17,7 +17,7 @@ export function foreword(close) {
       <p>一把鲜叶切开，有青草气。把香料罐里的芫荽籽轻轻压碎，闻到的却是温暖的柑橘香。它们长在同一株植物上。那颗圆圆的「籽」，其实还是一枚果实。</p>
       <p>我做食品研发，最喜欢这样的时刻。一个再熟悉不过的味道，忽然有了新鲜的来历。</p>
       <p>小朋友可以从数一数八角的角开始。大人也可以试着说说，一碗汤里，哪一缕香气来自叶子，哪一缕来自种子。我们每天都要吃饭，都值得认识餐桌上的食物。</p>
-      <blockquote>懂得吃，是一种高级的审美。</blockquote>
+      <blockquote>懂得吃，也是一种高级的审美。</blockquote>
       <p>愿我们都能尝出细微的差别，也说得出自己为什么喜欢这一口。</p>
       <div class="signed">Louise Lu</div>
       <div class="actions">${btn('item:1', '从香菜开始 ' + icon('ArrowRight', 16), 'pill on')}${btn('go:board', '看看标本桌', 'pill')}${githubLink('Star on GitHub')}</div>

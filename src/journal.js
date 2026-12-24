@@ -1,5 +1,6 @@
 import { printAttrs } from './print'
-import { titleLink, inlineRail } from './growing'
+import { inlineRail } from './growing'
+import { volume, folioFromPlate } from './folios'
 import { byId, photoInfo, url } from "./data";
 import { btn, esc, icon, link, read, save } from "./ui";
 import { stories } from "./stories";
@@ -88,7 +89,7 @@ export function printZoom(i) {
   const p = issue.photos[i];
   return (
     btn("unzoom", icon("X"), "circle close", "关闭大图") +
-    `<div class="zoomview">
+    `<div class="zoomview${i === 1 ? " basketPhoto" : ""}">
       ${btn("print:" + movePrint(i, -1), icon("ChevronLeft"), "circle", "上一张")}
       <img src="${url(p.src)}" alt="${esc(p.description)}">
       ${btn("print:" + movePrint(i, 1), icon("ChevronRight"), "circle", "下一张")}
@@ -98,32 +99,24 @@ export function printZoom(i) {
 export const wordmark =
   '<span class="wordmark" lang="en">Flavor<wbr>Flora</span>';
 export function cover() {
-  const [front, second] = issue.photos;
-  return `<section class="hero wrap" aria-label="食趣园 · 食材特写" data-issue="${issue.id}">
-    <div class="folioMast"><div class="masthead">${wordmark}</div>${titleLink()}</div>
+  const subject = volume.get(folioFromPlate(issue.id))
+  return `<section class="hero wrap" aria-label="${esc(issue.title)}" data-issue="${issue.id}">
     <div class="coverSpread">
-      <figure class="openingPhoto">
-        ${photo(0, "coverPhoto")}
-        <figcaption><span><span class="photoNumber">01</span>摄影　<a href="${esc(front.source)}" target="_blank" rel="noopener noreferrer">${esc(front.author)}</a></span><span lang="${issue.id === 37 ? "it" : "la"}">${issue.place}</span></figcaption>
-      </figure>
+      <figure class="openingPhoto">${photo(0, "coverPhoto")}</figure>
       <div class="coverCopy">
-        <div>
-          <p class="featureLabel">食材特写 <span lang="en">Nº ${number(issue.id)}</span></p>
-          <h1>${issue.title}</h1>
-          <p class="deck">${issue.lead.join("<br>")}</p>
-          <div class="coverLinks">
-            ${btn("go:journal", "读这篇 " + icon("MoveRight", 26), "readFeature", "读这篇 · " + issue.title)}
-            ${btn("changeIssue", "换一篇", "swapCover", "随机换一篇食材特写")}
-          </div>
+        <div class="coverTopic">
+          <h1>${esc(issue.title)}</h1>
+          <i lang="la">${esc(subject.sci)}</i>
         </div>
-        <figure class="basketPhoto">
-          ${photo(1, "pickers")}
-          <figcaption><span>02</span> ${second.description}</figcaption>
-        </figure>
+        <p class="deck">${issue.lead.map(esc).join("<br>")}</p>
+        <div class="coverLinks">
+          ${inlineRail(issue.id)}
+          ${btn("go:journal", "读故事", "readFeature", "读故事 · " + issue.title)}
+          ${btn("changeIssue", icon("RotateCcw", 15) + "换一种", "swapCover", "换一种食材")}
+        </div>
       </div>
     </div>
-    ${inlineRail(issue.id)}
-  </section>`;
+  </section>`
 }
 function illustration(i) {
   const p = issue.photos[i];

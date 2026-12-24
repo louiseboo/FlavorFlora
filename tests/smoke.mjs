@@ -59,7 +59,10 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
   return img.naturalWidth>0
  })
  assert.ok(await checkPhoto('.coverPhoto img'))
- assert.ok(await checkPhoto('.basketPhoto img'))
+ assert.equal(await page.locator('.hero img').count(),1)
+ assert.doesNotMatch(await page.locator('.hero').innerText(),/摄影|Nº|香菜|采摘篮/)
+ assert.doesNotMatch(await page.locator('#options').innerText(),/另册|饮品|辅料|查专题|看生长|看形态/)
+ await check('.footLine','懂得吃，也是一种高级的审美。')
  assert.ok(await page.locator('.masthead').evaluate(el=>{
   const mark=el.querySelector('.wordmark')
   return mark.offsetWidth<=el.clientWidth+1 && mark.offsetWidth>el.clientWidth*.92
@@ -90,7 +93,10 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await page.keyboard.press('ArrowRight')
  await check('#zoom strong','枝头')
  await click('unzoom')
+ await click('print:0')
  await click('print:1')
+ await check('#zoom strong','采摘篮')
+ assert.ok(await checkPhoto('.basketPhoto img'))
  await page.goto(url+'#lab')
  await page.locator('#zoom').waitFor({state:'hidden'})
  await click('go:home')
@@ -376,6 +382,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  console.log('board, lab, quizzes',width)
  await click('go:home')
  await check('.indexLine','47,055')
+ if(!await page.locator('[data-act="visitDetails"]').isVisible())await click('filter')
  await click('visitDetails')
  await page.locator('.formCard').first().waitFor()
  assert.equal(await page.locator('#look').inputValue(),'detail')
