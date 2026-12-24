@@ -134,6 +134,10 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 标本、学名和地区名
 
+- 瑞士苏黎世联邦理工学院图书馆藏 [1845 年图谱第二卷](https://www.e-rara.ch/zut/content/titleinfo/3630818)的逐页来源、图版号与公有领域标记收在 [图版清单](scripts/folios/eichelberg-1845.json)。例如[荜茇原图](https://www.e-rara.ch/download/pdf/3852326.pdf#page=3)的 g 与 h 是种子与放大图。历史图版和馆藏干标本均保留身份说明。
+- [美藤果从种子到油和饼粉](https://doi.org/10.3389/fnut.2025.1597300)与[种子发育分期](https://doi.org/10.3390/plants13162193)来自两项研究。中国原卫生部[2013 年第 1 号公告](https://www.nhc.gov.cn/bgt/s10914u/201311/975ccba2dbde4f70814657c98f429278/files/1745205162414_69565.pdf#page=4)对应美藤果油。[2023 年第 5 号公告的前两页](https://www.nhc.gov.cn/wjw/c100175/202308/929df974cf554b7da7d13430a3a61815/files/1734002769817_96850.pdf)分别列明文冠果种仁和文冠果叶的使用条件。这些新食品原料不计入食药物质 106 项。
+- [旧作物表](https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=7435)曾把 *Lupinus tauris* 列作多变羽扇豆异名。[邱园现行记录](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A505172-1)接受这个独立种，因此保留两份记录和双向链接。
+
 - [邱园的兵豆条目](https://powo.science.kew.org/taxon/30001819-2)把 *Lens culinaris* 列为 *Vicia lens* 的异名。保留原始学名和样品行，两种写法指向同一张小扁豆详卡。调味、干豆等作物用途来自原始名录，不能据此判断可食性。另见[泉州市市场监督管理局的蓖麻子警示](https://scjgj.quanzhou.gov.cn/xxgk/ztzl/xfts/scjggzxkt/202605/t20260509_3289949.htm)及[北卡州立大学的香豌豆资料](https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/)。
 - 非洲山药豆的[植株、块茎、干荚与种子](https://pmc.ncbi.nlm.nih.gov/articles/PMC8605586/)由 Ademola Aina 拍摄。[五种栽培豆的种皮](https://pmc.ncbi.nlm.nih.gov/articles/PMC9156806/)按原图 A 至 E 分别关联到五张详卡。[旱生菜豆与普通菜豆](https://pmc.ncbi.nlm.nih.gov/articles/PMC9773562/)只在各自的页面打开对应试验行，保留全图与图注供核对。
 

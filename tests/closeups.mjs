@@ -28,6 +28,25 @@ for (const [id, record] of Object.entries(lab)) {
   assert.ok(!hashes.has(record.asset), id)
   hashes.add(record.asset)
 }
+// The source distinguishes a spike cross-section from a seed (vol. 1,
+// p. 128). A second plate distinguishes the laurel fruit from the embryo.
+const historical = json('scripts/folios/eichelberg-1845.json')
+for(const [id, {subject, page, image, source, original, webp}] of Object.entries(historical)){
+  const f = 'public/cabinet/' + id + '.webp'
+  assert.match(original, /^[a-f0-9]{64}$/)
+  assert.equal(createHash('sha256').update(fs.readFileSync(f)).digest('hex'), webp, id)
+  assert.equal(image, 'https://www.e-rara.ch/i3f/v20/'+page+'/full/full/0/default.jpg')
+  assert.equal(source,'https://www.e-rara.ch/zut/content/zoom/'+page)
+  assert.equal(credits[id][4],source)
+  assert.match(credits[id][1],/ETH-Bibliothek Zürich, Rar 5660/)
+  assert.equal(credits[id][2],'Public domain')
+  assert.ok(book[subject].photos.some(([key,role])=>key===id && role==='图'))
+}
+assert.deepEqual(Object.keys(historical).sort(),Object.keys(credits).filter(id=>id.startsWith('e1845p')).sort())
+assert.equal(details.e1845p28[2].seed[1],'籽')
+assert.equal(details.e1845p28[2].cross[1],'果穗')
+assert.equal(details.e1845p34[2].seed[1],'果籽')
+assert.equal(details.e1845p52[2].seed[1],'籽')
 let total = 0
 for (const [id, [width, height, parts]] of Object.entries(details)) {
   assert.match(id, /^(?:[a-z][a-z0-9]+|p[0-9]+-[a-z0-9]+)$/)

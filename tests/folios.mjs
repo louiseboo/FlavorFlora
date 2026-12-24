@@ -799,7 +799,7 @@ try {
   // multiple uses, and a reference for identification is still a record.
   {
     const crops = await data('crops')
-    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33],['调味',329],['干豆',65]]) {
+    for (const [use, total] of [['谷物',59],['制糖',10],['坚果',63],['辅料',33],['调味',329],['干豆',65],['种子',263]]) {
       const taxa = crops.rows.filter(r=>r[4].some(name=>name.split('·')[0]===use))
       assert.equal(taxa.length,total,use)
       for (const row of taxa) {
@@ -817,7 +817,25 @@ try {
       ['Citrus × lumia','B1648'],['Ricinus communis','B1649'],
       ['Lathyrus odoratus','B1656'],['Sphenostylis stenocarpa','B1680'],
       ['Phaseolus × dumosus','B1679'],['Vigna glabrescens','B1684'],
+      ['Xanthoceras sorbifolium','B1737'], ['Plukenetia volubilis','B1729'],
+      ['Lupinus tauris','B1751'], ['Lupinus mutabilis','B1659'],
+      ['Zizania aquatica','B1738'], ['Zizania palustris','K138'],
+      ['Ricinodendron heudelotii','B1763'], ['Prunus mira','B1730'],
     ]) assert.equal(bySource.crops[name],key,name)
+    for (const [k, other] of [['B1751','B1659'],['B1738','K138'],['B1729','B1644']]) {
+      assert.notEqual(volume.get(k).sci,volume.get(other).sci)
+      assert.ok(book[k].related.includes(other) && book[other].related.includes(k))
+    }
+    const kernel=book.B1737
+    assert.match(kernel.caution, /泡饮.*6 克.*只适用于叶/)
+    assert.match(kernel.caution, /婴幼儿.*孕妇.*哺乳期妇女/)
+    for (const k of ['B1729','B1730','B1731','B1737']) {
+      const detail=folioHtml(volume.get(k),{close:'',heart:''})
+      assert.ok(detail.includes(book[k].caution))
+      assert.ok(detail.indexOf(book[k].caution)<detail.indexOf(book[k].part))
+    }
+    assert.match(book.B1729.caution, /勿生食/)
+    assert.match(book.B1729.chem,/α-亚麻酸/)
     const spiceGaps=crops.rows.filter(r=>r[4].includes('调味')&&!fromSource('crops',r)).map(r=>r[0])
     assert.deepEqual(spiceGaps,[])
     assert.equal(bySource.world['12113'],'R16')
@@ -835,7 +853,7 @@ try {
       assert.match(detail,/样本观察 · 香气与味道未列/)
       assert.doesNotMatch(detail,/<b>(闻|味)<\/b>/)
     }
-    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685']) {
+    for (const key of ['B1651','B1653','B1666','B1668','B1671','B1675','B1682','B1683','B1684','B1685','B1698','B1700','B1705','B1708','B1709','B1710','B1713','B1716','B1717','B1720','B1721','B1734','B1736','B1739','B1743','B1744','B1745','B1746','B1748','B1749','B1750','B1751','B1753','B1754','B1756','B1759','B1760','B1762','B1765','B1766']) {
       const p=volume.get(key)
       const study=key==='B1683'?'实验样品':'作物观察'
       const detail=folioHtml(p,{ close:'',heart:'' })
@@ -1326,7 +1344,14 @@ try {
   const priority = set([...spices, ...Object.values(bySource.med)])
   assert.equal(priority.size, 641)
   const taggedSpices=[...volume.values()].filter(p=>p.groups.some(g=>g==='香辛料'||g==='香草'))
-  assert.equal(taggedSpices.length,612)
+  // The 612 earlier spice & herb cards retain their coverage. Additions
+  // from the crop census have independent identities and visual guides.
+  const newlyTagged=['B1711','B1763']
+  assert.equal(taggedSpices.filter(p=>!newlyTagged.includes(p.key)).length,612)
+  assert.deepEqual(taggedSpices.filter(p=>newlyTagged.includes(p.key)).map(p=>p.key),newlyTagged)
+  assert.equal(volume.get('B1711').sci,'Etlingera hemisphaerica')
+  assert.equal(volume.get('B1763').sci,'Ricinodendron heudelotii')
+  assert.equal(volume.get('C167').sci,'Etlingera elatior')
   // The name on a market stall may be a synonym, a species or a regional group.
   for (const [key,alias] of [['G157','Lippia palmeri'],['C220','Porophyllum macrocephalum']]) {
     assert.ok(volume.get(key).alias.includes(alias))
@@ -1928,6 +1953,9 @@ try {
   assert.equal(bySource.notices['2517:6:8'],'B1551')
   assert.equal(bySource.notices['2517:2:7'],'B27')
   assert.equal(bySource.notices['2517:3:18'],'K202')
+  assert.equal(bySource.notices['2517:3:15'],'B1729')
+  assert.equal(bySource.notices['2579:r1'],'B1737')
+  assert.equal(bySource.notices['2579:r2'],'B1737')
   assert.equal(bySource.notices['3273:r6'],'B1589')
   assert.equal(bySource.notices['2517:3:9'],'B1589')
   assert.equal(bySource.notices['3273:r5'],'K117')

@@ -414,7 +414,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const rowBtn=body?btn('jump:sourceDetails',(tab==='med'||tab==='notices'?'文件与适用范围':tab==='forms'?'上下级分类':tab==='sea'?'水产名录':current&&tab!=='cn'?'完整成分表':'原始条目')+icon('ArrowRight',14),'paperJump'):''
  const localCount=(d.samples?.length||0)+mainlandLinks(p.key).length
  const samplesBtn=localCount?btn('jump:regional','各地对照 '+localCount+icon('ArrowRight',14),'paperJump'):''
- const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis'].includes(p.sci)||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
+ const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis','Plukenetia volubilis','Prunus mira','Prunus × dasycarpa','Xanthoceras sorbifolium'].includes(p.sci)||['puffer','mudSnail','snail','whelk','husk','sting','ciguatera','oilfish','fishArchive','finRecord','hijiki'].includes(d.caution)
  const naturalHistory=hazard||study==='作物观察'||['puffer','ciguatera','oilfish','fishArchive','finRecord'].includes(d.caution) || (['animalArchive','snail'].includes(d.caution)&&p.parts.includes('原动物'))
  const note=hazard|| (d.caution?(Object.hasOwn(caution,d.caution)?caution[d.caution]:d.caution):d.risk?'该物种另有毒物用途记录。所示部位只作观察，请勿据图采集或试吃。':'')
  return `<article class="folioSpread" data-key="${p.key}">

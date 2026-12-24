@@ -45,7 +45,12 @@ const cropStudies = new Set([
  'Arachis glabrata', 'Arachis pintoi', 'Dipogon lignosus', 'Lathyrus cicera',
  'Canavalia brasiliensis', 'Mucuna pruriens', 'Teramnus labialis',
  'Leucaena collinsii', 'Leucaena pallida', 'Leucaena trichandra',
- 'Lupinus atlanticus', 'Vicia articulata', 'Vigna glabrescens', 'Vigna stipulacea'
+ 'Lupinus atlanticus', 'Vicia articulata', 'Vigna glabrescens', 'Vigna stipulacea',
+ 'Blighia sapida', 'Canavalia cathartica', 'Crambe hispanica', 'Dioon edule', 'Echinochloa crus-pavonis', 'Entada phaseoloides',
+ 'Gossypium herbaceum', 'Leersia hexandra', 'Leucaena pulverulenta', 'Pachira aquatica', 'Pachira glabra',
+ 'Sterculia foetida', 'Trichilia dregeana',
+ 'Archidendron bigeminum', 'Canavalia africana', 'Canavalia plagiosperma', 'Ceratozamia mexicana', 'Erisma japura', 'Leucaena confertiflora', 'Leucaena esculenta', 'Leucaena lanceolata', 'Lupinus tauris', 'Neltuma juliflora', 'Omphalea diandra',
+ 'Parkia nitida', 'Phaseolus polystachios', 'Phaseolus ritensis', 'Polygala butyracea', 'Theobroma microcarpum', 'Vicia graminea'
 ])
 export function studyLabel(sci) {
  if (seedWarning(sci)) return '辨识档案 · 勿食'

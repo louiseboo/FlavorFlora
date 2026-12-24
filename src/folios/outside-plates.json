@@ -248,7 +248,7 @@
   "X32": [["瘦果", "格罗宁根大学与德国考古研究院 · 艾蒿·瘦果 · MI_06281", "https://p-atlas.app.rug.nl/item/Photo/81361"]],
   "C124": [["种子", "格罗宁根大学与德国考古研究院 · 榴莲蜜 · 去掉肉质花被后观察种子 · DF_03272", "https://p-atlas.app.rug.nl/item/Photo/74229"]],
   "C127": [["果实", "格罗宁根大学与德国考古研究院 · 百能葳 · 按馆藏学名查图 · MI_09999", "https://p-atlas.app.rug.nl/item/Photo/84666"]],
-  "C306": [["种子", "格罗宁根大学与德国考古研究院 · 巴布亚肉豆蔻 · 按物种看种子 · DF_03011", "https://p-atlas.app.rug.nl/item/Photo/73967"]],
+  "C306": [["种子", "格罗宁根大学与德国考古研究院 · 巴布亚肉豆蔻 · 按物种看种子 · DF_03011", "https://p-atlas.app.rug.nl/item/Photo/73967"], ["果实与假种皮", "印尼《林业科学杂志》· 图 4c 看果实剖面，4f 看红色假种皮", "https://journal.ugm.ac.id/jikfkt/article/download/52091/26499#page=8"]],
   "C300": [["树脂", "格罗宁根大学与德国考古研究院 · 吕宋榄香树 · 茎的分泌物 · DF_03085", "https://p-atlas.app.rug.nl/item/Photo/74042"], ["果实", "格罗宁根大学与德国考古研究院 · 吕宋榄香树 · 结果部位与取胶部位分开看 · DF_03895", "https://p-atlas.app.rug.nl/item/Photo/74828"]],
   "C311": [["果实", "格罗宁根大学与德国考古研究院 · 塔希提香荚兰 · 蒴果样本 · DF_02330", "https://p-atlas.app.rug.nl/item/Photo/73227"]],
   "C47": [["果实", "格罗宁根大学与德国考古研究院 · 桂花 · 花谢后的果实 · DF_02894", "https://p-atlas.app.rug.nl/item/Photo/73818"]],
@@ -281,5 +281,7 @@
   "B1607": [["干花", "美国农业部 Dried Botanical ID · 万寿菊头状花序的上下两面", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2527"]],
   "K129": [["果穗", "美国农业部 Dried Botanical ID · 高粱穗形，含染色装饰标本", "https://idtools.org/dried_botanical/index.cfm?packageID=1096&entityID=2516"]],
   "B1645": [["果枝与果核", "《中国植物志》第 38 卷 · 图版 4，第 9、10 图为洪平杏；紧邻的第 11、12 图为梅", "https://www.iplant.cn/frps/pdf/38/029a.PDF#page=2"]],
-  "B1633": [["果仁结构", "巴西果树学杂志 · 图 1、2 果仁、种皮和果壳的相对位置", "https://www.scielo.br/j/rbf/a/yVLYjfB8bKRQDXNmbSGsYNL/?lang=en#fig01"], ["果壳剖面", "Acta Amazonica · 图 1 外形和壳的不同切面", "https://www.scielo.br/j/aa/a/Mh4h76RhGQf4jtG3wXSmn3H/?lang=en#a27fig01"]]
+  "B1633": [["果仁结构", "巴西果树学杂志 · 图 1、2 果仁、种皮和果壳的相对位置", "https://www.scielo.br/j/rbf/a/yVLYjfB8bKRQDXNmbSGsYNL/?lang=en#fig01"], ["果壳剖面", "Acta Amazonica · 图 1 外形和壳的不同切面", "https://www.scielo.br/j/aa/a/Mh4h76RhGQf4jtG3wXSmn3H/?lang=en#a27fig01"]],
+  "B1703": [["果实与种子", "邱园 · 乌干达野生咖啡图 6 · 花、果实剖面和带壳种子", "https://www.kew.org/sites/default/files/2024-01/The%20Wild%20Coffee%20Resources%20of%20Uganda.pdf#page=26"]],
+  "B1763": [["取仁与晾晒", "国际林业研究中心 · 喀麦隆的种仁近照、干燥与加工现场", "https://www.cifor-icraf.org/publications/pdf_files/factsheet/Njansang_eng.pdf#page=2"]]
 }

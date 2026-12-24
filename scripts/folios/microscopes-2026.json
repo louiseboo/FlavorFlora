@@ -1118,5 +1118,103 @@
     "panel": "fig0001",
     "sha256": "c91ea20ae3dc565807b226ffdce5b41dd724c7bd8b347aa46b9d35293f4bb723",
     "asset": "0f51ec1262d0b2516f1ce412d7934c6c039a6636eb2ac174bfa26606166e6ce7"
+  },
+  "jmedugandaseed": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982753/figure/f5/",
+    "original": "10.3389/fpls.2022.1057317",
+    "panel": "f5",
+    "sha256": "f4f0596fe1cbec781b57011ef5b69570cd7f3b4a8b098de149cc4def725f569f",
+    "asset": "b5649709c3b77e908d60b686464081d3c0cacde0f858ed0fb796dfda1207e0b4"
+  },
+  "jmedugandatrees": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982753/figure/f4/",
+    "original": "10.3389/fpls.2022.1057317",
+    "panel": "f4",
+    "sha256": "2db51002d652bcc4ff8cf01ab82e54b807d11605dfaedbf7a63038223139e3b2",
+    "asset": "446b8536a96bd617d4ce33d65b60cf38ecdfdc77940146a1ed80bfacb545218f"
+  },
+  "jmedmexsquash": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087764/figure/Fig1/",
+    "original": "10.1038/s41438-021-00544-9",
+    "panel": "Fig1",
+    "sha256": "e206f3438a1638e555b870bc394c2cc4dc1e9712eb551c0b6f5ba04dede45e66",
+    "asset": "6f7a916993e05142aed6baaa42787b25fae28944dd8a1229c9f48b3a14fb2f8b"
+  },
+  "jmednativemillet": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10217037/figure/foods-12-02048-f001/",
+    "original": "10.3390/foods12102048",
+    "panel": "foods-12-02048-f001",
+    "sha256": "30109b6dcd88a4b75c031cbf8363a08d28b9128a29078e91ff037b61051a52ef",
+    "asset": "955b97cb4dfa9d193054ac41f7b6ca52a39a696cacd5dc71cf72008c8ea34ceb"
+  },
+  "jmedmixmillet": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10217037/figure/foods-12-02048-f003/",
+    "original": "10.3390/foods12102048",
+    "panel": "foods-12-02048-f003",
+    "sha256": "ff189e8d90a50c9e946794bb0911dbdc369e3c0c9c0737ef1527ab408519fd92",
+    "asset": "5d09bc3d7984fbd03cba78b4b5f4ced3af24f1d88590fa47f440bd9354399187"
+  },
+  "jmedmirapeach": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8959670/figure/F1/",
+    "original": "10.3389/fphar.2022.826712",
+    "panel": "F1",
+    "sha256": "54d6438b41957c3fb2f0b2ec31b6f2694ab48c10c6849387d024a532136e729b",
+    "asset": "0bc2495aa8d35abd50713f65cddda838b7205cf3b1fa6ee598d52ebbf87f555f"
+  },
+  "jmedyellowhorn": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6593362/figure/fig1/",
+    "original": "10.1093/gigascience/giz071",
+    "panel": "fig1",
+    "sha256": "7f005e4e98a1eaa2a9410db33b744463c9ab9811d844717fc1f0cab63a81b92d",
+    "asset": "58d70c5cf35a781cbbfee57fb040948abf63968a6564911327f02d7eabf747be"
+  },
+  "jmedyellowtree": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8435727/figure/F1/",
+    "original": "10.3389/fphar.2021.708549",
+    "panel": "F1",
+    "sha256": "a33569cf7dfc7d12e801dfba7745159a3dd8454e539f807847de44165b1b7f02",
+    "asset": "d3c6fd849f0911b92f6599426400e7b0cc943fa5213222103f4dacfea4586284"
+  },
+  "jmedargannuts": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003034/figure/Fig2/",
+    "original": "10.1186/s12944-018-0782-9",
+    "panel": "Fig2",
+    "sha256": "be74ac5037d654dce4981555986c57e0a9295d84381ba23431c26b8a1ef30d1f",
+    "asset": "e1c5e45f23ccab7663ee7b252e853d9db4a641e82f6129251c9fc59d1fc2f094"
+  },
+  "jmedarganround": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003034/figure/Fig1/",
+    "original": "10.1186/s12944-018-0782-9",
+    "panel": "Fig1",
+    "sha256": "1552f7df872e151924943aec9785d26e7e73c70291add4df53040e5398bcb92b",
+    "asset": "20b770f46ab5d85281c33072e4fe62612e62671d0ea11f1268e4dee5116c90c5"
+  },
+  "jmedarganforest": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8766645/figure/F1/",
+    "original": "10.3389/fpls.2021.783615",
+    "panel": "F1",
+    "sha256": "3dca0173f747e83cc4e5d1f123435d0a3b343511faa298ea7567383aa6e6c7c5",
+    "asset": "434f43dba47cb6352b68cb8a8ce60478022c014ccb0b6749ca4de469fead6c89"
+  },
+  "jmedsachafill": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11360747/figure/plants-13-02193-f001/",
+    "original": "10.3390/plants13162193",
+    "panel": "plants-13-02193-f001",
+    "sha256": "c3bc0e52e8c2d7651085dad5c5a4b35f43273278c30cb092275480faa888a90b",
+    "asset": "d36b58a907497cba6d1ba0db9f4852ba2450c2acefd12c648055da2e58b354dd"
+  },
+  "jmedsachaoil": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133531/figure/F1/",
+    "original": "10.3389/fnut.2025.1597300",
+    "panel": "F1",
+    "sha256": "3b034756b0546b6fb1266709218156e62b23536098a60f5c563660f84b75a9bf",
+    "asset": "7879cc1842fc7ca1bce228bdcb8569f8f0ae2e61436dc739200c51a26708751b"
+  },
+  "jmedcatappafull": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12845074/figure/pharmaceuticals-19-00099-f001/",
+    "original": "10.3390/ph19010099",
+    "panel": "pharmaceuticals-19-00099-f001",
+    "sha256": "eaf9d9314d21a6fb0b2fc7e794e1e1e70fa5f085a8936ebe2a4dc1d171ceb001",
+    "asset": "f0ef7aacc1b4df15c84f3b56e41a29ac2f003c09ac03f5bc40e42a0bb9c7a114"
   }
 }
