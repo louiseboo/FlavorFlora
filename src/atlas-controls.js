@@ -21,13 +21,15 @@ function harvest(state) {
  </select></label>`
 }
 export function options(state) {
+  const canReset = state.take || state.look || state.flavor || state.part || state.family || state.group === sharedKey || additional.includes(state.group)
   return `<div class="atlasBrowse">
    <div class="categories" role="group" aria-label="食材分类">
      ${uses.map((n) => groupControl(n, state)).join('')}
      ${groupControl('药食同源', state)}
    </div>
-   <div class="compactModes${state.panel || state.take || state.look ? ' showing' : ''}">
+   <div class="compactModes${state.panel || canReset ? ' showing' : ''}">
      ${harvest(state)}${lensControl(state)}
+     ${canReset && !state.panel ? btn('reset', '清空条件', 'textbutton') : ''}
    </div>
   </div>
   <div class="advancedViews" ${state.panel ? '' : 'hidden'}>

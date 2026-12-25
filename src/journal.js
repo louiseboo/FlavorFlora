@@ -103,7 +103,6 @@ export function cover() {
   return `<section class="hero wrap" aria-label="${esc(issue.title)}" data-issue="${issue.id}">
     <div class="folioMast">
       <div class="masthead">${wordmark}</div>
-      ${inlineRail(issue.id)}
     </div>
     <div class="coverSpread">
       <figure class="openingPhoto">${photo(0, "coverPhoto")}</figure>
@@ -115,6 +114,7 @@ export function cover() {
         <p class="deck">${issue.lead.map(esc).join("<br>")}</p>
         <div class="coverLinks">
           ${btn("go:journal", "读故事 " + icon("MoveRight", 23), "readFeature", "读故事 · " + issue.title)}
+          ${inlineRail(issue.id)}
           ${btn("changeIssue", icon("RotateCcw", 15) + "换一种", "swapCover", "换一种食材")}
         </div>
       </div>

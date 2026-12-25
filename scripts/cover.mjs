@@ -1,6 +1,4 @@
-import {seedmark} from '../src/seedmark.js'
 import {renderGallery} from './gallery.mjs'
-// The website link preview uses the atlas type, seed study and lemon photograph.
 import fs from 'node:fs'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
@@ -17,41 +15,6 @@ const browser = await chromium.launch(
       ? { channel: 'chrome' }
       : {},
 )
-const page = await browser.newPage({
-  viewport: { width: 1280, height: 640 },
-  deviceScaleFactor: 1,
-  reducedMotion: 'reduce',
-})
-const css = `
-  body{padding:0 3.75vw}
-  .jacket{height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-  .jacket .masthead{padding:.4vw 0}
-  .jacket .wordmark{line-height:.93}
-  .spread{display:grid;grid-template-columns:61fr 32fr;gap:3vw;min-height:0}
-  .spread img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 47%}
-  .jacket .intro{border-top:2px solid;display:flex;flex-direction:column;
-    align-items:start;justify-content:center;gap:1.25vw;padding-bottom:.9vw}
-  .intro h1{font:610 6vw/1.25 var(--display);margin:0 0 .15vw -.04em}
-  .intro .seedmark{width:100%;max-width:12vw;margin-bottom:.5vw}
-  .intro p{font:500 2.1vw/1.4 var(--display)}
-  .intro small{font:450 1.36vw/1.5 var(--sans);letter-spacing:.05em;color:var(--brass)}
-  .jacket figcaption{display:flex;justify-content:space-between;align-items:center;
-    height:3.8vw;font:500 1.32vw/1 var(--roman)}
-`
-async function render(file, width, height) {
-  await page.setViewportSize({ width, height })
-  await page.evaluate(async () => {
-    await document.querySelector('.spread img').decode()
-    await document.fonts.ready
-    if (document.documentElement.scrollHeight > innerHeight) throw Error('Cover text overflow')
-  })
-  const image = await page.screenshot({ animations: 'disabled', scale:'css' })
-  // Catch duplicated GPU tiles after resizing the repository preview.
-  const tile = left=>sharp(image).extract({left,top:0,width:width/2,height:height/2}).raw().toBuffer()
-  if ((await tile(0)).equals(await tile(width/2))) throw Error('Repeated preview tile in '+file)
-  const info = await sharp(image).resize(width, height).png({ compressionLevel: 9 }).toFile(file)
-  console.log(file, info.width, info.height, info.size)
-}
 // Capture live examples for both READMEs so they stay in sync with the edition.
 async function renderExamples(address) {
   const demo = await browser.newPage({
@@ -83,17 +46,51 @@ async function renderExamples(address) {
   await demo.screenshot({ path: 'docs/leaves.png', clip })
   await demo.goto(address + '#balance')
   await demo.locator('[data-act="samplePair:0"]').click()
-  const scale = demo.locator('.balanceGame')
+  // Show the working instrument rather than embedding non-interactive controls.
+  // Keep the actual beam, grain positions and counter bound to the live game.
+  await demo.addStyleTag({content: `
+    .balanceGame {width:1392px; margin:0; padding:0; border:0}
+    .balanceGame .balanceHead {display:none}
+    .balanceGame .sliderBlock {margin-top:0}
+    .balanceGame .weigh {
+      width:1392px;height:430px;margin:0;
+      display:grid;grid-template-columns: 1fr 850px 1fr;align-items:center;
+      background:var(--paper);padding:0 20px;
+    }
+    .balanceGame .scaleArt {grid-column:2;grid-row:1;margin:0}
+    .balanceGame .sampleRow {display:none}
+    .balanceGame .counter {
+      position:static;grid-row:1;color:var(--ink);padding:0;background:none;border:0;
+      font:500 43px/1.4 var(--display);
+    }
+    .balanceGame .counter b {display:block;font:500 104px/1.2 var(--mast);margin-bottom:10px}
+    .balanceGame .counter i {display:block;font:italic 500 34px/1.2 var(--italic);color:var(--brass)}
+    .balanceGame .leftCount {grid-column:1}
+    .balanceGame .rightCount {grid-column:3}
+  `})
+  const scale = demo.locator('.weigh')
+  await scale.evaluate(async el=>{
+    for(const [key,label,english] of [['leftCount','芝麻','Sesame'],['rightCount','大豆','Soybean']]){
+      const cell = el.querySelector('.'+key)
+      const count = cell.querySelector('b')
+      cell.append(label, Object.assign(document.createElement('i'),{textContent:english}))
+      count.textContent = count.textContent.split(' ')[0]
+    }
+    await document.fonts.ready
+  })
   const frames = [],
     delay = []
   let raw
-  for (const n of [
-    1, 4, 8, 14, 22, 31, 39, 46, 52, 58, 65, 72, 78, 83, 90, 96, 100, 98, 95, 91, 87, 84, 82, 80, 79,
-  ]) {
+  // Let the beam cross level, then leave the exact answer for the reader.
+  for (const n of [20, 22, 26, 32, 40, 49, 58, 66, 73, 78, 82, 87, 94, 101, 108, 112, 114, 113, 110, 104, 96, 86, 77, 70, 66, 65]) {
     await demo.locator('#quantity').fill(String(n))
+    await demo.locator('#unitCount').evaluate((el,n)=>{
+      if (el.textContent.split(' ')[0] !== String(n)) throw Error('Unexpected counter')
+      el.textContent=String(n)
+    }, n)
     const shot = await scale.screenshot({ animations: 'disabled' })
     const { data, info } = await sharp(shot)
-      .resize(940)
+      .resize(1100)
       .removeAlpha()
       .raw()
       .toBuffer({ resolveWithObject: true })
@@ -105,14 +102,15 @@ async function renderExamples(address) {
       channels: info.channels,
     }
     frames.push(data)
-    delay.push(n === 1 ? 1700 : n === 79 ? 3000 : n === 100 ? 820 : 130)
+    delay.push(n === 20 || n === 114 ? 820 : 110)
   }
-  if (!(await demo.locator('.balanceGame.solved').count()))
+  await demo.locator('[data-act="solve"]').click()
+  if (await demo.locator('#quantity').inputValue() !== '79' || !(await demo.locator('.balanceGame.solved').count()))
     throw Error('Balance example did not resolve')
   await sharp(Buffer.concat(frames), { raw })
     .gif({
       delay,
-      loop: 0,
+      loop: 1,
       effort: 7,
       colours: 192,
       dither: 0.25,
@@ -127,28 +125,7 @@ try {
   fs.mkdirSync('docs', { recursive: true })
   await server.listen()
   const address = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
-  await page.goto(address)
-  await page.locator('.coverPhoto img').waitFor()
-  await page.addStyleTag({ content: css })
-  const paper = await page.evaluate((drawing) => {
-    const masthead = document.querySelector('.masthead')
-    const fruit = document.querySelector('.coverPhoto img')
-    const seed = document.createElement('div')
-    seed.innerHTML = drawing
-    document.body.innerHTML = `<figure class="jacket">
-      <div class="spread"><div class="intro">
-        <small>从一粒种子开始，认识餐桌上的植物</small>
-        <h1>食趣园</h1>
-        <p>懂得吃，也是一种高级的审美。</p>
-      </div></div>
-      <figcaption><span>Siracusa, Sicilia</span><span>Photograph by Laila Pozzo · CC BY 3.0</span></figcaption>
-    </figure>`
-    document.querySelector('.jacket').prepend(masthead)
-    document.querySelector('.spread').prepend(fruit)
-    document.querySelector('.intro').prepend(seed.firstElementChild)
-    return getComputedStyle(document.body).getPropertyValue('--paper').trim()
-  }, seedmark)
-  await render('public/social.png', 1280, 640)
+  const paper = fs.readFileSync('src/style.css', 'utf8').match(/--paper:\s*(#[a-f0-9]{6})/i)[1]
   await renderGallery(browser, address)
 
   const sprout = fs.readFileSync('public/sprout.svg', 'utf8')

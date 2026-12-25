@@ -38,7 +38,6 @@
   border-bottom: 1px solid var(--line);
   margin-block: -12px 21px;
 }
-.lensHeading > span { margin-right: auto; }
 .lensMedia { display: flex; gap: 18px; }
 .lensMedia button {
   font: 500 14px/1.5 var(--sans);
@@ -66,7 +65,6 @@
 @media(max-width: 700px) {
   .lensChoice { min-height: 37px; font-size: 13px; padding-left: 9px; }
   #list .lensHeading { margin-block: 0 17px; gap: 3px 5px; justify-content: space-between; }
-  #list .lensHeading > span { flex: 1 1 100%; }
   .lensMedia { gap: 14px; }
   .lensMedia button { font-size: 13px; }
   .formCard .formCaption { font-size: 13px; }

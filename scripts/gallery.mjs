@@ -1,5 +1,4 @@
-// Book jacket and specimen plates for GitHub. All specimens come from the
-// atlas itself. The site preview still credits and shows the lemon photograph.
+// The jacket uses a detail of the coriander plate credited in SOURCES.md.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { sequences } from '../src/seed-stories.js'
@@ -9,32 +8,6 @@ const entries = fs.readFileSync('src/entries.txt', 'utf8').split('\n')
 const [paper, ink, brass] = ['#f8f6eb', '#10382c', '#885729']
 const type = fs.readFileSync('src/style.css', 'utf8').split(':root')[0]
 
-// [edition number, centre x, centre y, bounding square, angle in degrees]
-// Positions are in the coordinate system of a 1600 × 844 book jacket.
-const border = [
-  [1, 121, 102, 291, 12],
-  [8, 334, 68, 142, -21],
-  [37, 540, 52, 215, 24],
-  [10, 783, 76, 226, 28],
-  [3, 1016, 84, 168, -30],
-  [5, 1211, 72, 210, 14],
-  [33, 1403, 93, 307, 17],
-  [7, 1576, 192, 198, 61],
-  [13, 40, 354, 258, -58],
-  [2, 209, 367, 225, -25],
-  [18, 104, 539, 147, 5],
-  [11, 228, 693, 208, -37],
-  [29, 22, 767, 255, -4],
-  [34, 407, 777, 226, 12],
-  [21, 653, 782, 209, 45],
-  [6, 866, 782, 179, 38],
-  [38, 1059, 802, 185, -12],
-  [4, 1266, 741, 250, 4],
-  [20, 1504, 756, 211, -7],
-  [49, 1542, 496, 242, -52],
-  [17, 1395, 561, 144, 20],
-  [9, 1397, 323, 173, 31],
-]
 const spiceJar = [3, 15, 11, 17, 18, 19, 20, 8]
 const leaves = [26, 27, 25, 29, 30, 28, 32, 31, 1, 22, 4, 5]
 
@@ -45,13 +18,13 @@ const common = `
   body { font:500 32px/1.25 'Flora Leaf','Journal Song',serif }
   main { position:relative;overflow:hidden;width:1600px }
   img { object-fit:contain;filter:drop-shadow(3px 7px 6px #28271617) }
-  .library { height:844px;display:grid;place-items:center;background:radial-gradient(ellipse,#fcfbf2 22%,#f6f3e7 92%) }
-  .library img {position:absolute;display:block;transform:translate(-50%,-50%) rotate(var(--turn)) }
-  .mast {display:flex;flex-direction:column;align-items:center;margin:0 0 2px;text-align:center;position:relative}
-  .cn {display:flex;align-items:center;gap:38px;padding-left:12px;font-size:69px;font-weight:600;letter-spacing:12px}
-  .cn:before,.cn:after {content:'';width:115px;height:2px;background:#9c8655}
-  h1 {font:500 210px/1.17 'Journal Roman',Georgia,serif;letter-spacing:-.028em;margin:3px 0 28px}
-  .motto {font-size:46px;font-weight:530;letter-spacing:.063em;text-indent:1em}
+  .library { height:570px;isolation:isolate;background:linear-gradient(105deg,#0c342a,#0d3f31 70%,#11372b);color:#fffbed;position:relative;overflow:hidden;width:1600px }
+  .library .herb { position:absolute;width:1030px;top:6px;left:907px;transform:rotate(7deg);transform-origin:31% 22%;mix-blend-mode:screen;clip-path:polygon(0 0,80% 0,64% 18%,60% 28%,49% 33%,50% 60%,0 65%);filter:grayscale(1) contrast(1.74) invert(1) sepia(100%) saturate(1.35) brightness(.78);mask-image:linear-gradient(to right,transparent,#000 5%,#000 72%,transparent 76%) }
+  .mast {position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;margin:0 0 0 85px;height:100%;font-family:'Flora Leaf','Journal Song',serif}
+  .cn {display:flex;align-items:center;gap:38px;font-size:59px;font-weight:530;letter-spacing:.15em;color:#e3c997}
+  .cn:after{content:'';width:110px;height:1.5px;background:#ceb07d}
+  .library h1 {font:500 172px/1.09 'Journal Roman',Georgia,serif;letter-spacing:-.023em;margin:22px 0 33px -5px}
+  .motto {font-size:43px;font-weight:490;letter-spacing:.056em}
   .drawer {display:grid;gap:10px 22px;padding:32px 45px 36px;background:#f8f6ed}
   .plant {margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 27px}
   .plant img {height:235px;width:100%;object-fit:contain;margin:0 0 13px}
@@ -68,14 +41,8 @@ const common = `
 `
 
 function jacket() {
-  const specimens = border
-    .map(
-      ([number, x, y, size, angle]) =>
-        `<img src="art/${number}.webp" alt="" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;--turn:${angle}deg">`,
-    )
-    .join('')
   return `<main class="library">
-    ${specimens}
+    <img class="herb" src="photos/1-3.webp" alt="">
     <div class="mast"><div class="cn">食趣园</div><h1>FlavorFlora</h1>
       <div class="motto">懂得吃，也是一种高级的审美。</div>
     </div>
@@ -148,6 +115,15 @@ export async function renderGallery(browser, address) {
       const f = `docs/${path}.png`
       await page.locator('main').screenshot({ path: f, animations: 'disabled' })
       console.log(f, fs.statSync(f).size)
+      if (path === 'cover') {
+        // Keep the site's link preview legible at 2:1 without stretching the type.
+        await page.addStyleTag({ content: 'body {zoom:.8} .library {height:800px} .library .herb {top:55px}' })
+        const preview = page.locator('.library')
+        const { width, height } = await preview.boundingBox()
+        assert.equal(width, 1280)
+        assert.equal(height, 640)
+        await preview.screenshot({path: 'public/social.png', animations: 'disabled'})
+      }
     }
   } finally {
     await page.close()

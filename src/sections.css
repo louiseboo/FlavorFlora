@@ -71,8 +71,6 @@
  .indexLine .hot{display:contents}
  .indexLine .hot :is(span,button){display:none}
  .indexLine .hot a{padding:0;min-height:42px;font-size:13px}
- #list .ctHeading.lensHeading > span{flex:1 1 auto}
- #list .ctHeading.lensHeading{display:flex;justify-content:space-between;align-items:center;gap:4px}
 }
 @media(max-width:558px){
  .indexLine svg{display:none}

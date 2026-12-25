@@ -31,7 +31,9 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
-- GitHub [封面](docs/cover.png)、[香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
+- GitHub [书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
+- [种子天平动图](docs/balance.gif)由图鉴中的天平逐帧演示，另排粒数与中英文名称。图示不表示种子的实际尺寸。数据见[种子资料](#种子植物性状与分布)。
+- GitHub [香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
 
 [图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,221 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。2026 年 12 月 24 日的核对中，30,026 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,847 条预览有柔光设置。
 

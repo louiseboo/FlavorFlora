@@ -26,7 +26,7 @@ export function wheelMatches(){
  const targets=wheel.tag?[wheel.tag]:families[wheel.family][3]
  return plates.filter(p=>p.notes.some(x=>targets.includes(x))).sort((a,b)=>b.notes.filter(x=>targets.includes(x)).length-a.notes.filter(x=>targets.includes(x)).length)
 }
-const modes = [['lab','食材对比'],['wheel','风味轮'],['molecules','风味分子'],['balance','种子天平']]
+const modes = [['lab','食材对比'],['wheel','风味轮'],['molecules','风味分子']]
 export function labNav(current) {
   return '<div class="labNav tabs" role="group" aria-label="风味实验室">' +
     modes.map(([id, label]) => `<button type="button" data-act="go:${id}" class="${current===id?'on':''}" aria-pressed="${current===id}">${label}</button>`).join('') +

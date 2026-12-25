@@ -16,7 +16,7 @@ import {auditExample,showPair,partner} from './readings'
 import {samplesOf,filterSamples,samplePosition,restoreSamples} from './reader'
 import './readings.css'
 import {observePlates} from './fieldguide'
-import {folios, volume, canExplore, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,spiceCount,otherSpiceCount,matchesRecord,searchFields,revisedTopic} from './folios'
+import {folios, volume, canExplore, savedPlate, shelfPanel, sharedKey, markets, overlap, overlapInfo,matchesRecord,searchFields,revisedTopic} from './folios'
 import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourceAt,createStudy,studyPage,formsPage} from './reader'
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
@@ -98,10 +98,10 @@ function writeAddress(hash,replace=false){
 const saveQuery=()=>writeAddress(address(),true)
 
 const brand='<a href="#home" class="brand" data-act="go:home" aria-label="食趣园，回到封面"><span>食趣园</span></a>'
-const inLab=()=>['lab','wheel','balance','molecules'].includes(page)
+const inLab=()=>['lab','wheel','molecules'].includes(page)
 function nav(){
  const section=inLab()?'lab':['board','plant'].includes(page)?'home':page==='pantry'?'atlas':page
- const sections=['home','atlas','lab','quiz'].map(id=>{
+ const sections=['home','atlas','lab','balance','quiz'].map(id=>{
    const cmd=id==='home'?'browse':'go:'+id
    return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
  }).join('')
@@ -145,7 +145,9 @@ function home(){
       ${btn('filter','筛选'+icon('SlidersHorizontal',16),'filter '+(f.panel?'on':''))}
     </div>
    </div>
-   <div id="options"></div><div id="list"></div>
+   <div id="options"></div>
+   <div id="catalogStatus" class="resultsHeading sr" role="status" aria-atomic="true"></div>
+   <div id="list"></div>
    ${referenceBar(catalogTotal)}
  </section>`
 }
@@ -189,6 +191,18 @@ function homeCards(rows){
  if(!f.look)return cards(rows,saved,med,f.q,true)
  return rows.map((p,i)=>`<article class="card">${heart(p,saved)}${formCard(p,matchingPlate(p,f),i>7,med)}${med?"":trailLink(p.key,true)}</article>`).join('')
 }
+// Keep navigation to source records available after the plates.
+function relatedReading(){
+ if(f.look||f.group===sharedKey)return ''
+ const topic=topicFor[f.group]
+ if(f.group==='药食同源'){
+  return '<div class="insights">选录中国食药物质目录中的植物、菌藻及其制品。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>'
+ }
+ if(!topic)return ''
+ const action=(cmd,title)=>btn(cmd,title+' '+icon('ArrowRight',16),'textbutton')
+ const spices=topic==='spice'?action('visitBlends','拆开香料包')+action('aromaticIndex','国标天然香料'):''
+ return '<div class="insights">'+spices+action('topic:'+topic,'查'+topics[topic]+'原始记录')+'</div>'
+}
 function list(){
  clearTimeout(searchWait)
  if(f.look||namesView()){
@@ -206,19 +220,24 @@ function list(){
    return
   }
  }else if(['plates','regions','parts'].includes(pageHash())||f.group===sharedKey||f.take)writeAddress(address(),true)
- const ps=getList(),has=!!(f.group!=='全部'||f.q||f.flavor||f.part||f.take||f.family||f.look)
- const results=has?'<div class="resultsHeading'+(f.look?' lensHeading'+((['ct','model','blends'].includes(f.look)||isMicroscope(f.look))?' ctHeading':''):'')+'"><span aria-live="polite">'+[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,partName(f.take),f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc).join(' · ')+'　找到 <b>'+ps.length+'</b> 张详卡</span>'+(f.look?mediumControl(f):'')+btn('reset','清空条件','textbutton')+'</div>':''
+ const ps=getList()
+ const criteria=[f.q,f.group==='全部'?'':f.group,f.flavor,f.part,partName(f.take),f.family,plateChoices[f.look]?.[0]].filter(Boolean).map(esc)
+ const status=$('#catalogStatus')
+ const summary=(criteria.join(' · ')||'全部食材')+'，共 <b>'+ps.length+'</b> 张详卡'
+ if(status.innerHTML!==summary)status.innerHTML=summary
+ const media=f.look?mediumControl(f):''
+ const results=media?'<div class="lensHeading">'+media+'</div>':''
  const advisory=f.look==='blends'?'<p class="partHelp">选一份调味料，点开原料图看它来自植物的哪个部位。也可以在搜索框里输入「丁香」或「芫荽籽」，查有哪些配方用到它。每份配料图都标明出处，同名产品用料可能不同。</p>':isMicroscope(f.look)?microscopeIntro(f.look):f.look==='model'?'<p class="partHelp">图中是站内参考图。打开详卡，点「旋转看」前往香港数码中药标本馆，在新窗口拖动、缩放标本。3D 模型需联网加载。</p>':f.look==='detail'?'<p class="partHelp">选图下的小标题放大细节，再点「局部对照」比较两处。切回「全图」查看原来的位置。</p>':f.look==='ct'?'<p class="partHelp">点图打开断层，沿着果实或种子一层层往里看。火麻籽和番茄籽还可以切换三个方向。</p>':f.look==='harvest'?'<p class="partHelp">看一看取的是花、叶、果皮，还是藏在土里的根茎。配图只说明取材部位，食用范围请核对原料名称、基原和地区规定。</p>':''
  const rule=f.look==='seed'?
   (f.art==='study'?'':seedRuler(ps,findImage)+sectionTeaser(ps))+
   (f.art==='source'?'':nutletCatalog(ps)):''
  const expand=!namesView()&&!f.look&&f.q&&norm(f.q)&&!f.part&&!f.take&&!f.family&&!f.flavor
- const topic=topicFor[f.group]
- const onward=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):f.look?'':f.group==='药食同源'?'<div class="insights">选录中国食药物质目录中的植物、菌藻及其制品。'+btn('tab:med','核对 '+herbs.length+' 项与公告 '+icon('ArrowRight',16),'textbutton')+'</div>':topic?'<div class="insights">'+(topic==='spice'?'名录归为 '+spiceCount+' 个香辛料与香草主题，另列 '+otherSpiceCount+' 张辨名与相关食材卡。'+btn('visitBlends','拆开香料包 '+icon('ArrowRight',16),'textbutton')+btn('aromaticIndex','国标天然香料 388 项 '+icon('ArrowRight',16),'textbutton'):'')+btn('topic:'+topic,'查'+topics[topic]+'原始记录 '+icon('ArrowRight',16),'textbutton')+'</div>':''
+ const comparison=f.group===sharedKey?overlapInfo(f.market,f.names,!f.look,f.q):''
  const exact=ps.some(p=>p.legacy&&fields(byId(p.id)).slice(0,5).map(norm).some(t=>t.includes(norm(f.q))))
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
- $('#list').innerHTML=results+filterHint(f)+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+onward+
+ $('#list').innerHTML=results+filterHint(f)+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+comparison+
  (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
+ relatedReading()+
  '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 食药物质选录 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.some(canExplore)

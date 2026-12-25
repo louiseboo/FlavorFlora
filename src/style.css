@@ -1276,7 +1276,7 @@ input::placeholder {
     padding-left: 9px;
   }
   nav a {
-    font-size: 13px;
+    font-size: clamp(12px, 3.5vw, 13px);
   }
   .tools {
     gap: 12px;
@@ -4034,6 +4034,12 @@ dialog.molecule {
   --drift: 0px;
   border-bottom: 1px solid var(--line);
 }
+.balanceHead small {
+  display: block;
+  font: italic 500 clamp(18px, 1.65vw, 24px)/1.25 'Flora Italic', Georgia, serif;
+  color: var(--muted);
+  letter-spacing: 0;
+}
 .balanceHead h1 {
   font-size: clamp(29px, 3.4vw, 43px);
   line-height: 1.25;
@@ -4298,7 +4304,7 @@ dialog.molecule {
   .labNav.tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
   }
   .labNav.tabs button {

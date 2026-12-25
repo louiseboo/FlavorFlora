@@ -16,43 +16,9 @@
   margin-left: 10px;
 }
 .folioMast {
-  display: grid;
-  grid-template-columns: 66fr 31fr;
-  gap: 3.3%;
-  align-items: center;
+  width: 69%;
+  margin-inline: auto;
   padding-block: clamp(7px, 1vw, 21px) clamp(10px, 1.15vw, 22px);
-}
-.folioMast > * {
-  min-width: 0;
-}
-.seedIntro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5%;
-}
-.seedmark {
-  width: 44%;
-  max-width: 217px;
-  height: auto;
-}
-.seedIntro > span {
-  display: grid;
-  gap: 0.45em;
-  font: 500 clamp(17px, 1.66vw, 30px)/1.35 var(--display);
-  letter-spacing: 0.025em;
-  white-space: nowrap;
-}
-.seedIntro small {
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
-  font: 450 clamp(13px, 1vw, 16px)/1.5 var(--sans);
-  color: var(--brass);
-}
-.seedIntro:hover small {
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
 .coverSpread {
   display: grid;
@@ -89,7 +55,7 @@
   margin: clamp(16px,1.8vw,35px) 0 clamp(20px,2vw,38px);
 }
 .coverLinks,
-.coverLinks button {
+.coverLinks :is(button, a) {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -99,7 +65,7 @@
   gap: clamp(18px,2.2vw,42px);
   font-size: clamp(14px,1.1vw,17px);
 }
-.coverLinks button {
+.coverLinks :is(button, a) {
   padding: 0;
   min-height: 42px;
   font: 500 1em/1.4 var(--sans);
@@ -118,12 +84,18 @@
   height: 1px;
   background: currentColor;
 }
+.coverLinks .seedIntro {
+  color: var(--green);
+}
 .coverLinks .swapCover {
   color: var(--muted);
   gap: .36em;
 }
-.coverLinks button:hover {
+.coverLinks :is(button, a):hover {
   color: var(--brass);
+}
+.explore #list > .grid + .insights {
+  margin-top: 36px;
 }
 .hero + .explore {
   margin-top: clamp(26px,3.3vw,54px);
@@ -198,27 +170,23 @@
 .advancedViews .photoMode {
   margin-left: auto;
 }
+#catalogStatus {
+  margin: 0;
+}
+.compactModes .textbutton {
+  white-space: nowrap;
+  min-height: 39px;
+  font-size: 14px;
+}
 #options .filters {
   gap: 14px;
 }
 .explore .indexLine {
   justify-content: space-between;
 }
-@media (min-width: 701px) and (max-width: 1140px) {
-  .folioMast {
-    grid-template-columns: 63fr 37fr;
-  }
-}
-@media (min-width: 701px) and (max-width: 940px) {
-  .folioMast {
-    grid-template-columns: 60fr 40fr;
-  }
-  .seedmark {
-    width: 42%;
-  }
-  .seedIntro > span {
-    font-size: 16px;
-  }
+/* On a single narrow navigation row the Chinese home link carries the identity. */
+@media (min-width: 816px) and (max-width: 1130px) {
+  .identity .masthead {display:none}
 }
 @media (max-width: 1150px) {
   .identity {gap: 10px}
@@ -242,7 +210,8 @@
   .compactModes:not(.showing) {display:none}
   .atlasBrowse {flex-wrap:wrap;gap:0}
   #options .categories {width:100%;justify-content:space-between;gap:6px}
-  .compactModes.showing {border-top:1px solid var(--line);width:100%;justify-content:space-between}
+  .compactModes.showing {border-top:1px solid var(--line);width:100%;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
+  .compactModes .textbutton {font-size:13px}
   .coverLinks {font-size:13px;gap:13px}
   .coverLinks .readFeature {gap:6px}
   .coverPhoto {aspect-ratio:1.2}
@@ -251,34 +220,7 @@
   .identity {gap:9px}
   .identity .letterLink {padding-left:14px}
   .identity .masthead {width:101px;height:40px}
-  .folioMast {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 5px;
-    padding: 2px 0 12px;
-  }
-  .seedIntro {
-    gap: 4%;
-    min-height: 40px;
-  }
-  .seedmark {
-    width: 22%;
-    max-width: 102px;
-  }
-  .seedIntro > span {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: clamp(15px, 4.4vw, 21px);
-    letter-spacing: 0;
-  }
-  .seedIntro small {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .seedIntro small .ic {
-    width: 17px;
-  }
+  .folioMast {width:100%;padding:2px 0 12px}
   .coverSpread {grid-template-columns:1fr;gap:0}
   .coverPhoto {aspect-ratio:1.85}
   .coverCopy {padding-top:17px}
@@ -288,7 +230,7 @@
   .coverCopy .deck {font-size:clamp(18px,4.55vw,22px);line-height:1.5;margin:12px 0}
   .coverLinks {font-size:14px;gap:25px}
   .coverLinks .swapCover {margin-left:auto}
-  .coverLinks button {min-height:38px}
+  .coverLinks :is(button, a) {min-height:38px}
   .hero+.explore {margin-top:22px;padding-top:19px}
   #options {margin:10px 0 17px}
   #options .categories {gap:3px}
@@ -313,14 +255,6 @@
   .explore .sectionbar .tools {gap:9px}
   .explore .sectionbar .tools button {font-size:12px}
   .explore .sectionbar .tools .ic {display:none}
-}
-@media (max-width: 375px) {
-  .seedIntro {
-    gap: 6px;
-  }
-  .seedIntro > span {
-    font-size: 15px;
-  }
 }
 @media (max-width:350px){
   .identity .masthead {width:76px}

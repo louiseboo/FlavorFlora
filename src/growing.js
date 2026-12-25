@@ -3,7 +3,6 @@ import { picture, volume, studyLabel, seedWarning, folioFromPlate } from './foli
 import { steps, addressFor, curated, organism, pathsFor, warned } from './plant-map'
 import { printAttrs, profileFor } from './print'
 import { peerPlates, originText } from './kinship'
-import { seedmark } from './seedmark'
 
 export const guideKeys = [
   'C79',
@@ -63,11 +62,8 @@ export function inlineRail(issue) {
   const key = folioFromPlate(issue)
   const [start] = steps(key)
   if (!start) return ''
-  const title = start.stage === 'seed' ? '从一粒种子开始' : '从' + start.title + '看起'
   const name = nameOf(volume.get(key))
-  return `<a class="seedIntro" href="${addressFor(key, start.stage)}" data-act="plant:${key}:${start.stage}">
-    ${seedmark}<span>${esc(title)}<small>${esc(name)}的一生 ${arrow()}</small></span>
-  </a>`
+  return `<a class="seedIntro" href="${addressFor(key, start.stage)}" data-act="plant:${key}:${start.stage}">${esc(name)}的一生</a>`
 }
 export function photoMode() {
   const original = document.documentElement.dataset.photos === 'original'

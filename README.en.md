@@ -1,20 +1,39 @@
 <a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="FlavorFlora, an illustrated atlas of plants at the dinner table"></a>
 
 <p align="center">
-  <a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open the atlas ↗</strong></a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest">Offline</a> · <a href="README.md">中文</a>
+  <a href="https://louiseboo.github.io/FlavorFlora/"><strong>Open the atlas ↗</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">Seed balance</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest">Offline</a> · <a href="README.md">中文</a>
 </p>
 
-# FlavorFlora
+<p align="center">A botanical atlas for children and grown-ups at the same table.</p>
 
-**A botanical atlas for the dinner table, for children and grown-ups.**
+## How many sesame seeds balance a soybean?
 
-I work in food R&D. Much of my job involves finding words for small differences in flavor. At dinner I like to start with a question anyone can ask. **What did this look like while it was growing?**
+<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="docs/balance.gif" width="100%" alt="The beam tilts as sesame seeds fill the left pan. One soybean sits in the right pan. Open the scale to try it."></a>
 
-We all deserve to know what’s on our plates. Learning to taste those small differences is a way of appreciating beauty, too.
+Start with twenty sesame seeds on the left. A single soybean on the right still weighs more. How many more seeds would you add?
 
-[About the atlas](https://louiseboo.github.io/FlavorFlora/#letter) · [Louise Lu](https://github.com/louiseboo)
+**[Move the slider and try the balance →](https://louiseboo.github.io/FlavorFlora/#balance)**
 
-The atlas is in **Simplified Chinese**. Search in English or by scientific name, such as *Coriandrum sativum*.
+<details>
+<summary>Check your guess</summary>
+
+For these samples, **79 sesame seeds** come closest. Starting with 20, you’d add another 59.
+
+The scale uses the median weight per thousand seeds for each species in the database. Variety and moisture content can change the result. For a second round, try peppercorns and peanuts.
+
+[Follow a soybean](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed) · [Measure a mint fruit](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106) · [Seed data](SOURCES.md#种子植物性状与分布)
+
+</details>
+
+## Why I made FlavorFlora
+
+I work in food R&D. When someone says “that smells good,” I want to know a little more. Do you mean freshly grated orange peel, or a green leaf rubbed between your fingers? Sometimes you can find both scents on the same plant.
+
+I wanted grown-ups and children to recognize what’s on their plates, see what the flowers looked like and compare the smell of the leaves with the fruit. Learning to taste those differences is a way of appreciating beauty.
+
+The atlas is in **Simplified Chinese**. You can search in English or by scientific name, such as *Coriandrum sativum*.
+
+[Louise Lu](https://github.com/louiseboo) · [Read the foreword](https://louiseboo.github.io/FlavorFlora/#letter)
 
 ## One plant, four encounters
 
@@ -49,7 +68,7 @@ For the next round, find the [bark](https://louiseboo.github.io/FlavorFlora/#foo
 
 At the [specimen table](https://louiseboo.github.io/FlavorFlora/#board), select **遮住名称** to hide the labels. Pick two leaves to compare their edges. Open the photographs to check your guess, or try a [five-question quiz](https://louiseboo.github.io/FlavorFlora/#quiz). [Browse the vegetable index](https://louiseboo.github.io/FlavorFlora/#pantry/vegetable).
 
-The jacket, spice plate and leaf plate use AI-generated illustrations. The illustrations are not to scale. [Browse image credits](https://louiseboo.github.io/FlavorFlora/photographs.html) for photographs, scans and specimens.
+The cover features a detail from [Köhler’s coriander plate](SOURCES.md#图片与说明). The spice and leaf illustrations were generated with AI and are not to scale. [Browse image credits](https://louiseboo.github.io/FlavorFlora/photographs.html) for photographs, scans and specimens.
 
 ## Look inside an apple without cutting it
 
@@ -60,14 +79,6 @@ From left to right, an artichoke, an Ichang papeda and an apple. Open the apple,
 [Browse 410 CT slices](https://louiseboo.github.io/FlavorFlora/#plates/all/ct) · [Explore microscopy](https://louiseboo.github.io/FlavorFlora/#plates/all/micro) · [Rotate a 3D specimen](https://louiseboo.github.io/FlavorFlora/#plates/all/model)
 
 <sub>CT data by <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley and Margaret Frank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Grayscale adjusted, resized and converted to WebP.</sub>
-
-## How many sesame seeds balance a soybean?
-
-<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="docs/balance.gif" width="100%" alt="As sesame seeds land in one pan, the scale balances against a single soybean"></a>
-
-Guess a number and [try the scale](https://louiseboo.github.io/FlavorFlora/#balance). For this pair of samples, **79 sesame seeds** come closest. Switch samples to see how the answer changes.
-
-[Follow a soybean](https://louiseboo.github.io/FlavorFlora/#plant/C87/seed) · [Measure a mint fruit](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106)
 
 ## Inside the atlas
 

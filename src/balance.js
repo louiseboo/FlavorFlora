@@ -2,7 +2,6 @@ import { symbol, unit, pile } from './grains'
 import { byId, plates, url, amount } from './data'
 import { facts, fmt, sidUrl, sourceWeights } from './biology'
 import { icon, btn, esc, rnd, link, select, $ } from './ui'
-import { labNav } from './wheel'
 
 const names = {
   43: '芝麻',
@@ -227,7 +226,6 @@ export function balancePage() {
   const { a, b, count } = balance
   return (
     '<div class="wrap inner balance">' +
-    labNav('balance') +
     '<section class="balanceGame"><div class="balanceHead"><small>Seed Balance</small><h1>种子天平</h1><p>几粒<b>' +
     esc(a.label) +
     '</b>的种子，能和一粒<b>' +
