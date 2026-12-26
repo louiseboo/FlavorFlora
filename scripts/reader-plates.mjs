@@ -300,6 +300,41 @@ async function puzzle() {
   }
 }
 
+// Use both archived RDKit structures. Flipping a drawing would lose the
+// distinct wedge / dash notation in the two source diagrams.
+async function aroma() {
+  const pairs = [
+    [4, 439570, 'R'],
+    [59, 16724, 'S'],
+  ]
+  const compounds = JSON.parse(read('src/molecules.json'))
+  const cells = pairs.map(([art, cid, isomer]) => {
+    const m = compounds.find((row) => row.cid === cid)
+    assert(m.plates.includes(art) && m.name === isomer + '-香芹酮')
+    const [zh, en] = entries[art - 1]
+    return `<figure>
+      <div class="crop"><img src="/art/${art}.webp"><p>${zh} <i>${en}</i></p></div>
+      <div class="chem"><img src="/structures/${cid}.svg"><p><i>(${isomer})-Carvone</i></p></div>
+    </figure>`
+  })
+  const css = `.pair{display:flex;font-size:42px;line-height:1.3;background:#f1f3e9}
+    .pair figure{width:797px;display:flex;align-items:center;justify-content:center;padding:37px 0 42px 24px}
+    .pair figure+figure{flex-direction:row-reverse;background:#f8f1e2;padding:37px 24px 42px 0}
+    .pair .crop,.pair .chem{display:grid;justify-items:center}
+    .pair .crop{width:315px}
+    .pair .crop img{width:300px;height:290px;object-fit:contain;filter:drop-shadow(6px 9px 6px #39220d12)}
+    .pair .crop i{color:#6d4f27;font-size:.89em}
+    .pair .chem img{width:455px;height:290px;object-fit:contain}
+    .pair p{margin-top:14px}
+    .small{flex-direction:column} .small figure+figure{flex-direction:row;padding:37px 0 42px 24px}`
+  for (const mobile of [false, true]) {
+    const plate = await frame(css, `<main class="pair ${mobile ? 'small' : ''}">${cells.join('')}</main>`)
+    await sharp(plate)
+      .webp({ quality: 95 })
+      .toFile('docs/' + (mobile ? 'carvone-small' : 'carvone-wide') + '.webp')
+  }
+}
+
 const all = process.argv.length === 2
 try {
   if (all || process.argv.includes('cover')) {
@@ -312,6 +347,7 @@ try {
   }
   if (all || process.argv.includes('print')) await workshop()
   if (all || process.argv.includes('quiz')) await puzzle()
+  if (all || process.argv.includes('aroma')) await aroma()
 } finally {
   await browser.close()
 }
