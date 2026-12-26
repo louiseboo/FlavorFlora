@@ -10,7 +10,7 @@
 
 [翻开香菜的九幅图](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)，先认一认贴近地面的宽叶，再看花茎顶端的小白伞。花落了，枝头留下的青色小球，正是香料罐里那一粒的前身。
 
-<a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img src="coriander.png" width="100%" alt="香菜的生长与取用。五幅观察图从芫荽籽排到青果，四幅厨房图比较鲜茎叶、干叶、整粒香料与芫荽籽粉。"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander.png" width="100%" alt="香菜的生长与取用。五幅观察图从芫荽籽排到青果，四幅厨房图比较鲜茎叶、干叶、整粒香料与芫荽籽粉。"></a>
 
 [图中九幅照片的作者与许可](../SOURCES.md#香菜图版)
 
@@ -26,7 +26,7 @@
 
 ## 先遮住名字，认得出这两排叶子吗？
 
-<a href="https://louiseboo.github.io/FlavorFlora/#board"><img src="leaves.png" width="100%" alt="标本桌上的十二种叶片，从羽衣甘蓝到紫苏。点开可隐藏名称并选择两种并排观察。"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/#board"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves.png" width="100%" alt="标本桌上的十二种叶片，从羽衣甘蓝到紫苏。点开可隐藏名称并选择两种并排观察。"></a>
 
 打开[标本桌](https://louiseboo.github.io/FlavorFlora/#board)，点「遮住名称」。香菜和欧芹常被认错，挑出这两片叶子并排放大，看看叶缘。认完叶片，再试试种子与果实、粉末、花序、微观世界和植物图版。
 
@@ -44,11 +44,11 @@
 
 在[同一把毫米尺上](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106)，薄荷这一组刚好够不到一毫米，紫苏籽却超过了一毫米半。把两边都换成[芫荽果](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921?nutlets=82215~82217)。同一种植物，丽江和果阿这两份标本，长短几乎差一倍。
 
-<a href="https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106"><img src="nutlets.png" width="630" alt="薄荷和紫苏的小坚果同尺轮廓图，长 0.92 和 1.55 毫米"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/nutlets.png" width="630" alt="薄荷和紫苏的小坚果同尺轮廓图，长 0.92 和 1.55 毫米"></a>
 
 ## 一粒大豆，大约等于几粒芝麻？
 
-<a href="https://louiseboo.github.io/FlavorFlora/#balance"><img src="balance.gif" alt="种子天平演示。按图鉴中的样本数据，左盘增加到 79 粒芝麻时，与右盘一粒大豆最接近平衡。" width="100%"></a>
+<a href="https://louiseboo.github.io/FlavorFlora/#balance"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" alt="种子天平演示。按图鉴中的样本数据，左盘增加到 79 粒芝麻时，与右盘一粒大豆最接近平衡。" width="100%"></picture></a>
 
 先猜一个数，再去[拖动天平](https://louiseboo.github.io/FlavorFlora/#balance)。用这组样本的千粒重换算，最接近的整数是 **79 粒**。换一批种子，答案可能就变了。每一组都可以追到称量数据和材料说明。
 
