@@ -1,3 +1,4 @@
+import {checkPlate} from './wheel.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import sharp from 'sharp'
@@ -125,6 +126,7 @@ for(const k of Object.keys(cx)){
 }
 assert.notEqual(wk['Alpinia galanga'][1],wk['Alpinia officinarum'][1])
 const {families,wheelMatches,setTaste,tasteWheel}=await server.ssrLoadModule('/src/wheel.js')
+await checkPlate(server,families,plates)
 const descriptors=plates.flatMap(x=>x.notes)
 const groups=families.flatMap(a=>a[3])
 assert.deepEqual(new Set(groups),new Set(descriptors))

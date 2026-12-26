@@ -1,0 +1,47 @@
+# A sensory plate and its reading key
+青绿|Green|푸른 향|青み
+苦是舌头尝到的味道，涩是口腔收紧的感觉。一杯浓茶里，两者可能同时出现。|Bitterness is a taste. Astringency is the drying sensation in your mouth. A cup of strong tea can give you both.|쓴맛은 혀로 느끼는 맛이고 떫은맛은 입안이 조이는 감각이에요. 진한 차 한 잔에서 둘 다 느낄 수 있어요.|苦味は舌で感じる味、渋みは口の中が引き締まる感覚。濃いお茶では両方を感じることがあります。
+从内圈往外读，选一种风味，再点食材看详卡。|Read from the center out. Choose a flavor, then open an ingredient to explore it.|안에서 바깥쪽으로 읽어 보세요. 풍미를 고르고 식재료를 누르면 자세한 설명이 나옵니다.|内側から外側へ。風味を選び、食材を押すと詳しい解説が開きます。
+左右键沿圆环移动，上下键切换层级，回车键选取。|Use left and right to move around a ring, up and down to change rings, and Enter to select.|좌우 방향키로 원을 따라 이동하고, 위아래 방향키로 단계를 바꾸세요. Enter 키로 선택하세요.|左右キーで円周に沿って移動し、上下キーで階層を切り替え、Enter キーで選びます。
+风味大类|Families|풍미군|風味の分類
+风味词|Descriptors|표현어|風味の言葉
+参照食材|Ingredients|기준 식재료|食材の例
+相关食材|Ingredients|관련 식재료|関連する食材
+上一个风味词|Previous descriptor|이전 풍미 표현|前の風味
+下一个风味词|Next descriptor|다음 풍미 표현|次の風味
+每种食材在轮上只标一次，点选风味词可查到其他同味食材。色块大小不代表风味强度。|Each ingredient appears once on the wheel. Select a descriptor to see all matches. Segment size does not measure intensity.|각 식재료는 휠에 한 번씩만 표시됩니다. 표현어를 선택하면 그 풍미를 지닌 다른 식재료도 볼 수 있습니다. 색 면적은 풍미의 강도를 뜻하지 않습니다.|輪に載せる食材は一度ずつ。風味の言葉を選ぶと、同じ特徴をもつほかの食材も探せます。色の面積は風味の強さを表しません。
+小屏全轮每个风味词选一例，放大后可看这一组的全部参照。色块大小不代表风味强度。|The small wheel shows one example per descriptor. Zoom in to see the full branch. Segment size does not measure intensity.|작은 휠은 표현어마다 한 가지 예를 보여 줍니다. 확대하면 해당 풍미군의 기준 식재료를 모두 볼 수 있습니다. 색 면적은 강도를 뜻하지 않습니다.|小さな輪には各風味の例を一つずつ載せています。拡大すると、その分類の例がすべて見られます。面積は強さを表しません。
+# Kitchen observations
+掰开一根菠菜梗。刚断开的那一刻，闻起来像不像割过的草坪？|Snap a spinach stem. In that first instant, does it smell like freshly cut grass?|시금치 줄기를 똑 꺾어 보세요. 막 꺾는 순간 갓 깎은 잔디 냄새가 나나요?|ホウレンソウの茎を折ってみましょう。その瞬間、刈りたての芝のような香りがしますか。
+揉一揉百里香，再闻紫苏。两片叶子都有草木气，紫苏还藏着一点辛香。|Rub a little thyme, then smell a shiso leaf. Both smell green, but can you pick up the spice in shiso?|타임을 살짝 비빈 다음 차조기 잎을 맡아 보세요. 둘 다 풀 향이 나지만 차조기에는 알싸한 향도 숨어 있어요.|タイムをもんでから、シソの葉を嗅いでみましょう。どちらも草の香りがしますが、シソには少しスパイシーな香りもあります。
+切开黄瓜，先闻深色的皮，再闻中间的瓜瓤。哪边的青香更明显？|Cut a cucumber. Smell the dark skin, then the pale center. Where is the green scent stronger?|오이를 잘라 짙은 껍질과 속을 차례로 맡아 보세요. 어느 쪽에서 풋내가 더 진하게 나나요?|キュウリを切って、濃い緑の皮と中心の果肉を順に嗅いでみましょう。青い香りが強いのはどちらでしょう。
+想一想晒干的草叶。藏红花的花香背后，也有一缕干草的气息。|Think of grass drying in the sun. Can you find a trace of hay behind saffron’s floral scent?|햇볕에 말린 풀을 떠올려 보세요. 사프란의 꽃향기 뒤에도 건초 향이 살짝 숨어 있어요.|日に干した草を思い浮かべてみてください。サフランの花の香りの奥にも、かすかな干し草の香りがあります。
+闻一闻泡开的茶叶。你想到的是刚开的花，还是晒干的花瓣？|Smell the tea leaves after steeping. Do they remind you of newly opened flowers or dried petals?|우려낸 찻잎을 맡아 보세요. 막 핀 꽃이 떠오르나요, 말린 꽃잎이 떠오르나요?|お茶をいれたあとの茶葉を嗅いでみましょう。咲いたばかりの花と乾いた花びら、どちらを思い出しますか。
+把草莓和芒果放在一起闻。闭上眼，你靠哪一缕香气认出它们？|Smell a strawberry and a mango side by side. With your eyes closed, what gives each one away?|딸기와 망고를 나란히 놓고 향을 맡아 보세요. 눈을 감으면 어떤 향으로 둘을 구별할 수 있나요?|イチゴとマンゴーを並べて嗅いでみましょう。目を閉じたとき、どんな香りで見分けられますか。
+折一小片柠檬皮，再揉一揉香茅。一个是果皮，一个是草，闻起来却有几分相像。|Bend a strip of lemon peel, then rub a stalk of lemongrass. One is a fruit peel, the other a grass. Can you smell the resemblance?|레몬 껍질을 살짝 접고 레몬그라스를 비벼 보세요. 하나는 과일 껍질이고 하나는 풀인데도 향이 제법 닮았어요.|レモンの皮を少し折って、レモングラスをもんでみましょう。果物の皮と草なのに、どこか似た香りがします。
+红枣的甜来得快，甘草的甜留得久。甜味出现的时间也值得留意。|The sweetness of a dried jujube arrives quickly. Licorice lingers. Notice when the sweetness appears and how long it stays.|대추의 단맛은 금방 느껴지고 감초의 단맛은 오래 남아요. 단맛이 언제 나타나는지도 살펴보세요.|ナツメの甘さはすぐに現れ、甘草の甘さは長く残ります。甘味が顔を出すタイミングにも注目してみてください。
+嚼一片胡萝卜，留意清脆的口感过去之后，那一点淡淡的甜。|Bite into a slice of carrot. Once the crunch subsides, notice the delicate sweetness that remains.|당근 한 조각을 씹어 보세요. 아삭한 느낌이 지나간 뒤에 남는 은은한 단맛에 집중해 보세요.|ニンジンを一切れかんでみましょう。歯ごたえのあとに残る、ほのかな甘味に注目してください。
+想想葡萄和番茄。第一口先尝到酸还是甜？熟一些，答案可能就变了。|Think of grapes and tomatoes. Do you taste tartness or sweetness first? The answer can change as they ripen.|포도와 토마토를 떠올려 보세요. 첫맛은 시거나 달지 않나요? 더 익으면 순서가 달라질 수도 있어요.|ブドウとトマト。最初に感じるのは酸味でしょうか、甘味でしょうか。熟すと答えが変わるかもしれません。
+柠檬皮的香气靠鼻子闻，柠檬汁的酸味靠舌头尝。试着把两种感觉分开。|Your nose picks up the aroma of lemon peel. Your tongue senses the tartness of the juice. Try to separate the two.|레몬 껍질의 향은 코로 맡고 레몬즙의 신맛은 혀로 느껴요. 두 감각을 따로 구분해 보세요.|レモンの皮の香りは鼻で、果汁の酸味は舌で。この二つの感覚を分けてみましょう。
+辣椒的灼热留在嘴里，萝卜的辛辣容易冲到鼻子。你会用同一个词形容吗？|Chili heat lingers in the mouth. The sharpness of radish travels up the nose. Would you use the same word for both?|고추의 화끈함은 입안에 남고 무의 알싸함은 코끝을 찔러요. 두 느낌을 같은 말로 표현하시겠어요?|トウガラシの熱さは口に残り、ダイコンの辛味は鼻に抜けます。どちらも同じ言葉で表せますか。
+回想花椒碰到嘴唇时细小的颤动。把这阵麻和辣椒的灼热分开来记。|Recall the tiny vibrations on your lips from Sichuan pepper. How do they differ from the burn of chili?|화자오가 입술에 닿을 때의 작은 떨림을 떠올려 보세요. 고추의 화끈함과 어떻게 다른가요?|花椒が唇に触れたときの細かな震えを思い出してみてください。トウガラシの焼けるような辛さとはどう違うでしょう。
+闻一颗丁香，再闻牛至。同样是辛香，一个浓而暖，一个还带着草叶气。|Smell a clove and then oregano. Both are spicy. The clove is warm and intense, while oregano has a leafy edge.|정향과 오레가노를 차례로 맡아 보세요. 둘 다 알싸하지만 정향은 짙고 따뜻하며 오레가노에는 풀 향도 있어요.|クローブとオレガノを順に嗅いでみましょう。どちらもスパイシーですが、クローブは濃く温かく、オレガノには青葉の香りもします。
+完整的蒜瓣和拍开的蒜瓣，哪一个更冲？洋葱切开时也会冒出相似的气息。|Which smells sharper, a whole garlic clove or a crushed one? Cutting an onion releases a similar smell.|통마늘과 으깬 마늘 중 어느 쪽 향이 더 톡 쏘나요? 양파를 썰 때도 비슷한 향이 나요.|丸ごとのニンニクとつぶしたニンニク。どちらが鼻にツンときますか。タマネギを切ったときにも似た香りが立ちます。
+闻一小段桂皮。先放下对甜点的联想，找一找干树皮的气息。|Smell a piece of cinnamon. Set aside thoughts of dessert and look for the scent of dry bark.|계피 한 조각을 맡아 보세요. 디저트 생각은 잠시 내려놓고 마른 나무껍질 향을 찾아보세요.|シナモンをひとかけ嗅いでみましょう。お菓子のイメージを少し離れて、乾いた樹皮の香りを探してみてください。
+揉一揉迷迭香的细叶，再闻现磨的黑胡椒。两者都有一点松针般的气息。|Rub the narrow leaves of rosemary, then smell freshly ground black pepper. Both carry a hint of pine needles.|로즈메리의 가는 잎을 비빈 뒤 갓 간 흑후추를 맡아 보세요. 둘 다 솔잎 향이 살짝 나요.|ローズマリーの細い葉をもんでから、ひきたての黒コショウを嗅いでみてください。どちらにも松葉を思わせる香りがあります。
+室温下闻肉豆蔻和多香果。这里的暖，是香气让人想到的温度。|Smell nutmeg and allspice at room temperature. The warmth here is the temperature the aroma brings to mind.|실온에서 육두구와 올스파이스를 맡아 보세요. 여기서 말하는 따뜻함은 향에서 떠오르는 온도예요.|常温のナツメグとオールスパイスを嗅いでみましょう。ここでいう温かさは、香りから思い浮かぶ温度です。
+把姜黄和土豆放在一起闻。即便洗净了表皮，也可能闻到一点湿土气。|Smell turmeric and a potato side by side. Even after washing, you may still pick up a hint of damp soil.|강황과 감자를 나란히 놓고 맡아 보세요. 깨끗이 씻은 뒤에도 젖은 흙냄새가 조금 남아 있을 수 있어요.|ウコンとジャガイモを並べて嗅いでみましょう。よく洗ったあとも、湿った土の香りが少し残ることがあります。
+从花生到黑芝麻，细闻那股油脂里透出的香气。它也会出现在芝麻菜里。|Try peanuts, then black sesame. Notice the nutty scent in the oils. You may find it in arugula too.|땅콩과 검은깨의 기름에서 올라오는 고소한 향을 맡아 보세요. 루콜라에서도 비슷한 향을 찾을 수 있어요.|ピーナッツから黒ゴマへ。油ににじむ香ばしさを探してみてください。ルッコラにも似た香りがあります。
+揭开饭锅的那一刻，记住那股热气里的香。再想想煮燕麦时有什么不同。|Remember the steam when you lift the lid on a pot of rice. How is it different from the smell of cooking oats?|밥솥 뚜껑을 여는 순간 김에서 나는 향을 기억해 보세요. 귀리를 끓일 때와 어떻게 다른가요?|炊きたてのご飯の湯気を思い出してみましょう。オーツ麦を煮るときの香りとはどう違いますか。
+一杯豆浆和一碗熟豌豆，都有豆香。哪一种更容易让你想起青叶？|Smell soy milk and cooked peas. Both have a beany note. Which one reminds you more of green leaves?|두유와 익힌 완두콩에는 모두 콩 향이 있어요. 어느 쪽이 푸른 잎을 더 떠올리게 하나요?|豆乳とゆでたエンドウにはどちらも豆の香りがします。青葉を思い出すのはどちらでしょう。
+闻闻刚磨开的咖啡和掰开的烤红薯。除了焦甜，你还能找到什么共同的气味？|Smell freshly ground coffee and a roasted sweet potato split open. Beyond caramel sweetness, what aromas do they share?|갓 간 커피와 반으로 가른 군고구마를 맡아 보세요. 달큰한 캐러멜 향 말고 어떤 향이 닮았나요?|ひきたてのコーヒーと割ったばかりの焼き芋。焦がした砂糖のような甘い香りのほかに、どんな共通点がありますか。
+想想香菇汤和番茄汤。略过香菇的木香、番茄的酸，留下的鲜味有什么相似？|Think of shiitake broth and tomato soup. Set aside the woody aroma of the mushroom and the tartness of the tomato. What savory taste do they share?|표고버섯 국물과 토마토 수프를 떠올려 보세요. 표고의 나무 향과 토마토의 신맛을 빼고 나면 어떤 감칠맛이 닮았나요?|シイタケのだしとトマトスープ。シイタケの木の香りとトマトの酸味を脇に置くと、残るうま味はどこが似ていますか。
+闻一闻泡开的海带。海风般的气息和舌尖尝到的咸，可以分开描述。|Smell some soaked kelp. Describe the sea-breeze aroma separately from any saltiness you taste.|불린 다시마를 맡아 보세요. 바닷바람 같은 향과 혀끝으로 느끼는 짠맛을 따로 표현해 보세요.|水で戻した昆布を嗅いでみましょう。潮風のような香りと、舌で感じる塩味を分けてみてください。
+留意面团发起来时的气味。和干面粉相比，多了哪一点果香或酒香？|Notice the smell of dough as it rises. Compared with dry flour, can you detect a fruity or wine-like note?|반죽이 부풀 때 나는 향에 집중해 보세요. 마른 밀가루와 달리 과일이나 술을 닮은 향이 느껴지나요?|パン生地が膨らむときの香りに注目。乾いた小麦粉にはなかった果物やお酒のような香りがしますか。
+鱼腥草是一株植物。有人从它的叶片里闻到鱼腥气，也有人先闻到草木气。|Fish mint is a plant. Some people notice a fishy smell in its leaves. Others pick up green notes first.|어성초는 식물이에요. 잎에서 비린 향을 맡는 사람도, 풀 향을 먼저 느끼는 사람도 있어요.|ドクダミは植物です。葉に魚のような匂いを感じる人も、先に草の香りを感じる人もいます。
+把同一杯茶多泡一会儿。留意舌头上的苦味，和口腔发紧的感觉有什么不同。|Steep the same tea a little longer. Notice how bitterness on the tongue differs from a tightening sensation in the mouth.|같은 차를 조금 더 우려 보세요. 혀의 쓴맛과 입안이 조이는 느낌이 어떻게 다른지 살펴보세요.|同じお茶を少し長く蒸らしてみましょう。舌で感じる苦味と、口の中が引き締まる感覚はどう違いますか。
+想想咬下山楂之后，舌头轻轻擦过上颚的感觉。那一点收紧就是涩。|Imagine running your tongue along the roof of your mouth after a bite of hawthorn. That slight puckering is astringency.|산사 열매를 한입 베어 문 뒤 혀가 입천장에 스치는 느낌을 떠올려 보세요. 살짝 조이는 그 감각이 떫은맛이에요.|サンザシをかじったあと、舌で上あごをなぞる感覚を思い浮かべてください。あのかすかに引き締まる感じが渋みです。
+闻过留兰香，再轻轻吸气。凉意来自薄荷的气息，即使空气的温度没变。|After smelling spearmint, breathe in gently. The air feels cool even though its temperature has not changed.|스피어민트 향을 맡은 뒤 살짝 숨을 들이쉬어 보세요. 공기의 온도는 그대로인데도 시원하게 느껴져요.|スペアミントを嗅いで、そっと息を吸ってみましょう。空気の温度は同じでも、ひんやりと感じられます。
+果胶能改变果酱的稠度，却很少抢走水果的香气。口感和风味可以分开观察。|Pectin thickens jam while letting the fruit’s aroma come through. Notice texture and flavor separately.|펙틴은 잼을 걸쭉하게 만들면서도 과일 향을 거의 가리지 않아요. 질감과 풍미를 따로 살펴보세요.|ペクチンはジャムにとろみをつけますが、果物の香りをほとんど隠しません。食感と風味を分けてみましょう。
+放大本组|Zoom in|그룹 확대|拡大する
+返回全轮|Full wheel|전체 보기|全体に戻る

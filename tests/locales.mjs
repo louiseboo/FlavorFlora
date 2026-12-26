@@ -68,6 +68,8 @@ for (const [id, stops] of Object.entries(sequences)) {
 }
 const server = await createServer({ server: { middlewareMode: true, watch: null }, appType: 'custom', logLevel: 'error' })
 try {
+  const { observations } = await server.ssrLoadModule('/src/wheel-guide.js')
+  for (const note of Object.values(observations)) required(note)
   const { translate, growthHabit } = await server.ssrLoadModule('/src/i18n/messages.js')
   const { originalName, searchKey, namesFor, locales } = await server.ssrLoadModule('/src/i18n/catalog.js')
   assert.deepEqual(locales, ['zh', 'en', 'ko', 'ja'])

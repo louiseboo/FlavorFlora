@@ -21,7 +21,8 @@ import {folioHtml,ready as foliosReady,loadFolios,viewer,findImage,enlarge,sourc
 import {balance,balancePage,moveScale,weigh,chooseSample,randomBalance,preset,solve} from './balance'
 import {changeSize,hoverPlace,pickRange} from './earth'
 import {chemResults,chemState,chemPage,chemMatches,moleculeDetail} from './molecule'
-import {wheel,tasteWheel,spin,setTaste,wheelMatches} from './wheel'
+import {tasteWheel,setTaste,wheelMatches,installWheel,updateWheel} from './wheel'
+import {wheelTarget} from './wheel-dial'
 import {board,sets,plateFromKey,boardItems,table} from './board'
 import './style.css'
 import './edition.css'
@@ -58,6 +59,7 @@ import './print.css'
 import './growing.css'
 import './cover.css'
 import './i18n/styles.css'
+import './wheel.css'
 import {namesFor,searchWords,searchKey} from './i18n/catalog'
 import {installLanguages, languagePicker, languageQuery, originalAttribute} from './i18n/locale'
 import {recoverImages} from './image-recovery'
@@ -622,7 +624,7 @@ function chooseTopic(topic){
 }
 document.addEventListener('click',async e=>{
  if(e.target.closest('.sliceLarge'))return pickSlice(e)
- const el=e.target.closest('[data-act]')
+ const el=e.target.closest('[data-act]')||wheelTarget(e.target)
  if(el?.tagName==='OPTION')return // native selects dispatch change, including on touch
  if(e.target===dialog||e.target===zoom){
  const r=e.target.getBoundingClientRect()
@@ -936,9 +938,9 @@ document.addEventListener('click',async e=>{
  case 'reset':search('');break
  case 'compare':compare(i);go('lab');break
  case 'exploreNote':setTaste(k);go('wheel');break
- case 'sector':wheel.family=i;wheel.tag='';render();$('.sector[aria-pressed=true]').focus({preventScroll:true});break
- case 'spin':spin();render();$('.rotor').classList.add('spinning');$('.spin').focus({preventScroll:true});break
- case 'hint':wheel.tag=k;render();$('.wheelTags .on').focus({preventScroll:true});break
+ case 'wheelZoom':case 'sector':case 'spin':case 'hint':case 'note':case 'nextNote':case 'wheelPage':
+ updateWheel(el);break
+ case 'wheelSample':updateWheel(el);openPanel({type:'item',id:i});break
  case 'wheelPair':[lab.left,lab.right]=shuffle(wheelMatches()).slice(0,2).map(x=>x.id);lab.layer='taste';go('lab');break
  case 'preset':lab.left=i;lab.right=+b;render();break
  case 'layer':lab.layer=k;render();break
@@ -1257,6 +1259,7 @@ main.addEventListener('touchend',e=>{
  changePlantStep(trail.at+(dx>0?-1:1))
 },{passive:false})
 installLanguages()
+installWheel(main)
 window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
 if(!pageHash()||['home','main'].includes(pageHash()))nextIssue(true)

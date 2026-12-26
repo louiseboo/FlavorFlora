@@ -71,6 +71,11 @@ try{
   for(const p of ['lab','wheel','molecules','balance','quiz','saved']){
    await click('go:'+p)
    await test(p)
+   if(p==='wheel'){
+    await click('wheelZoom')
+    await test('wheel-enlarged')
+    await click('wheelZoom')
+   }
    if(p==='molecules'){
     await t.locator('.chemCell').first().click()
     await test('molecule-detail')

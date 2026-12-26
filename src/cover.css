@@ -181,9 +181,6 @@
 #options .filters {
   gap: 14px;
 }
-.explore .indexLine {
-  justify-content: space-between;
-}
 /* On a single narrow navigation row the Chinese home link carries the identity. */
 @media (min-width: 816px) and (max-width: 1130px) {
   .identity .masthead {display:none}
@@ -245,7 +242,6 @@
   .explore .sectionbar small {font-size:12px}
   .explore .sectionbar .tools {gap:12px}
   .explore .sectionbar .tools button {font-size:13px;white-space:nowrap}
-  .explore .indexLine {flex-direction:column;align-items:flex-start;gap:4px}
 }
 @media (max-width:389px){
   .identity .masthead {width:86px}

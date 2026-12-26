@@ -1,0 +1,321 @@
+/* A color plate and its facing page. Keep the specimen photographs off
+   the small sectors, with one typographic scale per ring. */
+.wheelPage .labNav { margin-bottom: clamp(16px, 2vw, 30px) }
+.palette {
+  display: grid;
+  grid-template-columns: minmax(0, 1.47fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(30px, 4.6vw, 84px);
+  align-items: start;
+}
+.wheelHead, .wheelList { grid-column: 2 }
+.wheelHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  padding: clamp(5px, 1.2vw, 18px) 0 clamp(16px, 1.7vw, 24px);
+  border-bottom: 1px solid var(--ink);
+}
+.wheelHead h1 { margin: 0; font: 580 clamp(38px, 3.9vw, 62px)/1.2 var(--display) }
+.wheelHead i { color: var(--brass); font: italic 480 clamp(19px, 1.85vw, 30px)/1.15 var(--italic) }
+:root[lang='en'] .wheelHead i { display: none }
+.wheelHead p {
+  width: 100%;
+  color: var(--muted);
+  margin: 12px 0 0;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.wheelFigure { margin: 0; grid-area: 1 / 1 / 3 / 2; width: 100% }
+.roulette { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; isolation: isolate }
+.rotor, .wheelArt { position: absolute; inset: 0; width: 100%; height: 100% }
+.wheelArt { display: block; overflow: visible }
+.engraving { fill: none; stroke: #998258; stroke-width: 1.15 }
+.wedge {
+  cursor: pointer;
+  stroke: var(--paper);
+  stroke-width: 1.6;
+  fill: var(--pigment);
+  transition: fill .16s ease;
+}
+.wedge.ring0 { stroke-width: 3 }
+.wedge.ring1 { stroke-width: 2.5 }
+.wedge.ring2 { fill: color-mix(in srgb, var(--pigment), var(--paper) var(--wash)) }
+.divisions, .registration, .engraving { pointer-events: none }
+.divisions { fill: none; stroke: var(--paper); stroke-width: 3.4 }
+.wedge.ring0.current, .wedge.ring0.traced { fill: color-mix(in srgb, var(--pigment), #061a13 32%) }
+.wedge.ring1.current, .wedge.ring1.traced { fill: var(--inkwell) }
+.wedge.ring2.current { fill: color-mix(in srgb, var(--pigment), var(--paper) 22%) }
+.wedge.ring2.traced { fill: var(--inkwell) }
+.dialKey, .spin {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+  transition: none;
+  padding: 0;
+  gap: 0;
+  border: none;
+  line-height: 1;
+  color: #11271c;
+  white-space: nowrap;
+  user-select: none;
+}
+.dialKey span { display: block; pointer-events: none }
+.dialKey.sector {
+  width: 8.6%;
+  height: 5.4%;
+  color: white;
+  font: 630 3.08cqw/1.1 var(--display);
+  letter-spacing: .03em;
+}
+.dialKey.descriptor { width: 10.8%; height: 3.5%; font-size: 2.32cqw; font-weight: 600; letter-spacing: .035em }
+.dialKey.rimLabel { width: 14.1%; height: 2.1%; font-size: 1.85cqw; font-weight: 490; letter-spacing: .01em }
+.dialKey:is(.current,.traced):not(.rimLabel), .dialKey.rimLabel.traced { color: white }
+.dialKey.current:not(.rimLabel) span { font-weight: 680 }
+.dialKey.rimLabel.current { font-weight: 620 }
+.dialKey:focus-visible { outline: .26cqw solid currentColor; outline-offset: .04cqw }
+.spin {
+  left: 50%;
+  top: 50%;
+  width: 19.2%;
+  aspect-ratio: 1;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.spin svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: .65;
+  color: var(--brass);
+}
+.spin span { margin-top: 40%; font: 580 2.28cqw/1.1 var(--display); letter-spacing: .05em }
+@media (prefers-reduced-motion: no-preference) {
+  .spin svg g { transition: transform .48s ease; transform: translate(50px, 36px) rotate(0deg) }
+  .spin:hover svg g { transform: translate(50px, 36px) rotate(45deg) }
+  .rotor.spinning { animation: dialTurn .88s cubic-bezier(.12,.4,.22,1) }
+  @keyframes dialTurn { from { transform: rotate(-360deg) } to { transform: rotate(0) } }
+}
+.wheelFigure figcaption, .wheelFigure figcaption > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wheelFigure figcaption {
+  column-gap: clamp(10px, 1.45vw, 22px);
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wheelFigure figcaption > span { gap: 7px }
+.wheelFigure figcaption b { font: 570 1.5em/1 var(--mast); color: var(--ink) }
+.wheelFigure figcaption .ic { color: var(--brass); stroke-width: 1.2 }
+.wheelInfo { border-bottom: 1px solid var(--line) }
+.wheelPath, .wheelResults, .noteSteps, .wheelPager, .wheelTags { display: flex; align-items: center }
+.wheelPath, .wheelResults { justify-content: space-between; gap: 10px }
+.wheelPath { margin-top: clamp(15px, 1.65vw, 25px) }
+.wheelPath h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; flex-wrap: wrap }
+.wheelPath h2::before {
+  content: ''; width: .58em; height: .58em;
+  background: var(--pigment); border-radius: 50%; align-self: center;
+}
+.wheelPath h2 span { font: 530 clamp(17px, 1.5vw, 22px)/1.2 var(--display); color: var(--pigment) }
+.wheelPath h2 .ic { color: var(--pigment); stroke-width: 1.3; align-self: center }
+.wheelPath h2 b { font: 620 clamp(30px, 2.65vw, 44px)/1.25 var(--display) }
+.noteSteps button, .wheelPager button { min-height: 38px; min-width: 36px }
+.noteSteps button:hover, .wheelPager button:hover { color: var(--brass); background: var(--sand) }
+.wheelInfo p {
+  margin: 11px 0 13px;
+  font: 470 clamp(16px, 1.29vw, 21px)/1.78 var(--display);
+  text-wrap: pretty;
+}
+.wheelTags { flex-wrap: wrap; gap: 0 clamp(14px, 1.7vw, 26px) }
+.wheelTags button {
+  font-size: clamp(14px, 1.08vw, 16px);
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  min-height: 44px;
+}
+.wheelTags button:is(.on, :hover), .wheelTags button.on:hover { background: transparent; color: var(--pigment); border-bottom-color: currentColor; font-weight: 620 }
+.wheelResults { margin: clamp(12px, 1vw, 17px) 0 10px; flex-wrap: wrap; row-gap: 0 }
+.wheelResults h3 { margin: 0 auto 0 0; font: 620 clamp(18px, 1.43vw, 22px)/1.3 var(--display) }
+.wheelPager { font-size: 13px; color: var(--muted); gap: 1px; white-space: nowrap }
+.wheelPager button { min-width: 30px }
+.wheelPager span { font-variant-numeric: tabular-nums }
+.matchPair { gap: 8px; min-height: 40px; font-size: 14px }
+.matchPair:hover, .wItem:hover strong { text-decoration: underline; text-underline-offset: 4px }
+.miniGrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px,1.45vw,23px) clamp(10px,1.1vw,16px) }
+.wItem {
+  display: block;
+  min-width: 0;
+  align-self: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wPhoto, .wItem strong, .wItem small { display: block }
+.wPhoto { width: 100%; aspect-ratio: 1.39; overflow: hidden; background: var(--sand) }
+.wItem img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .38s ease }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .wItem:hover img { transform: scale(1.035) }
+}
+.wItem strong { margin: 8px 0 3px; font: 600 clamp(17px, 1.36vw, 21px)/1.36 var(--display) }
+.wItem small { color: var(--muted); font: 450 clamp(11.5px, .9vw, 14px)/1.55 var(--sans) }
+.wItem small span { display: inline-block }
+.miniGrid[data-count="1"] { grid-template-columns: 1fr }
+.miniGrid[data-count="2"] { grid-template-columns: 1fr 1fr }
+.miniGrid[data-count="1"] .wPhoto { aspect-ratio: 1.95 }
+.miniGrid:is([data-count="2"],[data-count="3"]) .wPhoto { aspect-ratio: .91 }
+.wheelColophon {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+main:has(> .wheelPage) + footer .foot { margin-top: 0 }
+@media (max-width: 1059px) {
+  .palette { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); column-gap: 24px }
+  .wheelHead h1 { font-size: 35px }
+  .wheelHead p { margin-top: 6px }
+  .wheelPath h2 { gap: 8px }
+  .wheelInfo p { font-size: 15px }
+  .wheelTags { gap: 0 14px }
+  .wItem small { font-size: 11px }
+}
+@media (max-width: 999px) {
+  .palette { display: flex; flex-direction: column; align-items: center }
+  .wheelHead, .wheelFigure, .wheelList, .wheelColophon { width: min(100%, 730px); margin-inline: auto }
+  .wheelHead { border-bottom: none; column-gap: 12px; padding: 2px 0 14px }
+  .wheelHead h1 { font-size: clamp(30px, 5vw, 42px) }
+  .wheelHead i { font-size: clamp(18px, 3.75vw, 25px) }
+  .wheelHead p { font-size: 14px }
+  .wheelPage .labNav { margin-bottom: 16px }
+  .wheelFigure figcaption { margin-top: 10px; font-size: clamp(12px,2.5vw,14px) }
+  .wheelList { border-top: 1px solid var(--ink); margin-top: 17px }
+  .wheelInfo p { font-size: clamp(16px, 3vw, 19px); line-height: 1.72; margin: 7px 0 9px }
+  .wheelTags { gap: 0 clamp(16px,5vw,24px) }
+  .wItem small { font-size: 12px }
+}
+@media (max-width: 719px) {
+  .dialKey.sector { width: 9.5%; height: 7.8%; font-size: 3.74cqw }
+  .dialKey.descriptor { width: 10.6%; height: 4.64%; font-size: 3.35cqw }
+  .dialKey.rimLabel { width: 14.55%; height: 5%; font-size: 3.35cqw }
+  .spin { width: 20.15% }
+  .spin span { font-size: 2.92cqw }
+}
+@media (max-width: 520px) {
+  .wheelHead p { font-size: 13px }
+  .wheelFigure figcaption { column-gap: 9px }
+  .wheelFigure figcaption > span { gap: 4px }
+  .wheelFigure figcaption .ic { width: 14px }
+  .wheelResults { gap: 0 4px; margin-block: 8px }
+  .wheelPath { margin-top: 11px }
+  .wheelPath h2 { font-size: 19px }
+  .wheelPath h2 b { font-size: 27px }
+  .wheelResults h3 { font-size: 17px }
+  .wheelPager { font-size: 12px }
+  .matchPair { font-size: 13px; gap: 5px }
+  .wPhoto { aspect-ratio: 1.04 }
+  .wItem strong { margin-block: 6px 1px; font-size: 16px }
+  .wheelTags button { font-size: 14px }
+  .wheelColophon { font-size: 12px; margin-top: 18px }
+}
+@media (max-width: 365px) {
+  .wheelFigure figcaption { column-gap: 6px; font-size: 11px }
+  .wheelFigure figcaption .ic { width: 12px }
+  .wheelTags { column-gap: 12px }
+  .matchPair .ic { display: none }
+}
+
+/* A wedge is also a text measure. Fit the short engraving locally, while
+   leaving full translated titles and photography labels at reading size. */
+.wheelColophon span + span { display: none }
+:root:not([lang='zh-CN']) .dialKey { container-type: inline-size; letter-spacing: 0 }
+:root:not([lang='zh-CN']) .dialKey span {
+  white-space: pre;
+  line-height: 1.05;
+  font-size: min(1em, calc(97cqw / var(--advance, 1)));
+  flex: none;
+}
+:root:not([lang='zh-CN']) .dialKey.sector { font-size: 2.42cqw }
+:root:not([lang='zh-CN']) .dialKey.descriptor { font-size: 2.12cqw }
+:root:not([lang='zh-CN']) .wheelPath h2 { row-gap: 2px; align-items: center }
+:root:not([lang='zh-CN']) .wheelPath h2 b { font-size: clamp(26px,2.2vw,38px) }
+:root:not([lang='zh-CN']) .wheelInfo p { line-height: 1.55 }
+:root:not([lang='zh-CN']) .wheelTags { column-gap: clamp(10px,1.25vw,20px) }
+:root:not([lang='zh-CN']) .wheelTags button { font-size: clamp(13px,1vw,15px) }
+:root:not([lang='zh-CN']) .wItem small span { display: inline }
+:root[lang='en'] .wheelPath h2 b { font-size: clamp(29px,2.65vw,42px) }
+:root[lang='en'] .wheelInfo p { font-family: var(--serif); font-size: clamp(16px,1.25vw,20px) }
+:root[lang='en'] .wheelHead h1 { font-size: clamp(39px,4.25vw,65px) }
+:root[lang='en'] .dialKey.sector { font-family: var(--sans); font-weight: 620 }
+@media (max-width: 719px) {
+  .wheelColophon span:first-child { display: none }
+  .wheelColophon span + span { display: inline }
+  :root:not([lang='zh-CN']) .dialKey.sector { font-size: 3.35cqw; width: 10% }
+  :root:not([lang='zh-CN']) .dialKey.descriptor { font-size: 3.25cqw }
+  :root:not([lang='zh-CN']) .dialKey.rimLabel { font-size: 3cqw }
+  :root:not([lang='zh-CN']) .wheelTags { column-gap: 14px }
+}
+@media (max-width: 550px) {
+  :root:not([lang='zh-CN']) .wheelFigure figcaption { font-size: 12px; column-gap: 7px }
+  :root:not([lang='zh-CN']) .wheelFigure figcaption > span { flex-direction: column; text-align: center }
+  :root:not([lang='zh-CN']) .wheelFigure figcaption .ic { margin: 0 5px }
+  :root:not([lang='zh-CN']) .wheelPath h2 { gap: 4px 8px; align-items: center }
+  :root:not([lang='zh-CN']) .wheelPath h2 span { font-size: 16px }
+  :root:not([lang='zh-CN']) .wheelPath h2 b { font-size: 24px }
+  :root:not([lang='zh-CN']) .wheelPath h2 .ic { width: 16px }
+  :root:not([lang='zh-CN']) .matchPair { font-size: 12.5px }
+  :root:not([lang='zh-CN']) .matchPair .ic { display: none }
+  :root:not([lang='zh-CN']) .wItem small { font-size: 11.5px }
+  :root:not([lang='zh-CN']) .wheelTags button { min-height: 39px }
+}
+
+/* Enlarge one branch without panning the document or spawning a second chart. */
+.wheelHead .wheelZoom {
+  margin-left: auto;
+  align-self: center;
+  min-height: 40px;
+  color: var(--green);
+  font-size: 14px;
+  gap: 6px;
+}
+.wheelZoom:hover { text-decoration: underline; text-underline-offset: 4px }
+.wheelPath h2 { align-items: center }
+.wheelFigure:has(.detailRings) figcaption > span:first-child {
+  font: 590 clamp(16px,1.43vw,22px)/1.25 var(--display);
+  color: var(--ink);
+}
+.roulette .detailRings + .spin { width: 24% }
+.roulette .detailRings + .spin span { font-size: 3.12cqw }
+.roulette .detailRings .dialKey.descriptor {
+  width: 14.4%;
+  height: 8%;
+  font: 600 4.8cqw/1.12 var(--display);
+}
+.roulette .detailRings .dialKey.rimLabel { width: 19%; height: 8%; font-size: 3.85cqw }
+:root:not([lang='zh-CN']) .detailRings .dialKey.descriptor { font: 600 4cqw/1.1 var(--sans) }
+:root:not([lang='zh-CN']) .detailRings .dialKey.rimLabel { font-size: 3.65cqw }
+@media (max-width: 1059px) {
+  .wheelHead .wheelZoom { min-height: 34px; font-size: 13px }
+}
+@media (max-width: 420px) {
+  .wheelHead .wheelZoom { font-size: 12px; gap: 4px }
+  .wheelHead .wheelZoom .ic { width: 14px }
+}
+@media (max-width: 370px) {
+  :root:not([lang='zh-CN']) .wheelHead i { display: none }
+  .wheelHead { column-gap: 8px }
+}
+
+@media (forced-colors: active) {
+  .wedge, .wedge:is(.traced,.current) { fill: Canvas; stroke: CanvasText }
+  .divisions, .engraving { stroke: CanvasText }
+  .dialKey[aria-pressed="true"] span { text-decoration: underline }
+  .dialKey:focus-visible { outline: 2px solid Highlight }
+}

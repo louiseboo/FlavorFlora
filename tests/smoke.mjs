@@ -1,3 +1,4 @@
+import {walkWheel,checkIndexSpacing} from './wheel.mjs'
 import {chromium,webkit,firefox} from 'playwright'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
@@ -333,6 +334,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  await noOverflow()
  await click('go:wheel')
  await check('.wheelPage','转一转')
+ await walkWheel(page,interact)
  await page.locator('button.sector').first()[interact]()
  await click('hint:青草')
  await check('.miniGrid','青草')
@@ -399,6 +401,7 @@ for(const [url,width,height] of [[web,1440,960],[offline,390,844]]){
  console.log('board, lab, quizzes',width)
  await click('go:home')
  await check('.indexLine','47,055')
+ await checkIndexSpacing(page)
  if(!await page.locator('[data-act="visitDetails"]').isVisible())await click('filter')
  await click('visitDetails')
  await page.locator('.formCard').first().waitFor()

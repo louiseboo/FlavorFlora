@@ -1,3 +1,4 @@
+import { dialLabel } from './dial-labels'
 import { icon, read, save } from '../ui'
 import { locales } from './catalog'
 import { translate, growthHabit } from './messages'
@@ -51,7 +52,7 @@ function localize(node, attr) {
   if (!last && (code === 'zh' || (!alternate && !/[\u3400-\u9fff]/.test(source)))) return
   // These are also ingredient names. Use the sensory label on the wheel
   // and the developmental stage on the plant timeline.
-  const context = source.trim() === '木香' && element.closest('.tags,.sector,.wheelInfo,.wheelList,#flavor,[data-act^="exploreNote"]')
+  const context = source.trim() === '木香' && element.closest('.tags,.wheelPage,#flavor,[data-act^="exploreNote"]')
     ? source.replace('木香', '木香（风味）')
     : source.trim() === '青果' && element.closest('.plantNarrative,.bud')
       ? source.replace('青果', '青果（未熟）')
@@ -59,6 +60,7 @@ function localize(node, attr) {
   let next = code === 'zh' ? source
     : !attr && element.hasAttribute('data-habit') ? growthHabit(context, code)
       : translate(context, code)
+  if (!attr && element.hasAttribute('data-engraved')) next = dialLabel(element, source, code, next)
   if (alternate && code !== 'zh') {
     const heading = element.parentElement.querySelector('strong[data-alt-text]')
     const original = heading && (sources.get(heading.firstChild)?.['']?.source || heading.textContent)

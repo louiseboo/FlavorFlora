@@ -5,7 +5,7 @@
 天平|Balance|저울|天秤
 竞猜|Quiz|퀴즈|クイズ
 食趣园|FlavorFlora|FlavorFlora|FlavorFlora
-写给大人和孩子的植物食材图鉴，从香草、香辛料和蔬菜读起。看香菜如何开花结果，比一比种子的重量，找出一碗汤里的香气分子。懂得吃，也是一种高级的审美。|A botanical atlas for curious eaters of all ages. See coriander bloom, weigh seeds and find the molecules behind the aroma of a bowl of soup.|어른과 아이를 위한 식탁 위 식물 도감. 고수가 꽃을 피우는 과정을 보고, 씨앗 무게를 비교하고, 국 한 그릇의 향을 만드는 분자를 찾아보세요.|大人と子どものための食卓の植物図鑑。パクチーに花が咲く様子を観察し、種の重さを比べ、スープの香りを生む分子を探しましょう。
+写给大人和孩子的植物风味图鉴。看香菜怎样开花结果，沿着风味轮，找出柠檬皮和香茅共有的香气。懂得吃，也是一种高级的审美。|A botanical flavor atlas for all ages. Watch coriander flower and set fruit, then use the flavor wheel to find the aroma that lemon peel and lemongrass share. Knowing how to taste is an art in itself.|어른과 아이가 함께 보는 식물 풍미 도감. 고수가 꽃을 피우고 열매를 맺는 과정을 보고 풍미 휠에서 레몬 껍질과 레몬그라스가 공유하는 향을 찾아보세요. 맛을 아는 것도 하나의 미학입니다.|大人も子どもも楽しめる植物の風味図鑑。パクチーが花を咲かせ、実を結ぶ様子を見て、レモンの皮とレモングラスに共通する香りを風味の輪で探してみましょう。味わいを知ることも、ひとつの美意識です。
 # Covers
 柠檬皮|Lemon zest|레몬 껍질|レモンの皮
 拌沙拉挤了半只柠檬。|Half a lemon went into the salad.|샐러드에 레몬 반 개를 짰어요.|サラダにレモンを半分搾った。

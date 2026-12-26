@@ -103,11 +103,6 @@
   margin-block: 0.15em 0.6em;
   color: var(--brass);
 }
-.explore .indexLine {
-  margin: 42px 0 0;
-  border-top: 1px solid var(--line);
-  padding: 11px 0;
-}
 @media (max-width: 1150px) {
   #options {
     --gap: clamp(13px, 1.67vw, 19px);
@@ -134,9 +129,6 @@
     font-size: 12px;
     min-height: 36px;
     margin-top: 10px;
-  }
-  .explore .indexLine {
-    margin-top: 25px;
   }
 }
 @media (max-width: 459px) {

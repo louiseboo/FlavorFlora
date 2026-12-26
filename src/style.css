@@ -218,9 +218,6 @@ body > header {
     position: sticky;
     top: 0;
   }
-  .palette > section:first-child {
-    scroll-margin-top: 8px;
-  }
 }
 @media (max-height: 619px) {
   :root {
@@ -1849,8 +1846,7 @@ summary {
 }
 .subhero small,
 .boardHead small,
-.balanceHead small,
-.palette > section > small {
+.balanceHead small {
   font: 500 clamp(19px, 1.58vw, 26px)/1.2 var(--roman);
   letter-spacing: -0.018em;
   color: var(--ink);
@@ -1865,8 +1861,7 @@ summary {
   font-size: 13px;
   color: var(--ink);
 }
-.subart figcaption span,
-.wheelInfo small span {
+.subart figcaption span {
   margin-right: 7px;
   font: 500 16px/1 var(--roman);
 }
@@ -2428,8 +2423,7 @@ button.record span span.scientific {
   }
   .subhero small,
   .boardHead small,
-  .balanceHead small,
-  .palette > section > small {
+  .balanceHead small {
     font-size: 17px;
   }
   .subart .pressPhoto {
@@ -3097,185 +3091,6 @@ button.record span span.scientific {
     font-size: 12px;
   }
 }
-/* Flavour wheel */
-
-.palette {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(25px, 5vw, 68px);
-  align-items: start;
-}
-.palette > section:first-child {
-  text-align: center;
-  padding-top: 27px;
-  position: sticky;
-  top: calc(var(--head-height) + 12px);
-}
-.palette h1 {
-  margin: 8px 0 12px;
-  font-size: clamp(28px, 2.85vw, 42px);
-}
-.palette p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-}
-.roulette {
-  position: relative;
-  aspect-ratio: 1;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 492px;
-  margin: 24px auto 10px;
-}
-.rotor,
-.rotor svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  height: 100%;
-  width: 100%;
-  overflow: visible;
-}
-.rotor svg path {
-  stroke: var(--paper);
-  stroke-width: 1;
-  stroke-linejoin: round;
-  opacity: 0.73;
-  cursor: pointer;
-}
-.rotor svg path.picked,
-.rotor svg path:hover {
-  opacity: 1;
-  stroke: var(--deep);
-  stroke-width: 0.7;
-  transform-origin: center;
-  transform: scale(1.018);
-}
-.sector {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  flex-direction: column;
-  width: 17%;
-  height: 21%;
-  gap: 0.6cqw;
-  font: 610 4.2cqw/1.35 var(--display);
-  color: var(--ink);
-  border-radius: 40%;
-}
-.sector img {
-  width: 75%;
-  height: 59%;
-  object-fit: contain;
-  transition: transform 0.25s;
-  filter: drop-shadow(1px 4px 3px #16241c14);
-}
-.sector[aria-pressed='true'] img,
-.sector:hover img {
-  transform: scale(1.04);
-}
-.sector[aria-pressed='true'] span {
-  color: white;
-  background: var(--green);
-  padding: 0 2cqw;
-  border-radius: 2px;
-}
-.spin {
-  position: absolute;
-  left: 33%;
-  top: 33%;
-  width: 34%;
-  height: 34%;
-  background: var(--paper);
-  box-shadow: 0 4px 14px rgba(22, 36, 28, 0.08);
-  border-radius: 50%;
-  flex-direction: column;
-  gap: 1cqw;
-  color: var(--deep);
-  font-size: 4.4cqw;
-  transition: transform 0.15s;
-  border: 1px solid var(--line);
-}
-.spin img {
-  width: 44%;
-}
-.spin:hover {
-  transform: scale(1.05);
-}
-.rotor.spinning {
-  animation: spinIt 0.76s cubic-bezier(0.1, 0.4, 0.25, 1) 1;
-}
-@keyframes spinIt {
-  from {
-    transform: rotate(-360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.wheelInfo {
-  padding: 22px 0;
-  border-block: 1px solid var(--line);
-}
-.wheelInfo small {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  font-weight: 500;
-  font-size: 15px;
-}
-.wheelInfo h2 {
-  margin: 9px 0 12px;
-  font-size: clamp(25px, 2.24vw, 34px);
-}
-
-.wheelTags {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-.wheelTags button {
-  font-size: 14px;
-  padding: 8px 14px;
-  min-height: 38px;
-}
-.wheelList {
-  min-width: 0;
-}
-.miniGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 24px 16px;
-  margin-bottom: 20px;
-}
-.wItem {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 6px;
-  text-align: left;
-}
-.wItem img {
-  width: 100%;
-  aspect-ratio: 1.42;
-  object-fit: cover;
-  margin-bottom: 5px;
-}
-.wItem strong {
-  font: 590 20px/1.35 var(--display);
-}
-.wItem:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.wItem small {
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .gone {
   display: none;
 }
@@ -3288,63 +3103,6 @@ button.record span span.scientific {
 .tags button:hover {
   background: var(--deep);
   color: white;
-}
-@media (max-width: 880px) {
-  .palette {
-    gap: 20px;
-  }
-  .palette p {
-    font-size: 14px;
-  }
-  .wItem strong {
-    font-size: 16px;
-  }
-  .wheelTags .pill {
-    font-size: 13px;
-    min-height: 32px;
-    padding: 6px 10px;
-  }
-  .wheelInfo {
-    padding: 16px 0;
-  }
-  .wheelInfo h2 {
-    font-size: 21px;
-  }
-}
-@media (max-width: 720px) {
-  .palette {
-    display: block;
-  }
-  .palette > section:first-child {
-    position: static;
-    padding-top: 0;
-  }
-  .palette h1 {
-    font-size: 26px;
-    margin: 4px 0 7px;
-  }
-  .roulette {
-    width: min(94%, 390px);
-    margin: 12px auto 18px;
-  }
-
-  .wheelTags {
-    margin-top: 12px;
-  }
-
-  .miniGrid {
-    gap: 19px 11px;
-  }
-  .wItem {
-    gap: 4px;
-  }
-  .wItem small {
-    font-size: 12px;
-  }
-
-  .wheelPage .labNav {
-    margin-bottom: 16px;
-  }
 }
 .sheetLabel {
   display: flex;

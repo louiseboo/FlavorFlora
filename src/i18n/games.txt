@@ -44,8 +44,6 @@
 繁殖与原料|Propagation & ingredients|번식과 원료|繁殖と原料
 来龙去脉|History|유래|来歴
 风味标签为感官描述，未做强度测量。图像放大倍率不同。|The labels describe what we sense. They do not measure intensity. Images are shown at different scales.|풍미 표시는 감각을 묘사한 것으로 강도를 측정하지 않았습니다. 이미지의 배율은 서로 다릅니다.|風味のラベルは感覚の描写で、強さの測定値ではありません。写真の倍率は異なります。
-今天想尝什么味道？|What are you in the mood for?|오늘은 어떤 맛이 궁금하세요?|今日はどんな味を楽しみたい？
-选一块颜色，或点中间的小芽随机转一转。|Pick a color or tap the sprout to spin.|색을 고르거나 가운데 새싹을 눌러 돌려 보세요.|色を選ぶか、中央の芽を押して回してみましょう。
 花果|Fruit & bloom|꽃과 과일|花と果実
 甜酸|Sweet-tart|새콤달콤|甘酸
 辛麻|Heat|맵고 얼얼한 맛|辛味としびれ
@@ -69,14 +67,12 @@
 鲜味从哪里来？|Where does umami come from?|감칠맛은 어디서 올까요?|うま味はどこから？
 蘑菇、番茄和海带长得完全不同，却都能为一锅汤贡献鲜味。|Mushrooms, tomatoes and kelp look very different. All three can bring umami to a broth.|버섯과 토마토, 다시마는 생김새가 전혀 달라도 모두 국물에 감칠맛을 더합니다.|キノコ、トマト、昆布。見た目はまったく違っても、どれもスープにうま味を添えます。
 细细分辨回味|Follow the aftertaste|여운을 살펴보세요|後味をたどる
-苦是味觉，涩常来自口腔里的收敛感。泥土气息则主要靠鼻子感知。|Bitterness is a taste. Astringency is the puckering feeling in your mouth. Earthy notes come mostly through your nose.|쓴맛은 미각이고 떫은맛은 입안이 조이는 듯한 감각입니다. 흙냄새는 주로 코로 느낍니다.|苦味は味覚、渋さは主に口の中が引き締まる感覚。土の香りは主に鼻で感じます。
 清凉还是清淡？|Cooling or simply mild?|시원한가요, 담백한가요?|ひんやり、それとも淡白？
 薄荷让人感到凉，黄瓜则清淡多汁。清爽的感觉可以有好几种来源。|Mint feels cool. Cucumber is mild and juicy. There’s more than one way to be refreshing.|민트는 서늘하고 오이는 담백하고 수분이 많습니다. 상쾌함도 서로 다른 데서 옵니다.|ミントはひんやり、キュウリは淡くみずみずしい。爽やかさにも、さまざまな由来があります。
 这一组|This group|이 분류|このグループ
 找到|Found|총|該当する食材
 种食材|ingredients|가지 식재료|種
 挑两种对比|Compare two|두 가지 비교|ふたつを比較
-按图鉴里的感官描述分组，色块大小不代表香气强度。|Grouped by sensory notes. The size of a segment does not measure aroma intensity.|도감의 감각 묘사에 따른 분류입니다. 색 영역의 크기는 향의 강도를 뜻하지 않습니다.|図鑑の香味の記述をもとに分類しています。色の面積は香りの強さを示すものではありません。
 实拍来自 Wikimedia Commons，答后显示图源。|Photos from Wikimedia Commons. Credits appear after you answer.|Wikimedia Commons 사진입니다. 정답을 확인하면 출처가 표시됩니다.|写真は Wikimedia Commons より。回答後に出典を表示します。
 待识别的籽粒或果实|Mystery seed or fruit|맞혀 볼 씨앗 또는 열매|クイズの種または実
 待识别的植物示意图|Mystery plant illustration|맞혀 볼 식물 그림|クイズの植物の絵

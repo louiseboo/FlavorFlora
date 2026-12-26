@@ -380,15 +380,19 @@
   }
 }
 
+/* The two reference links finish the catalogue directly above the colophon. */
 .indexLine {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  margin-block: 8px 16px;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: clamp(20px, 2vw, 30px);
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
 }
-.indexLine .hot {
-  margin: 0;
+main:has(> .explore) + footer .foot {
+  margin-top: 0;
 }
 .indexLine > a,
 .indexHead a {
@@ -409,9 +413,6 @@
 .indexLine small {
   color: var(--muted);
   font: 500 13px/1.4 var(--sans);
-}
-.indexLine > a:last-child {
-  justify-self: end;
 }
 .medSwitch {
   background: transparent;
@@ -553,13 +554,8 @@
 }
 @media (max-width: 800px) {
   .indexLine {
-    display: flex;
-    justify-content: space-between;
-    gap: 3px 9px;
-    flex-wrap: wrap;
-  }
-  .indexLine .hot {
-    display: none;
+    column-gap: 10px;
+    padding: 3px 0;
   }
   .indexLine > a {
     font-size: 13px;
@@ -568,8 +564,20 @@
   .indexLine small {
     font-size: 12px;
   }
-  .indexLine {
-    margin-bottom: 5px;
+}
+@media (max-width: 559px) {
+  .indexLine > a {
+    min-height: 40px;
+  }
+  .indexLine svg {
+    width: 14px;
+  }
+  :root:not([lang='zh-CN']) .indexLine > a {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .indexLine small {
+    margin-left: auto;
   }
 }
 @media (max-width: 560px) {
@@ -625,7 +633,7 @@
     font-size: 12px;
   }
   .indexLine svg {
-    width: 13px;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
