@@ -5,27 +5,21 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket.webp" width="100%" alt="FlavorFlora · Lemon, cassia, vanilla, star anise and coriander with their historic botanical plates.">
 </picture></a></p>
 
-<h3 align="center">You know the taste. Have you seen it bloom?</h3>
+<h3 align="center">How many flavors in one plant?</h3>
 
-<p align="center">A botanical atlas for the dinner table.<br>Look up <strong>1,861 entries</strong> in <a href="docs/ingredients.csv">four languages</a>, search by aroma or explore CT scans.</p>
+<p align="center"><strong>Edible plants, from seed to table.</strong><br>A field guide for cooks and kids.</p>
 
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=en">Open atlas ↗</a></strong> · <a href="README.md">中文</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
 
-## Is that lemon I smell?
-
-I work in food development. When someone tells me “that smells good,” I want to know more. Is it the mist of oil you get when you peel an orange? The green smell left on your fingers after you rub a leaf?
-
-Try searching by **aroma and plant part**. The first link puts cilantro, dill and lemongrass side by side.
-
-**[Citrusy leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/leaves?flavor=%E6%9F%91%E6%A9%98)** · [Woody spices](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [Nutty seeds](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
-
-## Coriander. A bunch or a jar?
+## Cilantro or coriander?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="Ribbed coriander fruit, sold as seed"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="Fresh cilantro leaves"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="Umbels of tiny white flowers"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?image=w799d4db015378"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="Green fruit before ripening"></picture></a></p>
 
-A shopping list might say *cilantro* or *coriander leaves*. Look for a fresh bunch. If it says *coriander seeds*, head to the spice aisle. The tiny white flowers in the third photo give way to the green fruit in the fourth. That fruit ripens and dries into the round “seed” in the first photo.
+Rub a cilantro leaf and your fingers smell of cut grass. Crush a coriander seed and you get a warm, floral scent. **The herb and the spice grow on the same plant.**
 
-**[Follow one plant in nine pictures →](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed)** · [Compare dried leaves and whole fruits](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?pair=guide)
+The white flowers in the third photo give way to the green fruit in the fourth. That fruit ripens and dries into the “seed” in the first photo. When a recipe calls for *ground coriander*, reach for the [powder made from that fruit](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/powder). Dried cilantro leaves taste quite different.
+
+**[Follow coriander in nine photos →](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed)** · [Compare dried leaves and “seeds”](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?pair=guide)
 
 <details>
 <summary>How can the same plant smell so different?</summary>
@@ -38,7 +32,19 @@ Compare the USDA records for [fresh leaves](https://louiseboo.github.io/FlavorFl
 
 </details>
 
-## Can you spot the difference?
+## What makes a peppercorn white?
+
+Black and white pepper come from [the same kind of fruit](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/fruit). The wrinkles on a [black peppercorn](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/dry) are its skin, shriveled as it dried. For [white pepper](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/whole), producers remove the skin to reveal the pale interior.
+
+## Find an ingredient by aroma
+
+I work in food development. Sometimes I know the scent I want long before I know the ingredient. Which herbs could give a broth a hint of freshly peeled orange?
+
+Search by scent and plant part to compare cilantro, dill and lemongrass.
+
+**[Citrusy leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/leaves?flavor=%E6%9F%91%E6%A9%98)** · [Woody spices](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [Nutty seeds](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
+
+## What sets spearmint and caraway apart?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#molecules"><picture>
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-small.webp">
@@ -49,19 +55,6 @@ Find the dashed wedge and the solid one. The two forms of carvone are mirror ima
 
 Search for “carvone” in the [flavor lab](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) and open either card to compare both structures. [Credits](SOURCES.md#图片与说明)
 
-## What’s inside an uncut apple?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="CT sections through an artichoke, Ichang papeda and apple. Open the apple viewer.">
-</picture></a></p>
-
-Open the apple and slide between slices **735** and **794**. Look for the five-pointed star at its core. Two seeds share one chamber.
-
-[Artichoke](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/R140?scan=1) · [Ichang papeda](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C301?scan=1) · **[Apple ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1)** · [All 410 CT slices across 13 subjects](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/ct)
-
-<sub>CT data by <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley and Margaret Frank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected slices adjusted for grayscale, resized, sequenced and encoded as WebP.</sub>
-
 ## How many of these leaves can you name?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#board"><picture>
@@ -69,7 +62,7 @@ Open the apple and slide between slices **735** and **794**. Look for the five-p
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="Twelve numbered leaf illustrations. Number 04 has rounded lobes and 09 has sharper tips.">
 </picture></a></p>
 
-Find the cilantro first, then its look-alike, flat-leaf parsley. Look at the edges. Which two numbers would you pick?
+Ask a child to find the cilantro while you look for its double, flat-leaf parsley. Look at the edges. Which two numbers would you pick?
 
 <details>
 <summary><strong>Check your guesses</strong></summary>
@@ -85,7 +78,25 @@ Find the cilantro first, then its look-alike, flat-leaf parsley. Look at the edg
 
 <sub>The food illustrations are AI-generated and vary in scale. The coriander sequence uses photographs. <a href="SOURCES.md#图片与说明">Botanical plates and credits</a></sub>
 
+<details>
+<summary><strong>Look inside an apple with CT</strong> · What’s inside an uncut apple?</summary>
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="CT sections through an artichoke, Ichang papeda and apple. Open the apple viewer.">
+</picture></a></p>
+
+Open the apple and slide between slices **735** and **794**. Look for the five-pointed star at its core. Two seeds share one chamber.
+
+[Artichoke](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/R140?scan=1) · [Ichang papeda](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C301?scan=1) · **[Apple ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1)** · [All 410 CT slices across 13 subjects](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/ct)
+
+<sub>CT data by <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley and Margaret Frank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected slices adjusted for grayscale, resized, sequenced and encoded as WebP.</sub>
+
+</details>
+
 ## Take the atlas with you
+
+The atlas has 1,861 illustrated entries, including 577 on herbs and spices.
 
 **Cooking from a recipe?** [Browse the four-language index](docs/ingredients.csv) · [Download CSV](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)<br>
 Search for *cilantro*, 香菜, 고수 or パクチー. Each of the 1,861 rows links back to the atlas.
@@ -139,7 +150,7 @@ Run `npm run cover` for the original cover and specimen table. Use `node scripts
 
 ---
 
-I hope the next time a child spots those tiny white flowers, they’ll recognize what was in their soup. And I hope the grown-up at the table leans in for a closer look.
+I made this atlas for everyone at the table, young and old. I hope it helps you put a name to the flavors you love.
 
 **Knowing how to eat is an art in itself.**　[Foreword](https://louiseboo.github.io/FlavorFlora/?lang=en#letter) · [Louise Lu](https://github.com/louiseboo)
 

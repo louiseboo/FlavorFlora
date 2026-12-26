@@ -5,27 +5,33 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket.webp" width="100%" alt="食趣園 FlavorFlora · レモン、カシア、バニラ、八角、パクチーと植物画。">
 </picture></a></p>
 
-<h3 align="center">あの野菜、どんな花が咲く？</h3>
+<h3 align="center">ひと株から、いくつの味？</h3>
 
-<p align="center">親子で楽しむ<a href="ingredients.csv">4 言語</a>の植物図鑑。<br><strong>1,861 件</strong>の中から香りで食材を探したり、CT で果実の中をのぞいたり。</p>
+<p align="center">大人と子どものための<strong>植物図鑑</strong>。<br>種から食卓まで、香りをたどる。</p>
 
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja">図鑑を開く ↗</a></strong> · <a href="../README.md">中文</a> · <a href="../README.en.md">English</a> · <a href="ko.md">한국어</a></p>
 
-## パクチーとコリアンダー
+## パクチーの葉と実
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="コリアンダーシード"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="パクチーの葉"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="白い花"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C79?image=w799d4db015378"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="緑の果実"></picture></a></p>
 
-スープに散らすパクチーと、スパイス売り場のコリアンダーシード。同じ植物の葉と果実です。小さな白い花が散ると、緑の実が残ります。熟して乾くと、最初の写真のような丸い粒になります。
+パクチーの葉を指でもむと、青々とした香り。コリアンダーシードを一粒つぶすと、今度は花のような甘い香りがします。**どちらも同じ植物です。**
 
-**[ひと粒の実から粉末まで、9 枚の写真で見る →](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed)** · [乾燥した葉と果実を見比べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C79?pair=guide)
+3 枚目の白い花が散ると、4 枚目の緑の実がなります。熟した実を乾燥させたのが、最初の写真のコリアンダーシード。この[実をひいた粉](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/powder)がコリアンダーパウダーです。乾燥させた葉とは香りが違います。
 
-## 香りから探してみよう
+**[種から粉末まで、9 枚の写真を見る →](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed)** · [乾燥した葉と実を見比べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C79?pair=guide)
 
-柑橘の香りがする葉といえば、何が思い浮かびますか？ 最初のリンクを開くと、パクチー、ディル、レモングラスが並びます。
+## 黒こしょうと白こしょうは、どこが違う？
+
+黒こしょうも白こしょうも、[こしょうのつるに房状につく実](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C99/fruit)から作ります。[黒こしょう](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C99/dry)のしわは、実を乾かしたときに縮んだ果皮です。[白こしょう](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C99/whole)は果皮を取り除くので、内側の淡い色が見えます。
+
+## 柑橘のように香る葉を探す
+
+みかんの皮をむいたときの香りを、スープに少し添えたい。そんなときは香りと部位から探せます。柑橘の香りがする葉を選ぶと、パクチー、ディル、レモングラスが並びます。
 
 [柑橘の香りがする葉](https://louiseboo.github.io/FlavorFlora/?lang=ja#parts/leaves?flavor=%E6%9F%91%E6%A9%98) · [木の香りがするスパイス](https://louiseboo.github.io/FlavorFlora/?lang=ja#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [ナッツのような香りの種](https://louiseboo.github.io/FlavorFlora/?lang=ja#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
 
-## 分子の形と香り
+## スペアミントとキャラウェイの香りの違い
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#molecules"><picture>
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-small.webp">
@@ -33,19 +39,6 @@
 </picture></a></p>
 
 カルボンには、右手と左手のように互いに鏡像の関係にある二つの形があります。片方はスペアミント、もう片方はキャラウェイを思わせる香りです。[風味の分子を調べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#molecules)画面で「carvone」と入力し、どちらかを開いてみてください。
-
-## リンゴを切らずに、種を数えられる？
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="アーティチョーク、イーチャンパペダ、リンゴの CT 断面。">
-</picture></a></p>
-
-[リンゴ](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1)のスライダーを動かして、番号 735 と 794 の断面を見比べましょう。星形の芯に、種が二つ並んでいる部屋があります。
-
-[アーティチョーク](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/R140?scan=1) · [イーチャンパペダ](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C301?scan=1) · [13 組、計 410 枚の CT 画像](https://louiseboo.github.io/FlavorFlora/?lang=ja#plates/all/ct)
-
-<sub>CT 画像は <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood、Michelle Quigley、Margaret Frank</a> によるものです。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。階調とサイズを調整し、断面を選んで並べ、WebP に変換しました。</sub>
 
 ## パクチーとパセリは何番？
 
@@ -66,7 +59,25 @@
 
 [名前を隠して遊ぶ](https://louiseboo.github.io/FlavorFlora/?lang=ja#board) · [クイズに挑戦](https://louiseboo.github.io/FlavorFlora/?lang=ja#quiz) · [葉とスパイスの問題を印刷](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)
 
+<details>
+<summary><strong>CT でリンゴの中を見る</strong> · リンゴを切らずに、種を数えられる？</summary>
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="アーティチョーク、イーチャンパペダ、リンゴの CT 断面。">
+</picture></a></p>
+
+[リンゴ](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1)のスライダーを動かして、番号 735 と 794 の断面を見比べましょう。星形の芯に、種が二つ並んでいる部屋があります。
+
+[アーティチョーク](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/R140?scan=1) · [イーチャンパペダ](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C301?scan=1) · [13 組、計 410 枚の CT 画像](https://louiseboo.github.io/FlavorFlora/?lang=ja#plates/all/ct)
+
+<sub>CT 画像は <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood、Michelle Quigley、Margaret Frank</a> によるものです。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。階調とサイズを調整し、断面を選んで並べ、WebP に変換しました。</sub>
+
+</details>
+
 ## 手元に置いて使う
+
+図鑑の 1,861 項目のうち、577 項目がハーブやスパイスに関するものです。植物の部位や香りからも探せます。
 
 **[4 言語の食材名一覧](ingredients.csv) · [CSV を保存](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)**<br>
 「パクチー」「香菜」「고수」「cilantro」を検索すると、同じ項目が見つかります。各行に図鑑へのリンクがあります。

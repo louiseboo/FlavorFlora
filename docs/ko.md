@@ -5,27 +5,33 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket.webp" width="100%" alt="FlavorFlora · 레몬, 계피, 바닐라, 팔각, 고수와 옛 식물 그림.">
 </picture></a></p>
 
-<h3 align="center">자주 먹는 채소, 꽃은 보신 적 있나요?</h3>
+<h3 align="center">한 식물에서 나는 여러 맛</h3>
 
-<p align="center">온 가족이 보는 <a href="ingredients.csv">4개 언어</a> 식물 도감.<br><strong>1,861개 항목</strong>에서 향으로 식재료를 찾고, CT 단면으로 열매 속을 들여다보세요.</p>
+<p align="center">어른과 아이를 위한 <strong>식물 도감</strong>.<br>씨앗부터 식탁까지, 맛과 향을 따라가요.</p>
 
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko">도감 열기 ↗</a></strong> · <a href="../README.md">中文</a> · <a href="../README.en.md">English</a> · <a href="ja.md">日本語</a></p>
 
-## 고수와 코리앤더의 관계
+## 고수 잎과 코리앤더 시드
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="코리앤더 시드"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="고수 잎"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="하얀 꽃"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C79?image=w799d4db015378"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="초록색 열매"></picture></a></p>
 
-쌀국수에 얹는 고수와 향신료 통에 든 코리앤더 시드는 같은 식물에서 나옵니다. 하얀 꽃이 지면 초록색 열매가 맺혀요. 열매가 익어 마르면 첫 번째 사진 속 동그란 알갱이가 됩니다.
+고수 잎을 비비면 손끝에 풋풋한 풀 향이 남아요. 코리앤더 시드 한 알을 으깨면 은은하고 달콤한 꽃향기가 납니다. **두 가지 향이 같은 식물에서 나와요.**
 
-**[한 알에서 가루가 되기까지, 사진 아홉 장으로 보기 →](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed)** · [말린 잎과 열매 비교하기](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C79?pair=guide)
+세 번째 사진의 흰 꽃이 지면 네 번째 사진처럼 초록색 열매가 맺혀요. 열매가 익어 마르면 첫 번째 사진 속 동그란 알갱이가 됩니다. 레시피에 나오는 코리앤더 파우더는 [이 열매를 간 가루](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/powder)예요. 말린 고수 잎을 갈았을 때와는 향이 달라요.
 
-## 이름을 몰라도 향으로 찾을 수 있어요
+**[고수 씨앗부터 가루까지 사진 아홉 장으로 보기 →](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed)** · [말린 잎과 열매 비교하기](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C79?pair=guide)
 
-귤껍질 같은 향이 나는 잎에는 어떤 것이 있을까요? 첫 번째 링크를 열면 고수, 딜, 레몬그라스를 나란히 볼 수 있습니다.
+## 흑후추와 백후추는 어떻게 다를까요?
+
+고수는 먹는 부위에 따라 향이 달랐지요. 후추는 [덩굴에 송이송이 달린 열매](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C99/fruit)를 어떻게 가공하느냐에 따라 달라져요. [흑후추](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C99/dry)의 주름은 열매가 마르면서 쪼그라든 껍질이에요. [백후추](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C99/whole)는 그 껍질을 벗겨서 밝은 속이 드러납니다.
+
+## 귤 향이 나는 잎을 찾는다면
+
+갓 벗긴 귤껍질 같은 향을 국물에 살짝 더하고 싶을 때는 어떤 허브가 좋을까요? 향과 부위로 검색하면 고수, 딜, 레몬그라스를 나란히 볼 수 있어요.
 
 [감귤 향이 나는 잎](https://louiseboo.github.io/FlavorFlora/?lang=ko#parts/leaves?flavor=%E6%9F%91%E6%A9%98) · [나무 향이 나는 말린 향신료](https://louiseboo.github.io/FlavorFlora/?lang=ko#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [견과류 향이 나는 씨앗](https://louiseboo.github.io/FlavorFlora/?lang=ko#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
 
-## 거울에 비친 듯한 두 분자
+## 스피어민트와 캐러웨이의 향이 다른 이유
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#molecules"><picture>
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-small.webp">
@@ -34,20 +40,7 @@
 
 카르본의 두 분자는 왼손과 오른손처럼 서로 거울상입니다. 한쪽은 스피어민트 향을, 다른 쪽은 캐러웨이 향을 떠올리게 해요. [향미 분자](https://louiseboo.github.io/FlavorFlora/?lang=ko#molecules)에서 ‘carvone’을 검색하고 한쪽을 열어 두 구조를 비교해 보세요.
 
-## 사과를 자르지 않고 씨를 셀 수 있을까요?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="아티초크, 이창오렌지, 사과의 CT 단면.">
-</picture></a></p>
-
-[사과 단면](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1)을 열고 슬라이더를 움직여 735번과 794번을 번갈아 보세요. 별 모양으로 나뉜 방 중 하나에 씨 두 개가 나란히 들어 있습니다.
-
-[아티초크](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/R140?scan=1) · [이창오렌지](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C301?scan=1) · [13개 표본의 CT 단면 410장](https://louiseboo.github.io/FlavorFlora/?lang=ko#plates/all/ct)
-
-<sub>CT 원본은 <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley, Margaret Frank</a>가 공개했습니다. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>에 따라 단면을 선별하고 명암과 크기를 조절해 나란히 배치한 뒤 WebP로 변환했습니다.</sub>
-
-## 고수와 파슬리는 몇 번일까요?
+## 아이와 함께 고수와 파슬리를 찾아보세요
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#board"><picture>
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
@@ -66,7 +59,25 @@
 
 [이름 가리고 보기](https://louiseboo.github.io/FlavorFlora/?lang=ko#board) · [퀴즈 풀기](https://louiseboo.github.io/FlavorFlora/?lang=ko#quiz) · [잎과 향신료 활동지 인쇄하기](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)
 
+<details>
+<summary><strong>CT로 사과 속 들여다보기</strong> · 사과를 자르지 않고 씨를 셀 수 있을까요?</summary>
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="아티초크, 이창오렌지, 사과의 CT 단면.">
+</picture></a></p>
+
+[사과 단면](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1)을 열고 슬라이더를 움직여 735번과 794번을 번갈아 보세요. 별 모양으로 나뉜 방 중 하나에 씨 두 개가 나란히 들어 있습니다.
+
+[아티초크](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/R140?scan=1) · [이창오렌지](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C301?scan=1) · [13개 표본의 CT 단면 410장](https://louiseboo.github.io/FlavorFlora/?lang=ko#plates/all/ct)
+
+<sub>CT 원본은 <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley, Margaret Frank</a>가 공개했습니다. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>에 따라 단면을 선별하고 명암과 크기를 조절해 나란히 배치한 뒤 WebP로 변환했습니다.</sub>
+
+</details>
+
 ## 필요할 때 꺼내 쓰세요
+
+그림과 사진이 담긴 1,861개 항목 중 577개가 허브나 향신료와 관련돼 있어요. 향과 먹는 부위로도 식재료를 찾을 수 있습니다.
 
 **[4개 언어로 된 식재료 표](ingredients.csv) · [CSV 다운로드](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)**<br>
 ‘고수’, ‘香菜’, ‘パクチー’, ‘cilantro’를 검색하면 같은 항목이 나옵니다. 각 행에서 도감으로 바로 갈 수 있어요.
