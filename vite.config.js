@@ -15,4 +15,17 @@ const botanicalArchive = {
     return JSON.stringify(archive)
   }
 }
-export default defineConfig({plugins:[botanicalArchive],base:'./',server:{watch:{ignored:['**/.cache/**','**/食趣园.html','**/design-plans/**']}},optimizeDeps:{entries:['index.html']},build:{target:'es2020',modulePreload:false,cssCodeSplit:false,assetsInlineLimit:0}})
+// Development uses the same entry that the release build inlines for offline use.
+const photoDirectory = {
+  name:'photo-directory-dev',
+  apply:'serve',
+  configureServer(server) {
+    server.middlewares.use((req,res,next)=>{
+      if(req.url?.split('?')[0] !== '/photographs.html') return next()
+      res.setHeader('Content-Type','text/html; charset=utf-8')
+      res.end(readFileSync('public/photographs.html','utf8').replace('</body>',
+        '<script type="module" src="/src/i18n/photos.js"></script></body>'))
+    })
+  }
+}
+export default defineConfig({plugins:[botanicalArchive,photoDirectory],base:'./',server:{watch:{ignored:['**/.cache/**','**/食趣园.html','**/design-plans/**']}},optimizeDeps:{entries:['index.html']},build:{target:'es2020',modulePreload:false,cssCodeSplit:false,assetsInlineLimit:0}})

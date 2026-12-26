@@ -1,0 +1,74 @@
+# Journey and photographic plates
+植株|Plant|식물|株
+开花|Flowering|개화|開花
+果实与叶|Fruit and leaves|열매와 잎|果実と葉
+果实与种子|Fruit and seeds|열매와 씨|果実と種
+雌株|Female plant|암그루|雌株
+枝叶|Branches and leaves|가지와 잎|枝葉
+根茎切面|Rhizome section|땅속줄기 단면|根茎の断面
+果皮和种子|Peel and seeds|열매껍질과 씨|果皮と種
+叶用甘蓝|Leaf cabbage|잎 양배추|葉用キャベツ
+桂皮|Cinnamon bark|계피|桂皮
+罗马生菜|Romaine lettuce|로메인상추|ロメインレタス
+干果|Dried fruit|말린 열매|乾燥果実
+鲜果|Fresh fruit|생과|生の果実
+果荚|Pod|꼬투리|さや
+种子与切面|Seeds and section|씨와 단면|種と断面
+烘焙豆|Roasted beans|볶은 원두|焙煎豆
+冬阴汤原料|Tom yum ingredients|똠얌 재료|トムヤムの材料
+花中柱头|Stigmas in the flower|꽃 속 암술머리|花の中の柱頭
+显微结构|Microscopic structure|미세 구조|顕微鏡構造
+不同品种|Varieties|여러 품종|さまざまな品種
+山楂属果枝|A fruiting hawthorn branch|산사나무 열매가 달린 가지|実をつけたサンザシ属の枝
+多色品种|Color varieties|다양한 색의 품종|色とりどりの品種
+稻穗|Rice panicle|벼 이삭|稲穂
+双悬果|Schizocarp|쌍현과|双懸果
+花序发育|Developing flower head|자라는 꽃차례|花序の発達
+原图|Original|원본|原画像
+上一幅|Previous plate|이전 도판|前の図版
+下一幅|Next plate|다음 도판|次の図版
+完整详卡|Full profile|상세 정보|詳細を見る
+预览按版面裁切、调整明暗，点开可看原色全图。图像经缩放、转为 WebP。|Previews are cropped and adjusted for light. Open the full image to see its original colors. Resized and converted to WebP.|미리보기는 구도와 밝기를 조정했습니다. 누르면 원래 색상의 전체 사진을 볼 수 있습니다. 크기를 조정하고 WebP로 변환했습니다.|プレビューはトリミングと明るさの調整をしています。開くと元の色で全体が見られます。サイズ変更後、WebP に変換しました。
+图版等比展示，保留原色和图内标记。图像经缩放、转为 WebP。|Aspect ratio, colors and annotations preserved. Resized and converted to WebP.|비율과 원래 색, 그림의 표기를 유지했습니다. 크기를 조정하고 WebP로 변환했습니다.|比率と元の色、図の記号を保持し、サイズ変更後 WebP に変換しました。
+图版取自不同样本，展示各自有记录的形态。照片中的部位可能只供观察，请勿据图采食。|The plates show documented forms from different specimens. Some parts are shown for observation only. Never use these images to decide what to pick or eat.|서로 다른 표본에서 기록된 형태를 모았습니다. 관찰용 부위도 있으니 사진만 보고 채집하거나 먹지 마세요.|異なる標本に記録された形を示します。観察用の部位も含むため、写真だけで判断して採取したり食べたりしないでください。
+接着看|Keep exploring|이어서 보기|次に見る
+观察部位|Part observed|관찰 부위|観察部位
+形态记录|Form notes|형태 기록|形態の記録
+按图版所列学名关联，品种、取用部位和适用范围请分别核对。|Linked by scientific name. Check the variety, part and scope of use for each entry.|학명으로 연결했습니다. 품종과 이용 부위, 적용 범위는 항목별로 확인하세요.|図版の学名で結びつけています。品種、部位、適用範囲はそれぞれ確認してください。
+# Article and reading controls
+对比风味|Compare flavors|풍미 비교|風味を比べる
+对比|Compare|비교|比較
+食材特写|Field notes|식재료 이야기|食材の物語
+更多食材特写|More field notes|다른 이야기|ほかの物語
+摄影与资料来源|Photography & sources|사진과 자료 출처|写真と出典
+翻阅全部食材|Explore all ingredients|식재료 전체 보기|すべての食材を見る
+形态图版与各地叫法|Forms & regional names|형태와 지역별 이름|形と地域ごとの名前
+闻起来，尝起来|Aroma & taste|향과 맛|香りと味
+种子与繁殖|Seeds & propagation|씨앗과 번식|種と繁殖
+从哪里来|Origins|유래|由来
+风味搭档|Flavor pairings|어울리는 식재료|相性のよい食材
+资料与延伸阅读|Sources & further reading|자료와 더 읽을거리|出典と関連資料
+基础资料|Reference|기초 자료|基礎資料
+香辛料专页|Spice profile|향신료 자료|スパイスの資料
+芫荽的民族植物学与香气研究|Ethnobotany and aroma of coriander|고수의 민족식물학과 향 연구|パクチーの民族植物学と香りの研究
+物种与分布检索|Species & distribution|종과 분포 검색|種と分布の検索
+物种档案|Species record|종 정보|種の資料
+风味是感官描述，搭配为厨房灵感。图中形态仅供观察，不用于野外识别或判定可食性。|Flavor notes describe sensory impressions. Pairings are ideas for the kitchen. Never use images for wild identification or to judge edibility.|풍미는 감각 묘사이며 조합은 요리 아이디어입니다. 사진은 관찰용으로 야생 식물의 식별이나 식용 판단에 쓰지 마세요.|風味は感覚の描写、組み合わせは料理のヒントです。画像を野外での識別や食用の判断に使わないでください。
+香菜籽|Coriander seed|고수 씨|コリアンダーシード
+两种食材的风味标签各不相同。|They have no flavor notes in common.|공통 풍미 표시가 없습니다.|共通の風味ラベルはありません。
+种子有多重？|How heavy is a seed?|씨앗의 무게는 얼마일까요?|種の重さは？
+千粒重|Mass of 1,000 seeds|천립중|千粒重
+中位数|Median|중앙값|中央値
+种子连果皮|Seeds with fruit wall|과피가 붙은 씨|果皮付きの種
+同类称量材料分组统计，可能有细小附属物。含水量与品种有差异，仅供观察。|Samples are grouped by the material weighed and may include small attachments. Moisture and varieties vary. For comparison only.|측정 재료별로 묶었으며 작은 부속물이 포함될 수 있습니다. 수분과 품종이 다르므로 관찰용으로만 보세요.|測定材料別に集計し、小さな付属物を含むこともあります。水分や品種に差があるため観察用です。
+种子通常比较耐干燥。|These seeds generally tolerate drying.|대체로 건조에 강한 씨앗입니다.|一般に乾燥に強い種です。
+种子贮藏类型|Seed storage behavior|종자 저장 특성|種子の貯蔵特性
+正常型|Orthodox|건조 내성형|乾燥耐性型
+这描述种子的耐干燥性，和食品的保质期无关。|This describes how seeds tolerate drying. It says nothing about food shelf life.|씨앗의 건조 내성을 뜻하며 식품의 소비기한과는 무관합니다.|種子の乾燥への耐性で、食品の賞味期限とは関係ありません。
+放上种子天平|Weigh on the seed balance|씨앗 저울에 올리기|種の天秤に載せる
+种子资料与参考文献|Seed data & references|종자 자료와 참고문헌|種子データと文献
+放大示意图|Enlarge illustration|모식도 확대|模式図を拡大
+AI 示意图|AI illustration|AI 모식도|AI による模式図
+AI 绘制的食材示意图 · 选择缩略图看实拍或图版|AI illustration · Choose a thumbnail for a photo or plate|AI 그림 · 섬네일을 눌러 사진이나 도판 보기|AI 模式図・サムネイルから実物写真や図版を見る
+也叫 芫荽、胡荽、Cilantro、香菜籽、芫荽籽|Also known as cilantro or Chinese parsley|다른 이름은 코리앤더와 실란트로입니다.|コリアンダー、シャンツァイとも呼ばれます。
+地域别名|Regional names ·|지역별 이름 ·|各地の呼び名・

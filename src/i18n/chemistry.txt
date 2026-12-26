@@ -1,0 +1,58 @@
+香气、滋味、刺激感和颜色，各自从哪里来？|What gives food its scent, taste, bite and color?|음식의 향과 맛, 자극과 색은 어디서 올까요?|香り、味、刺激、色はそれぞれどこから？
+口腔感觉|Mouthfeel|입안 감각|口の中の感覚
+滋味|Taste|맛|味
+色泽|Color|색|色
+随机认识一个|Random molecule|무작위 분자|おまかせ
+搜索风味分子|Search flavor molecules|풍미 분자 검색|風味分子を検索
+搜分子、食材、分子式或 CID|Molecule, food, formula or CID|분자, 식재료, 분자식 또는 CID|分子・食材・分子式・CID
+二维结构源自 PubChem 记录，以 RDKit 绘制。所举成分用于解释风味与色泽，不代表含量、用量或食品添加许可。|Structures from PubChem, drawn with RDKit. These examples explain flavor and color. They do not specify quantities, dosages or approval as food additives.|PubChem 구조를 RDKit으로 그렸습니다. 풍미와 색을 설명하는 예로, 함량이나 사용량 또는 식품첨가물 허가를 뜻하지 않습니다.|PubChem の構造を RDKit で描画。風味と色を説明する例で、含有量、使用量、食品添加物としての許可を示すものではありません。
+选取 PubChem 收录的一种结构表示，采用 RDKit 绘制。食材可能含多种异构体，风味也受浓度、其他成分和加工影响。|One representation from PubChem, drawn with RDKit. Ingredients may contain several isomers. Concentration, other compounds and processing all affect flavor.|PubChem의 구조 한 가지를 RDKit으로 그렸습니다. 여러 이성질체가 존재할 수 있고 농도, 다른 성분, 가공법도 풍미에 영향을 줍니다.|PubChem の構造の一例を RDKit で描画しました。食材には複数の異性体が含まれることがあり、濃度やほかの成分、加工も風味に影響します。
+互为镜像|Mirror images|거울상 관계|鏡像関係
+取代位置不同|Different substitution sites|치환 위치의 차이|置換位置の違い
+双键几何构型不同|Different double-bond geometry|이중 결합의 기하 구조 차이|二重結合の幾何配置の違い
+姜辣素与姜烯酚|Gingerol and shogaol|진저롤과 쇼가올|ジンゲロールとショウガオール
+相同分子式，不同碳骨架|Same formula, different carbon skeletons|분자식은 같지만 탄소 골격이 다름|同じ分子式、異なる炭素骨格
+逛逛所有分子|Browse all molecules|모든 분자 보기|分子の一覧へ
+返回上一条|Previous entry|이전 항목|前の項目
+R-香芹酮|(R)-Carvone|(R)-카르본|(R)-カルボン
+S-香芹酮|(S)-Carvone|(S)-카르본|(S)-カルボン
+芳樟醇|Linalool|리날룰|リナロール
+反式茴香脑|trans-Anethole|트랜스-아네톨|トランスアネトール
+丁香酚|Eugenol|유제놀|オイゲノール
+反式桂皮醛|trans-Cinnamaldehyde|트랜스-신남알데하이드|トランスシンナムアルデヒド
+紫苏醛|Perillaldehyde|페릴알데하이드|ペリルアルデヒド
+1,8-桉叶素|1,8-Cineole|1,8-시네올|1,8-シネオール
+枯茗醛|Cuminaldehyde|쿠민알데하이드|クミンアルデヒド
+百里香酚|Thymol|티몰|チモール
+香芹酚|Carvacrol|카바크롤|カルバクロール
+柠檬烯|Limonene|리모넨|リモネン
+香叶醛|Geranial|제라니알|ゲラニアール
+橙花醛|Neral|네랄|ネラール
+香兰素|Vanillin|바닐린|バニリン
+藏红花醛|Safranal|사프라날|サフラナール
+葫芦巴内酯|Sotolon|소톨론|ソトロン
+2-乙酰基-1-吡咯啉|2-Acetyl-1-pyrroline|2-아세틸-1-피롤린|2-アセチル-1-ピロリン
+1-辛烯-3-醇|1-Octen-3-ol|1-옥텐-3-올|1-オクテン-3-オール
+蒜素|Allicin|알리신|アリシン
+己醛|Hexanal|헥사날|ヘキサナール
+反式-2,顺式-6-壬二烯醛|(2E,6Z)-Nona-2,6-dienal|(2E,6Z)-노나-2,6-디에날|(2E,6Z)-ノナ-2,6-ジエナール
+呋喃酮（草莓酮）|Furaneol|푸라네올|フラネオール
+2,5-二甲基吡嗪|2,5-Dimethylpyrazine|2,5-디메틸피라진|2,5-ジメチルピラジン
+α-蒎烯|α-Pinene|α-피넨|α-ピネン
+樟脑|Camphor|장뇌|樟脳
+辣椒素|Capsaicin|캡사이신|カプサイシン
+胡椒碱|Piperine|피페린|ピペリン
+6-姜辣素|6-Gingerol|6-진저롤|6-ジンゲロール
+6-姜烯酚|6-Shogaol|6-쇼가올|6-ショウガオール
+羟基甲位山椒素|Hydroxy-α-sanshool|하이드록시-α-산쇼올|ヒドロキシ-α-サンショオール
+异硫氰酸烯丙酯|Allyl isothiocyanate|알릴 이소티오시아네이트|イソチオシアン酸アリル
+咖啡因|Caffeine|카페인|カフェイン
+柠檬酸|Citric acid|구연산|クエン酸
+L-苹果酸|L-Malic acid|L-사과산|L-リンゴ酸
+L-谷氨酸|L-Glutamic acid|L-글루탐산|L-グルタミン酸
+5′-鸟苷酸|5′-Guanylic acid|5′-구아닐산|5′-グアニル酸
+甘草酸|Glycyrrhizic acid|글리시리진산|グリチルリチン酸
+麦芽糖|Maltose|맥아당|麦芽糖
+姜黄素|Curcumin|커큐민|クルクミン
+β-胡萝卜素|β-Carotene|β-카로틴|β-カロテン
+番茄红素|Lycopene|라이코펜|リコピン

@@ -1,4 +1,5 @@
 import { esc, btn, icon, link } from './ui'
+import { inSource, reading, partLabel, notesLine, warning } from './i18n/edition'
 import { picture, volume, studyLabel, seedWarning, folioFromPlate } from './folios'
 import { steps, addressFor, curated, organism, pathsFor, warned } from './plant-map'
 import { printAttrs, profileFor } from './print'
@@ -204,7 +205,7 @@ export function plantView(book, credits, riskNote) {
       <img alt="${esc(photo[2])}" src="${picture(id)}" ${printAttrs(id)} fetchpriority="high">
       <span>${icon('ZoomIn', 18)} 原图</span>
      </button>
-     <figcaption><span>${esc(photo[2])}</span>${source(id, credits)}</figcaption>
+     <figcaption><span${inSource(photo[2]) ? ' lang="zh-CN" translate="no"' : ''}>${esc(photo[2])}</span>${source(id, credits)}</figcaption>
     </figure>
     <div class="growingNotes">
      <div class="leafTitle">
@@ -215,19 +216,23 @@ export function plantView(book, credits, riskNote) {
      <div class="plantNarrative" aria-live="polite">
       <small>${chapter}</small>
       <h2>${esc(title)}</h2>
-      <p>${esc(text)}</p>
-      ${footer && footer !== text ? `<p class="secondaryNote">${esc(footer)}</p>` : ''}
+      ${!note && inSource(text)
+        ? `<p class="editionZh" translate="no">${esc(text)}</p><p class="editionLocal editionDigest">${notesLine(p)}</p>`
+        : `<p>${esc(text)}</p>`}
+      ${footer && footer !== text
+        ? inSource(footer) ? reading(footer) : `<p class="secondaryNote">${esc(footer)}</p>`
+        : ''}
      </div>
-     ${caution ? `<p class="growthCaution">${esc(caution)}</p>` : ''}
+     ${caution ? `<p class="growthCaution">${warning(caution)}</p>` : ''}
      <div class="chapterFeet">${nav}${btn('folio:' + p.key, '完整详卡 ' + arrow(), 'fullProfile')}</div>
     </div>
    </div>
    <nav class="branches" aria-label="${esc(p.name)}的图版顺序">${branch(key, frames, at, true)}${branch(key, frames, at, false)}</nav>
    <div class="partsRead">
-    <div><h2>${study ? '观察部位' : '取用部位'}</h2><p>${esc(d.part)}</p>
+    <div><h2>${study ? '观察部位' : '取用部位'}</h2>${partLabel(p, d.part, 'p')}
     ${btn('album:' + key, '全部 ' + p.count + ' 幅图版 ' + arrow(), 'openAlbum')}</div>
-    <div><h2>${study ? '形态记录' : '香气与味道'}</h2><p>${esc(study ? d.shape : [d.aroma, d.taste].filter(Boolean).join(' '))}</p></div>
-    <div><h2>前世今生</h2><p>${esc(d.history)}</p></div>
+    <div><h2>${study ? '形态记录' : '香气与味道'}</h2>${curated(key) ? `<p>${esc(study ? d.shape : [d.aroma, d.taste].filter(Boolean).join(' '))}</p>` : reading(study ? d.shape : [d.aroma, d.taste].filter(Boolean).join(' '), notesLine(p))}</div>
+    <div><h2>前世今生</h2>${reading(d.history)}</div>
    </div>
    ${relatedForms(p, origin)}
    <p class="plantDisclaimer">图版取自不同样本，展示各自有记录的形态。照片中的部位可能只供观察，请勿据图采食。</p>

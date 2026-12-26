@@ -1,3 +1,4 @@
+import { originalName } from './i18n/catalog'
 import { basisNote } from './sample-basis'
 import { waterLine } from './moisture'
 import {sampleChemistry} from './sample-chemistry'
@@ -206,10 +207,13 @@ export function atlasScreen(){
  (tab==='med'?'<details class="medSwitch"><summary>切换资料库 · 原料公告、添加剂国标等</summary>'+picker+'</details>':picker)+
  '<div class="catalog"><div class="catalogSearch">'+icon('Search')+'<input id="lookup" aria-label="检索'+tabs[tab]+'" type="search" autocomplete="off" value="'+esc(query)+'" placeholder="'+placeholder[tab]+'"></div><div id="facets"></div></div>'+(tab==='med'?'':'<p class="meta">'+desc[tab]+'</p>')+'<div id="geomount">'+(tab==='med'?medHeader(atlas.cat):'')+'</div><div id="records"><p class="loading">正在整理 '+tabs[tab]+' …</p></div></div>'
 }
-const shortFact=(label,val)=>'<div><dt>'+label+'</dt><dd'+(label==='文件学名简写'?' class="scientific"':'')+'>'+esc(val==null||val===''?'未记录':val)+'</dd></div>'
-function recordBtn(i,title,line,key,im='',risk=false,scientificName=''){
+const shortFact=(label,val)=>'<div><dt>'+label+'</dt><dd'+(label==='生活型'?' data-habit':'')+(label==='文件学名简写'?' class="scientific"':'')+'>'+esc(val==null||val===''?'未记录':val)+'</dd></div>'
+function recordBtn(i,title,line,key,im='',risk=false,scientificName='',alternate=null,growth=false){
+ // Source spellings and identifiers must survive an edition change. Prefer
+ // the source's own English name when no translated headword is available.
+ const alternateAttrs=(n)=>alternate?.[n]?' data-alt-text="'+esc(alternate[n])+'"':''
  const sciClass=value=>scientificName && value===scientificName?' class="scientific"':''
- return '<button class="record" data-act="record:'+i+'">'+im+'<span><small>'+esc(key)+'</small><strong'+sciClass(title)+'>'+esc(title)+'</strong><span'+sciClass(line)+'>'+esc(line)+'</span>'+(risk?'<em class="caution">另有毒物用途记录</em>':'')+'</span>'+icon('ChevronRight',17)+'</button>'
+ return '<button class="record" data-act="record:'+i+'">'+im+'<span><small>'+esc(key)+'</small><strong'+sciClass(title)+alternateAttrs(0)+'>'+esc(title)+'</strong><span'+sciClass(line)+alternateAttrs(1)+(growth?' data-habit':'')+'>'+esc(line)+'</span>'+(risk?'<em class="caution">另有毒物用途记录</em>':'')+'</span>'+icon('ChevronRight',17)+'</button>'
 }
 function fieldTag(sc,name){
  const n=fieldNotes.get(sc)
@@ -218,7 +222,7 @@ function fieldTag(sc,name){
 const foodLabel=r=>container.foodLabels?.[r[0]]||[]
 function renderRow(d,t,i){
  const r=d.rows[i],p=fromSource(t,r)
- let out=recordBody(d,t,i)
+ let out=recordBody(d,t,i,p)
  if(p){
   const study=studyLabel(p.sci)
   if(study)out=out.replace('<small>','<small>'+esc(study)+' · ')
@@ -228,34 +232,39 @@ function renderRow(d,t,i){
  }
  return out
 }
-function recordBody(d,t,i){
+function recordBody(d,t,i,profile){
  const r=d.rows[i]
  if(d.meta){
   const m=d.meta[i]
   const aroma=t==='gb'&&container.aromatics?.entries[r[0]]
   const note=aroma?[m.key,aroma.kind].join(' · '):m.key
   const im=aroma?aromaticThumb(container.aromatics,r[0]):t==='gb'?recordStructureThumb(container.substances,r[0]):''
-  return recordBtn(i,m.title,m.line,note,im,false,t==='guide'?r[4]:'')
+  // Keep the source designation and a unique reference together even
+  // when there is no local name for a food sample or Codex commodity.
+  const alternate=t==='composition'?[r[3],r[0]]
+    :t==='codex'&&r[1]?[r[3],r[5]?'CXA · 第 '+r[5]+' 页':r[1]]:null
+  return recordBtn(i,m.title,m.line,note,im,false,t==='guide'?r[4]:'',alternate)
  }
  if(t==='crops'){
   const p=matches.get(r[0]),title=r[2]||fieldNotes.get(r[0])?.label||lookup(r[0])[2]||p?.name||r[6]||r[3]||lookup(r[0])[3]||r[0]
-  return recordBtn(i,title,title===r[0]?r[1]:r[0],fieldTag(r[0],title)+(cropTags(r).slice(0,3).join(' · ')||'作物记录'),itemImage(r[0],p),risky(r[0],r[8]),r[0])
+  return recordBtn(i,title,title===r[0]?r[1]:r[0],fieldTag(r[0],title)+(cropTags(r).slice(0,3).join(' · ')||'作物记录'),itemImage(r[0],p),risky(r[0],r[8]),r[0],[profile?.name||r[3]||lookup(r[0])[3]])
  }
  if(t==='world'){
   const p=matches.get(r[1])
-  return recordBtn(i,r[12]||fieldNotes.get(r[1])?.label||lookup(r[1])[2]||p?.name||r[13]||lookup(r[1])[3]||r[1],r[12]||p||r[13]||lookup(r[1])[2]||lookup(r[1])[3]?r[1]:habit(r[4]),fieldTag(r[1],r[12])+txt(d.names[r[2]],r[2]),itemImage(r[1],p),risky(r[1],r[9]),r[1])
+  const showHabit=!(r[12]||p||r[13]||lookup(r[1])[2]||lookup(r[1])[3])
+  return recordBtn(i,r[12]||fieldNotes.get(r[1])?.label||lookup(r[1])[2]||p?.name||r[13]||lookup(r[1])[3]||r[1],showHabit?habit(r[4]):r[1],fieldTag(r[1],r[12])+txt(d.names[r[2]],r[2]),itemImage(r[1],p),risky(r[1],r[9]),r[1],[profile?.name||r[13]||lookup(r[1])[3]],showHabit)
  }
- if(t==='local')return recordBtn(i,r[1],r[4]||r[0],r[2])
+ if(t==='local')return recordBtn(i,r[1],r[4]||r[0],r[2],'',false,'',r[4]?[r[4],r[1]+' · '+r[0]]:null)
  if(t==='forms')return recordBtn(i,r[1],r[2].length+' 个上级 · '+(d.children.get(r[0])?.length||0)+' 个下级','FOODON:'+r[0])
  if(t==='food'){
   const [label,state]=foodLabel(r),energy=r[3]==null?'能量暂无数据':r[3]+' kcal / 100 g'
   const title=label&&state&&!label.includes(state)?label+' · '+state:label||r[1]
-  return recordBtn(i,title,label?r[1]+' · '+energy:energy,foodGroups[r[2]]+' · FDC '+r[0],helpingThumb(container.helpings,r[0]))
+  return recordBtn(i,title,label?r[1]+' · '+energy:energy,foodGroups[r[2]]+' · FDC '+r[0],helpingThumb(container.helpings,r[0]),false,'',label?[r[1],energy]:null)
  }
  if(t==='additives'){
   const note=kitchen.get(r[0])
   const thumb=recordStructureThumb(container.substances,r[0])
-  return note?recordBtn(i,note.name,note.question,r[0]+' · '+note.topic+' · 原理笔记',note.plate?image(note.plate):thumb):recordBtn(i,r[1]||r[2],r[1]?r[2]:funcs(r[3]),r[0],thumb)
+  return note?recordBtn(i,note.name,note.question,r[0]+' · '+note.topic+' · 原理笔记',note.plate?image(note.plate):thumb):recordBtn(i,r[1]||r[2],r[1]?r[2]:funcs(r[3]),r[0],thumb,false,'',r[1]&&r[2]?[r[2],funcs(r[3])]:null)
  }
  return recordBtn(i,r.name,r.part?r.part+' · '+(r.year==='2019'?'仅作香辛料和调味品':r.from):r.plate?'关联图鉴 · '+r.plate.name:r.example||'文件名目与观察笔记',r.year+' 年 · '+r.kind,'')
 }
@@ -263,12 +272,15 @@ export const inlineRecord=(d,tab,i)=>renderRow(d,tab,i).replace('data-act="recor
 const foodTerm=q=>{const p=plates.find(x=>[x.name,...x.alias.split(' ')].includes(q));return Object.hasOwn(foodKeys,q)?foodKeys[q]:foodKeys[p?.name]||p?.en||q}
 const quickPriority=['crops','med','additives','local','world','food','forms','guide','cn','codex','composition','gb','notices']
 export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
- const user=query.trim()
+ const raw=query.trim()
+ const user=originalName(raw)
  const isUS=tab==='food'||tab==='composition'
  const ndb=isUS&&/^ndb(?:\s*(?:no\.?|number))?[\s:#：-]*0*(\d{1,6})$/i.exec(user.normalize('NFKC'))
  const fdc=isUS&&/^(?:fdc(?:\s*id)?[\s:#：-]*)?(\d{6,7})$/i.exec(user.normalize('NFKC'))
  const term=fdc?fdc[1]:tab==='forms'?foodTerm(user):tab==='local'&&Object.hasOwn(localQueries,user)&&!d.idx.some(s=>s.includes(norm(user)))?localQueries[user]:user
  const q=searchKey(tab,term),hits=[],regional=regionalMatches(tab,user)
+ // Keep native-language datasets searchable in their own spelling as well.
+ const literal=raw!==user?searchKey(tab,raw):''
  const code=tab==='gb'&&/^([ns])(\d{1,4})$/i.exec(q)
  const exact=code&&code[1].toUpperCase()+code[2].padStart(code[1].toUpperCase()==='N'?3:4,'0')
  const translation=['food','composition','codex'].includes(tab)?foodTerm(user):''
@@ -281,7 +293,7 @@ export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
     if((!cat||cat===group)&&(!reg||reg===source)&&(ndb?referenceNumber(r[0])===ndb[1]:r[0]==='F'+fdc[1]))hits.push(i)
      continue
     }
-   if((!cat||cat===group)&&(!reg||reg===source)&&(exact?r[0]===exact:extraMatch(d,i,q,alt)||regional?.has(fromSource(tab,r)?.key)))hits.push(i)
+   if((!cat||cat===group)&&(!reg||reg===source)&&(exact?r[0]===exact:extraMatch(d,i,q,alt)||(literal&&extraMatch(d,i,literal,""))||regional?.has(fromSource(tab,r)?.key)))hits.push(i)
    continue
   }
   if(onlyNotes&&!(tab==='additives'?kitchen.has(r[0]):fieldNotes.has(r[tab==='crops'?0:1])))continue
@@ -291,7 +303,7 @@ export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
    if(referenceNumber(r[0])===ndb[1])hits.push(i)
   }else if(fdc){
    if(String(r[0])===fdc[1])hits.push(i)
-  }else if(!q||d.idx[i].includes(q)||(tab==='food'&&alt&&d.idx[i].includes(alt))||regional?.has(fromSource(tab,r)?.key))hits.push(i)
+  }else if(!q||d.idx[i].includes(q)||(literal&&d.idx[i].includes(literal))||(tab==='food'&&alt&&d.idx[i].includes(alt))||regional?.has(fromSource(tab,r)?.key))hits.push(i)
  }
  if(q||tab==='crops'||tab==='additives'){
   const rank=i=>{
@@ -314,7 +326,7 @@ export const collate=(tab,d,query,cat='',reg='',onlyNotes=false,occ=0)=>{
    }
    if(!q)return fieldNotes.has(sci)&&container.credits?.[assetKey(sci)]?0:linked?1:container.credits?.[assetKey(sci)]?3:4
    const primary=isBot?[sci,...(fieldNotes.get(sci)?.names.split(' ')||[]),...lookup(sci).slice(2),linked?.name,tab==='crops'?r[2]:r[12],tab==='crops'?r[3]:r[13]]:tab==='med'?[r.name]:tab==='additives'?[r[0],r[1],r[2]]:[r[1],r[0]]
-   if(primary.some(n=>n&&searchKey(tab,n)===q))return 0
+   if(primary.some(n=>n&&(searchKey(tab,n)===q||literal&&searchKey(tab,n)===literal)))return 0
    if(sci&&varieties[user]===sci||['food','forms'].includes(tab)&&searchKey(tab,r[1])===q+' food product')return 1
    if(linked)return 2
    if(primary.some(n=>n&&searchKey(tab,n).startsWith(q)))return 3
@@ -339,10 +351,10 @@ export async function quickResults(query,withCards,hasProfiles=false){
  if(el!==$('#quick'))return
  const valid=results.filter(t=>t&&!t.failed)
  const issues=results.some(t=>t?.failed)?'<small>部分名录未载入，可到全球名录重试。</small>':''
- if(!valid.length){el.innerHTML=medSearchNote(query,true)+issues+(withCards||hasProfiles?'':empty('暂时没找到相关记录','试试学名、英文或更短的名称。',btn('reset','查看全部','pill')));return}
+ if(!valid.length){el.innerHTML=medSearchNote(originalName(query.trim()),true)+issues+(withCards||hasProfiles?'':empty('暂时没找到相关记录','试试学名、英文或更短的名称。',btn('reset','查看全部','pill')));return}
  const chips=valid.map(({tab,hits})=>btn('extend:'+tab,tabs[tab]+' <b>'+amount(hits.length)+'</b> '+icon('ChevronRight',14),'pill')).join('')
  const preview=valid.filter(({tab})=>!(tab==='world'&&valid[0].tab==='crops'&&valid.length>2)).slice(0,3).map(({tab,d,hits})=>inlineRecord(d,tab,hits[0])).join('')
- el.innerHTML=medSearchNote(query,true)+'<div class="quickHead"><strong>'+icon('Globe2',17)+' 全球名录</strong>'+chips+'</div>'+issues+(withCards?'':'<div class="records quickRecords">'+preview+'</div>')
+ el.innerHTML=medSearchNote(originalName(query.trim()),true)+'<div class="quickHead"><strong>'+icon('Globe2',17)+' 全球名录</strong>'+chips+'</div>'+issues+(withCards?'':'<div class="records quickRecords">'+preview+'</div>')
 }
 export async function atlasResults(facets=false){
  const {tab,query,cat,reg,limit,notes,area,occ,geo}=atlas,el=$('#records')
@@ -358,7 +370,7 @@ export async function atlasResults(facets=false){
  const visible=tab==='med'?herbs.length:limit
  const hits=area===''?all:all.filter(idx=>d.rows[idx][8][occ].includes(+area))
  const reset=cat||reg!==''||area!==''||occ||query||notes?btn('resetAtlas','重置条件','textbutton'):''
- el.innerHTML=(tab==='med'?medSearchNote(query):'')+'<div class="resultsHeading"><span role="status">'+(term!==query?'同时按 “'+esc(term)+'” 检索 · ':'')+'找到 <b>'+amount(hits.length)+'</b> 条</span><div class="actions">'+(['crops','world','additives'].includes(tab)?'<button class="pill noteFilter '+(notes?'on':'')+'" aria-pressed="'+notes+'" data-act="onlyNotes">'+(tab==='additives'?icon('BookOpen',15)+' 原理笔记':icon('Wind',15)+' 风味笔记')+'</button>':'')+reset+'</div>'+'</div>'+(hits.length?'<div class="records">'+hits.slice(0,visible).map(i=>renderRow(d,tab,i)).join('')+'</div>'+(hits.length>visible?btn('moreAtlas','再看 '+Math.min(36,hits.length-limit)+' 条 '+icon('ChevronDown',16),'pill more'):''):empty('这个条件下还没找到','可以换用英文、学名或更短的关键词。',btn('resetAtlas','查看全部','pill')))
+ el.innerHTML=(tab==='med'?medSearchNote(originalName(query.trim())):'')+'<div class="resultsHeading"><span role="status">'+(term!==query?'同时按 “'+esc(term)+'” 检索 · ':'')+'找到 <b>'+amount(hits.length)+'</b> 条</span><div class="actions">'+(['crops','world','additives'].includes(tab)?'<button class="pill noteFilter '+(notes?'on':'')+'" aria-pressed="'+notes+'" data-act="onlyNotes">'+(tab==='additives'?icon('BookOpen',15)+' 原理笔记':icon('Wind',15)+' 风味笔记')+'</button>':'')+reset+'</div>'+'</div>'+(hits.length?'<div class="records">'+hits.slice(0,visible).map(i=>renderRow(d,tab,i)).join('')+'</div>'+(hits.length>visible?btn('moreAtlas','再看 '+Math.min(36,hits.length-limit)+' 条 '+icon('ChevronDown',16),'pill more'):''):empty('这个条件下还没找到','可以换用英文、学名或更短的关键词。',btn('resetAtlas','查看全部','pill')))
  }catch(err){console.error(err);if($('#records')===el)el.innerHTML=empty('名录暂时没有加载成功','请检查文件是否齐全，或稍后再试。',btn('retryAtlas','重新加载','pill'))}
 }
 export async function taxonIndex(p){const d=await data('world');return d.rows.findIndex(r=>r[1]===p.taxon)}

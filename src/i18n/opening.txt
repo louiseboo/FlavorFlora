@@ -1,0 +1,41 @@
+# Short navigation
+图鉴|Atlas|도감|図鑑
+名录|Index|목록|目録
+实验室|Lab|실험실|実験室
+天平|Balance|저울|天秤
+竞猜|Quiz|퀴즈|クイズ
+食趣园|FlavorFlora|FlavorFlora|FlavorFlora
+写给大人和孩子的植物食材图鉴，从香草、香辛料和蔬菜读起。看香菜如何开花结果，比一比种子的重量，找出一碗汤里的香气分子。懂得吃，也是一种高级的审美。|A botanical atlas for curious eaters of all ages. See coriander bloom, weigh seeds and find the molecules behind the aroma of a bowl of soup.|어른과 아이를 위한 식탁 위 식물 도감. 고수가 꽃을 피우는 과정을 보고, 씨앗 무게를 비교하고, 국 한 그릇의 향을 만드는 분자를 찾아보세요.|大人と子どものための食卓の植物図鑑。パクチーに花が咲く様子を観察し、種の重さを比べ、スープの香りを生む分子を探しましょう。
+# Covers
+柠檬皮|Lemon zest|레몬 껍질|レモンの皮
+拌沙拉挤了半只柠檬。|Half a lemon went into the salad.|샐러드에 레몬 반 개를 짰어요.|サラダにレモンを半分搾った。
+最香的那一层，还在案板上。|The best scent stayed on the board.|가장 향긋한 부분은 도마에 남았죠.|一番香るところは、まだまな板の上。
+有人会把香菜一根根挑走，|Some pick out every last leaf,|고수 잎은 하나하나 골라내면서도|パクチーの葉はきれいによけるのに、
+却喜欢咖喱里的芫荽籽。|yet love the seeds in a curry.|카레 속 고수 씨는 좋아하기도 해요.|カレーのコリアンダーは好き。
+切开一只红辣椒，|Slice open a red chili.|빨간 고추를 반으로 가르면|赤唐辛子を切ってみよう。
+最辣的地方藏在哪里？|Where does the heat hide?|가장 매운 곳은 어디일까요?|一番辛いのはどこだろう？
+一颗浅绿的小果子，|One little green pod travels|연둣빛 작은 열매 하나가|淡い緑の小さな実が、
+从印度茶杯走进北欧面包。|from Indian tea to Nordic bread.|인도의 차에서 북유럽의 빵으로.|インドの紅茶から北欧のパンへ。
+一颗果子从中间裂开，|One fruit splits open.|열매 하나가 반으로 갈라지면|ひとつの実が割れると、
+香料铺多了两样东西。|Two spices fall into our hands.|향신료 두 가지가 나옵니다.|香辛料がふたつ生まれる。
+一口咬下半颗草莓，|Bite a strawberry in half.|딸기 반쪽을 한입에 먹으면|イチゴを半分かじったら、
+你吃下了多少个果实？|How many fruits did you eat?|열매 몇 개를 먹은 걸까요?|果実をいくつ食べたことになる？
+巧克力的故事，|Chocolate begins with a tiny flower|초콜릿 이야기는 오래된 나무줄기에|チョコレートの物語は、
+始于老树干上的一朵小花。|on the trunk of an old tree.|핀 작은 꽃 한 송이에서 시작돼요.|古い幹に咲く小さな花から始まる。
+咖啡豆|Coffee beans|커피콩|コーヒー豆
+一颗果子里住着两颗豆。|Two beans share a single fruit,|열매 하나에 커피콩 두 알이|ひとつの実に、豆がふたつ。
+它们的平面原先贴在一起。|their flat sides pressed together.|납작한 면을 맞대고 자랍니다.|平らな面どうしを寄せ合って育つ。
+一片紫色的田，|A field of violet flowers.|보랏빛 꽃이 가득한 들판에서|一面に広がる紫の花。
+收成是一根根细细的红丝。|A harvest of fine red threads.|가느다란 붉은 실을 거둡니다.|収穫するのは、細い赤い糸。
+茶树|Tea plant|차나무|チャノキ
+同一片嫩叶，|How can one tender leaf|똑같은 찻잎 한 장이 어떻게|同じ一枚の若葉が、
+怎样做成绿茶或红茶？|become green tea or black tea?|녹차도 홍차도 될 수 있을까요?|どうして緑茶にも紅茶にもなるの？
+返回封面|Back to the cover|표지로 돌아가기|表紙に戻る
+# Foreword
+香菜和芫荽籽，闻起来为什么这么不像？|Why do coriander leaves and seeds smell so different?|고수 잎과 고수 씨는 왜 이렇게 향이 다를까요?|パクチーの葉とコリアンダーシードは、どうしてこんなに香りが違うのでしょう。
+一把鲜叶切开，有青草气。把香料罐里的芫荽籽轻轻压碎，闻到的却是温暖的柑橘香。它们长在同一株植物上。那颗圆圆的「籽」，其实还是一枚果实。|Chop a handful of leaves and you get the scent of cut grass. Gently crush a seed from the spice jar and there’s a warm hint of citrus. Both grew on the same plant. And that round little “seed” is actually a fruit.|생잎 한 줌을 썰면 풀 향이 납니다. 향신료 통에 담긴 고수 씨를 살짝 으깨면 따뜻한 감귤 향이 나지요. 둘은 한 포기에서 자랐어요. 동그란 그 ‘씨’는 사실 열매랍니다.|生の葉をひとつかみ刻むと、青草の匂いがします。スパイスの瓶から出した粒を軽くつぶせば、温かみのある柑橘の香り。どちらも同じ株に育ちます。しかも、あの丸い「種」は実は果実なのです。
+我做食品研发，最喜欢这样的时刻。一个再熟悉不过的味道，忽然有了新鲜的来历。|These are my favorite moments in food development. A taste I’ve known all my life suddenly has a story I’ve never heard.|식품을 연구하고 개발하면서 가장 좋아하는 순간입니다. 너무나 익숙한 맛에 문득 처음 듣는 이야기가 생기는 순간이요.|食品の研究開発をしていて、こんな瞬間が一番好きです。なじみ深い味に、ふと、知らなかった物語が見えてきます。
+小朋友可以从数一数八角的角开始。大人也可以试着说说，一碗汤里，哪一缕香气来自叶子，哪一缕来自种子。我们每天都要吃饭，都值得认识餐桌上的食物。|Children might start by counting the points on a star anise. Grown-ups can try picking out the scent of a leaf and the scent of a seed in a bowl of soup. We eat every day. We all deserve to know the food on our table.|아이들은 팔각의 뿔이 몇 개인지 세어 보세요. 어른들은 국 한 그릇에서 어떤 향이 잎에서 왔고 어떤 향이 씨에서 왔는지 이야기해 보세요. 매일 밥을 먹는 우리 모두에게 식탁 위 음식을 알아가는 시간은 소중합니다.|子どもは八角の角を数えるところから。大人は一杯のスープの、どの香りが葉から、どの香りが種から来たかを言葉にしてみてください。毎日食べるものだから、誰もが食卓の食べ物を知る楽しみを味わってほしいのです。
+愿我们都能尝出细微的差别，也说得出自己为什么喜欢这一口。|May we all taste the small differences and find the words for why we love a particular bite.|우리 모두 작은 맛의 차이를 느끼고, 이 한입이 왜 좋은지 말할 수 있으면 좋겠습니다.|小さな味の違いに気づき、なぜこのひと口が好きなのか、自分の言葉で語れますように。
+从香菜开始|Start with coriander|고수부터 보기|パクチーから始める
+看看标本桌|Visit the specimen table|표본대 보기|標本台を見る

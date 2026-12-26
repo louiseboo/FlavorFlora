@@ -1,0 +1,186 @@
+# Shared navigation and cover
+食材图鉴|Ingredient atlas|식재료 도감|食材図鑑
+全球名录|World index|세계 식재료 목록|世界の食材目録
+风味实验室|Flavor lab|풍미 실험실|風味の実験室
+种子天平|Seed balance|씨앗 저울|種の天秤
+猜猜我是谁|Ingredient quiz|식재료 퀴즈|食材クイズ
+我的收藏|Favorites|즐겨찾기|お気に入り
+卷首语|Foreword|머리말|はじめに
+写在卷首|Foreword|머리말|はじめに
+写给大人和孩子|For all ages|어른과 아이에게|大人と子どもへ
+卷首语 · 写给大人和孩子|Foreword · For all ages|머리말 · 어른과 아이에게|はじめに・大人と子どもへ
+食材故事|Ingredient stories|식재료 이야기|食材の物語
+食材总索引|Ingredient index|식재료 색인|食材総索引
+生长与取用|Growth and use|성장과 쓰임|生長と利用
+主导航|Main navigation|주 메뉴|メインナビゲーション
+食趣园，回到封面|食趣园 · FlavorFlora home|食趣园 · 플레이버플로라 첫 화면|食趣园・FlavorFlora の表紙へ
+FlavorFlora 首页|FlavorFlora home|플레이버플로라 첫 화면|FlavorFlora の表紙へ
+跳到主要内容|Skip to content|본문으로 건너뛰기|本文へ移動
+回到顶部|Back to top|맨 위로|ページの先頭へ
+回到封面|Back to the cover|표지로|表紙へ
+食趣园 FlavorFlora|FlavorFlora|FlavorFlora|FlavorFlora
+食物的前世今生|The lives of plants we eat|식탁 위 식물의 한살이|食卓の植物の一生
+懂得吃，也是一种高级的审美。|Knowing how to taste is an art in itself.|맛을 알아가는 일도 하나의 예술입니다.|味わいを知ることも、ひとつの美意識です。
+写给大人和孩子的餐桌植物图鉴。仅供科普，请勿据图采食。|A botanical atlas for all ages. Never use these images to decide what to pick or eat.|어른과 아이가 함께 읽는 식탁 위 식물 도감입니다. 사진만 보고 채집하거나 먹지 마세요.|大人と子どもが一緒に読む食卓の植物図鑑です。写真だけで判断して採取したり、食べたりしないでください。
+读故事|Read the story|이야기 읽기|物語を読む
+换一种|Next plant|다른 식물|次の植物
+换一种食材|Next plant|다른 식물 보기|次の植物を見る
+从籽看起|Start with the seed|씨앗부터 보기|種から見る
+看原株|View plant|식물 보기|植物を見る
+图版对照|Compare plates|도판 비교|図版を比較
+原料与制品|Ingredients and products|원료와 가공품|原料と加工品
+菌藻形态|Fungi and algae|균류와 조류|菌類と藻類
+# Finding and browsing
+搜索食材|Search ingredients|식재료 검색|食材を検索
+搜索|Search|검색|検索
+搜食材、风味或学名|Name, flavor or species|식재료, 풍미, 학명 검색|食材・風味・学名で検索
+食材分类|Ingredient categories|식재료 분류|食材の分類
+全部食材|All ingredients|모든 식재료|すべての食材
+全部|All|전체|すべて
+香草|Herbs|허브|ハーブ
+香辛料|Spices|향신료|スパイス
+蔬菜|Vegetables|채소|野菜
+水果|Fruit|과일|果物
+谷豆|Grains & pulses|곡물과 콩|穀類・豆類
+菌藻|Fungi & algae|버섯과 해조류|きのこ・藻類
+饮品|Drinks|음료|飲み物
+辅料|Other ingredients|부재료|副原料
+药食同源|Food & medicine|약식동원|薬食同源
+中美对照|China & US|중국·미국 비교|中国と米国の比較
+取用部位|Plant part|이용 부위|利用部位
+按取用部位筛选|Filter by plant part|이용 부위로 필터링|利用部位で絞り込む
+所有部位|All parts|모든 부위|すべての部位
+所有风味|All flavors|모든 풍미|すべての風味
+所有科属|All families|모든 과|すべての科
+细分部位|Specific part|세부 부위|部位の詳細
+看形态|Forms|형태|形態
+按形态|By form|형태별|形態別
+更多图版|More plates|도판 더 보기|その他の図版
+图版|Plate|도판|図版
+局部放大|Details|부분 확대|部分拡大
+显微镜|Microscope|현미경|顕微鏡
+CT 断层|CT slices|CT 단면|CT 断層像
+3D 标本|3D specimens|3D 표본|3D 標本
+原色|Original|원본 색상|原色
+柔光|Soft light|부드러운 빛|ソフト光
+原色预览，关闭时使用柔光|Original colors · Soft light when off|원본 색상 · 끄면 부드러운 빛|原色で表示・オフでソフト光
+在图鉴照片和原色之间切换|Switch between print and original colors|도감 색상과 원본 색상 전환|図鑑の色と原色を切り替える
+标本桌|Specimens|표본대|標本台
+随机逛逛|Random|무작위 보기|おまかせ
+筛选|Filter|필터|絞り込み
+清空条件|Clear filters|필터 지우기|絞り込みを解除
+清空|Clear|비우기|クリア
+加载更多|Load more|더 보기|もっと見る
+重新加载|Try again|다시 불러오기|再読み込み
+重新载入|Reload|다시 불러오기|再読み込み
+继续逛逛|Keep exploring|계속 둘러보기|探索を続ける
+去看食材图鉴|Explore the atlas|식재료 도감 보기|食材図鑑を見る
+回到全部|Show all|전체 보기|すべて表示
+好奇更多食材？|What else is on the table?|다른 식재료도 궁금한가요?|ほかの食材も見てみませんか？
+全球分布|Distribution|세계 분포|世界の分布
+分布地图|Distribution map|분포 지도|分布地図
+食药物质选录|China’s food and medicine list|중국 식약물질 목록|中国の食薬物質一覧
+作物|Crops|작물|作物
+植物|Plants|식물|植物
+营养|Nutrition|영양|栄養
+分类|Classification|분류|分類
+食药|Food & medicine|식약물질|食薬物質
+# Reader
+收藏|Save|저장|保存
+取消收藏|Remove from favorites|즐겨찾기 해제|お気に入りから削除
+已收藏|Saved|저장됨|保存済み
+还没有收藏的食材|No favorites yet|저장한 식재료가 없어요|お気に入りはまだありません
+收藏保存在这个浏览器里。|Your favorites are saved in this browser.|즐겨찾기는 이 브라우저에 저장됩니다.|お気に入りはこのブラウザに保存されます。
+点图鉴里的小爱心，也能收藏全球名录里的记录。|Tap a heart in the atlas or bookmark a record in the world index.|도감의 하트나 세계 식재료 목록의 책갈피를 눌러 저장해 보세요.|図鑑のハートや世界の食材目録のしおりを押すと保存できます。
+食材详卡|Ingredient profiles|식재료 상세 정보|食材の詳細
+名录记录|Index records|목록 기록|目録の記録
+关闭|Close|닫기|閉じる
+关闭大图|Close image|확대 이미지 닫기|拡大画像を閉じる
+放大图片|Enlarge image|이미지 확대|画像を拡大
+上一张|Previous image|이전 이미지|前の画像
+下一张|Next image|다음 이미지|次の画像
+上一步|Previous step|이전 단계|前の段階
+下一步|Next step|다음 단계|次の段階
+上一页|Previous page|이전 페이지|前のページ
+下一页|Next page|다음 페이지|次のページ
+返回|Back|뒤로|戻る
+复制链接|Copy link|링크 복사|リンクをコピー
+已复制|Copied|복사됨|コピーしました
+图像来源与许可|Image credits & licenses|이미지 출처와 라이선스|画像の出典とライセンス
+资料来源|Sources|자료 출처|出典
+关于与资料来源|About and sources|소개 및 자료 출처|この図鑑について・出典
+勘误与建议|Corrections & feedback|오류 제보와 제안|訂正とご意見
+在 GitHub 上查看食趣园|View FlavorFlora on GitHub|GitHub에서 FlavorFlora 보기|GitHub で FlavorFlora を見る
+查看食趣园开源项目（在新窗口打开）|View the project on GitHub (opens in a new tab)|GitHub에서 프로젝트 보기 (새 탭에서 열림)|GitHub でプロジェクトを見る（新しいタブで開く）
+拍摄|Photo|촬영|撮影
+摄影|Photo by|사진|撮影
+转为 WebP|Converted to WebP|WebP로 변환|WebP に変換
+缩放、转 WebP|Resized and converted to WebP|크기 조정 후 WebP로 변환|サイズ変更、WebP に変換
+名称|Name|이름|名称
+学名|Scientific name|학명|学名
+别名|Other names|다른 이름|別名
+风味|Flavor|풍미|風味
+香气|Aroma|향|香り
+味道|Taste|맛|味
+口感|Texture|식감|食感
+食用部位|Parts used|먹는 부위|食用部位
+风味分子|Flavor molecules|풍미 분자|風味分子
+风味轮|Flavor wheel|풍미 휠|風味の輪
+前世今生|Origins & history|기원과 역사|起源と歴史
+种子|Seed|씨앗|種子
+原株|Plant|식물 전체|植物全体
+花|Flower|꽃|花
+叶|Leaf|잎|葉
+茎|Stem|줄기|茎
+根|Root|뿌리|根
+果实|Fruit|열매|果実
+根与地下茎|Roots & rhizomes|뿌리와 땅속줄기|根と地下茎
+茎与芽|Stems & shoots|줄기와 새싹|茎と芽
+果实与皮|Fruits & peel|열매와 껍질|果実と果皮
+籽与仁|Seeds & kernels|씨앗과 알맹이|種子と仁
+树皮与树液|Bark & sap|나무껍질과 수액|樹皮と樹液
+籽与核|Seeds & pits|씨앗과 씨핵|種子と核
+芽与幼苗|Shoots & seedlings|새싹과 어린 모|芽と苗
+茎叶|Stems & leaves|줄기와 잎|茎と葉
+花与花序|Flowers & clusters|꽃과 꽃차례|花と花序
+鲜品|Fresh|생것|生鮮
+干品|Dried|건조물|乾燥品
+加工品|Processed|가공품|加工品
+粉末|Powder|가루|粉末
+研磨|Ground|분말|粉砕
+形态|Form|형태|形態
+鲜叶|Fresh leaves|생잎|生葉
+幼苗|Seedling|어린 모|苗
+花序|Inflorescence|꽃차례|花序
+香气与味道|Aroma & taste|향과 맛|香りと味
+清新|Fresh|산뜻한 향|爽やか
+柑橘|Citrus|감귤 향|柑橘
+花香|Floral|꽃향기|花の香り
+青草|Grassy|풀 향|青草の香り
+辛辣|Pungent|매운맛|辛味
+果香|Fruity|과일 향|果実の香り
+木质|Woody|나무 향|木の香り
+温暖|Warm|따뜻한 향|温かみ
+清凉|Cooling|청량감|清涼感
+甘甜|Sweet|단맛|甘味
+# Index and laboratory
+作物用途|Crop uses|작물의 쓰임|作物の用途
+食用植物|Food plants|식용 식물|食用植物
+中文成分|Taiwan food composition|대만 식품 성분|台湾の食品成分
+美国成分|US food composition|미국 식품 성분|米国の食品成分
+食物分类|Food classes|식품 분류|食品分類
+辅料索引|Additives|첨가물 색인|添加物索引
+看籽猜食材|Seeds|씨앗 맞히기|種を当てる
+认认这片叶|Leaves|잎 맞히기|葉を当てる
+我是谁？|Clues|단서로 맞히기|ヒントで当てる
+每轮五题，答完就能翻开背后的食物故事。|Five questions per round. Discover the story behind each answer.|한 번에 다섯 문제씩, 답을 고르면 식재료에 얽힌 이야기가 펼쳐집니다.|1 回 5 問。答えを選ぶと、食材にまつわる物語が読めます。
+这些籽粒或果实来自谁？|Which plant do these seeds or fruits come from?|이 씨앗이나 열매는 어떤 식물에서 나왔을까요?|この種や実は何の植物のものでしょう？
+你认识这片叶吗？|Can you identify this leaf?|어떤 식물의 잎일까요?|これは何の葉でしょう？
+线索指向哪种食材？|Which ingredient fits the clues?|단서에 맞는 식재료는 무엇일까요?|ヒントに合う食材は何でしょう？
+猜对了！|That’s right!|정답입니다!|正解です！
+下一题|Next question|다음 문제|次の問題
+再来一轮|Play again|다시 도전|もう一度
+换一组|New pair|다른 조합|組み合わせを変える
+帮我配平|Balance it|균형 맞추기|釣り合わせる
+左边轻了，再加一些|Add a few more on the left|왼쪽에 조금 더 올려 보세요|左にもう少し足しましょう
+左边重了，减去一些|Take a few off the left|왼쪽에서 조금 덜어 보세요|左から少し減らしましょう

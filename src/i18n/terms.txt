@@ -1,0 +1,588 @@
+温辛|Warm spice|따뜻한 향신향|温かい辛味
+辛热|Hot|화끈함|熱い辛味
+草香|Grassy|풀 향|草の香り
+淡蒜|Mild garlic|은은한 마늘|ほのかなニンニク
+烤甜|Toasted sugar|구운 단맛|焼いた甘さ
+微甜|Slightly sweet|약한 단맛|ほのかな甘味
+辛暖|Warming|따뜻한 매운맛|温まる辛味
+烟熏|Smoky|훈연 향|スモーキー
+茴香|Anise|회향|アニス
+微辛|Mild heat|약한 매운맛|軽い辛味
+树脂|Resin|수지 향|樹脂
+酸香|Tangy|새콤한 향|甘酸っぱい香り
+焦糖|Caramel|캐러멜|カラメル
+涩感|Astringent|떫은맛|渋み
+辛甜|Sweet spice|달고 알싸함|甘いスパイス
+松脂|Pine resin|송진|松脂
+油香|Rich|기름진 향|油の香り
+橘香|Mandarin|귤 향|ミカン
+酸|Sour|신맛|酸味
+清辛|Fresh spice|산뜻한 매운맛|爽やかな辛味
+芥辛|Mustardy|겨자의 매운맛|カラシの辛味
+回甜|Sweet finish|단맛의 여운|甘い余韻
+樟木|Camphorwood|녹나무|クスノキ
+辛苦|Bitter spice|쓰고 매운맛|苦辛い
+蜂蜜|Honey|꿀|蜂蜜
+清脆|Crisp|아삭함|歯切れよい
+葱香|Onion|파 향|ネギの香り
+鲜辛|Fresh heat|산뜻한 매운맛|鮮烈な辛味
+蒜香|Garlic|마늘 향|ニンニク
+芹香|Celery|셀러리 향|セロリ
+清苦|Lightly bitter|쌉쌀함|淡い苦味
+根皮|Root bark|뿌리껍질|根皮
+蒜气|Garlicky|마늘 냄새|ニンニクの香り
+辛|Pungent|알싸함|辛味
+苦|Bitter|쓴맛|苦味
+蜜糖|Honeyed|꿀맛|蜂蜜の甘さ
+甜苦|Bittersweet|달고 쌉쌀함|ほろ苦い甘さ
+干莓|Dried berry|건조 베리|乾燥ベリー
+酸涩|Tart and dry|시고 떫은맛|酸味と渋み
+淀粉|Starchy|전분질|デンプン質
+收敛|Drying|수렴감|収れん
+标本观察|Specimen study|표본 관찰|標本観察
+勿试食|Do not taste|시식 금지|試食禁止
+熟果|Ripe fruit|익은 열매|熟果
+强苦|Intensely bitter|강한 쓴맛|強い苦味
+草木|Green|풀과 나무|草木
+咸鲜|Savory|짭짤한 감칠맛|塩味とうま味
+滑润|Silky|매끄러움|なめらか
+根香|Rooty|뿌리 향|根の香り
+苦辛|Bitter pungency|쓰고 알싸함|苦味と辛味
+微酸|Lightly tart|약한 신맛|ほのかな酸味
+果脯|Preserved fruit|과일절임|砂糖漬け
+土香|Earthy|흙 향|土の香り
+回甘|Lingering sweetness|달큰한 여운|甘い後味
+蜜香|Honey aroma|꿀 향|蜜の香り
+梨香|Pear|배 향|ナシの香り
+草药|Herbal|약초 향|薬草
+辛凉|Cooling spice|알싸한 청량감|涼しい辛味
+青香|Fresh green|풋향|青い香り
+樟香|Camphoraceous|장뇌 향|樟脳の香り
+青叶|Green leaf|푸른잎|青葉
+清酸|Bright acidity|산뜻한 신맛|爽やかな酸味
+苦杏仁气|Bitter almond|쓴아몬드 향|ビターアーモンド
+青茄|Green eggplant|풋가지|青ナス
+甜香|Sweet scent|단 향|甘い香り
+花蜜|Nectar|꽃꿀|花蜜
+奶香|Creamy|우유 향|ミルキー
+紫罗兰|Violet|제비꽃|スミレ
+淡甜|Mild sweetness|은은한 단맛|淡い甘味
+夜花|Night bloom|밤꽃 향|夜の花
+自然史|Natural history|자연사|自然史
+根部|Roots|뿌리|根
+同属对照|Same genus|같은 속 비교|同属比較
+油润|Oily|기름진 질감|油のこく
+红莓|Red berry|붉은 베리|赤いベリー
+油籽|Oilseed|기름종자|油糧種子
+黏滑|Slippery|미끈함|ぬめり
+豆蔻|Cardamom|카다멈|カルダモン
+史料|History|역사 기록|史料
+脆嫩|Crisp and tender|아삭하고 부드러움|やわらかく歯切れよい
+青柑|Green citrus|풋귤|青ミカン
+柚皮|Pomelo peel|포멜로 껍질|ブンタンの皮
+弹韧|Chewy|쫄깃함|弾力
+果柄|Fruit stalk|열매자루|果柄
+籽实|Seeds|씨앗|種実
+果苦|Bitter fruit|쓴 과일|果実の苦味
+淡木香|Lightly woody|은은한 나무 향|ほのかな木の香り
+复水|Rehydrated|불림|水戻し
+菌香|Mushroom|버섯 향|キノコの香り
+粉质|Mealy|분질|粉質
+茶香|Tea|차 향|茶の香り
+甜|Sweet|단맛|甘味
+黏韧|Sticky chew|찰기|粘りと弾力
+稠滑|Thick and smooth|걸쭉하고 매끈함|とろみ
+水草|Aquatic herb|수초|水草
+酸果|Tart fruit|신 과일|酸っぱい果実
+葱蒜|Allium|파와 마늘|ネギとニンニク
+辛烈|Fiery|강한 매운맛|強い辛味
+咸辣|Salty heat|짭짤하고 매움|塩辛い
+青苹果|Green apple|풋사과|青リンゴ
+烤椒|Roasted pepper|구운 고추|焼き唐辛子
+薰衣草|Lavender|라벤더|ラベンダー
+粉糯|Soft and mealy|포슬포슬함|ほくほく
+纤维感|Fibrous|섬유질|繊維質
+气微|Faint|옅은 향|香りは弱い
+膨松|Airy|폭신함|ふんわり
+鲜甜|Fresh sweetness|달큰한 감칠맛|うま味と甘味
+淡蜜|Light honey|연한 꿀 향|淡い蜜
+滑稠|Smooth and thick|매끈한 농도|とろり
+种名辨析|Species names|종명 구별|種名の識別
+原料辨析|Identification|원료 구별|原料の識別
+灼辣|Burning|타는 듯한 매운맛|焼ける辛味
+清香|Delicate|맑은 향|清らかな香り
+松针|Pine needles|솔잎|松葉
+麻|Numbing|얼얼함|しびれ
+黏稠|Viscous|점성|粘り
+微醋香|Light vinegar|약한 식초 향|ほのかな酢
+膨胀|Swelling|팽창|膨張
+辛冲|Sharp heat|톡 쏘는 매운맛|鋭い辛味
+芥辣|Mustard heat|겨자 맛|カラシの刺激
+椰香|Coconut|코코넛 향|ココナッツ
+酥脆|Crunchy|바삭함|サクサク
+微咸|Slightly salty|약한 짠맛|薄い塩味
+米香|Rice|쌀 향|米の香り
+红椒|Red pepper|홍고추|赤い唐辛子
+甜辣|Sweet heat|달고 매움|甘辛い
+米酒|Rice wine|쌀술|米酒
+咸甜|Salty sweet|단짠|甘塩っぱい
+咸辛|Salty spice|짭짤하고 알싸함|塩味と辛味
+微辣|Mild heat|약간 매움|ピリ辛
+辛咸|Spicy and salty|맵고 짭짤함|辛味と塩味
+烤麦|Toasted grain|구운 곡물|炒り麦
+松脆|Crisp|바삭함|軽い歯ざわり
+酒香|Wine like|술 향|酒の香り
+奶甜|Sweet milk|달콤한 우유|ミルクの甘味
+滑嫩|Silky tender|부드럽고 매끈함|つるん
+青菜|Greens|푸른 채소|青菜
+微鲜|Mild umami|약한 감칠맛|ほのかなうま味
+脆爽|Crisp|아삭함|シャキシャキ
+果酸|Fruit acidity|과일 산미|果実の酸味
+热带果香|Tropical fruit|열대과일 향|南国の果実
+麦香|Grain|밀 향|麦の香り
+清青|Light green|연한 풋향|淡い青さ
+青鲜|Fresh greens|풋풋함|青々しい
+海风|Sea breeze|바닷바람|潮風
+清爽|Refreshing|산뜻함|爽やか
+轻辛|Gentle heat|가벼운 매운맛|軽い辛味
+酱香|Savory sauce|장 향|醤の香り
+柚香|Pomelo|포멜로 향|ブンタンの香り
+栗香|Chestnut|밤 향|栗の香り
+汤鲜|Brothy|육수 감칠맛|だしのうま味
+滑韧|Slippery chew|매끈한 탄력|つるりとした弾力
+坚果香|Nutty|견과류 향|ナッツの香り
+油脂|Fatty|유지|油脂
+烤香|Roasted|구운 향|焼き香
+涩|Astringent|떫음|渋い
+咸香|Salty savory|고소하고 짭짤함|塩気と香ばしさ
+香芋|Taro|토란 향|タロイモ
+微碱|Slightly alkaline|약한 알칼리성|弱アルカリ
+咸|Salty|짠맛|塩味
+滑|Slick|미끈함|滑らか
+刺感|Prickly|따끔함|チクチク
+香辛|Spiced|향신료 향|スパイス
+柔滑|Silky|부드러움|なめらか
+细滑|Fine and smooth|곱고 매끈함|きめ細かい
+气泡|Fizzy|기포|泡
+海味|Marine|바다 맛|磯の味
+绵密|Dense|조밀함|きめが詰まる
+曲香|Koji|누룩 향|麹の香り
+酯香|Estery|에스터 향|エステル香
+薯香|Tuber|감자류 향|芋の香り
+焙烤|Baked|구움|焼き上げ
+辛感|Pungency|매운 감각|刺激
+蔗香|Sugarcane|사탕수수 향|サトウキビの香り
+杏仁|Almond|아몬드|アーモンド
+果干|Dried fruit|건과일|ドライフルーツ
+橙皮|Orange peel|오렌지 껍질|オレンジピール
+莓果|Berries|베리류|ベリー
+熟糖|Cooked sugar|졸인 설탕|煮詰めた砂糖
+青柠|Lime|라임|ライム
+核仁香|Nut kernel|견과 속살 향|仁の香り
+甜润|Mellow sweetness|부드러운 단맛|まろやかな甘味
+桃香|Peach|복숭아 향|モモの香り
+果干香|Dried fruit|건과일 향|ドライフルーツの香り
+蕉香|Banana|바나나 향|バナナの香り
+绵甜|Soft sweetness|포근한 단맛|柔らかな甘さ
+浓果香|Rich fruit|진한 과일 향|濃い果実の香り
+根菜香|Root vegetable|뿌리채소 향|根菜の香り
+复合果香|Mixed fruit|복합 과일 향|複合的な果実香
+柑橘香|Citrus|감귤 향|柑橘の香り
+菜香|Vegetal|채소 향|野菜の香り
+焦香|Browned|그을린 향|焦がし香
+鲜|Fresh|신선함|生
+浓郁|Rich|진함|濃厚
+软糯|Soft and sticky|말랑한 찰기|もっちり
+弹|Springy|탄력|弾力
+脆|Crisp|바삭함|歯切れよい
+葱蒜香|Allium|파와 마늘 향|ネギとニンニクの香り
+辣|Hot|매운맛|辛い
+蔬香|Vegetable|채소 향|野菜の香り
+粉感|Powdery|가루감|粉っぽさ
+轻脆|Light crunch|가벼운 바삭함|軽い歯ごたえ
+粉香|Floury|가루 향|粉の香り
+微焦|Light char|약한 탄 향|軽い焦げ
+淡咸|Mild salt|은은한 짠맛|薄塩
+焦甜|Caramelized|눌은 단맛|焦がした甘さ
+谷物香|Cereal|곡물 향|穀物の香り
+烘烤香|Toasty|구운 향|香ばしさ
+焦糖香|Caramel|캐러멜 향|カラメル香
+青叶香|Green leaves|푸른잎 향|青葉の香り
+油脂香|Fatty aroma|기름 향|油脂の香り
+草气|Grassy|풋내|草の匂い
+青叶气|Leafy|풋잎 냄새|青葉の匂い
+清鲜|Clean|깔끔한 감칠맛|すっきりしたうま味
+坚果口感|Nut texture|견과 식감|ナッツの食感
+芥末气|Mustard|겨자 향|カラシの香り
+乳香|Milky|우유 향|乳の香り
+蔗甜|Cane sweetness|사탕수수 단맛|サトウキビの甘味
+果香对照|Fruit comparison|과일 향 비교|果実香の比較
+酸甜对照|Sweetness and acidity|산미와 단맛 비교|酸味と甘味の比較
+奶油香|Cream|크림 향|クリームの香り
+树脂香|Resin|수지 향|樹脂香
+核桃香|Walnut|호두 향|クルミの香り
+辨识档案|Identification|식별 자료|識別資料
+勿试吃|Do not taste|시식 금지|試食禁止
+有毒风险|Toxicity risk|독성 위험|毒性のリスク
+禁止试吃|Do not sample|시식 금지|試食厳禁
+榛果香|Hazelnut|헤이즐넛 향|ヘーゼルナッツ
+酸爽|Brisk acidity|상큼한 신맛|爽快な酸味
+牧草|Forage|목초|牧草
+地下茎|Underground stem|땅속줄기|地下茎
+攀缘|Climbing|덩굴성|つる性
+三出复叶|Trifoliate|세 잎 겹잎|三出複葉
+红花|Red flower|붉은 꽃|赤い花
+扁荚|Flat pod|납작한 꼬투리|平たいさや
+观赏花|Ornamental|관상용 꽃|観賞花
+禁止食用|Do not eat|식용 금지|食用禁止
+干豆香|Dry beans|말린 콩 향|乾燥豆の香り
+苦味|Bitterness|쓴맛|苦味
+质实|Firm|단단함|硬質
+刺毛|Bristles|가시털|刺毛
+切勿触摸|Do not touch|접촉 금지|触らないでください
+发酵香|Fermented|발효 향|発酵香
+小花|Small flower|작은 꽃|小花
+细荚|Slender pod|가는 꼬투리|細いさや
+烤坚果香|Toasted nuts|볶은 견과 향|ローストナッツ
+豆类|Legumes|콩류|豆類
+地被|Ground cover|땅덮개식물|地被植物
+油料|Oil crop|유지작물|油糧作物
+地下果|Underground fruit|땅속열매|地下果
+细糯|Fine and sticky|고운 찰기|細かな粘り
+地方采收|Local harvest|지역 수확|地域の収穫
+二回羽状复叶|Bipinnate|두 번 깃꼴겹잎|二回羽状複葉
+种源差异|Seed provenance|종자 출처 차이|種子の由来
+嫩脆|Tender crunch|연한 아삭함|みずみずしい歯ざわり
+野生近缘种|Wild relative|야생 근연종|野生近縁種
+种质观察|Germplasm|유전자원 관찰|遺伝資源の観察
+豆汤|Bean soup|콩국|豆のスープ
+细泥|Purée|퓌레|ペースト
+果荚粉|Pod meal|꼬투리 가루|さやの粉
+多年生|Perennial|여러해살이|多年生
+地方豆种|Local bean|지역 콩|在来豆
+地中海|Mediterranean|지중해|地中海
+试验样品|Test sample|시험 시료|試験試料
+异名|Synonym|이명|異名
+硬实|Hard seed|경실|硬実
+种皮|Seed coat|씨껍질|種皮
+熟甜|Ripe sweetness|익은 단맛|熟した甘味
+瓜香|Melon|멜론 향|ウリの香り
+细粒|Fine grain|잔알|細粒
+叶香|Leaf aroma|잎 향|葉の香り
+鲜豆|Fresh beans|풋콩|生豆
+烘香|Toasted|볶은 향|焙煎香
+浓甜|Intense sweetness|진한 단맛|濃い甘味
+有毒部位|Toxic parts|유독 부위|有毒部位
+籽香|Seed aroma|씨앗 향|種の香り
+硬籽|Hard seeds|단단한 씨|硬い種
+豆荚|Bean pod|콩깍지|豆のさや
+杯测|Cupping|커핑|カッピング
+烘焙|Roasting|로스팅|焙煎
+柔甜|Gentle sweetness|부드러운 단맛|優しい甘さ
+醇厚|Full bodied|풍부한 맛|コク
+果序|Fruit cluster|열매송이|果序
+纤维|Fiber|섬유|繊維
+球果|Cone|구과|球果
+裸子|Naked seed|겉씨|裸子
+圆锥花序|Panicle|원추꽃차례|円錐花序
+禾草|Grass|벼과풀|イネ科の草
+漂流|Water dispersal|표류|漂流
+香脆|Fragrant crunch|바삭하고 고소함|香ばしく軽快
+籽油|Seed oil|씨앗기름|種子油
+棉纤维|Cotton fiber|면섬유|綿繊維
+果甜|Fruit sweetness|과일 단맛|果実の甘味
+多汁|Juicy|과즙이 풍부함|多汁
+湿地|Wetland|습지|湿地
+羽叶|Pinnate leaf|깃꼴잎|羽状葉
+荚果|Legume|꼬투리|豆果
+蜜甜|Honey sweet|꿀처럼 달콤함|蜜の甘味
+蒴果|Capsule|삭과|蒴果
+掌状叶|Palmate leaf|손바닥잎|掌状葉
+种仁|Kernel|알맹이|種仁
+粗粒|Coarse|굵은 입자|粗粒
+松脂香|Pine resin|송진 향|松脂の香り
+柔润|Silky|부드럽고 촉촉함|しっとり
+松香|Resinous|수지 향|樹脂の香り
+杏香|Apricot|살구 향|アンズの香り
+烤坚果|Toasted nuts|볶은 견과 향|煎ったナッツ
+臭花|Pungent flowers|악취가 나는 꽃|臭気のある花
+红果|Red fruit|붉은 열매|赤い実
+红色假种皮|Red aril|붉은 가종피|赤い仮種皮
+有嚼劲|Chewy|쫄깃함|歯ごたえ
+卷荚|Curled pods|말린 꼬투리|巻いたさや
+甜软|Soft & sweet|달고 부드러움|甘く柔らかい
+褐籽|Brown seeds|갈색 씨|褐色の種
+长荚|Long pods|긴 꼬투리|長いさや
+古作物|Ancient crop|고대 작물|古代作物
+宽荚|Broad pods|넓은 꼬투리|幅広のさや
+裸子植物|Gymnosperm|겉씨식물|裸子植物
+有毒|Toxic|독성|有毒
+强烈气味|Strong odour|강한 냄새|強いにおい
+带翅果|Winged fruit|날개 달린 열매|翼果
+细叶|Fine leaved|가는 잎|細い葉
+青籽|Green seeds|녹색 씨|緑の種
+苦甜差异|Bitter or sweet|쓴맛과 단맛의 차이|苦味と甘味の違い
+红褐荚|Russet pods|적갈색 꼬투리|赤褐色のさや
+辛气|Pungent aroma|매운 향|刺激臭
+紫花|Purple flowers|보라색 꽃|紫の花
+乳汁|Latex|유액|乳液
+烟香|Smoky|훈연 향|燻香
+阔荚|Wide pods|너른 꼬투리|広いさや
+深褐色|Dark brown|짙은 갈색|暗褐色
+香草气|Herbal|허브 향|ハーブの香り
+扭荚|Twisted pods|꼬인 꼬투리|ねじれたさや
+野生种质|Wild germplasm|야생 유전자원|野生遺伝資源
+三出叶|Trifoliate|세출엽|三出複葉
+浓稠|Thick|걸쭉함|とろみ
+黄色种粉|Yellow seed flour|노란 씨 가루|黄色の種子粉
+种脂|Seed fat|종자 지방|種子脂肪
+增稠|Thickening|점도 증가|増粘
+浓润|Rich & smooth|진하고 부드러움|濃厚で滑らか
+淡香|Delicate scent|은은한 향|淡い香り
+狭叶|Narrow leaves|좁은 잎|細長い葉
+卷须|Tendrils|덩굴손|巻きひげ
+叶饮|Leaf infusion|잎차|葉のお茶
+浸提|Extraction|침출|浸出
+种子油|Seed oil|종자유|種子油
+绵软|Tender|포슬포슬함|ふんわり
+糖甜|Sugary|설탕 단맛|砂糖の甘味
+辨名|Name check|이름 구별|名称の識別
+岛屿植物|Island flora|섬 식물|島の植物
+研究样品|Research sample|연구용 시료|研究試料
+颗粒感|Grainy|알갱이 식감|粒感
+油料研究|Oil crop research|유지 작물 연구|油糧研究
+坚果感|Nutty|견과류의 풍미|ナッツ感
+凝脂|Solid fat|굳은 지방|固形脂
+橙黄果肉|Orange flesh|주황색 과육|橙色の果肉
+代茶史|Tea substitute|차 대용의 역사|代用茶の歴史
+辨识|Identification|구별|見分け方
+有毒植物|Toxic plant|유독 식물|有毒植物
+甜熟|Ripe & sweet|잘 익은 단맛|熟した甘味
+多籽|Many seeds|씨가 많음|多種子
+受管制|Regulated|규제 대상|規制対象
+勿食|Do not eat|섭취 금지|食用不可
+焙烤香|Toasted|볶은 향|焙煎香
+细花香|Fine floral|섬세한 꽃향|繊細な花の香り
+烘焙香|Baked|구운 향|焼き香
+熟果香|Ripe fruit|잘 익은 과일 향|熟果の香り
+青果香|Green fruit|풋과일 향|青い果実の香り
+苦味警示|Bitterness warning|쓴맛 주의|苦味に注意
+中链脂肪酸|Medium-chain fatty acids|중쇄지방산|中鎖脂肪酸
+精炼油|Refined oil|정제유|精製油
+风险辨识|Hazard ID|위험 식별|危険性の識別
+粉甜|Starchy sweetness|분질의 단맛|ほくほくした甘味
+果肉油|Pulp oil|과육유|果肉油
+高酸|High acidity|높은 산미|高い酸味
+浆果香|Berry scent|베리 향|ベリーの香り
+植物辨识|Plant ID|식물 식별|植物の識別
+深色浆果|Dark berries|짙은 베리류|濃色のベリー
+草木香|Green & woody|풀과 나무 향|草木の香り
+花甜|Floral sweetness|꽃의 단맛|花の甘味
+薄荷属|Mentha|박하속|ハッカ属
+杂交种|Hybrid|교잡종|交雑種
+强酸|Sharply sour|강한 신맛|強い酸味
+浆果感|Berry-like|베리 느낌|ベリー感
+果浆|Fruit purée|과일 퓌레|果実ピュレ
+竹汁|Bamboo sap|대나무 수액|竹の樹液
+柑橘类|Citrus fruits|감귤류|柑橘類
+籽多|Seedy|많은 씨|種が多い
+肉厚|Thick flesh|두꺼운 과육|肉厚
+脂香|Fatty aroma|지방의 고소한 향|油脂の香り
+绵厚|Full-bodied|묵직한 질감|厚みのあるコク
+丁香香|Clove|정향 향|クローブの香り
+清冽|Cool & clear|맑고 시원함|清涼感
+皮涩|Astringent skin|껍질의 떫은맛|皮の渋味
+脂润|Unctuous|기름지고 매끄러움|油のコク
+果涩|Astringent fruit|과일의 떫은맛|果実の渋味
+海盐味|Sea salt|바닷소금 맛|海塩味
+深色果香|Dark fruit|짙은 과일 향|濃色果実の香り
+识别|Recognition|식별|識別
+易融|Melts easily|쉽게 녹음|溶けやすい
+液态蜡|Liquid wax|액상 왁스|液状ワックス
+非食用|Not for food|식용 아님|非食用
+鲜酸|Fresh tartness|상큼한 신맛|爽やかな酸味
+青酸|Green tartness|풋산미|青い酸味
+工业油料|Industrial oil crop|공업용 유지 작물|工業用油糧
+单宁|Tannins|탄닌|タンニン
+酸浓|Deeply sour|짙은 신맛|濃い酸味
+紫果香|Purple fruit|자색 과일 향|紫の果実香
+深色果|Dark fruit|짙은 열매|濃色の果実
+浆果|Berry|베리류|ベリー
+酸厚|Rounded acidity|두터운 산미|厚みのある酸味
+枣甜|Jujube sweetness|대추의 단맛|ナツメの甘味
+林产|Forest product|임산물|林産物
+菠萝香|Pineapple|파인애플 향|パイナップル香
+熟香|Cooked aroma|익힌 향|加熱香
+浓香|Intense aroma|진한 향|濃厚な香り
+明酸|Bright acidity|산뜻한 산미|鮮やかな酸味
+果调|Fruity note|과일 느낌|フルーティー
+甜果香|Sweet fruit|달콤한 과일 향|甘い果実香
+乳汁有毒|Toxic latex|유독한 유액|有毒な乳液
+林果|Forest fruit|임산 과일|森の果実
+植物档案|Botanical record|식물 기록|植物記録
+果脂|Fruit fat|과실 지방|果実脂
+稠润|Viscous|걸쭉하고 매끄러움|とろり
+植物脂|Vegetable fat|식물성 지방|植物脂
+文化档案|Cultural record|문화 기록|文化資料
+风险提示|Safety note|위험 안내|注意事項
+黄果香|Yellow fruit|노란 과일 향|黄色い果実の香り
+玫瑰调|Rose note|장미 향조|バラのニュアンス
+储藏根|Storage root|저장뿌리|貯蔵根
+芳香|Fragrant|향기로움|芳香
+观赏|Ornamental|관상용|観賞用
+谷粉|Grain flour|곡물 가루|穀粉
+根菜|Root vegetable|뿌리채소|根菜
+钟形花|Bell-shaped flower|종 모양 꽃|釣鐘形の花
+凝胶|Gel|겔|ゲル
+弹嫩|Springy & tender|탱글하고 부드러움|ぷるぷる
+储藏茎|Storage stem|저장줄기|貯蔵茎
+多糖|Polysaccharides|다당류|多糖類
+黏弹|Viscoelastic|점탄성|粘弾性
+厚实|Substantial|도톰함|厚み
+地域记录|Regional record|지역 기록|地域の記録
+棕榈|Palm|야자|ヤシ
+观察|Observation|관찰|観察
+糖渍|Candied|당절임|砂糖漬け
+根条|Root strips|뿌리 조각|細切りの根
+叶菜|Leafy greens|잎채소|葉物野菜
+药材|Medicinal material|약재|生薬
+藤本|Vine|덩굴식물|つる植物
+水生|Aquatic|수생|水生
+树木|Tree|나무|樹木
+温和|Mild|순함|穏やか
+腌渍|Pickled|절임|漬け込み
+叶包|Leaf wrap|잎 포장|葉包み
+甜汁|Sweet juice|달콤한 즙|甘い汁
+青芒果香|Green mango|풋망고 향|青マンゴーの香り
+乳|Milk|유액|ミルク
+混合物|Mixture|혼합물|混合物
+小麦制品|Wheat product|밀 가공품|小麦製品
+面粉|Flour|밀가루|小麦粉
+群体|Population|개체군|集団
+果汁|Fruit juice|과즙|果汁
+谷粒|Grain|낟알|穀粒
+面团|Dough|반죽|生地
+米浆|Rice slurry|쌀물|米のペースト
+面条|Noodles|국수|麺
+糖液|Sugar solution|설탕물|糖液
+籽|Seed|씨|種
+胚|Embryo|배|胚
+豆沙|Sweet bean paste|팥소|あん
+制品|Product|가공품|製品
+煮液|Cooking liquid|삶은 물|煮汁
+豆粉|Bean flour|콩가루|豆粉
+叶基|Leaf base|잎밑|葉の基部
+糖浆|Syrup|시럽|シロップ
+球茎|Corm|알줄기|球茎
+原料|Raw material|원료|原料
+发酵品|Fermented food|발효품|発酵品
+嫩籽|Young seeds|어린 씨|若い種
+调理品|Prepared food|조리품|調理品
+淀粉制品|Starch product|전분 제품|でんぷん製品
+腌渍品|Preserves|절임식품|漬物
+罐藏品|Canned food|통조림|缶詰
+豆制品|Bean product|콩 제품|豆製品
+冲调粉|Instant mix|분말 믹스|溶かす粉末
+凝胶制品|Gel product|겔 제품|ゲル製品
+去根鲜菜|Greens, trimmed|뿌리 제거 생채소|根を除いた生野菜
+鲜蔬样本|Fresh vegetable|생채소 표본|生野菜の標本
+干燥藻体|Dried alga|말린 조체|乾燥藻体
+鲜菇样本|Fresh mushroom|생버섯 표본|生キノコの標本
+复合调味|Seasoning blend|혼합 조미료|複合調味料
+蘸酱|Dipping sauce|찍어 먹는 소스|つけだれ
+浸液|Infusion|우린 물|浸出液
+地上部分|Above-ground parts|지상부|地上部
+面饼|Flatbread|납작빵|平焼きパン
+粥品|Porridge|죽류|おかゆ
+种胚|Seed embryo|씨눈|種子胚
+麸皮|Bran|겨|ふすま
+膨化品|Puffed food|팽화식품|膨化食品
+米制品|Rice product|쌀 가공품|米製品
+果泥|Fruit purée|과일 퓌레|果実ピュレ
+脆片|Crisps|칩|チップス
+面制品|Flour product|밀가루 제품|小麦粉製品
+调味零食|Seasoned snack|양념 간식|味付け菓子
+薄饼|Thin pancake|얇은 전|薄焼き
+饼干|Biscuit|비스킷|ビスケット
+调味液|Liquid seasoning|액상 조미료|液体調味料
+淋酱|Pouring sauce|뿌리는 소스|かけだれ
+聚花果|Multiple fruit|다화과|多花果
+糖果|Candy|사탕|キャンディー
+花瓣|Petal|꽃잎|花弁
+花序汁|Inflorescence sap|꽃차례 수액|花序液
+树液|Sap|수액|樹液
+麦粉|Cereal flour|맥류 가루|麦粉
+瘦果内的种子|Seed in an achene|수과 속 씨|痩果内の種子
+瘦果|Achene|수과|痩果
+茎心|Stem core|줄기 속|茎の芯
+幼果|Immature fruit|어린 열매|幼果
+茎汁|Stem sap|줄기즙|茎の汁
+果核|Stone|열매의 핵|果実の核
+果仁|Nut kernel|견과 알맹이|仁
+核桃油|Walnut oil|호두유|クルミ油
+橡实粉|Acorn flour|도토리 가루|ドングリ粉
+榛仁油|Hazelnut oil|헤이즐넛유|ヘーゼルナッツ油
+棕榈糖浆|Palm syrup|야자 시럽|ヤシのシロップ
+果仁油|Nut oil|견과유|ナッツ油
+种仁油|Kernel oil|씨알 기름|核油
+核桃仁|Walnut kernel|호두알|クルミの仁
+核桃糖|Walnut candy|호두 사탕|クルミ菓子
+熟种仁|Cooked kernels|익힌 알맹이|加熱した仁
+成熟种子|Mature seeds|익은 씨|完熟種子
+发酵调味料|Fermented seasoning|발효 조미료|発酵調味料
+匍匐茎|Stolon|기는줄기|ほふく茎
+成熟荚果|Mature pod|익은 꼬투리|成熟したさや
+地下块茎|Underground tuber|땅속 덩이줄기|地下の塊茎
+栽培种子|Cultivated seeds|재배 종자|栽培種子
+粉质果肉|Mealy flesh|분질 과육|粉質の果肉
+地下豆粒|Underground beans|땅속 콩|地下の豆
+肉质花被|Fleshy perianth|다육질 꽃덮이|肉質の花被
+合规熟制假种皮|Cooked aril to standard|기준에 맞게 가열한 가종피|基準に沿って加熱した仮種皮
+食用种子油|Edible seed oil|식용 종자유|食用種子油
+种子研究|Seed study|종자 연구|種子研究
+幼嫩花序|Young inflorescence|어린 꽃차례|若い花序
+果内种子|Seeds in fruit|열매 속 씨|果実内の種子
+种子油研究|Seed oil study|종자유 연구|種子油研究
+有毒种子研究|Toxic seed study|유독 종자 연구|有毒種子の研究
+颖果研究|Caryopsis study|영과 연구|穎果の研究
+漂流种子观察|Drift seed study|표류 종자 관찰|漂流種子の観察
+棉籽与精炼油|Cottonseed & refined oil|목화씨와 정제유|綿実と精製油
+水生禾草研究|Aquatic grass study|수생 벼과 연구|水生イネ科の研究
+地方食俗研究|Local food customs|지역 식문화 연구|地域の食習慣
+荚粉|Pod flour|꼬투리 가루|さや粉
+种子安全研究|Seed safety research|종자 안전성 연구|種子の安全性研究
+油|Oil|기름|油
+嫩果|Young fruit|어린 열매|若い果実
+籽粉|Seed flour|씨 가루|種子粉
+叶汁|Leaf juice|잎즙|葉の汁
+原植物|Source plant|기원 식물|原植物
+汁液|Juice|즙|汁
+果瓤|Pulp|과육|果肉
+果壁|Fruit wall|과벽|果皮
+香料油|Spice oil|향신료 오일|香辛料油
+浸饮|Brewed drink|우린 음료|浸出飲料
+肉质根|Fleshy root|다육근|肉質根
+蜡脂|Wax|왁스|ろう
+加工果饮|Processed fruit drink|과일 가공 음료|加工果実飲料
+果醋|Fruit vinegar|과일식초|果実酢
+果饮|Fruit drink|과일 음료|果実飲料
+腌果|Pickled fruit|과일 절임|果実の漬物
+工业油脂|Industrial oil|공업용 유지|工業用油脂
+油料记录|Oil crop record|유지 식물 기록|油糧資料
+果粉|Fruit powder|과일 분말|果実粉末
+种实|Seeds & nuts|종실|種実
+果油|Fruit oil|과실유|果実油
+地下部|Underground parts|지하부|地下部
+种子加工品|Processed seeds|씨 가공품|種子加工品
+膨大主根|Swollen taproot|비대한 원뿌리|肥大した主根
+果|Fruit|열매|果実
+精粉|Refined flour|정제 가루|精粉
+嫩花穗|Young flower spike|어린 꽃이삭|若い花穂
+花芽|Flower bud|꽃눈|花芽
+膨大根|Swollen root|비대한 뿌리|肥大根
+贮藏根|Storage root|저장뿌리|貯蔵根
+干片|Dried slices|말린 조각|乾燥切片
+粉|Powder|가루|粉
+包裹用叶|Wrapping leaf|싸는 잎|包み葉
+地下部分|Below ground|지하부|地下部
+茎髓|Stem pith|줄기 속살|茎の髄

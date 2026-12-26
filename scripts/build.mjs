@@ -1,3 +1,4 @@
+import {photoDirectory} from './photographs.mjs'
 import {folder} from './folder.mjs'
 import {library} from './offline.mjs'
 import {coverPhoto} from '../src/portraits.js'
@@ -13,7 +14,10 @@ const desktop=process.argv.includes('--folder')
 if(desktop)fs.mkdirSync('.cache',{recursive:true})
 // A standalone folder build must include the current source, even after
 // a previous release. Only reuse dist when explicitly bundling it twice.
-if(!desktop || !process.argv.includes('--reuse-dist')) await build()
+if(!desktop || !process.argv.includes('--reuse-dist')){
+ await build()
+ await photoDirectory()
+}
 // Keep the legacy artwork in the source archive, outside both published editions.
 for(const id of [89,90,91,92,'garden'])fs.rmSync('dist/art/'+id+'.webp',{force:true})
 fs.writeFileSync('dist/data/food-medicine-cn.csv',medicineCSV(JSON.parse(fs.readFileSync('src/regulations.json','utf8'))))

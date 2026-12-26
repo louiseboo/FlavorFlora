@@ -1,0 +1,133 @@
+植物多糖|Plant polysaccharide|식물성 다당류|植物多糖類
+树蕨类|Tree ferns|나무고사리류|木生シダ類
+八角|Star anise|팔각|八角
+生姜|Ginger|생강|ショウガ
+姜|Ginger|생강|ショウガ
+海带|Kombu|다시마|昆布
+藏红花|Saffron|사프란|サフラン
+芥菜|Brown mustard|갓|カラシナ
+红豆|Adzuki bean|팥|小豆
+红枣|Jujube|대추|ナツメ
+薏米|Job’s tears|율무|ハトムギ
+芝麻|Sesame|참깨|ゴマ
+芫荽籽|Coriander seed|고수 씨|コリアンダーシード
+抽薹|Bolting|꽃대가 오를 때|とう立ち
+白花|White flowers|흰 꽃|白い花
+青果（未熟）|Green fruit|풋열매|青い実
+鲜茎叶|Fresh leaves and stems|생잎과 줄기|生の茎と葉
+干叶|Dried leaves|말린 잎|乾燥葉
+整粒香料|Whole spice|통향신료|ホールスパイス
+芫荽籽粉|Ground coriander|고수 씨 가루|コリアンダーパウダー
+生长观察|Growth|자라는 과정|生長の観察
+形态观察|Form|형태 관찰|形の観察
+原料来源|Source|원료의 유래|原料の由来
+取用与加工|Harvest & preparation|수확과 가공|収穫と加工
+繁殖材料|Propagation|번식 재료|繁殖材料
+孢子|Spore|포자|胞子
+来源|Source|출처|出典
+整粒|Whole|통째로|粒のまま
+加工|Processing|가공|加工
+切面|Cross section|단면|断面
+应用|Uses|활용|利用
+参考图版|Reference plate|참고 도판|参考図版
+对照图版|Compare plates|비교 도판|比較図版
+形态示意|Illustration|모식도|模式図
+嫩茎|Young stem|어린줄기|若い茎
+木香（风味）|Woody|나무 향|木の香り
+辛香|Spicy|알싸한 향|スパイシー
+草本|Herbal|허브 향|ハーブの香り
+根茎|Rhizome|땅속줄기|根茎
+果皮|Peel|열매껍질|果皮
+麻感|Tingling|얼얼함|しびれ
+酸甜|Sweet-tart|새콤달콤|甘酸っぱい
+鲜味|Umami|감칠맛|うま味
+嫩枝|Young twig|어린 가지|若枝
+松木|Pine|솔 향|松の香り
+树皮|Bark|나무껍질|樹皮
+叶柄|Leafstalk|잎자루|葉柄
+清甜|Lightly sweet|은은한 단맛|すっきりした甘味
+泥土|Earthy|흙 향|土の香り
+坚果|Nutty|견과 향|ナッツの香り
+叶鞘|Leaf sheath|잎집|葉鞘
+花蕾|Buds|꽃봉오리|つぼみ
+微苦|Slightly bitter|쌉쌀함|ほろ苦い
+假种皮|Aril|가종피|仮種皮
+鳞茎|Bulb|비늘줄기|鱗茎
+嫩叶|Young leaf|어린잎|若葉
+花薹|Flower stalk|꽃대|花茎
+硫香|Sulfurous|유황 향|硫黄の香り
+酸味|Tart|신맛|酸味
+花托|Receptacle|꽃턱|花托
+果肉|Flesh|과육|果肉
+烘烤|Toasty|구운 향|香ばしい
+颖果|Grain|영과|穎果
+谷香|Cereal|곡물 향|穀物の香り
+豆香|Beany|콩 향|豆の香り
+子实体|Fruiting body|자실체|子実体
+藻体|Thallus|조체|藻体
+海洋|Marine|바다 향|磯の香り
+柱头|Stigma|암술머리|柱頭
+干草|Hay|건초 향|干し草
+块茎|Tuber|덩이줄기|塊茎
+块根|Tuberous root|덩이뿌리|塊根
+嫩荚|Young pod|어린 꼬투리|若いさや
+嫩梢|Young shoot|어린 순|若い芽
+芽|Bud|싹|芽
+珠芽|Bulbil|주아|むかご
+鱼腥|Fishy|비린 향|魚の匂い
+微涩|Mildly astringent|약한 떫은맛|わずかな渋み
+籽仁|Kernel|씨알|種の仁
+菌体|Fungal cells|균체|菌体
+发酵|Fermented|발효 향|発酵の香り
+制曲菌种|Koji culture|누룩균|種麹
+清淡|Mild|담백함|淡白
+胚乳|Endosperm|배젖|胚乳
+细胞壁|Cell wall|세포벽|細胞壁
+辨识档案 · 勿食|For identification only · Do not eat|식별용 · 식용 금지|識別用・食用禁止
+实验样品|Research sample|연구용 시료|研究試料
+作物观察|Crop study|작물 관찰|作物の観察
+样本观察 · 香气与味道未列|Observation only · No tasting notes|관찰용 표본 · 시식 정보 없음|観察用・香味の記載なし
+实验配方的香气与味道|Aroma and taste of the test formulation|시험 배합의 향과 맛|試作配合の香りと味
+风味分子与成分|Flavor molecules & constituents|풍미 분자와 성분|風味分子と成分
+观察形态|What to look for|생김새 관찰|形の観察
+闻|Aroma|향|香り
+味|Taste|맛|味
+形|Form|형태|形
+样|Sample|표본|試料
+生命起点与原料|Life cycle & raw materials|한살이와 원료|生育と原料
+生物形态|Morphology|생물의 형태|生物の形態
+生物观察|Observation|생물 관찰|生物の観察
+张详卡|profiles|개 항목|件
+同一详卡|Same profile|같은 항목|同じ項目
+原始条目|Original record|원자료|原資料
+完整成分表|Nutrition table|전체 성분표|成分表を見る
+未列个人署名|No individual credit|개인 명의 없음|個人名の記載なし
+生长与形态|Growth & form|성장과 형태|生長と形態
+全部形态|All forms|모든 형태|すべての形態
+全部图像|All images|전체 이미지|すべての画像
+资料图|Source images|자료 사진|資料画像
+示意图|Illustrations|모식도|模式図
+选择图像类型|Choose an image type|이미지 유형 선택|画像の種類を選ぶ
+来源与部位|Origin & part|유래와 부위|由来と部位
+籽实与核|Seeds & pits|씨와 씨핵|種と核
+粉末显微|Powder microscopy|분말 현미경|粉末の顕微鏡像
+组织切片|Tissue sections|조직 절편|組織切片
+香辛料显微|Spice microscopy|향신료 현미경|スパイスの顕微鏡像
+混合粉显微|Blend microscopy|혼합 분말 현미경|混合粉の顕微鏡像
+粉末图谱|Powder atlas|분말 도감|粉末図譜
+芽与孢子|Shoots & spores|싹과 포자|芽と胞子
+花序与花|Flowers & clusters|꽃차례와 꽃|花序と花
+果实与果皮|Fruit & peel|열매와 껍질|果実と果皮
+粉与碎粒|Ground & crushed|가루와 조각|粉末と粗挽き
+厨房应用|In the kitchen|요리 활용|台所での使い方
+拆开香料包|Inside a spice blend|향신료 배합 보기|ミックススパイスの中身
+罗勒籽|Basil seeds|바질 씨|バジルの種
+小坚果|Nutlets|소견과|小堅果
+紫苏子|Perilla seeds|차조기 씨|シソの実
+分果|Mericarps|분과|分果
+籽粒|Seeds|씨앗|種
+果里的籽|Seeds inside the fruit|열매 속 씨|果実の中の種
+带芽根茎|Budding rhizome|싹이 난 땅속줄기|芽のついた根茎
+胡椒藤|Pepper vine|후추 덩굴|コショウのつる
+条植物分类记录|plant records|식물 분류 기록|植物分類記録
+条成分样本|nutrient samples|성분 시료|成分試料

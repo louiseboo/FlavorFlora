@@ -187,7 +187,7 @@ export function cardBody(p,lazy,medicine=false){
  return `<button type="button" class="opencard expandedCard" data-act="${attr}" ${photo!==p.cover?`data-image-key="${photo}"`:''} title="查看${esc(title)}">
    <span class="art"><img ${lazy?'loading="lazy"':''} alt="" ${printAttrs(photo)} src="${picture(photo)}">${caption}</span>
    <span class="cardId"><span>${String(p.number).padStart(2,'0')}</span>${esc(sub)}</span>
-   <span class="cardtext"><strong>${esc(title)}</strong>${species?`<span class="en" lang="${p.en?'en':'la'}">${esc(species)}</span>`:''}</span>
+   <span class="cardtext"><strong>${esc(title)}</strong>${p.en&&p.sci?`<i class="localLatin" lang="la">${esc(p.sci)}</i>`:""}${species?`<span class="en" lang="${p.en?'en':'la'}">${esc(species)}</span>`:''}</span>
    <span class="tags">${line.map(n=>'<span>'+esc(n)+'</span>').join('')}</span>
  </button>`
 }

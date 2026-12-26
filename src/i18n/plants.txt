@@ -1,0 +1,1861 @@
+香菜|Coriander|고수|パクチー
+罗勒|Sweet basil|바질|バジル
+留兰香|Spearmint|스피어민트|スペアミント
+紫苏|Perilla|차조기|シソ
+莳萝|Dill|딜|ディル
+小白菜|Bok choy|청경채|チンゲンサイ
+辣椒|Chili pepper|고추|トウガラシ
+迷迭香|Rosemary|로즈메리|ローズマリー
+番茄|Tomato|토마토|トマト
+八角茴香|Star anise|팔각|八角
+菠菜|Spinach|시금치|ホウレンソウ
+欧芹|Parsley|파슬리|パセリ
+姜（生姜、干姜）|Ginger|생강|ショウガ
+花椒|Sichuan pepper|화자오|花椒
+羽衣甘蓝|Kale|케일|ケール
+肉桂|Chinese cinnamon|계피|カシア
+生菜|Lettuce|상추|レタス
+孜然|Cumin|쿠민|クミン
+姜黄|Turmeric|강황|ウコン
+黑胡椒|Black pepper|흑후추|黒コショウ
+小茴香|Fennel|회향|フェンネル
+丁香|Clove|정향|クローブ
+绿豆蔻|Green cardamom|그린 카다멈|グリーンカルダモン
+肉豆蔻|Nutmeg|육두구|ナツメグ
+百里香|Thyme|타임|タイム
+月桂叶|Bay leaf|월계수 잎|ローリエ
+大蒜|Garlic|마늘|ニンニク
+茼蒿|Crown daisy|쑥갓|シュンギク
+瑞士甜菜|Swiss chard|근대|スイスチャード
+芝麻菜|Arugula|루콜라|ルッコラ
+空心菜|Water spinach|공심채|空心菜
+木耳菜|Malabar spinach|말라바시금치|ツルムラサキ
+胡萝卜|Carrot|당근|ニンジン
+萝卜|Radish|무|ダイコン
+黄瓜|Cucumber|오이|キュウリ
+茄子|Eggplant|가지|ナス
+柠檬|Lemon|레몬|レモン
+草莓|Strawberry|딸기|イチゴ
+可可|Cacao|카카오|カカオ
+咖啡|Arabica coffee|커피|コーヒー
+稻米|Rice|쌀|米
+大豆|Soybean|대두|大豆
+黑芝麻|Black sesame|검은깨|黒ゴマ
+玉米|Maize|옥수수|トウモロコシ
+香菇|Shiitake|표고버섯|シイタケ
+昆布|Kombu|다시마|昆布
+莲藕|Lotus root|연근|レンコン
+枸杞子|Goji berry|구기자|クコの実
+鼠尾草|Sage|세이지|セージ
+牛至|Oregano|오레가노|オレガノ
+香茅|Lemongrass|레몬그라스|レモングラス
+细香葱|Chives|차이브|チャイブ
+香草荚|Vanilla|바닐라빈|バニラビーンズ
+西红花|Saffron|사프란|サフラン
+葫芦巴|Fenugreek|호로파|フェヌグリーク
+多香果|Allspice|올스파이스|オールスパイス
+黄芥子|Mustard seed|노란 겨자씨|イエローマスタードシード
+洋茴香|Anise|아니스|アニス
+葛缕子|Caraway|캐러웨이|キャラウェイ
+黑种草籽|Nigella|블랙 커민|ニゲラ
+洋葱|Onion|양파|タマネギ
+大葱|Welsh onion|대파|長ネギ
+韭菜|Garlic chives|부추|ニラ
+芹菜|Celery|셀러리|セロリ
+土豆|Potato|감자|ジャガイモ
+红薯|Sweet potato|고구마|サツマイモ
+南瓜|Squash|호박|カボチャ
+豌豆|Pea|완두|エンドウ
+赤小豆|Adzuki bean|팥|小豆
+花生|Peanut|땅콩|落花生
+小麦|Wheat|밀|小麦
+燕麦|Oats|귀리|オーツ麦
+茶叶|Tea|찻잎|茶葉
+葡萄|Grape|포도|ブドウ
+苹果|Apple|사과|リンゴ
+芒果|Mango|망고|マンゴー
+枣（大枣、酸枣、黑枣）|Jujube|대추|ナツメ
+山药|Chinese yam|마|ヤマイモ
+鱼腥草|Fish mint|어성초|ドクダミ
+罗汉果|Monk fruit|나한과|羅漢果
+山楂|Chinese hawthorn|산사|サンザシ
+甘草|Chinese licorice|감초|甘草
+薏苡仁|Job’s tears|율무|ハトムギ
+马齿苋|Purslane|쇠비름|スベリヒユ
+白蘑菇|Button mushroom|양송이버섯|マッシュルーム
+平菇|Oyster mushroom|느타리버섯|ヒラタケ
+酵母|Baker’s yeast|효모|酵母
+米曲霉|Koji mold|누룩곰팡이|麹菌
+角叉菜|Irish moss|진두발|アイリッシュモス
+角豆|Carob|캐롭|キャロブ
+瓜尔豆|Guar|구아콩|グアー豆
+果胶|Pectin|펙틴|ペクチン
+金钮扣|Toothache plant|아크멜라|オランダセンニチ
+埃塞俄比亚豆蔻|Korerima|코라리마|コラリマ
+天堂椒|Grains of paradise|기니 후추|グレインズ・オブ・パラダイス
+茴藿香|Anise hyssop|아니스 히솝|アニスヒソップ
+象蒜|Elephant garlic|코끼리마늘|ジャンボニンニク
+韭葱|Leek|리크|リーキ
+柠檬马鞭草|Lemon verbena|레몬버베나|レモンバーベナ
+南姜|Greater galangal|갈랑갈|ガランガル
+高良姜|Lesser galangal|고량강|リョウキョウ
+黑豆蔻|Large cardamom|블랙 카다멈|ブラックカルダモン
+细叶芹|Chervil|차빌|チャービル
+辣根|Horseradish|서양고추냉이|ホースラディッシュ
+龙蒿|Tarragon|타라곤|タラゴン
+菠萝蜜|Jackfruit|잭프루트|ジャックフルーツ
+咖喱叶|Curry leaf|커리 잎|カレーリーフ
+胭脂树籽|Annatto|안나토 씨|アナトーシード
+指根姜|Fingerroot|핑거루트|フィンガールート
+刺山柑花蕾|Caper|케이퍼|ケッパー
+风铃辣椒|Aji pepper|아히 고추|アヒ・ペッパー
+哈瓦那辣椒|Habanero|하바네로|ハバネロ
+灌木辣椒|Shrub chilli|관목고추|キダチトウガラシ
+菊苣|Chicory|치커리|チコリ
+印度尼西亚肉桂|Indonesian cassia|인도네시아 계피|インドネシアシナモン
+越南肉桂|Vietnamese cinnamon|베트남 계피|ベトナムシナモン
+印度香叶|Indian bay leaf|인도 월계수 잎|インディアンベイリーフ
+锡兰肉桂|Ceylon cinnamon|실론 시나몬|セイロンシナモン
+马蜂橙|Makrut lime|마크루트 라임|コブミカン
+香橼|Citron|시트론|シトロン
+橘|Mandarin|귤|ミカン
+来檬（青柠）|Key Lime|키 라임|キーライム
+香橙（Yuzu）|Yuzu|유자|ユズ
+四季橘|Calamondin|칼라만시|カラマンシー
+刺芫荽|Culantro|쿨란트로|ノコギリコリアンダー
+山葵|Wasabi|고추냉이|ワサビ
+啤酒花|Hops|홉|ホップ
+茉莉|Arabian jasmine|아라비아재스민|マツリカ
+杜松子|Juniper berry|주니퍼베리|ジュニパーベリー
+山柰|Sand ginger|산내|バンウコン
+狭叶薰衣草|English lavender|라벤더|ラベンダー
+欧当归|Lovage|로비지|ラベージ
+山苍子|Litsea|리트세아|アオモジ
+德国洋甘菊|German chamomile|저먼 캐모마일|ジャーマンカモミール
+香蜂草|Lemon balm|레몬밤|レモンバーム
+苹果薄荷|Apple Mint|애플민트|アップルミント
+胡椒薄荷|Peppermint|페퍼민트|ペパーミント
+水芹|Water dropwort|미나리|セリ
+马郁兰|Sweet marjoram|마조람|マジョラム
+桂花|Sweet olive|목서꽃|モクセイの花
+斑兰叶|Pandan|판단 잎|パンダンリーフ
+越南芫荽|Vietnamese coriander|베트남고수|ベトナムコリアンダー
+墨西哥胡椒叶|Hoja santa|오하산타|オハサンタ
+长尾胡椒|Cubeb|큐베브|クベバ
+荜茇|Long pepper|필발|ヒハツ
+扁桃仁|Almond|아몬드|アーモンド
+甜樱桃|Sweet cherry|체리|サクランボ
+苏玛克|Tanner's sumac|수마크|スマック
+奇亚籽|Chia|치아씨|チアシード
+夏香薄荷|Summer savory|서머세이보리|サマーセイボリー
+冬香薄荷|Winter savory|윈터세이보리|ウィンターセイボリー
+粉红胡椒|Pink peppercorn|핑크페퍼|ピンクペッパー
+罗望子|Tamarind|타마린드|タマリンド
+阿育魏|Ajwain|아조완|アジョワン
+砂仁|Yangchun cardamom|사인|砂仁
+蘘荷|Myoga Ginger|양하|ミョウガ
+竹叶花椒|Bamboo-leaf prickly ash|대나무잎 초피|タケハザンショウ
+黄葵籽|Ambrette seed|암브레트씨|アンブレットシード
+西洋蓍草|Common yarrow|서양톱풀|セイヨウノコギリソウ
+石栗|Candlenut|캔들넛|ククイナッツ
+垂头蒜|Nodding onion|노딩어니언|ノディングオニオン
+那不勒斯韭|Naples garlic|나폴리마늘|ナポリネギ
+胡蒜|Sand Leek|샌드리크|サンドリーキ
+熊蒜|Ramsons|램슨|ラムソン
+欧白芷|Garden angelica|유럽당귀|アンゼリカ
+裸茎楤木|Wild sarsaparilla|야생 사르사파릴라|ワイルドサルサパリラ
+美洲楤木|American spikenard|미국두릅|アメリカウド
+环臭猴耳环|Jering|제링|ジェリン
+砂糖椰子|Sugar Palm|설탕야자|サトウヤシ
+欧亚碱蒿|Southernwood|서던우드|サザンウッド
+魁蒿|Japanese Mugwort|쑥|ヨモギ
+榴莲蜜|Cempedak|쳄페닥|チェンペダック
+沙漠枣|Desert date|사막대추|デザートデーツ
+欧洲小檗|European barberry|유럽매자나무|セイヨウメギ
+百能葳|Para Cress|파라크레스|パラクレス
+艾纳香|Sambong|삼봉|サンボン
+琉璃苣|Borage|보리지|ボリジ
+印度乳香|Indian frankincense|인도유향|インド乳香
+木榄|Large-leafed mangrove|목람|オヒルギ
+金盏花|Pot marigold|금잔화|キンセンカ
+牛角瓜|Crown flower|왕관꽃|クラウンフラワー
+依兰|Ylang Ylang|일랑일랑|イランイラン
+加勒比白樟|Pepper Cinnamon|페퍼 시나몬|ペッパーシナモン
+穗花香苦草|Cantinoa|칸티노아|カンティノア
+绒毛辣椒|Tree pepper|나무고추|ロコト
+美洲栗|American chestnut|미국밤나무|アメリカグリ
+红色百金花|Common centaury|센토리|ベニバナセンブリ
+罗马洋甘菊|Roman chamomile|로만 캐모마일|ローマンカモミール
+黄金鸡纳树|Yellow cinchona|황금키나나무|キナノキ
+红金鸡纳树|Red cinchona|붉은키나나무|アカキナノキ
+劳丹岩蔷薇|Gum cistus|라브다넘시스투스|ラブダナム
+金柑|Kumquat|금귤|キンカン
+代代花|Bitter orange blossom|광귤꽃|ダイダイの花
+白花菜|Spiderwisp|스파이더위스프|アフリカフウチョウソウ
+黄花草|Asian Spiderflower|노랑풍접초|ヒメフウチョウソウ
+小花风轮菜|Lesser Calamint|칼라민트|カラミンサ
+羊乳根|Bonnet Bellflower|더덕|ツルニンジン
+中果咖啡|Robusta Coffee|로부스타 커피|ロブスタコーヒー
+尖叶可乐果|Pointed kola|콜라나무|コーラノキ
+光亮可乐果|Shining kola|광택콜라나무|コラ・ニティダ
+到手香|Indian Borage|인도보리지|アロマティカス
+非洲闭鞘姜|African spiral ginger|아프리카 코스투스|アフリカコスタス
+黄牛木|Yellow Cow Wood|황우목|クラトキシルム
+海茴香|Rock samphire|바다회향|シーフェンネル
+鸭儿芹|Mitsuba|파드득나물|ミツバ
+宽叶仙茅|Lemba|넓은잎 쿠르쿨리고|クルクリゴ・ラティフォリア
+白莪术|Zedoary|봉출|ガジュツ
+东印度柠檬草|East Indian lemongrass|동인도 레몬그라스|イーストインディアンレモングラス
+亚香茅|Citronella grass|시트로넬라|シトロネラ
+播娘蒿|Flixweed|재쑥|クジラグサ
+五桠果|Elephant apple|코끼리사과|エレファントアップル
+零陵香豆|Tonka Bean|통카빈|トンカ豆
+厚叶盘花木|Wart flower|워트플라워|ウォートフラワー
+土荆芥|Mexican tea|에파소테|エパソテ
+火炬姜|Torch ginger|토치진저|トーチジンジャー
+蓝桉|Tasmanian blue gum|블루검|ユーカリ・グロブルス
+旋果蚊子草|Meadowsweet|메도스위트|メドウスイート
+香车叶草|Sweet woodruff|선갈퀴|クルマバソウ
+酸黄果|Asam gelugur|아삼 겔루구르|アサムグルグル
+云树|Cowa mangosteen|가르시니아 코와|ガルシニア・コワ
+印度藤黄|Indian Gamboge|인도 감보지|インドガンボージ
+黄龙胆|Great Yellow Gentian|노랑용담|ゲンチアナ
+欧亚路边青|Wood Avens|우드에이번스|セイヨウダイコンソウ
+珊瑚菜|Beach Carrot|갯방풍|ハマボウフウ
+光果甘草|Licorice|민감초|スペインカンゾウ
+美洲胡薄荷|American pennyroyal|미국페니로열|アメリカンペニーロイヤル
+意大利腊菊|Curry plant|커리플랜트|カレープラント
+萱草|Orange day-lily|원추리|ワスレグサ
+马黛树|Yerba mate|마테나무|マテ
+大花素馨|Spanish Jasmine|스페인재스민|ソケイ
+素方花|Common Jasmine|재스민|コモンジャスミン
+兔耳薰衣草|French lavender|프렌치라벤더|フレンチラベンダー
+宽叶独行菜|Broadleaved pepperweed|큰잎다닥냉이|ヒロハマメグンバイナズナ
+稻田香草|Rice Paddy Herb|논허브|ライスパディハーブ
+桂皮钓樟|Common spicebush|스파이스부시|スパイスブッシュ
+香雪球|Sweet alyssum|알리섬|スイートアリッサム
+含笑|Banana-shrub|함소화|カラタネオガタマ
+白兰|White Champaca|백란|ギンコウボク
+蒜香藤|Garlic Vine|마늘덩굴|ニンニクカズラ
+欧夏至草|White horehound|흰쓴박하|ニガハッカ
+黄花草木樨|Yellow Sweet Clover|전동싸리|シナガワハギ
+水薄荷|Watermint|물박하|ウォーターミント
+长叶薄荷|Horse Mint|긴잎박하|ホースミント
+非洲肉豆蔻|African Nutmeg|아프리카육두구|アフリカナツメグ
+小果野芭蕉|Wild banana|야생바나나|野生バナナ
+缨饰蓝壶花|Tassel Hyacinth|태슬히아신스|タッセルヒヤシンス
+香杨梅|Bog myrtle|보그머틀|ヤチヤナギ
+吐鲁香脂|Tolu balsam|톨루발삼|トルーバルサム
+甜茴芹|Sweet cicely|스위트시슬리|スイートシスリー
+猫薄荷|Catnip|개박하|イヌハッカ
+灰罗勒|Lime Basil|라임바질|ライムバジル
+白花酢浆草|Common woodsorrel|애기괭이밥|コミヤマカタバミ
+人参|Ginseng|인삼|オタネニンジン
+西洋参|American ginseng|미국삼|アメリカニンジン
+瓜拉纳|Guarana|과라나|ガラナ
+波叶天竺葵|Lemon-scented Geranium|레몬제라늄|レモンゼラニウム
+香叶天竺葵|Rose geranium|로즈제라늄|ローズゼラニウム
+欧前胡|Masterwort|마스터워트|マスターウォート
+西印度醋栗|Tahitian gooseberry tree|스타구스베리|アメダマノキ
+阿勒颇松|Aleppo pine|알레포소나무|アレッポマツ
+欧洲山松|Mugo pine|무고소나무|ムゴマツ
+长叶松|Longleaf pine|대왕송|ダイオウショウ
+欧洲赤松|Scots pine|구주소나무|ヨーロッパアカマツ
+爪哇荜拔|Javanese long pepper|자바긴후추|ジャワナガコショウ
+假蒟|Lolot Pepper|롤롯후추|ロットの葉
+广藿香|Patchouli|파촐리|パチョリ
+香脂杨|Balsam poplar|발삼포플러|バルサムポプラ
+蝶叶香草|Yerba porosa|예르바 포로사|イエルバ・ポロサ
+桂樱|Cherry laurel|월계귀룽나무|セイヨウバクチノキ
+马哈利樱桃|St Lucie Cherry|마할렙체리|マハレブチェリー
+墨西哥可可花香料|Cacao flower spice|멕시코 카카오꽃 향신료|カカオフラワー
+苏里南苦木|Quassia|콰시아|スリナムニガキ
+药用大黄|Medicinal rhubarb|약용대황|薬用ダイオウ
+掌叶大黄|Ornamental Rhubarb|장엽대황|ショウヨウダイオウ
+黑醋栗|Blackcurrant|블랙커런트|カシス
+刺槐|Black locust|아까시나무|ニセアカシア
+草原蔷薇|Prairie rose|프레리장미|プレーリーローズ
+百叶蔷薇|Cabbage rose|센티폴리아장미|センティフォリアローズ
+云莓|Cloudberry|클라우드베리|クラウドベリー
+芸香|Rue|운향|ヘンルーダ
+甘蔗|Sugarcane|사탕수수|サトウキビ
+菠萝鼠尾草|Pineapple Sage|파인애플세이지|パイナップルセージ
+草原鼠尾草|Meadow Sage|메도세이지|サルビア・プラテンシス
+美洲接骨木|American black elderberry|미국딱총나무|アメリカニワトコ
+西洋接骨木|European black elderberry|서양딱총나무|セイヨウニワトコ
+地榆|Great burnet|오이풀|ワレモコウ
+檀香|Indian Sandalwood|백단향|ビャクダン
+秘鲁胡椒树|Peruvian peppertree|페루후추나무|コショウボク
+儿茶|Catechu|아선약|カテキュー
+粟与小米|Foxtail millet|조와 좁쌀|アワ
+水飞蓟|Milk thistle|밀크시슬|マリアアザミ
+砂拉越酸茄|Sarawak sour eggplant|사라왁 신가지|サラワクの酸味ナス
+西班牙金雀花|Spanish Broom|스페인금작화|レタマ
+印加孔雀草|Wild marigold|잉카메리골드|ワカタイ
+菊蒿|Tansy|쑥국화|ヨモギギク
+塔斯马尼亚山胡椒|Mountain Pepper|태즈메이니아 산후추|タスマニアンペッパー
+二色可可|Mocambo tree|모캄보|モカンボ
+大花可可|Cupuaçu|쿠푸아수|クプアス
+西班牙木马郁兰|Spanish Wood Marjoram|스페인 마조람|スパニッシュマジョラム
+红车轴草|Red Clover|붉은토끼풀|ムラサキツメクサ
+蓝葫芦巴|Blue fenugreek|블루페누그릭|ブルーフェヌグリーク
+款冬|Colt's-foot|관동|フキタンポポ
+智利莓香果|Strawberry Myrtle|칠레딸기머틀|ストロベリーマートル
+金合欢|Sweet acacia|아카시아 파르네시아나|キンゴウカン
+大花香荚兰|Pompona Vanilla|폼포나바닐라|ポンポナバニラ
+黑荚蒾|Blackhaw|블랙호|ブラックホー
+香堇菜|Sweet violet|향기제비꽃|ニオイスミレ
+乳油木|Shea Tree|시어나무|シアノキ
+白豆蔻|White cardamom|백두구|ホワイトカルダモン
+约书亚树|Joshua Tree|조슈아트리|ジョシュアツリー
+印度刺花椒|Indian prickly ash|인도산초|インドサンショウ
+红球姜|Shampoo ginger|샴푸진저|ハナショウガ
+圆叶布枯|Round-leaf buchu|둥근잎부쿠|丸葉ブク
+长叶布枯|Long-leaf buchu|긴잎부쿠|長葉ブク
+法国灰葱|French grey shallot|프랑스 회색 샬롯|フレンチグレーシャロット
+西伯利亚辣根|Siberian horseradish|시베리아 서양고추냉이|シベリアワサビダイコン
+南美白坚木|Common White Quebracho|화이트케브라초|ホワイトケブラチョ
+三脉泽兰|Ayapana|아야파나|アヤパナ
+澳洲褐花波罗花|Scented boronia|갈색보로니아|ボロニア・メガスティグマ
+墨西哥裂榄|Mexican bursera|부르세라 페니킬라타|ブルセラ・ペニキラタ
+马达加斯加香树皮|Madagascar aromatic bark|마다가스카르 향나무껍질|マダガスカルの芳香樹皮
+墨西哥耳花|Mexican earflower|멕시코 이어플라워|メキシカンイヤーフラワー
+大果人面子|New Guinea walnut|뉴기니호두|ニューギニアウォールナット
+洛罗科花|Loroco|로로코꽃|ロロコの花
+波斯黑孜然|Persian black cumin|페르시아 블랙쿠민|ペルシャブラッククミン
+天胡荽|Lawn pennywort|피막이|チドメグサ
+土木香|Elecampane|토목향|オオグルマ
+佛罗伦萨鸢尾|Florentine iris|플로렌스붓꽃|フロレンティーナアイリス
+非洲野芒果|African mango|아프리카망고|アフリカマンゴー
+智利月桂|Chilean laurel|칠레월계수|チリローレル
+亚马孙肉桂|Ishpingo|이슈핑고|イシュピンゴ
+细叶非洲肉豆蔻|Slender-leaved African nutmeg|가는잎아프리카육두구|細葉のアフリカナツメグ
+海岸新木姜子|Coastal neolitsea|해안 네올리체아|ネオリツェア・カシア
+肉色西番莲|Maypop|시계초 인카르나타|チャボトケイソウ
+夏威夷叶下珠|Hawaiian phyllanthus|하와이 필란투스|ハワイのコミカンソウ
+大冷水花|Large pilea|필레아 멜라스토모이데스|ピレア・メラストモイデス
+大马士革玫瑰|Damask rose|다마스크장미|ダマスクローズ
+玫瑰茄|Roselle|로젤|ローゼル
+匍匐香薄荷|Creeping Savory|포복세이보리|クリーピングセイボリー
+非洲角芝麻|Wild African sesame|아프리카 야생참깨|アフリカ野生ゴマ
+曼东万寿菊|Mandon’s marigold|만돈 메리골드|マンドンマリーゴールド
+三花万寿菊|Three-flowered marigold|세꽃메리골드|タゲテス・テルニフロラ
+葛缕香百里香|Caraway Thyme|캐러웨이타임|キャラウェイタイム
+达米阿那|Damiana|다미아나|ダミアナ
+甜叶菊|Stevia|스테비아|ステビア
+脆果山姜|Globose alpinia|알피니아 글로보사|アルピニア・グロボサ
+吕宋榄香树|Manila elemi|마닐라엘레미|マニラエレミ
+宜昌橙|Ichang papeda|이창오렌지|イーチャンパペダ
+彩绘姜黄（暂译）|Painted turmeric|쿠르쿠마 픽타|クルクマ・ピクタ
+木香|Costus root|목향|モッコウ
+锐齿薄荷|Sharp-toothed mint|톱니박하|鋸葉ミント
+黑芥|Black Mustard|흑겨자|クロガラシ
+巴布亚肉豆蔻|Papuan nutmeg|파푸아육두구|パプアナツメグ
+牙买加菝葜|Jamaican Sarsaparilla|자메이카사르사파릴라|ジャマイカサルサパリラ
+甜万寿菊|Mexican Marigold|멕시칸메리골드|メキシカンマリーゴールド
+柠檬百里香|Lemon Thyme|레몬타임|レモンタイム
+玛雅香荚兰|Maya vanilla|마야바닐라|マヤバニラ
+塔希提香荚兰|Tahitian vanilla|타히티바닐라|タヒチバニラ
+爪哇白豆蔻|Java cardamom|자바백두구|ジャワカルダモン
+行走葱|Walking onion|층층파|ヤグラネギ
+印尼酸柑|Indonesian lime|인도네시아 신귤|ナスナラン
+波斯青柠|Persian lime|페르시아라임|ペルシャライム
+香圆与宜昌柠檬|Ichang lemon|이창레몬|イーチャンレモン
+喀麦隆可乐果|Cameroon kola|카메룬콜라나무|カメルーンコーラノキ
+轮叶可乐果|Whorled kola|돌려나기콜라나무|コラ・ベルティキラタ
+牛膝草|Hyssop|히솝|ヒソップ
+姜味薄荷|Ginger mint|진저민트|ジンジャーミント
+莫吉托薄荷|Mojito mint|모히토민트|モヒートミント
+埃塞俄比亚芥|Ethiopian mustard|에티오피아겨자|エチオピアガラシ
+意大利牛至|Italian oregano|이탈리안오레가노|イタリアンオレガノ
+布斯塔曼特牛至|Bustamante Poliomintha|부스타만테오레가노|ブスタマンテオレガノ
+拉杜尼|Radhuni|라두니|ラドゥニ
+婆罗洲油树|Borneo illipe|보르네오 일리페나무|ボルネオイリッペ
+孟加拉芳香豆蔻|Bengal cardamom|벵골 카다멈|ベンガルカルダモン
+刀豆|Sword Bean|작두콩|ナタマメ
+小蓟|Field thistle|조뱅이|アザミの一種
+乌梅|Smoked plum|오매|烏梅
+木瓜|Chinese flowering quince|모과|ボケの実
+火麻仁|Hemp seed|삼씨|麻の実
+玉竹|Fragrant Solomon’s seal|옥죽|玉竹
+白芷|Chinese angelica root|백지|白芷
+白果|Ginkgo seed|은행|ギンナン
+白扁豆|White hyacinth bean|흰까치콩|白扁豆
+白扁豆花|Hyacinth bean flower|까치콩꽃|フジマメの花
+龙眼肉（桂圆）|Longan flesh|용안육|竜眼肉
+决明子|Cassia seed|결명자|決明子
+百合|Lily bulb|백합뿌리|ユリ根
+余甘子|Amla|암라|アムラ
+佛手|Fingered citron|불수감|仏手柑
+杏仁（甜、苦）|Apricot kernel|살구씨|杏仁
+沙棘|Sea-buckthorn|산자나무|サジー
+芡实|Gorgon nut|가시연밥|オニバスの実
+麦芽|Barley malt|맥아|麦芽
+郁李仁|Bush cherry kernel|욱리인|郁李仁
+金银花|Japanese honeysuckle|금은화|スイカズラ
+青果|Chinese Olive|감람|カンランの実
+枳椇子|Japanese raisin tree fruit|헛개나무열매|ケンポナシの実
+栀子|Gardenia fruit|치자|クチナシの実
+胖大海|Malva nut|반대해|バンダイカイ
+茯苓|Poria|복령|ブクリョウ
+香薷|Chinese mosla|향유|香薷
+桃仁|Peach kernel|도인|桃仁
+桑叶|Mulberry leaf|뽕잎|桑の葉
+桑椹|Mulberry|오디|桑の実
+桔红|Mandarin exocarp|귤홍|橘紅
+桔梗|Balloon flower root|도라지|キキョウ根
+益智仁|Sharp-leaf galangal fruit|익지인|益智仁
+荷叶|Lotus leaf|연잎|ハスの葉
+莱菔子|Radish seed|나복자|ダイコンの種
+莲子|Lotus seed|연자육|ハスの実
+淡竹叶|Lophatherum|담죽엽|淡竹葉
+淡豆豉|Fermented soybean|담두시|淡豆豉
+菊花|Chrysanthemum flower|국화|キクの花
+黄精|Solomon’s seal rhizome|황정|黄精
+紫苏籽|Perilla seed|차조기 씨|シソの種子
+葛根|Kudzu root|칡뿌리|葛根
+槐米|Pagoda tree flower bud|회화나무 꽃봉오리|エンジュのつぼみ
+槐花|Pagoda tree flower|회화나무꽃|エンジュの花
+蒲公英|Mongolian Dandelion|민들레|タンポポ
+榧子|Torreya seed|비자|カヤの実
+酸枣仁|Sour jujube seed|산조인|酸棗仁
+鲜白茅根|Fresh cogongrass rhizome|생띠뿌리줄기|チガヤの生根茎
+鲜芦根|Fresh reed rhizome|생갈대뿌리줄기|アシの生根茎
+橘皮|Mandarin peel|귤껍질|ミカンの皮
+薄荷|Chinese mint|박하|ハッカ
+薤白|Long-stamen chive bulb|해백|薤白
+覆盆子|Chinese raspberry|복분자|覆盆子
+藿香|Korean mint|배초향|カワミドリ
+当归|Chinese angelica|중국당귀|トウキ
+草果|Tsaoko|초과|草果
+党参|Codonopsis root|당삼|党参
+肉苁蓉（荒漠）|Desert cistanche|육종용|ニクジュヨウ
+铁皮石斛|Iron-skin dendrobium|철피석곡|テッピセッコク
+黄芪|Astragalus root|황기|黄耆
+灵芝|Lingzhi|영지|霊芝
+山茱萸|Asiatic cornel fruit|산수유|サンシュユの実
+天麻|Gastrodia tuber|천마|天麻
+杜仲叶|Eucommia leaf|두충잎|トチュウの葉
+地黄|Rehmannia root|지황|地黄
+麦冬|Mondo grass tuber|맥문동|麦門冬
+天冬|Chinese asparagus root|천문동|天門冬
+化橘红|Pomelo exocarp|화귤홍|化橘紅
+石榴|Pomegranate|석류|ザクロ
+阿魏|Asafoetida|아위|アサフェティダ
+藤黄果皮|Malabar tamarind|가르시니아 껍질|ガルシニアの果皮
+草豆蔻|Chinese cardamom|초두구|チャイニーズカルダモン
+五香粉|Five spice|오향분|五香粉
+十三香|Thirteen spice|십삼향|十三香
+咖喱粉|Curry powder|카레가루|カレー粉
+加拉姆马萨拉|Garam masala|가람마살라|ガラムマサラ
+扎塔尔|Za’atar|자타르|ザアタル
+北非综合香料|Ras el hanout|라스엘하누트|ラスエルハヌート
+七味唐辛子|Shichimi togarashi|시치미|七味唐辛子
+普罗旺斯香草|Herbes de Provence|에르브 드 프로방스|エルブ・ド・プロヴァンス
+哈里萨|Harissa|하리사|ハリッサ
+贝尔贝雷|Berbere|베르베레|ベルベレ
+杜卡|Dukkah|두카|デュカ
+八角卤料包|Braising spices|팔각 조림 향신료|八角入り煮込みスパイス
+白芥籽|White mustard seed|흰겨자씨|白ガラシの種
+椒盐|Spiced salt|향신소금|花椒塩
+花椒油|Sichuan pepper oil|화자오유|花椒油
+黄芥末酱|Yellow mustard|노란 머스터드|イエローマスタード
+葱姜水|Ginger scallion infusion|파생강물|ネギとショウガの浸出液
+杨桃|Star fruit|스타프루트|スターフルーツ
+蒙百里香|Wild thyme|야생타임|ワイルドタイム
+香椿芽|Chinese toon|참죽나무순|チャンチンの若芽
+圣罗勒|Holy basil|홀리바질|ホーリーバジル
+重瓣红玫瑰|Rose petals|겹장미 꽃잎|八重咲きの赤いバラの花弁
+五指毛桃|Ficus hirta|오지모도|イヌビワ属の一種
+山胡椒油|Litsea seasoning oil|리트세아 향미유|リツェア香味油
+油泼辣子|Chili oil|고추기름|ラー油
+蒜盐|Garlic salt|마늘소금|ガーリックソルト
+芝麻盐|Gomasio|깨소금|ごま塩
+五香汁|Five spice seasoning sauce|오향소스|五香ソース
+墨西哥牛至|Mexican oregano|멕시칸오레가노|メキシカンオレガノ
+椴树花|Linden blossom|피나무꽃|リンデンフラワー
+快乐鼠尾草|Clary sage|클라리세이지|クラリセージ
+希腊鼠尾草|Greek sage|그리스세이지|グリークセージ
+土耳其牛至|Pot marjoram|터키오레가노|ポットマジョラム
+紫花苜蓿|Alfalfa|알팔파|アルファルファ
+菖蒲属香料记录|Sweet flag record|창포속 향신료 기록|ショウブ属の香料記録
+罂粟籽名录记录|Poppy seed record|양귀비씨 목록|ケシの種の記録
+蚕豆|Fava bean|잠두|ソラマメ
+鹰嘴豆|Chickpea|병아리콩|ヒヨコマメ
+绿豆|Mung Bean|녹두|緑豆
+窄叶羽扇豆|Narrowleaf Lupine|좁은잎루핀|ホソバルピナス
+葵花籽|Sunflower seed|해바라기씨|ヒマワリの種
+南瓜籽与籽蛋白|Pumpkin seeds and protein|호박씨와 단백질|カボチャの種とタンパク質
+油菜籽|Rapeseed|유채씨|菜種
+酵母蛋白|Yeast protein|효모단백질|酵母タンパク質
+真菌蛋白|Mycoprotein|균류 단백질|マイコプロテイン
+藻类蛋白来源|Algal protein|조류 단백질|藻類のタンパク質
+硬粒小麦|Durum wheat|듀럼밀|デュラム小麦
+一粒小麦|Einkorn|외알밀|一粒系コムギ
+非洲稻|African rice|아프리카벼|アフリカイネ
+黑麦|Rye|호밀|ライ麦
+高粱|Sorghum|수수|モロコシ
+黍米|Proso millet|기장|キビ
+珍珠粟|Pearl millet|진주조|トウジンビエ
+穇子|Finger millet|손가락조|シコクビエ
+苔麸|Teff|테프|テフ
+福尼奥米|White fonio|흰포니오|白フォニオ
+科多黍|Kodo millet|코도기장|コドミレット
+北美野米|Wild rice|와일드라이스|ワイルドライス
+甜荞|Buckwheat|메밀|ソバ
+苦荞|Tartary buckwheat|쓴메밀|ダッタンソバ
+藜麦|Quinoa|퀴노아|キヌア
+籽粒苋|Grain amaranth|아마란스곡물|アマランサス
+食盐|Salt|소금|食塩
+麦芽糖浆|Maltose syrup|맥아당시럽|麦芽糖シロップ
+葡萄糖浆|Glucose syrup|포도당시럽|ブドウ糖シロップ
+转化糖浆|Invert sugar syrup|전화당시럽|転化糖シロップ
+麦芽糊精|Maltodextrin|말토덱스트린|マルトデキストリン
+木薯|Cassava|카사바|キャッサバ
+橄榄油|Olive oil|올리브유|オリーブオイル
+椰子油|Coconut oil|코코넛오일|ココナッツオイル
+食醋|Vinegar|식초|食酢
+酵母抽提物|Yeast extract|효모추출물|酵母エキス
+酸面团|Sourdough starter|사워도우 종|サワードウ種
+泡打粉|Baking powder|베이킹파우더|ベーキングパウダー
+复配稳定剂|Stabilizer blend|혼합 안정제|混合安定剤
+复配乳化剂|Emulsifier blend|혼합 유화제|混合乳化剤
+无花果|Fig|무화과|イチジク
+菠萝|Pineapple|파인애플|パイナップル
+青枣|Indian jujube|인도대추|インドナツメ
+阿萨伊莓|Acai|아사이베리|アサイー
+沙果|Chinese crab apple|중국꽃사과|リンゴ属の小果実
+刺梨|Chestnut rose|체스트넛로즈|サンショウバラの仲間
+甜瓜|Melon|멜론|メロン
+白肉火龙果|Pitaya|흰용과|白肉ピタヤ
+番木瓜|Papaya|파파야|パパイア
+百香果|Passion fruit|패션프루트|パッションフルーツ
+猕猴桃|Kiwifruit|키위|キウイフルーツ
+香蕉|Banana|바나나|バナナ
+蓝莓|Blueberry|블루베리|ブルーベリー
+莲雾|Wax apple|왁스애플|レンブ
+番石榴|Guava|구아바|グアバ
+苋菜|Chinese amaranth|비름|ヒユナ
+竹笋|Bamboo shoots|죽순|タケノコ
+雪莲果|Yacon|야콘|ヤーコン
+菊芋|Jerusalem artichoke|돼지감자|キクイモ
+蛹虫草|Cordyceps militaris|번데기동충하초|サナギタケ
+真姬菇|Beech mushroom|만가닥버섯|ブナシメジ
+鹿茸菇|Hatake shimeji|땅지만가닥버섯|ハタケシメジ
+银耳|Tremella|흰목이버섯|シロキクラゲ
+板栗|Chinese chestnut|중국밤|シナグリ
+调味料酒|Cooking wine|조리용 술|料理酒
+枫糖浆|Maple syrup|메이플시럽|メープルシロップ
+蜜饯|Candied fruit|과일 당절임|果実の砂糖漬け
+果泥与浓缩果浆|Fruit purée and concentrate|과일퓌레와 농축과육|果実ピューレと濃縮果肉
+食品用香精|Food flavouring|식품용 향료|食品香料
+复合磷酸盐|Phosphate blend|혼합인산염|混合リン酸塩
+裹粉与预拌粉|Breading and premixes|튀김옷과 프리믹스|衣用粉とミックス粉
+沃柑|Orah mandarin|오라만다린|オラマンダリン
+不知火|Shiranui|부지화|不知火
+白梨与砂梨|Asian pear|동양배|アジア梨
+库尔勒香梨|Korla fragrant pear|쿠얼러 향배|コルラ香梨
+黄皮火龙果|Yellow pitaya|노란용과|イエローピタヤ
+神秘果|Miracle berry|미라클베리|ミラクルフルーツ
+马兰头|Indian aster|쑥부쟁이속 나물|ヨメナの仲間
+菜豆|Common bean|강낭콩|インゲンマメ
+西洋南瓜|Winter squash|서양호박|セイヨウカボチャ
+苔条|Green laver|파래|アオノリ
+鸡枞菌|Termitomyces|흰개미버섯|シロアリタケ
+黑松露|Black truffle|검은송로버섯|黒トリュフ
+红糖浆|Brown sugar syrup|흑설탕시럽|黒糖シロップ
+代糖|Sugar substitutes|대체감미료|代替甘味料
+代可可脂|Cocoa butter substitute|코코아버터 대용지|代用カカオ脂
+酱油粉|Soy sauce powder|간장분말|粉末しょうゆ
+调味酱|Seasoning paste|양념장|調味ペースト
+面包改良剂|Bread improver|제빵개량제|製パン改良剤
+变性淀粉|Modified starch|변성전분|加工デンプン
+可溶性膳食纤维|Soluble dietary fibre|수용성 식이섬유|水溶性食物繊維
+魔芋|Konjac|곤약|コンニャク
+发酵剂|Starter culture|발효종|スターター
+小地榆|Salad Burnet|샐러드버넷|サラダバーネット
+白鲜属旧名记录|White dittany record|백선속 옛 이름|ハクセン属の旧名記録
+香脂菊|Costmary|코스트메리|コストマリー
+克里特牛至|Dittany of Crete|크레타오레가노|クレタハナハッカ
+香草类|Herbs|허브류|ハーブ類
+薄荷属通称|Mints|박하속|ハッカ属
+艾蒿|Common mugwort|쑥류|ヨモギ類
+没药|Common Myrrh|몰약|没薬
+旱金莲|Nasturtium|한련화|ナスタチウム
+北美檫木叶|Sassafras|사사프라스 잎|サッサフラスの葉
+酸模|Common Sorrel|수영|スイバ
+冬水芥|Garden yellowrocket|나도냉이|ハルザキヤマガラシ
+冬青叶|Eastern Teaberry|윈터그린 잎|ヒメコウジの葉
+苦艾类|Wormwood|쓴쑥류|ニガヨモギ類
+豆蔻类|Cardamoms|카다멈류|カルダモン類
+甜橙|Sweet orange|오렌지|スイートオレンジ
+温州蜜柑|Satsuma mandarin|온주밀감|温州ミカン
+香辛料类|Spices|향신료류|香辛料類
+果实类香辛料|Fruit spices|열매 향신료|果実のスパイス
+根与根茎香辛料|Root and rhizome spices|뿌리와 땅속줄기 향신료|根と根茎のスパイス
+籽类香辛料|Seed spices|씨앗 향신료|種のスパイス
+甜叶马鞭草|Aztec Sweet Herb|아즈텍스위트허브|アステカスイートハーブ
+茅香|Bison grass|향모|コウボウ
+欧锦葵|Common Mallow|아욱속 말로|ゼニアオイ
+大花风轮菜|Greater Calamint|큰꽃칼라민트|大花カラミント
+月见草|Common evening-primrose|달맞이꽃|メマツヨイグサ
+西班牙黑种草|Spanish nigella|스페인니겔라|スペインニゲラ
+小白菊|Feverfew|피버퓨|ナツシロギク
+大茴芹|Greater Burnet-saxifrage|큰피멜넬라|ピンピネラ・マヨール
+北美鸭儿芹|Honewort|북미파드득나물|ミツバの北米種
+双花姜味草|Lemon Savory|레몬세이보리|レモンセイボリー
+药蜀葵|Marsh-mallow|마시멜로아욱|ウスベニタチアオイ
+美国薄荷|Scarlet Beebalm|베르가모트모나르다|タイマツバナ
+北美山薄荷|Clustered Mountainmint|북미마운틴민트|マウンテンミント
+三色堇|Heartsease|삼색제비꽃|サンシキスミレ
+积雪草|Asiatic pennywort|병풀|ツボクサ
+印度毛束草|Indian borage|트리코데스마 인디쿰|インドボリジ
+迷迭香叶银香菊|Holy-flax|산톨리나|サントリナ
+水蓼|Waterpepper|여뀌|ヤナギタデ
+茴香赤楠|Ringwood|아니스머틀|アニスマートル
+日本花椒|Japanese pepper|일본초피|山椒
+柠檬香桃木|Lemon myrtle|레몬머틀|レモンマートル
+美洲椴|Basswood|미국피나무|アメリカシナノキ
+香桃木|Myrtle|은매화|ギンバイカ
+澳洲原生薄荷|Cut-leaf mintbush|호주민트부시|ミントブッシュ
+雏菊|Lawn daisy|데이지|ヒナギク
+田野黑种草|Field Love-in-a-mist|야생니겔라|ニゲラ・アルベンシス
+澳洲相思树籽|Wattle seed|와틀시드|ワトルシード
+野花椒|Sichuan Pepper|야생화자오|野生の花椒
+多里戈胡椒|Northern Pepperbush|도리고페퍼|ドリゴペッパー
+塞利姆椒|Grains of Selim|셀림페퍼|セリムペッパー
+西非花椒|African Satinwood|서아프리카산초|西アフリカサンショウ
+西非胡椒|West African pepper|서아프리카후추|西アフリカコショウ
+阿拉伯胶|Gum Acacia|아라비아검|アラビアガム
+加蒂胶|Gum ghatti|가티검|ガティガム
+刺梧桐胶|Gum karaya|카라야검|カラヤガム
+黄蓍胶|Gum tragacanth|트라가칸트검|トラガントガム
+厚朴|Houpu Magnolia|후박|厚朴
+乳香黄连木胶|Mastic|매스틱검|マスティックガム
+爪哇姜黄|Javanese turmeric|자바강황|ジャワウコン
+露兜树花|Screw-pine|판단꽃|タコノキの花
+假种皮类香辛料|Aril spices|가종피 향신료|仮種皮のスパイス
+艾草|Silvery Wormwood|애엽|ガイヨウ
+蒌叶|Betel leaf|베텔잎|キンマの葉
+浓缩番茄酱|Tomato paste|토마토페이스트|トマトペースト
+芥末籽与粉|Mustard seed and powder|겨자씨와 겨자가루|カラシ種子と粉
+小茴香粉与孜然粉|Ground fennel or cumin|회향과 쿠민 가루|フェンネルとクミンの粉
+芹菜片与香菜叶|Celery or cilantro leaves|셀러리와 고수 잎|セロリとパクチーの葉
+红胡椒粒辨名|Red peppercorns|붉은후추 구별|赤い胡椒の見分け方
+肉豆蔻粉与豆蔻粉|Nutmeg or cardamom|육두구와 카다멈 가루|ナツメグとカルダモンの粉
+豆酥|Crisp soy crumbles|바삭한 콩가루|大豆そぼろ
+梅粉|Plum powder|매실가루|梅パウダー
+椰浆与椰粉|Coconut milk and powder|코코넛밀크와 분말|ココナッツミルクと粉末
+蒜酥|Fried garlic|마늘튀김|フライドガーリック
+糖粉|Powdered sugar|슈거파우더|粉砂糖
+减钠盐|Reduced-sodium salt|저나트륨소금|減塩塩
+味精|Monosodium glutamate|글루탐산나트륨|グルタミン酸ナトリウム
+素高汤|Vegetarian stock|채소육수|野菜だし
+米醋|Rice vinegar|쌀식초|米酢
+杂粮醋|Grain vinegar|잡곡식초|穀物酢
+乌醋、红醋与香醋|Dark and red vinegars|흑초와 홍초, 향초|黒酢・赤酢・香酢
+寿司醋|Sushi vinegar|초밥용 배합초|すし酢
+酱油|Soy sauce|간장|しょうゆ
+酱油膏|Thick soy sauce|걸쭉한 간장|とろみしょうゆ
+味醂|Mirin|미림|みりん
+芝麻油|Sesame oil|참기름|ごま油
+素肉酱|Vegetarian mince sauce|식물성 다짐육소스|植物性そぼろソース
+海苔酱|Seaweed paste|김소스|海苔ペースト
+芝麻酱|Sesame paste|참깨소스|練りごま
+番茄意面酱|Tomato pasta sauce|토마토 파스타소스|トマトパスタソース
+五味酱|Five-flavour sauce|오미소스|五味ソース
+山葵酱|Wasabi paste|와사비페이스트|練りワサビ
+金桔酱|Kumquat sauce|금귤소스|キンカンソース
+甜辣酱|Sweet chilli sauce|스위트칠리소스|スイートチリソース
+甜面酱|Sweet wheat paste|톈몐장|甜麺醤
+朝鲜酱|Korean-style sauce|한국식 양념장|韓国風ソース
+黑胡椒酱|Black pepper sauce|흑후추소스|黒コショウソース
+照烧酱|Teriyaki sauce|데리야키소스|照り焼きソース
+蒜蓉酱|Garlic sauce|다진마늘소스|ニンニクソース
+蒜蓉辣酱|Garlic hot sauce|마늘칠리소스|ガーリックチリソース
+辣椒酱|Chilli sauce|칠리소스|チリソース
+葱酱|Scallion sauce|파소스|ネギだれ
+糖醋酱|Sweet and sour sauce|새콤달콤소스|甘酢だれ
+番茄沙司|Ketchup|토마토케첩|トマトケチャップ
+姜蓉酱|Ginger sauce|다진생강소스|ショウガだれ
+米豆酱|Rice and soybean paste|쌀된장|米と大豆のみそ
+豆豉酱|Fermented black bean sauce|두시소스|豆豉醤
+豆瓣酱|Broad bean paste|두반장|豆板醤
+红曲酱|Red yeast rice sauce|홍국소스|紅麹ソース
+韭花酱|Garlic chive flower paste|부추꽃장|ニラの花のたれ
+香椿酱|Chinese toon paste|참죽나물장|チャンチンペースト
+味噌|Miso|미소된장|味噌
+果酱|Fruit jam|과일잼|果物のジャム
+芝麻抹酱|Sesame spread|참깨스프레드|ごまスプレッド
+花生酱|Peanut butter|땅콩버터|ピーナッツバター
+面包糠|Breadcrumbs|빵가루|パン粉
+辣椒调味粉|Chili powder|칠리시즈닝|チリパウダー
+肉桂粉|Ground cinnamon|계핏가루|シナモンパウダー
+西式烤制香草粉|Poultry seasoning|구이용 허브시즈닝|ロースト用ハーブミックス
+南瓜派香料|Pumpkin pie spice|호박파이 향신료|パンプキンパイスパイス
+仿香草香味料|Imitation vanilla|바닐라향 향료|バニラ風味料
+蒸馏白醋|Distilled vinegar|증류식초|蒸留酢
+红葡萄酒醋|Red wine vinegar|레드와인식초|赤ワインビネガー
+意大利香醋|Balsamic vinegar|발사믹식초|バルサミコ酢
+萨松调味粉|Sazón|사손 시즈닝|サソン
+塔可调味粉|Taco seasoning|타코 시즈닝|タコスシーズニング
+水果醋|Fruit vinegar|과일식초|果実酢
+香草提取液|Vanilla extract|바닐라추출액|バニラエキス
+调味醋|Seasoned vinegar|조미식초|調味酢
+腌渍液|Marinade|절임액|マリネ液
+柚子胡椒|Yuzu kosho|유자후추|柚子こしょう
+油醋汁|Vinaigrette|비네그레트|ビネグレット
+酒粕|Sake lees|술지게미|酒粕
+小黑麦|Triticale|트리티케일|ライ小麦
+小扁豆|Lentil|렌틸콩|レンズ豆
+豇豆|Cowpea|동부|ササゲ
+利马豆|Lima bean|리마콩|ライマメ
+木豆|Pigeon pea|비둘기콩|キマメ
+亚麻籽|Flax seed|아마씨|亜麻仁
+棉籽油|Cottonseed oil|면실유|綿実油
+茶籽油|Tea seed oil|차씨유|茶籽油
+大豆油|Soybean oil|콩기름|大豆油
+菜籽油|Rapeseed oil|유채유|菜種油
+花生油|Peanut oil|땅콩기름|落花生油
+玉米油|Corn oil|옥수수유|コーン油
+葵花籽油|Sunflower oil|해바라기씨유|ヒマワリ油
+薤与藠头|Rakkyo|염교|ラッキョウ
+结球甘蓝|Cabbage|양배추|キャベツ
+球茎甘蓝|Kohlrabi|콜라비|コールラビ
+抱子甘蓝|Brussels sprouts|방울양배추|芽キャベツ
+紫甘蓝|Red cabbage|적양배추|紫キャベツ
+花椰菜|Cauliflower|콜리플라워|カリフラワー
+西兰花|Broccoli|브로콜리|ブロッコリー
+芥蓝|Kai-lan|카이란|カイラン
+菜心与菜薹|Choy sum|채심과 꽃대나물|サイシンと菜の花
+榨菜原料|Zha cai|짜사이용 줄기갓|ザーサイ用カラシナ
+苦苣|Endive|엔다이브|エンダイブ
+野苣|Corn salad|콘샐러드|マーシュ
+莴笋|Celtuce|줄기상추|茎レタス
+茴香苗与球茎茴香|Florence fennel|어린회향과 구근회향|フェンネルの若葉と肥大葉鞘
+大白菜|Napa cabbage|배추|ハクサイ
+甜椒|Bell pepper|피망|ピーマンとパプリカ
+黄秋葵|Okra|오크라|オクラ
+红姑娘与酸浆|Physalis|꽈리류|ホオズキ類
+西葫芦|Zucchini|주키니|ズッキーニ
+节瓜|Hairy gourd|애동아|トウガンの一種
+苦瓜|Bitter melon|여주|ゴーヤ
+丝瓜|Luffa|수세미오이|ヘチマ
+棱角丝瓜|Ridged gourd|각수세미|トカドヘチマ
+瓠瓜|Calabash|박|ユウガオ
+菜瓜|Oriental pickling melon|절임용 참외|シロウリ
+冬瓜|Wax gourd|동아|トウガン
+荷兰豆|Snow pea|꼬투리완두|サヤエンドウ
+四棱豆|Winged bean|날개콩|シカクマメ
+毛豆|Edamame|풋콩|枝豆
+芦笋|Asparagus|아스파라거스|アスパラガス
+朝鲜蓟|Artichoke|아티초크|アーティチョーク
+食用大黄|Rhubarb|루바브|ルバーブ
+甜菜根|Beetroot|비트|ビーツ
+根芹|Celeriac|셀러리악|根セロリ
+根芥菜|Root mustard|뿌리갓|根ガラシ
+芜菁|Turnip|순무|カブ
+牛蒡|Greater burdock|우엉|ゴボウ
+芋头|Taro|토란|サトイモ
+西洋菜|Watercress|물냉이|クレソン
+茭白|Manchurian wild rice|줄풀 줄기|マコモタケ
+蒲菜|Cattail|부들순|ガマの若芽
+菱角|Water caltrop|마름|ヒシの実
+荸荠|Chinese water chestnut|물밤|オオクログワイ
+慈姑|Arrowhead tuber|벗풀알줄기|クワイ
+绿豆芽|Mung bean sprout|숙주나물|緑豆もやし
+黄豆芽|Soybean sprout|콩나물|大豆もやし
+萝卜芽|Daikon sprouts|무순|カイワレダイコン
+苜蓿芽|Alfalfa sprouts|알팔파싹|アルファルファの芽
+花椒芽|Prickly ash shoots|산초순|サンショウ属の若芽
+黄花菜|Dried day lily|말린 원추리꽃|金針菜
+食用仙人掌|Nopal|식용선인장|ノパル
+玉米笋|Baby corn|베이비콘|ヤングコーン
+脱水蔬菜|Dried vegetables|건조채소|乾燥野菜
+柚子|Pomelo|포멜로|ブンタン
+梨|Pear|배|ナシ
+枇杷|Loquat|비파|ビワ
+榅桲|Quince|퀸스|マルメロ
+桃与油桃|Peach and nectarine|복숭아와 천도복숭아|モモとネクタリン
+杏|Apricot|살구|アンズ
+李子|Plum|자두|スモモ
+青梅|Japanese apricot|청매실|青梅
+黑莓|Blackberry|블랙베리|ブラックベリー
+树莓|Raspberry|라즈베리|ラズベリー
+欧洲越橘|Bilberry|빌베리|ビルベリー
+红醋栗|Redcurrant|레드커런트|フサスグリ
+醋栗与鹅莓|Gooseberry|구스베리|セイヨウスグリ
+唐棣果|Saskatoon berry|새스커툰베리|サスカトゥーンベリー
+露莓类|Dewberry|이슬딸기류|デューベリー類
+树番茄|Tamarillo|타마릴로|タマリロ
+五味子|Five-flavour berry|오미자|チョウセンゴミシ
+柿子|Persimmon|감|カキ
+杨梅|Chinese bayberry|양매|ヤマモモ
+腰果梨|Cashew apple|캐슈애플|カシューアップル
+荔枝|Lychee|리치|ライチ
+红毛丹|Rambutan|람부탄|ランブータン
+牛油果|Avocado|아보카도|アボカド
+番荔枝|Sugar apple|슈가애플|バンレイシ
+黄皮|Wampee|왐피|ワンピ
+山竹|Mangosteen|망고스틴|マンゴスチン
+椰子|Coconut|코코넛|ココナッツ
+榴莲|Durian|두리안|ドリアン
+西瓜|Watermelon|수박|スイカ
+人参果与香瓜茄|Pepino melon|페피노멜론|ペピーノ
+西梅干|Prune|건자두|プルーン
+榛子|Hazelnut|헤이즐넛|ヘーゼルナッツ
+腰果|Cashew nut|캐슈너트|カシューナッツ
+松子|Pine nut|잣|松の実
+开心果|Pistachio|피스타치오|ピスタチオ
+核桃|Walnut|호두|クルミ
+山核桃|Chinese hickory|중국히코리|中国ヒッコリー
+夏威夷果|Macadamia|마카다미아|マカダミアナッツ
+甜菜糖|Beet sugar|사탕무설탕|てんさい糖
+金针菇|Enoki mushroom|팽이버섯|エノキタケ
+茶树菇|Poplar mushroom|버들송이버섯|ヤナギマツタケ
+竹荪|Bamboo fungus|망태버섯|キヌガサタケ
+草菇|Straw mushroom|풀버섯|フクロタケ
+羊肚菌|Morel mushroom|곰보버섯|アミガサタケ
+牛肝菌|Porcini|포르치니|ポルチーニ
+口蘑辨名|Koumo mushrooms|커우모 버섯의 이름|口蘑の呼び名
+松茸|Matsutake|송이버섯|マツタケ
+猴头菇|Lion's mane mushroom|노루궁뎅이버섯|ヤマブシタケ
+白灵菇|Bailing mushroom|백령버섯|バイリング
+杏鲍菇|King oyster mushroom|새송이버섯|エリンギ
+黑木耳|Wood ear mushroom|목이버섯|キクラゲ
+金耳|Golden ear fungus|황금귀버섯|黄金色のキクラゲ類
+毛木耳|Hairy wood ear|털목이버섯|アラゲキクラゲ
+石耳|Iwatake|석이버섯|イワタケ
+大麦|Barley|보리|大麦
+杏仁辨名|Almond or apricot kernel|아몬드와 살구씨|アーモンドと杏仁
+佛手柑辨名|Fingered citron or bergamot|불수감과 베르가모트|仏手柑とベルガモット
+油橄榄|Olive|올리브|オリーブ
+西印度樱桃|Acerola|아세로라|アセロラ
+猴面包果|Baobab fruit|바오바브열매|バオバブの実
+面包果|Breadfruit|빵나무열매|パンの実
+大花假虎刺|Natal plum|나탈플럼|ナタールプラム
+秘鲁番荔枝|Cherimoya|체리모야|チェリモヤ
+酸樱桃|Sour cherry|사워체리|サワーチェリー
+蔓越莓|Cranberry|크랜베리|クランベリー
+牛心番荔枝|Custard apple|커스터드애플|カスタードアップル
+椰枣|Date|대추야자|ナツメヤシ
+费约果|Feijoa|페이조아|フェイジョア
+西柚|Grapefruit|자몽|グレープフルーツ
+秘鲁酸浆|Cape gooseberry|페루꽈리|ショクヨウホオズキ
+火参果|Kiwano|키와노|キワノ
+蒲桃|Rose apple|로즈애플|フトモモ
+乌墨|Jamun|자문|ジャムン
+美洲杏|Mammee apple|마미애플|マミーアップル
+南美酸果|Nance fruit|난세열매|ナンセ
+露露果|Naranjilla|나란히야|ナランヒージャ
+红果仔|Pitanga|피탕가|ピタンガ
+大蕉|Cooking banana|플랜틴|プランテン
+仙人掌果|Prickly pear fruit|백년초열매|ウチワサボテンの実
+人心果|Sapodilla|사포딜라|サポジラ
+马米果|Mamey sapote|마메이사포테|マメイサポテ
+刺果番荔枝|Soursop|사워솝|サワーソップ
+美洲葡萄|Concord grape|콩코드포도|コンコードブドウ
+圆叶葡萄|Muscadine|머스캐딘|マスカダイン
+夏威夷越橘|Ohelo berry|오헬로베리|オヘロベリー
+竹芋淀粉|Arrowroot|애로루트전분|アロールートデンプン
+西兰薹|Rapini|라피니|ラピーニ
+蜂斗菜|Fuki|머위|フキ
+刺菜蓟|Cardoon|카르둔|カルドン
+佛手瓜|Chayote|차요테|ハヤトウリ
+宽叶甘蓝|Collard greens|콜라드그린|コラードグリーン
+家独行菜|Garden cress|큰다닥냉이|ガーデンクレス
+辣木|Moringa leaves|모링가잎|モリンガの葉
+鸵鸟蕨|Fiddlehead fern|청나래고사리|クサソテツ
+柳兰|Fireweed|분홍바늘꽃|ヤナギラン
+棕榈芯|Heart of palm|야자순|ヤシの芯
+黄麻叶|Molokhia|몰로키아|モロヘイヤ
+藜|Lamb's quarters|명아주|シロザ
+鸡油菌|Chanterelle|꾀꼬리버섯|アンズタケ
+舞茸|Maitake|잎새버섯|マイタケ
+番杏|New Zealand spinach|번행초|ツルナ
+欧防风|Parsnip|파스닙|パースニップ
+芜菁甘蓝|Rutabaga|루타바가|ルタバガ
+婆罗门参|Salsify|서양우엉|サルシファイ
+琼脂|Agar|한천|寒天
+紫菜|Nori|김|海苔
+螺旋藻|Spirulina|스피룰리나|スピルリナ
+裙带菜|Wakame|미역|ワカメ
+大花田菁|Hummingbird tree flower|세스바니아꽃|シロゴウカンの花
+红葱头|Shallot|샬롯|エシャロット
+墨西哥酸浆|Tomatillo|토마티요|トマティーヨ
+豆薯|Jicama|히카마|ヒカマ
+玛雅面包坚果|Maya nut|마야너트|マヤナッツ
+箭叶黄体芋|Tannia|타니아|タンニア
+橡实|Acorn|도토리|ドングリ
+山毛榉果|Beechnut|너도밤나무열매|ブナの実
+巴西坚果|Brazil nut|브라질너트|ブラジルナッツ
+灰核桃|Butternut|버터넛호두|バターナッツクルミ
+碧根果|Pecan|피칸|ピーカンナッツ
+菲律宾橄榄仁|Pili nut|필리너트|ピリナッツ
+红花籽|Safflower seed|홍화씨|ベニバナの種
+斯佩尔特小麦|Spelt|스펠트밀|スペルト小麦
+碎小麦|Bulgur|불구르|ブルグル
+古斯米|Couscous|쿠스쿠스|クスクス
+面筋|Wheat gluten|밀글루텐|小麦グルテン
+木薯珍珠|Tapioca pearl|타피오카펄|タピオカパール
+鹰嘴豆泥|Hummus|후무스|フムス
+炸豆丸|Falafel|팔라펠|ファラフェル
+蛾豆|Moth bean|모스빈|モスビーン
+黑绿豆|Urad dal|검은녹두|ケツルアズキ
+纳豆|Natto|낫토|納豆
+豆渣|Okara|비지|おから
+豆浆|Soy milk|두유|豆乳
+天贝|Tempeh|템페|テンペ
+豆腐|Tofu|두부|豆腐
+腐乳|Fermented bean curd|푸루|腐乳
+棕榈油|Palm oil|팜유|パーム油
+葡萄籽油|Grape seed oil|포도씨유|グレープシードオイル
+亚麻籽油|Linseed oil|아마씨유|亜麻仁油
+米糠油|Rice bran oil|미강유|米油
+可可脂|Cocoa butter|코코아버터|カカオバター
+巧克力|Chocolate|초콜릿|チョコレート
+大豆磷脂|Soy lecithin|대두레시틴|大豆レシチン
+砂糖|Sugar|설탕|砂糖
+红糖与黑糖|Brown sugar|갈색설탕과 흑설탕|赤糖と黒糖
+糖蜜|Molasses|당밀|糖蜜
+麦麸|Wheat bran|밀기울|小麦ふすま
+米粉条|Rice noodles|쌀국수|ビーフン
+意大利面|Pasta|파스타|パスタ
+面包|Bread|빵|パン
+啤酒|Beer|맥주|ビール
+葡萄酒|Wine|포도주|ワイン
+棕芥籽粉|Brown mustard powder|갈색겨자가루|ブラウンマスタード粉
+枫糖|Maple sugar|메이플슈거|メープルシュガー
+石花香料|Dagad phool|다가드풀|ダガドプール
+五籽香料|Panch phoron|판치포론|パンチフォロン
+印度香饭料|Biryani masala|비리야니 마살라|ビリヤニマサラ
+桑巴粉|Sambar powder|삼바르가루|サンバルパウダー
+瓜拉那饮料|Guarana drink|과라나음료|ガラナ飲料
+白芝麻|White sesame seeds|흰깨|白ゴマ
+可可粉|Cocoa powder|코코아가루|ココアパウダー
+咖啡果皮茶|Coffee cherry tea|커피체리차|カスカラティー
+红茶|Black tea|홍차|紅茶
+绿茶|Green tea|녹차|緑茶
+抹茶|Matcha|말차|抹茶
+乌龙茶|Oolong|우롱차|烏龍茶
+甘蔗汁|Sugarcane juice|사탕수수즙|サトウキビジュース
+玉米淀粉|Cornstarch|옥수수전분|コーンスターチ
+绿豆淀粉|Mung bean starch|녹두전분|緑豆デンプン
+糯米|Glutinous rice|찹쌀|もち米
+小麦粉|Wheat flour|밀가루|小麦粉
+马铃薯淀粉|Potato starch|감자전분|片栗粉
+大米粉|Rice flour|쌀가루|米粉
+台湾藜|Djulis|대만퀴노아|台湾アカザ
+山粉圆与罗勒籽辨名|Basil seed names|바질씨의 여러 명칭|バジルシードの呼び名
+爱玉子|Aiyu seeds|아이위씨|愛玉子
+红肉火龙果|Red dragon fruit|붉은용과|赤肉ドラゴンフルーツ
+凤梨释迦|Atemoya|아테모야|アテモヤ
+蛋黄果|Canistel|카니스텔|カニステル
+黄金果|Abiu|아비우|アビウ
+星苹果|Star apple|스타애플|スターアップル
+嘉宝果|Jabuticaba|자부티카바|ジャボチカバ
+草石蚕|Crosne|초석잠|チョロギ
+明日叶|Ashitaba|신선초|アシタバ
+红凤菜|Okinawan spinach|오키나와시금치|ハンダマ
+食茱萸|Ailanthus prickly ash|머귀나무|カラスザンショウ
+藤三七|Madeira vine|마데이라덩굴|アカザカズラ
+蛇瓜|Snake gourd|뱀오이|ヘビウリ
+冰菜|Ice plant|아이스플랜트|アイスプラント
+木鳖果|Gac fruit|걱열매|ガック
+海葡萄|Sea grapes|바다포도|海ぶどう
+鸡腿菇|Shaggy ink cap|먹물버섯|ササクレヒトヨタケ
+滑子菇|Nameko|나도팽나무버섯|ナメコ
+米豆与稻豆|Rice bean|쌀팥|タケアズキ
+白凤豆|Jack bean|잭빈|タチナタマメ
+姬松茸|Almond mushroom|신령버섯|ヒメマツタケ
+发菜（保护物种）|Fat choy (protected species)|파차이(보호종)|髪菜（保護種）
+麒麟菜|Eucheuma|유케우마|キリンサイ
+水菜与壬生菜|Mizuna and mibuna|미즈나와 미부나|水菜と壬生菜
+黑豆|Black soybean|검은콩|黒大豆
+豌豆苗|Pea sprouts|완두순|豆苗
+冷冻混合蔬菜|Frozen mixed vegetables|냉동혼합채소|冷凍ミックス野菜
+小松菜|Komatsuna|소송채|小松菜
+南瓜籽油|Pumpkin seed oil|호박씨유|パンプキンシードオイル
+果糖|Fructose|과당|果糖
+低聚果糖|Fructooligosaccharide|프락토올리고당|フラクトオリゴ糖
+麦茶|Barley tea|보리차|麦茶
+茉莉花茶|Jasmine tea|재스민차|ジャスミン茶
+燕麦饮|Oat drink|귀리음료|オーツ飲料
+小麦面条|Wheat noodles|밀국수|小麦麺
+乌冬面|Udon|우동|うどん
+荞麦面|Soba|메밀국수|そば
+淀粉粉丝|Cellophane noodles|당면|春雨
+豆豉|Douchi|두시|豆豉
+美洲土圞儿|American groundnut|아피오스|アメリカホドイモ
+稗米|Japanese barnyard millet|피쌀|ヒエ
+西米淀粉|Sago starch|사고전분|サゴデンプン
+葡萄糖|Glucose|포도당|ブドウ糖
+果葡糖浆|Glucose-fructose syrup|포도당과당시럽|ブドウ糖果糖液糖
+日本栗|Japanese chestnut|일본밤|ニホングリ
+土当归嫩茎|Udo shoots|땅두릅순|ウドの若茎
+滨海猪毛菜|Japanese saltwort|수송나물|オカヒジキ
+金丝瓜|Spaghetti squash|국수호박|そうめんカボチャ
+茖葱|Victory onion|산마늘|ギョウジャニンニク
+莼菜|Water shield|순채|ジュンサイ
+紫萁|Japanese royal fern|고비|ゼンマイ
+塌棵菜|Tatsoi|다채|タアサイ
+楤木芽|Japanese angelica tree shoots|두릅|タラの芽
+地肤籽|Tonburi|댑싸리씨|とんぶり
+荠菜|Shepherd's purse|냉이|ナズナ
+蕨菜资料|Bracken|고사리 자료|ワラビの資料
+五叶木通果|Chocolate vine fruit|으름열매|アケビの実
+榠楂|Chinese quince|모과나무 열매|カリン
+伊予柑|Iyokan|이요칸|伊予柑
+卡波苏|Kabosu|가보스|カボス
+酢橘|Sudachi|스다치|スダチ
+蓝靛果|Honeyberry|댕댕이나무열매|ハスカップ
+白柿|White sapote|화이트사포테|ホワイトサポテ
+本占地菇|Hon-shimeji|땅찌만가닥버섯|ホンシメジ
+榆黄蘑|Golden oyster mushroom|노랑느타리|タモギタケ
+多花菜豆|Runner bean|꽃강낭콩|ベニバナインゲン
+参薯|Greater yam|열대마|ダイジョ
+日本薯蓣|Japanese yam|참마|ヤマノイモ
+小麦淀粉|Wheat starch|밀전분|小麦デンプン
+芝麻豆腐|Goma dofu|참깨두부|ごま豆腐
+胡颓子类果实|Goumi|보리수나무속 열매|グミ類
+大豆蛋白|Soy protein|대두단백질|大豆タンパク質
+麦芽糖醇|Maltitol|말티톨|マルチトール
+石莼类|Sea lettuce|갈파래류|アオサ類
+羊栖菜资料|Hijiki|톳 자료|ヒジキの資料
+海蕴类|Mozuku|모즈쿠류|モズク類
+石花菜与寒天|Agar weed|우뭇가사리와 한천|テングサと寒天
+江蓠|Gracilaria|꼬시래기|オゴノリ
+紫苏籽油|Perilla oil|차조기씨유|シソ油
+清酒|Sake|사케|日本酒
+黄酒与绍兴酒|Huangjiu|황주와 소흥주|黄酒と紹興酒
+甘酒|Amazake|아마자케|甘酒
+焙茶|Hōjicha|호지차|ほうじ茶
+玄米茶|Genmaicha|현미차|玄米茶
+山香薷|Vietnamese balm|향유속 베트남허브|ベトナムバーム
+黄檗果|Amur cork tree fruit|황벽나무열매|キハダの実
+馄饨皮与饺子皮|Dumpling wrappers|완탕피와 만두피|ワンタンと餃子の皮
+腐竹与豆浆皮|Yuba|푸주와 두유피|湯葉
+西洋油菜薹|Rapeseed shoots|유채순|ナバナ
+萝卜叶|Radish greens|무청|ダイコンの葉
+两型豆|Asian hog peanut|새콩|ヤブマメ
+荞麦粉|Buckwheat flour|메밀가루|そば粉
+欧洲栗|Sweet chestnut|유럽밤|ヨーロッパグリ
+北美山核桃属果仁|Hickory nuts|히코리너트|ヒッコリーナッツ
+代代与苦橙皮|Bitter orange|광귤과 쓴귤껍질|ダイダイとビターオレンジの皮
+鱼木果实记录|Sacred garlic pear|크라테바 열매 기록|ギョボクの果実記録
+黑果与果仁|Pangium fruit and keluak|팡기움열매와 클루악|パンギノキの実と種子
+Eppaw 贮藏根|Oregon yampah|에파우 저장뿌리|エポーの貯蔵根
+垂序商陆辨识|American pokeweed|미국자리공 식별|ヨウシュヤマゴボウの識別
+大蒜芥属干籽|Sisymbrium seeds|노란장대속 마른씨|キバナハタザオ属の乾燥種子
+树蕨食用史|Tree ferns|나무고사리의 식문화|木生シダの食文化
+玉米拌利马豆|Succotash|서코태시|サコタッシュ
+混合坚果|Mixed nuts|모둠견과|ミックスナッツ
+什锦水果罐头|Canned fruit cocktail|과일칵테일 통조림|フルーツカクテル缶
+果昔|Fruit smoothie|과일스무디|フルーツスムージー
+扁桃仁饮|Almond drink|아몬드음료|アーモンド飲料
+日本榧|Japanese nutmeg yew|일본비자|カヤ
+日本七叶树籽|Japanese horse chestnut|일본칠엽수씨|トチの実
+日本栲果|Sweet acorns|일본모밀잣밤나무열매|シイの実
+大吴风草|Leopard plant|털머위|ツワブキ
+大叶玉簪嫩叶|Urui|비비추 어린잎|ウルイ
+酸茎菜|Suguki turnip|스구키순무|すぐき菜
+日野菜|Hinona turnip|히노나순무|日野菜
+问荆孢子茎|Field horsetail fertile shoots|쇠뜨기 생식줄기|つくし
+诃子|Chebulic myrobalan|가자|カリロク
+毛诃子|Beleric myrobalan|비히타키|セイタカミロバラン
+白凤菜|Edible gynura|백봉채|白鳳菜
+昭和草|Redflower ragleaf|붉은서나물속|ベニバナボロギク
+火炭母草辨名|Chinese knotweed|화탄모초 이름|ツルソバの呼び名
+石莲花（胧月）|Ghost plant|용월|朧月
+红梗珍珠菜辨名|Two plants called zhenzhucai|진주채 이름 구별|珍珠菜と呼ばれる二種
+山苏菜|Bird’s nest ferns|파초일엽류|オオタニワタリ類
+青葙|Silver cock’s comb|개맨드라미|ノゲイトウ
+假人参|Jewels of Opar|탈리눔|ハゼラン
+过沟菜蕨|Vegetable fern|채소고사리|クワレシダ
+水莲菜|Crested floatingheart|수련채|タイワンガガブタ
+槟榔嫩茎|Areca palm heart|빈랑야자순|ビンロウジュの若茎
+什锦蔬菜罐头|Canned mixed vegetables|혼합채소 통조림|ミックス野菜缶
+混合蔬菜汁|Vegetable juice blend|혼합채소주스|ミックス野菜ジュース
+混合果汁|Blended fruit juices|혼합과일주스|ミックス果汁
+花椰菜甜酸酱菜|Chowchow relish|차우차우 렐리시|チャウチャウレリッシュ
+蔓越莓鲜橙佐酱|Cranberry-orange relish|크랜베리오렌지 렐리시|クランベリーとオレンジのレリッシュ
+酸黄瓜碎酱|Pickle relish|피클렐리시|ピクルスレリッシュ
+小麦仿坚果脆粒|Wheat-based nut analogue|밀로 만든 견과 대체품|小麦のナッツ風加工品
+南瓜派预拌馅|Pumpkin pie mix|호박파이 필링믹스|パンプキンパイ用フィリング
+莎莎酱|Mexican salsa|살사|サルサ
+法罗麦|Farro grains|파로|ファッロ
+北美泡泡果|American pawpaw|포포열매|ポポー
+小麦薄饼|Flour tortilla|밀토르티야|小麦のトルティーヤ
+玉米薄饼|Corn tortilla|옥수수토르티야|コーントルティーヤ
+中间偃麦草籽与粉|Intermediate wheatgrass grain|중간밀풀 곡립과 가루|中間ウィートグラスの穀粒と粉
+玉米薄脆片|Tortilla chips|토르티야칩|トルティーヤチップス
+五谷米|Mixed whole grains and rice|오곡쌀|五穀米
+松饼糖浆|Pancake syrup|팬케이크시럽|パンケーキシロップ
+调合植物油|Blended vegetable oil|혼합식물유|調合植物油
+中链甘油三酯油|Medium-chain triglyceride oil|중쇄중성지방유|中鎖脂肪酸油
+冬瓜糖砖|Winter melon tea block|동아차 고형당|冬瓜茶の素
+糙米花生浆|Brown rice and peanut drink|현미땅콩음료|玄米とピーナッツの飲み物
+翅果竹芋|Katemfe|카템페|カテンフェ
+应乐果|Serendipity berry|세렌디피티베리|セレンディピティベリー
+瘤药树果|Oubli|오블리|オブリ
+芦荟|Aloe vera|알로에베라|アロエベラ
+龙葵与光果龙葵|Black nightshades|까마중류|イヌホオズキ類
+皇宫菜名称对照|Malabar spinach or water spinach|궁전채의 여러 이름|皇宮菜の呼び名
+香芫荽名称对照|Coriander leaves and culantro|고수와 쿨란트로|パクチーとノコギリコリアンダー
+厥子与蕨芽|Fern bud|고사리순|シダの若芽
+红毛苔|Bangia · hair-like red algae|김파래속 홍조|ウシケノリ
+海茸与海茸芯|Cochayuyo · southern bull kelp|코차유요와 줄기|コチャユヨとその茎
+礁膜|Green laver · hitoegusa|홑파래|ヒトエグサ
+地木耳|Common nostoc|땅콧물|イシクラゲ
+肺形侧耳|Phoenix oyster mushroom|산느타리|ウスヒラタケ
+多脂鳞伞|Chestnut mushroom · Pholiota|비늘버섯속 버섯|ヌメリスギタケ類
+玫瑰菇|Pink oyster mushroom|분홍느타리|トキイロヒラタケ
+酒杯菇|Giant oyster mushroom|대왕느타리|オオヒラタケの仲間
+鲍鱼菇|Abalone mushroom|전복느타리|アワビタケ
+福冈海藻冻与原藻|Egonori and okyuto|에고노리와 오큐토|エゴノリとおきゅうと
+海萝|Funori|풀가사리|フノリ
+鸡冠藻|Tosakanori|볏붉은잎|トサカノリ
+水前寺苔|Suizenji nori|스이젠지노리|スイゼンジノリ
+川苔|Kawanori|민물김|カワノリ
+荒布|Arame|대황|アラメ
+松针状褐藻|Sea fir · matsumo|마쓰모|マツモ
+亚洲蜈蚣藻|Asian red seaweed · mukadenori|지네발류|ムカデノリ
+宫城皱叶雪菜|Chijimi yukina|미야기 주름설채|ちぢみ雪菜
+野泽菜|Nozawana|노자와나|野沢菜
+广岛菜|Hiroshimana|히로시마나|広島菜
+水挂菜|Mizukakena|미즈카케나|水掛菜
+山口花薹菜|Hanakkori|하나콧코리|はなっこりー
+山牛蒡渍|Yamagobō · pickled thistle root|야마고보절임|山ごぼう漬け
+春见|Harumi mandarin|하루미|はるみ
+河内晚柑|Kawachi bankan|가와치반칸|河内晩柑
+清见橘橙|Kiyomi tangor|청견|清見
+濑户香|Setoka tangor|세토카|せとか
+日向夏|Hyuganatsu|휴가나쓰|日向夏
+夏蜜柑|Natsumikan|하귤|夏ミカン
+八朔柑|Hassaku|팔삭|八朔
+甜柚（Oroblanco）|Oroblanco|오로블랑코|オロブランコ
+扁实柠檬|Shiikuwasha|시쿠와사|シークヮーサー
+塞米诺尔橘柚|Seminole tangelo|세미놀탄젤로|セミノール
+三宝柑|Sanbokan|산보칸|三宝柑
+米曲|Rice koji|쌀누룩|米麹
+竹轮麸|Chikuwabu|치쿠와부|ちくわぶ
+越南米纸|Vietnamese rice paper|베트남 라이스페이퍼|ライスペーパー
+大百合鳞茎淀粉|Turep starch|큰백합 알뿌리 전분|オオウバユリのデンプン
+小麦淀粉冷面|Wheat and potato starch cold noodles|밀·감자전분 냉면|小麦とジャガイモデンプンの冷麺
+蔗糖液与冰糖蜜|Liquid sucrose and rock sugar mother liquor|자당액과 빙당당밀|ショ糖液と氷糖蜜
+氢化淀粉糖浆|Hydrogenated starch hydrolysates|수소첨가 전분당|還元水あめ
+甘蔗糖浆|Cane syrup|사탕수수시럽|サトウキビシロップ
+米饮与米奶|Rice drink|쌀음료|ライスミルク
+小麦胚芽油|Wheat germ oil|밀배아유|小麦胚芽油
+燕麦油|Oat oil|귀리유|オーツ麦油
+番茄籽油|Tomato seed oil|토마토씨유|トマト種子油
+杏核仁油|Apricot kernel oil|살구씨유|杏仁油
+烹调喷油|Cooking spray|조리용 스프레이유|スプレーオイル
+甘油二酯油|Diacylglycerol oil|디아실글리세롤유|ジアシルグリセロール油
+巴巴苏籽油|Babassu oil|바바수유|ババス油
+乌库巴籽脂|Ucuuba butter|우쿠우바버터|ウクウババター
+发酵豆乳|Soy yogurt|발효두유|豆乳ヨーグルト
+羊羹|Yōkan|양갱|羊羹
+豆子炖煮液|Bean cooking liquid|콩 삶은 물|豆の煮汁
+印度豆脆饼|Papad|파파드|パパド
+芥菜叶与嫩茎|Mustard greens|겨자잎과 어린줄기|カラシナの葉と若い茎
+芝麻与脱皮芝麻仁|Sesame seed and kernel|참깨와 껍질 벗긴 깨|ゴマとむきゴマ
+橡果南瓜|Acorn squash|도토리호박|エイコーンスクワッシュ
+食用薯蓣类|Yams|식용마류|食用ヤムイモ類
+越橘|Lingonberry|월귤|コケモモ
+水烛嫩芽|Narrowleaf cattail shoots|애기부들순|ヒメガマの若芽
+草原芜菁|Prairie turnip|프레리순무|プレーリーターニップ
+龙舌兰茎心|Agave heart|용설란 속대|リュウゼツランの芯
+龙舌兰糖浆|Agave syrup|아가베시럽|アガベシロップ
+北极酸模|Arctic dock|북극소리쟁이|北極のギシギシ
+山岩黄耆根|Alpine sweetvetch root|알파인스위트베치 뿌리|イワオウギ属の根
+草莓番石榴|Strawberry guava|딸기구아바|ストロベリーグアバ
+五叶薯蓣|Fiveleaf yam|다섯잎마|五葉のヤムイモ
+高丛蔓越莓（荚蒾）|Squashberry|스쿼시베리|スカッシュベリー
+阿拉斯加野大黄|Alaska wild rhubarb|알래스카 야생루바브|アラスカの野生ルバーブ
+白羽扇豆|White lupin|흰루핀|シロバナルピナス
+巴勒斯坦甜来檬|Palestine sweet lime|팔레스타인 스위트라임|パレスチナスイートライム
+秋子梨|Ussurian pear|산돌배|チュウゴクナシ
+中国樱桃|Chinese cherry|중국앵두|カラミザクラ
+楸子|Plumleaf crabapple|자엽꽃사과|イヌリンゴ
+君迁子|Date plum|고욤|マメガキ
+飞碟瓜|Pattypan squash|접시호박|ペポカボチャの一種
+冬寒菜|Chinese mallow|아욱|フユアオイ
+馒头|Mantou|만터우|饅頭（マントウ）
+红豆沙|Sweet red bean paste|팥소|小豆あん
+酸甘蓝|Sauerkraut|사워크라우트|ザワークラウト
+酸菜|Suancai|쏸차이|酸菜
+芋圆|Taro balls|타로볼|芋圓
+日式粽点心|Chimaki|지마키|ちまき
+红豆汤|Sweet adzuki soup|단팥죽|小豆の甘いスープ
+小苏打|Baking soda|베이킹소다|重曹
+塔塔粉|Cream of tartar|주석산수소칼륨|クリームターター
+甜高粱糖浆|Sweet sorghum syrup|수수시럽|ソルガムシロップ
+果汁凝酱|Fruit jelly preserve|과즙젤리잼|果汁ゼリージャム
+浓苹果酱|Apple butter|애플버터|アップルバター
+水果派馅|Fruit pie filling|과일파이 필링|フルーツパイのフィリング
+甜酒酿|Sweet fermented glutinous rice|달콤한 발효찹쌀|酒醸
+梅干菜|Mei gan cai · preserved mustard greens|메이간차이|梅干菜
+客家粄条|Hakka ban tiau|하카식 쌀국수|客家の米麺（バンティアオ）
+沙士与美式根汁汽水|Sarsaparilla and root beer|사르사파릴라와 루트비어|サーシとルートビア
+柠檬水|Lemonade|레모네이드|レモネード
+青柠水|Limeade|라임에이드|ライムエード
+冬瓜茶|Winter melon drink|동아차|冬瓜茶
+气泡水|Carbonated water|탄산수|炭酸水
+可乐与同组碳酸饮料|Cola and related soft drinks|콜라류|コーラ類
+即食燕麦片与燕麦粥|Instant oatmeal and oat porridge|즉석오트밀과 귀리죽|インスタントオーツとオートミール粥
+玉米糁与美式玉米粥|Corn grits and hominy grits|옥수수가루와 그리츠|コーングリッツとホミニー
+谷物咖啡|Roasted grain coffee substitutes|곡물커피|穀物コーヒー
+小麦糁与热麦粥|Wheat farina and hot wheat cereal|밀분쇄립과 밀죽|小麦の粗挽き粉と温かい麦粥
+黑豆茶|Roasted black soybean tea|검은콩차|黒豆茶
+酸梅汤|Sour plum drink|쏸메이탕|酸梅湯
+仙草蜜与仙草冻|Grass jelly and mesona drink|선초음료와 젤리|仙草と仙草ゼリー
+黑麦汁|Dark malt drink|흑맥아음료|黒麦芽飲料
+果醋饮与米醋饮|Fruit and rice vinegar drinks|과일식초와 쌀식초음료|果実酢・米酢飲料
+柠檬茶|Lemon tea|레몬차|レモンティー
+即饮茶与果味冰茶|Ready-to-drink and fruit iced tea|바로 마시는 차와 과일아이스티|茶系飲料とフルーツアイスティー
+速溶茶与柠檬茶粉|Instant tea and lemon tea mix|인스턴트차와 레몬차분말|インスタント茶とレモンティー粉末
+姜茶|Ginger infusion|생강차|ショウガ湯
+姜汁汽水|Ginger ale and ginger beer|진저에일과 진저비어|ジンジャーエールとジンジャービア
+洋甘菊茶与花草浸饮|Chamomile and herbal infusions|캐모마일차와 허브차|カモミールとハーブティー
+枣茶与黑枣茶|Jujube tea and black date blends|대추차와 흑대추차|ナツメ茶と黒ナツメ茶
+昆布茶|Japanese kelp tea|다시마차|昆布茶
+饮用水与瓶装水|Drinking and bottled water|음용수와 먹는샘물|飲料水とボトル入り飲料水
+风味水与维生素饮料|Flavored and fortified water drinks|향미수와 비타민음료|フレーバー水とビタミン飲料
+能量饮料|Energy drinks|에너지음료|エナジードリンク
+西洋蒲公英|Common dandelion|서양민들레|セイヨウタンポポ
+黑核桃|Eastern black walnut|흑호두|クロクルミ
+黑桑|Black mulberry|검은뽕나무|クロミグワ
+美洲柿|American persimmon|미국감|アメリカガキ
+阿拉斯加野生蓝莓|Alaskan wild blueberries|알래스카 야생블루베리|アラスカの野生ブルーベリー
+科罗拉多松子|Colorado pinyon nuts|콜로라도잣|コロラドピニョンの実
+克莱门汀橘|Clementine|클레멘타인|クレメンティン
+罗甘莓|Loganberry|로건베리|ローガンベリー
+波森莓|Boysenberry|보이즌베리|ボイセンベリー
+豆腐柴|Tofu tree|두부나무|ハマクサギ属の豆腐柴
+苣荬菜|Field sowthistle|방가지똥류|ノゲシ属の一種
+独行菜|Apetalous pepperweed|다닥냉이|マメグンバイナズナ
+地笋|Shiny bugleweed|쉽싸리|シロネの仲間
+萹蓄|Common knotgrass|마디풀|ミチヤナギ
+大巢菜|Common vetch|살갈퀴|カラスノエンドウ
+草头（南苜蓿）|Bur clover|개자리|ウマゴヤシ
+冰粉籽|Shoofly plant seeds|페루가시꽈리씨|オオセンナリの種
+豆粕|Soybean meal|대두박|大豆かす
+大豆粉|Soy flour|대두분말|大豆粉
+橙味汽水|Orange soda|오렌지소다|オレンジソーダ
+柠檬青柠汽水|Lemon-lime soda|레몬라임소다|レモンライムソーダ
+汽水与弹珠汽水|Carbonated soft drinks and ramune|탄산음료와 라무네|炭酸飲料とラムネ
+汤力水|Tonic water|토닉워터|トニックウォーター
+佩珀型汽水|Pepper-type soda|페퍼계 탄산음료|ペッパー系ソーダ
+含咖啡因柑橘汽水|Caffeinated citrus soda|카페인 감귤탄산음료|カフェイン入り柑橘ソーダ
+蔓越莓汁饮料|Cranberry juice drinks|크랜베리주스음료|クランベリー果汁飲料
+蔓越莓复合果饮|Cranberry blends and flavoured drinks|크랜베리혼합음료|クランベリーのミックス飲料
+橙汁饮料与柑橘果饮|Orange and citrus drinks|오렌지와 감귤음료|オレンジ・柑橘飲料
+橙味冲饮与果味饮料粉|Powdered fruit drinks|과일맛 분말음료|果実風味の粉末飲料
+葡萄味饮料与汽水|Grape drinks and soda|포도맛 음료와 소다|グレープ飲料とソーダ
+水果宾治与综合果味饮料|Fruit punch and fruit-flavored drinks|과일펀치와 과일맛음료|フルーツパンチと果実風味飲料
+果蔬汁饮料|Fruit and vegetable juice drinks|과채주스음료|果実・野菜飲料
+复合果蔬汁|Fruit and vegetable juice blends|혼합과채주스|果実と野菜の混合ジュース
+水果昔与果蔬昔|Fruit smoothies|과일과 채소 스무디|果実・野菜スムージー
+混合果汁饮料|Mixed fruit juice drinks|혼합과즙음료|ミックス果汁飲料
+调饮基底与酸味预拌料|Cocktail mixes and sour mixes|칵테일베이스와 사워믹스|カクテルベースとサワーミックス
+中国白酒|Baijiu|바이주|中国白酒
+传统米酒与崇明老白酒|Traditional rice wine|전통쌀술과 충밍라오바이주|伝統米酒と崇明老白酒
+日本烧酒|Shōchū|일본소주|焼酎
+泡盛|Awamori|아와모리|泡盛
+蒸馏酒的酒精度对照|Distilled spirits by proof|증류주 도수 비교|蒸留酒の度数比較
+威士忌|Whisky and whiskey|위스키|ウイスキー
+伏特加|Vodka|보드카|ウォッカ
+朗姆酒|Rum|럼|ラム酒
+白兰地|Brandy|브랜디|ブランデー
+金酒与杜松子酒|Gin|진|ジン
+苹果酒|Hard cider|사과주|シードル
+日式合成清酒|Gōsei seishu|일본식 합성청주|合成清酒
+日式白酒|Shirozake|시로자케|白酒（しろざけ）
+梅酒|Umeshu|매실주|梅酒
+雪利酒|Sherry|셰리|シェリー
+库拉索橙酒|Curaçao liqueur|퀴라소|キュラソー
+黑加仑酒|Blackcurrant wine|블랙커런트주|カシス酒
+柠檬味罐装调制酒|Lemon chūhai|레몬추하이|レモンチューハイ
+柠檬风味麦芽酒饮料|Malt-based hard lemonade|레몬맛 맥아주|レモン風味の麦芽酒
+薄荷利口酒|Crème de menthe|민트리큐르|クレーム・ド・マント
+味美思|Vermouth|베르무트|ベルモット
+草本配制酒|Herbal liqueurs and infused spirits|허브리큐르와 침출주|ハーブリキュールと浸漬酒
+青稞酒|Qingke liquor and barley chang|칭커주|チベットのハダカムギ酒
+蓝色龙舌兰与特基拉酒|Blue agave and tequila|블루아가베와 테킬라|ブルーアガベとテキーラ
+代基里酒|Daiquiri|다이키리|ダイキリ
+龙舌兰日出|Tequila sunrise|테킬라선라이즈|テキーラサンライズ
+马提尼调酒|Martini cocktail|마티니|マティーニ
+曼哈顿调酒|Manhattan cocktail|맨해튼|マンハッタン
+混合鸡尾酒与果汁朗姆酒|Mixed cocktails and rum drinks|혼합칵테일과 럼음료|ミックスカクテルとラム飲料
+芝麻糖|Sesame brittle and sesame candy|깨강정|ゴマ菓子
+核桃乳|Walnut beverage|호두음료|クルミ飲料
+杏仁露|Apricot kernel drink|살구씨음료|杏仁飲料
+杏仁椰汁饮料|Coconut and almond beverage|아몬드코코넛음료|アーモンドとココナッツの飲料
+苹果泥与苹果丁|Applesauce and diced apples|사과퓌레와 깍둑사과|リンゴピューレと角切り
+梨泥与梨丁|Pear purée and diced pears|배퓌레와 배조각|ナシのピューレと角切り
+桃泥与桃丁|Peach purée and diced peaches|복숭아퓌레와 복숭아조각|モモのピューレと角切り
+李子泥与西梅干泥|Plum and prune purées|자두와 건자두 퓌레|スモモとプルーンのピューレ
+香蕉泥与香蕉混合果泥|Banana and blended banana purées|바나나퓌레와 혼합퓌레|バナナとミックスピューレ
+苹果与梨的双果泥|Apple or pear fruit blends|사과와 배 혼합퓌레|リンゴ・ナシのミックスピューレ
+什锦果泥与热带水果泥|Mixed and tropical fruit purées|혼합과일과 열대과일퓌레|ミックス・熱帯果実ピューレ
+苹果根菜泥|Apple and vegetable purées|사과와 뿌리채소퓌레|リンゴと根菜のピューレ
+幼儿果汁样本|Single-fruit juice samples|유아용 과즙시료|幼児向け果汁試料
+幼儿混合果汁与果饮样本|Juice blends and fruit drinks|유아용 혼합과즙시료|幼児向けミックス果汁試料
+幼儿果蔬汁样本|Fruit and root vegetable juice samples|유아용 과채즙시료|幼児向け果実・野菜汁試料
+青豌豆与菜豆泥|Peas and green bean preparations|완두와 강낭콩퓌레|エンドウ・インゲンのピューレ
+胡萝卜泥与甜菜根泥|Carrot and beet purées|당근과 비트퓌레|ニンジン・ビーツのピューレ
+南瓜泥与红薯泥|Squash and sweet potato purées|호박과 고구마퓌레|カボチャ・サツマイモのピューレ
+什锦蔬菜与糙米泥|Mixed vegetable and brown rice blends|혼합채소와 현미퓌레|ミックス野菜と玄米のピューレ
+圆苞车前子壳|Psyllium seed husk|차전자피|サイリウム種皮
+甘纳豆（糖渍豆）|Amanattō|아마낫토|甘納豆
+外郎糕|Uirō|우이로|ういろう
+柏叶饼|Kashiwa mochi|가시와모치|柏餅
+求肥（甜糯米皮）|Gyūhi|규히|求肥
+锦玉糖与琥珀糖|Kingyokutō · kohakutō|긴교쿠토와 고하쿠토|錦玉糖と琥珀糖
+金锷饼|Kintsuba|긴쓰바|きんつば
+草饼（艾草米饼）|Kusa mochi|구사모치|草餅
+串团子|Kushi dango|꼬치경단|串団子
+葛饼与久寿饼|Kuzumochi · two starches|구즈모치 두 종류|葛餅と久寿餅
+切山椒（山椒糕）|Kirizanshō|기리잔쇼|切山椒
+五平饼|Gohei mochi|고헤이모치|五平餅
+樱饼|Sakura mochi|사쿠라모치|桜餅
+笹团子|Sasa dango|사사당고|笹団子
+毛豆馅与毛豆麻糬|Zunda · zunda mochi|즌다와 즌다모치|ずんだとずんだ餅
+大福与包馅麻糬|Daifuku · filled mochi|다이후쿠|大福とあん入り餅
+八桥与生八桥|Yatsuhashi · nama yatsuhashi|야쓰하시와 나마야쓰하시|八つ橋と生八つ橋
+练切|Nerikiri|네리키리|練り切り
+最中（糯米脆壳夹心）|Monaka|모나카|最中
+柚饼子与核桃柚饼|Yubeshi|유베시와 호두유베시|ゆべしとくるみゆべし
+莺饼|Uguisu mochi|우구이스모치|うぐいす餅
+鹿子糕|Kanoko|가노코|鹿の子
+吉备团子|Kibi dango|기비당고|きび団子
+茶通饼|Chatsu|차쓰|茶通
+宁波水磨年糕|Ningbo water-milled rice cakes|닝보 물방아 떡|寧波の水挽き年糕
+甜年糕|Sweet nian gao|달콤한 녠가오|甘い年糕
+硬糖与水果糖|Hard candy and fruit drops|하드캔디와 과일사탕|ハードキャンディーとドロップ
+糖衣甘薯条|Imo kenpi|이모켄피|芋けんぴ
+日式米花糖|Okoshi|오코시|おこし
+米衣花生|Onoroke mame|오노로케마메|おのろけ豆
+五家宝|Gokabō|고카보|五家宝
+芝麻与花生南部煎饼|Nanbu senbei with sesame or peanuts|깨·땅콩 난부센베이|ゴマと落花生の南部せんべい
+盐釜糕|Shiogama|시오가마|塩釜
+雏米果|Hina arare|히나아라레|ひなあられ
+日式米果|Senbei and arare|센베이와 아라레|せんべいとあられ
+膨化米饼与谷物饼|Puffed rice and grain cakes|쌀과 곡물 팽화과자|米と雑穀のパフ菓子
+三岛豆|Mishima mame|미시마마메|三島豆
+落雁糕|Rakugan|라쿠간|落雁
+地豇豆|Bambara groundnut|밤바라땅콩|バンバラマメ
+西非牡蛎瓜|Fluted pumpkin|플루티드펌프킨|フルーテッドパンプキン
+牡蛎瓜|Oysternut|오이스터너트|オイスターナッツ
+棱轴土人参|Waterleaf|워터리프|ウォーターリーフ
+非洲面包树籽|African breadfruit seed|아프리카빵나무씨|アフリカパンノキの種
+西非白薯蓣|White Guinea yam|서아프리카흰마|シロギニアヤム
+木薯丝（Abacha）|Abacha|아바차|アバチャ
+埃古西瓜子仁|Egusi|에구시씨|エグシの種
+黏籽西瓜|Egusi watermelon|에구시수박|エグシスイカ
+非洲白籽瓜|White-seed melon|아프리카흰씨멜론|白い種のアフリカメロン
+短果大叶芹|Chamnamul|참나물|ミツバゼリ
+蹄叶橐吾|Gomchwi|곰취|オタカラコウ属のコムチ
+猪牙花与片栗粉|Katakuri starch|얼레지와 전분|カタクリと片栗粉
+裂叶荆芥|Fineleaf catnip|형개|ケイガイ
+儿茶钩藤|Gambier|감비아|ガンビール
+魔芋冻|Konjac jelly|곤약젤리|こんにゃくゼリー
+海藻胶果冻|Seaweed gel dessert|해조젤리|海藻ゼリー
+粉粿|Tapioca starch jelly|펀궈|粉粿
+花生仁汤|Sweet peanut soup|단땅콩탕|甘いピーナッツスープ
+原切薯片与薯条脆|Potato chips & shoestring crisps|감자칩과 스틱|ポテトチップスと細切りポテト
+成型薯片|Formed potato crisps|성형감자칩|成型ポテト
+红薯脆片|Sweet potato chips|고구마칩|サツマイモチップス
+层层彩糖|Layered sugar balls|겹색깔사탕|層状の砂糖菓子
+软心糖豆|Jelly beans|젤리빈|ジェリービーンズ
+花生贡糖|Kinmen gongtang|진먼 땅콩과자|金門の貢糖
+智利林仙果|Canelo pepper|카넬로페퍼|カネロペッパー
+卡斯卡里拉树皮|Cascarilla bark|카스카릴라 껍질|カスカリラ樹皮
+姜糖|Ginger candy|생강사탕|ショウガ糖
+豆腐拌青菜|Shira-ae|두부채소무침|白和え
+芝麻拌菜豆|Green beans with sesame dressing|껍질콩깨무침|インゲンのごま和え
+红白萝卜丝|Kōhaku namasu|무와 당근초무침|紅白なます
+韩式拌豆芽|Bean sprout namul|콩나물무침|豆もやしのナムル
+台式米浆|Taiwanese rice drink|대만식 쌀음료|台湾の米漿
+西谷米与西米珠|Sago pearls|사고펄|サゴパール
+台式泡菜|Taiwanese sweet and sour cabbage|대만식 새콤달콤 양배추|台湾風キャベツの甘酢漬け
+花瓜罐头|Soy-pickled baby cucumber|오이간장절임 통조림|キュウリのしょうゆ漬け缶
+腌渍越瓜|Pickled oriental melon|절임참외|シロウリの漬物
+秀珍菇罐头|Canned oyster mushrooms|느타리버섯 통조림|ヒラタケ缶
+豆枣|Sweet soy morsels|달콤한 콩단백조림|豆棗
+杏仁霜与杏仁茶粉|Apricot kernel drink mix|살구씨차 분말|杏仁霜と杏仁茶粉
+糙米麸（冲调粉）|Brown rice cereal powder|현미음료 분말|玄米飲料の粉末
+面茶粉（台湾地区）|Toasted wheat flour drink mix|대만식 볶은 밀가루차|台湾の麺茶粉
+黑芝麻糊与冲调粉|Black sesame soup mix|흑임자죽과 분말|黒ゴマしること粉末
+坚果谷物冲调粉|Nut and grain drink mix|견과곡물 음료분말|ナッツと雑穀の粉末飲料
+寒天脆藻|Crunchy agar salad|한천샐러드|寒天のサラダ
+义大利茼蒿|Yi-da-li tonghao, Taiwan market name|대만 이탈리아쑥갓|台湾のイタリア茼蒿
+龙延草|Longyancao, Taiwan vegetable sample|롱옌차오|龍延草
+凤尾藻|Fengweizao, dried seaweed|펑웨이짜오|鳳尾藻
+松茸白菇|Songrong baigu, Taiwan mushroom sample|쑹룽바이구|松茸白菇
+喜来菇|Xilai gu, Taiwan mushroom sample|시라이구|喜来菇
+富珍茸|Fuzhenrong, Taiwan mushroom sample|푸전룽|富珍茸
+索弗里托香蔬底|Sofrito|소프리토|ソフリット
+花生蘸酱|Peanut sauce|땅콩소스|ピーナッツソース
+番茄辣酱|Tomato chili sauce|토마토칠리소스|トマトチリソース
+酸梅酱与李子酱|Plum sauce|매실과 자두소스|梅ソースとプラムソース
+花豆蘸酱|Bean dip|콩딥|豆のディップ
+披萨番茄底酱|Pizza sauce|피자소스|ピザソース
+红色玉米卷淋酱|Red enchilada sauce|레드엔칠라다소스|赤いエンチラーダソース
+苔原草本茶|Tundra tea|툰드라 허브차|ツンドラのハーブティー
+苔原鼠藏根芽|Mouse nuts|툰드라의 저장뿌리|ツンドラの貯蔵根
+阿拉斯加菱叶柳|Tealeaf willow|알래스카 버드나무|アラスカのヤナギ
+鲑莓|Salmonberry|새먼베리|サーモンベリー
+弗吉尼亚稠李|Chokecherry|버지니아귀룽나무|チョークチェリー
+大荨麻嫩叶|Stinging nettle greens|쐐기풀 어린잎|イラクサの若葉
+喙榛|Beaked hazelnut|부리개암|ビークドヘーゼル
+皮尼翁烤松子|Roasted piñon nuts|볶은 피뇬잣|ローストピニョンナッツ
+克拉马斯黄萍蓬草|Wókas · yellow pond-lily|워카스|ウォカス（コウホネの一種）
+霍皮草茶|Hohoysi · Hopi tea|호피 허브차|ホピのハーブティー
+美洲李|American wild plum|미국야생자두|アメリカスモモ
+北美草原仙人掌嫩茎|Plains pricklypear pads|북미 선인장 어린줄기|北米ウチワサボテンの若茎
+北美香蒲嫩心|Cattail shoots · Northern Plains|북미 부들순|北米のガマの若芽
+纳瓦霍蓝玉米糊|Blue corn mush with ash|나바호 푸른옥수수죽|ナバホの青トウモロコシ粥
+纳瓦霍红果饮|Chilchen · red berry beverage|나바호 붉은열매음료|ナバホの赤い実の飲料
+纳瓦霍食用南瓜|Squash · Navajo samples|나바호 호박|ナバホのカボチャ
+霍皮蓝玉米薄卷|Piki bread|호피 피키빵|ホピのピキブレッド
+霍皮苞叶蓝玉米团|Somiviki|소미비키|ソミヴィキ
+碱煮玉米粒|Hominy|호미니|ホミニー
+玉米面与玉米粉|Cornmeal and corn flour|옥수수가루|コーンミールとコーンフラワー
+碱处理玉米粉|Masa harina|마사하리나|マサアリナ
+热米糊与米糁粥|Cream of Rice|쌀미음과 쌀죽|米のクリーム粥
+危地马拉玉米豆粉|Incaparina|인카파리나|インカパリーナ
+小麦胚芽|Wheat germ|밀배아|小麦胚芽
+米胚芽|Rice germ|쌀눈|米胚芽
+玉米胚芽|Corn germ|옥수수배아|トウモロコシ胚芽
+米淀粉|Rice starch|쌀전분|米デンプン
+燕麦麸|Oat bran|귀리겨|オートブラン
+膨化米与米花|Puffed rice|쌀튀밥|ポン菓子
+膨化小麦|Puffed wheat|밀튀밥|パフ小麦
+米糠|Rice bran|쌀겨|米ぬか
+香脆玉米仁|Toasted corn kernels|구운 옥수수알|ローストコーン
+什锦果仁与果干|Trail mix|견과와 건과일믹스|トレイルミックス
+什锦米果|Rice snack mix|모둠쌀과자|ミックス米菓
+果泥卷与果丹片|Fruit leather and fruit rolls|과일퓌레말이와 시트|フルーツレザーとロール
+香蕉脆片|Banana chips|바나나칩|バナナチップス
+大蕉脆片|Plantain chips|플랜틴칩|プランテンチップス
+芝麻面脆条|Wheat sesame sticks|참깨밀가루스틱|ゴマスティック
+芋头脆片|Taro chips|토란칩|タロイモチップス
+木薯脆片|Cassava chips|카사바칩|キャッサバチップス
+大豆脆片|Soy crisps|콩칩|大豆チップス
+糙米脆片|Brown rice chips|현미칩|玄米チップス
+山葵味青豌豆|Wasabi peas|와사비완두|ワサビ豆
+皮塔饼|Pita bread|피타빵|ピタパン
+犹太无酵饼|Matzah|마차빵|マッツァ
+水薄饼|Water biscuits|워터비스킷|ウォータークラッカー
+硬皮餐包与凯撒卷|Hard rolls and Kaiser rolls|하드롤과 카이저롤|ハードロールとカイザーロール
+德式深色黑麦面包|Pumpernickel|품퍼니켈|プンパニッケル
+黑麦面包|Rye bread|호밀빵|ライ麦パン
+法式面包与法棍|French bread and baguettes|프랑스빵과 바게트|フランスパンとバゲット
+法式小面包|French rolls|프렌치롤|フレンチロール
+墨西哥梭形面包|Bolillo|볼리요|ボリージョ
+意式面包|Italian bread|이탈리아빵|イタリアパン
+恰帕提薄饼|Chapati and roti|차파티와 로티|チャパティとロティ
+全麦面包|Whole-wheat bread|통밀빵|全粒粉パン
+杂粮与碎麦面包|Multigrain and cracked-wheat breads|잡곡빵과 통밀입자빵|雑穀と粗挽き小麦のパン
+米粉面包|Rice flour bread|쌀가루빵|米粉パン
+马铃薯全粉|Potato flour|감자분말|ポテトフラワー
+种子胶|Seed gums|종자검|種子ガム
+水果糖浆与果味糖浆|Fruit syrup and fruit-flavored syrup|과일시럽과 과일향시럽|果実シロップと果実風味シロップ
+红石榴糖浆|Grenadine|그레나딘|グレナデン
+无糖风味糖浆|Sugar-free syrup|무설탕시럽|無糖シロップ
+草莓甜点淋酱|Strawberry topping|딸기토핑|イチゴソース
+菠萝甜点淋酱|Pineapple topping|파인애플토핑|パイナップルソース
+罗望子糖|Tamarind candy|타마린드사탕|タマリンドキャンディー
+莜麦|Naked oat|쌀귀리|ハダカエンバク
+卡尼瓦籽|Kañiwa|카니와씨|カニワ
+细柄黍|Little millet|작은기장|リトルミレット
+褐顶黍|Browntop millet|브라운톱밀렛|ブラウントップミレット
+黑福尼奥米|Black fonio|검은포니오|黒フォニオ
+食用无毛加那利草籽|Glabrous canary seed|무모 카나리아풀씨|無毛カナリーシード
+黑果腺肋花楸果|Black chokeberry|아로니아|ブラックチョークベリー
+紫果腺肋花楸|Purple chokeberry|자색아로니아|パープルチョークベリー
+蝶豆花|Butterfly pea flower|나비콩꽃|チョウマメの花
+基图尔棕榈糖浆|Kithul treacle|키툴시럽|キトゥルシロップ
+银海枣糖|Date palm jaggery|대추야자 비정제당|ナツメヤシの粗糖
+老鸦谷|Red amaranth|붉은비름|赤アマランサス
+千穗谷|Prince’s feather|천수곡|アマランサスの一種
+假刺苋|Spleen amaranth|가시비름속 식물|アオビユの仲間
+凹头苋|Mediterranean amaranth|눈비름|ホナガイヌビユの仲間
+野燕麦|Wild oat|메귀리|カラスムギ
+不实野燕麦|Animated oat|야생귀리|アベナ・ステリリス
+埃塞俄比亚燕麦|Abyssinian oat|에티오피아귀리|エチオピアエンバク
+红燕麦|Red oat|붉은귀리|赤エンバク
+提莫非维小麦|Timopheev’s wheat|티모페예비밀|ティモフェービ小麦
+茹可夫斯基小麦|Zhukovsky’s wheat|주콥스키밀|ジュコフスキー小麦
+马普切雀麦|Mango brome|마푸체참새귀리|マンゴブロム
+一年生假猪草籽|Marsh elder seed|습지의 이바씨|マーシュエルダーの種
+小油菊籽|Niger seed|니제르씨|ニガーシード
+大画眉草|Stinkgrass|능수참새그령|カゼクサの仲間
+叶用芝麻|Benniseed greens|잎용참깨|葉用ゴマ
+稗|Barnyard grass|돌피|イヌビエ
+水田稗|Early barnyard grass|논피|タイヌビエ
+牛筋草|Goosegrass|왕바랭이|オヒシバ
+墨西哥大刍草|Mexican highland teosinte|멕시코고지 테오신테|メキシコ高地のテオシント
+棕叶狗尾草|Highland pitpit|고지대 핏핏|ハイランドピットピット
+袋鼠草籽|Kangaroo grass grain|캥거루풀씨|カンガルーグラスの種
+双花蒺藜草籽|Indian sandbur grain|인도샌드버씨|インディアンサンドバーの種
+蓝黍|Blue panic grass|블루패닉그래스|ブルーパニックグラス
+小花长角胡麻|Smallflower devil’s claw|작은꽃악마의발톱|小花のデビルズクロー
+几内亚黍|Guinea millet|기니기장|ギニアミレット
+安第斯豆薯|Ahipa|아히파|アヒパ
+牡竹|Male bamboo|수대나무|マレバンブー
+虞美人花瓣|Corn poppy petals|개양귀비꽃잎|ヒナゲシの花びら
+芹薯|Arracacha|아라카차|アラカチャ
+酢浆薯|Oca|오카|オカ
+块茎旱金莲|Mashua|마슈아|マシュア
+芭蕉芋|Achira|식용칸나|食用カンナ
+金樱子|Cherokee rose hip|금앵자|ナニワイバラの実
+小球藻|Chlorella|클로렐라|クロレラ
+奇尔夸格根|Chilcuague root|칠쿠아게뿌리|チルクアゲの根
+细叶蝶叶香草|Pipicha|피피차|ピピチャ
+荒漠蝶叶香草|Slender poreleaf|가는잎포어리프|スレンダーポアリーフ
+丝叶万寿菊|Anise marigold|아니스메리골드|アニスマリーゴールド
+小花万寿菊|Licorice marigold|감초향메리골드|リコリスマリーゴールド
+长花墨西哥牛至|Longflower Mexican oregano|긴꽃멕시코오레가노|長花メキシカンオレガノ
+墨西哥月桂叶|Mexican bay leaf|멕시코월계수잎|メキシカンベイリーフ
+普林格尔木姜子叶|Pringle’s Mexican bay|프링글월계수잎|プリングルのメキシカンベイ
+墨西哥藿香|Mexican giant hyssop|멕시코배초향|メキシカンヒソップ
+长蕊风轮菜|Nurité|누리테|ヌリテ
+墨西哥风轮菜|Payanal|파야날|パヤナル
+柠檬蜂香薄荷|Lemon beebalm|레몬비밤|レモンベルガモット
+皮蒂奥纳香草|Pitiona|피티오나|ピティオナ
+斑叶椒草|Cilantro de monte|산고수풀|シラントロ・デ・モンテ
+大圆叶胡椒|Umbrella pepper|우산후추|アンブレラペッパー
+雷内姜果|Cherimole|체리몰레|チェリモレ
+犬蔷薇果|Dog rose hip|개장미열매|イヌバラの実
+万寿菊|Mexican marigold|메리골드|マリーゴールド
+糖棕|Asian palmyra palm|팔미라야자|オウギヤシ
+竹蔗|Chinese sugarcane|중국사탕수수|中国のサトウキビ
+黑糖槭|Black maple|검은단풍나무|クロサトウカエデ
+洪平杏|Hongping apricot|홍핑살구|洪平杏
+鳞皮山核桃|Shagbark hickory|섀그바크히코리|シャグバークヒッコリー
+矮小栗|Allegheny chinquapin|앨러게니친커핀|アレゲニーチンカピン
+土耳其榛|Turkish tree hazel|튀르키예개암|トルコハシバミ
+平榛|Asian hazel|개암나무|ハシバミ
+大榛|Filbert|필버트|セイヨウオオハシバミ
+华榛|Chinese hazel|중국개암|チュウゴクハシバミ
+胡桃楸|Manchurian walnut|가래나무|マンシュウグルミ
+泡核桃|Iron walnut|철호두|オニグルミ属の鉄核桃
+四叶澳洲坚果|Rough-shelled macadamia|거친껍질마카다미아|粗殻マカダミア
+意大利松子|Stone pine nut|이탈리아잣|イタリアカサマツの実
+冬青栎|Holm oak|홀름참나무|セイヨウヒイラギガシ
+智利榛|Chilean hazel|칠레개암|チリハシバミ
+智利椰子|Chilean wine palm|칠레와인야자|チリヤシ
+护肤桐|Mongongo|몽공고|モンゴンゴ
+蒺藜锥|Tribulus chinquapin|트리불루스친커핀|トリブルスシイ
+银叶锥|Silver-leaf chestnut|은잎모밀잣밤나무|銀葉のシイ
+澳洲红果坚果|Red bopple nut|레드보플너트|レッドボップルナッツ
+印度小仁果|Chironji|치론지|チロンジ
+北加州黑核桃|Northern California black walnut|북캘리포니아흑호두|北カリフォルニアクロクルミ
+安第斯核桃|Andean walnut|안데스호두|アンデスグルミ
+墨西哥梨形核桃|Mexican walnut|멕시코호두|メキシコグルミ
+比克斯比核桃|Bixby’s walnut|빅스비호두|ビクスビーグルミ
+蹄鼠栗|Cutia nut|쿠치아너트|クチアナッツ
+长梗蹄鼠栗|Pendulum nut|펜듈럼너트|ペンデュラムナッツ
+非洲胡桃藤|African walnut|아프리카호두덩굴|アフリカクルミ
+小猴胡桃辨识|Small monkey pot|작은몽키포트 식별|小型モンキーポットの識別
+鹦鹉桐辨识|Arara nut tree|아라라나무 식별|アララナッツの識別
+光油桃木|Piquiarana|피키아라나|ピキアラナ
+圭亚那油桃木|Souari nut|수아리너트|スアリナッツ
+沙普卡亚坚果|Sapucaia nut|사푸카이아너트|サプカイアナッツ
+哈维橄榄仁|Harvey’s canarium|하비카나리움|ハーベイカナリウム
+太平洋橄榄仁|Galip nut|갈립너트|ガリップナッツ
+爪哇橄榄仁|Java almond|자바아몬드|ジャワアーモンド
+卡凯果|Cacay|카카이|カカイ
+高玉蕊果仁|Cutnut|컷너트|カットナッツ
+三倍体分葱|Triploid shallot|삼배체 쪽파|三倍体のワケギ
+梨形鲁米亚柑橘|Pear-shaped lumia|배모양 루미아|洋ナシ形のルミア
+蓖麻辨识|Castor plant identification|피마자 식별|トウゴマの識別
+柯勒相思|Cole’s wattle|콜아카시아|コールアカシア
+多年生花生|Rhizoma peanut|여러해살이 땅콩|多年生落花生
+晨花羊蹄甲|Kalahari white bauhinia|칼라하리흰바우히니아|カラハリの白花バウヒニア
+南非扁豆|Cape sweet pea|케이프스위트피|ケープスイートピー
+栗檀|Tahitian chestnut|타히티밤|タヒチグリ
+扁荚山黧豆|Red vetchling|붉은산새콩|レッドベッチリング
+香豌豆辨识|Sweet pea identification|스위트피 식별|スイートピーの識別
+草香豌豆|Grass pea|그래스피|グラスピー
+黄羽扇豆|Yellow lupin|노랑루핀|キバナルピナス
+多变羽扇豆|Andean lupin|안데스루핀|アンデスルピナス
+硬皮豆|Horse gram|말콩|ホースグラム
+黧豆辨识|Velvet bean|벨벳콩 식별|ムクナ豆の識別
+非洲球花豆|African locust bean|아프리카로커스트콩|アフリカイナゴマメ
+野黄豆|Teramnus|테람누스|テラムヌス
+马拉马豆|Marama bean|마라마콩|マラママメ
+野豇豆|Zombi pea|야생동부|ゾンビピー
+蔓花生|Pinto peanut|핀토땅콩|ピントピーナッツ
+毛果落花生|Hairy-fruited peanut|털열매땅콩|毛のある落花生
+巴西刀豆|Brazilian jack bean|브라질작두콩|ブラジルタチナタマメ
+也赫布豆|Yeheb nut|예헤브너트|イェヘブナッツ
+食用刺桐豆|Chachafruto|차차프루토|チャチャフルート
+柯林斯银合欢|Collins’ leadtree|콜린스루케나|ギンネム属コリンシイ
+淡色银合欢|Pale leadtree|옅은색루케나|ギンネム属パリダ
+三蕊银合欢|Leucaena trichandra|레우카에나 트리안드라|ギンネム属トリアンドラ
+芦笋豌豆|Asparagus pea|아스파라거스완두|アスパラガスピー
+阿特拉斯羽扇豆|Atlas lupin|아틀라스루핀|アトラスルピナス
+地果豆|Kersting’s groundnut|케르스팅땅콩|ケルスティングマメ
+秘鲁牧豆树|Peruvian mesquite|페루메스키트|ペルーメスキート
+旱生菜豆|Tepary bean|테파리콩|テパリービーン
+多年生菜豆|Year bean|여러해살이 강낭콩|多年生インゲンマメ
+非洲山药豆|African yam bean|아프리카얌빈|アフリカヤムビーン
+爬蔓异柱豆|Creeping bauhinia|덩굴바우히니아|つる性バウヒニア
+单花野豌豆|One-flowered vetch|한꽃나비나물|一花のソラマメ属
+苦野豌豆|Bitter vetch|쓴살갈퀴|ビターベッチ
+光叶豇豆|Créole bean|크리올콩|クレオールビーン
+托叶豇豆|Vigna stipulacea|비그나 스티풀라케아|ビグナ・スティプラケア
+孪叶豆|West Indian locust|서인도제도 로커스트|ジャトバ
+刺枝瓜|!Nara melon|나라멜론|ナラメロン
+大猴面包树|Grandidier’s baobab|그랑디디에바오바브|グランディディエバオバブ
+极小刺叶椰子|Macaw palm (Aiphanes)|작은가시야자|小型マカウヤシ
+绿穗苋|Smooth pigweed|민비름|アオビユ
+反枝苋|Redroot pigweed|털비름|アオゲイトウ
+刺苋|Spiny amaranth|가시비름|ハリビユ
+阴阳豆|American hog peanut|미국새콩|アメリカヤブマメ
+窄叶南洋杉|Paraná pine|파라나소나무|パラナマツ
+智利南洋杉|Monkey puzzle tree|칠레아라우카리아|チリマツ
+大叶南洋杉|Bunya pine|분야소나무|ブンヤマツ
+香波罗蜜|Marang|마랑|マラン
+阿开木|Ackee|아키|アキー
+山茶花|Japanese camellia|동백꽃|ツバキ
+小刀豆|Coastal jack bean|해변작두콩|ハマナタマメ
+麻籽藜|Pitseed goosefoot|피트시드명아주|ピットシードグースフット
+刚果咖啡|Congo coffee|콩고커피|コンゴコーヒー
+丁香咖啡|Eugenioides coffee|에우게니오이데스커피|ユーゲニオイデスコーヒー
+大果咖啡|Liberica coffee|리베리카커피|リベリカコーヒー
+西班牙两节荠|Hispanic crambe|스페인크람베|スペインクランベ
+墨西哥南瓜|Silver-edged squash|멕시코호박|メキシコカボチャ
+黑籽南瓜|Figleaf gourd|흑종호박|クロダネカボチャ
+双子铁|Chestnut dioon|디온소철|ディオーン属のソテツ
+孔雀稗|Gulf cockspur grass|걸프피|エキノクロア属の一種
+榼藤|Matchbox bean|엔타다콩|モダマ類
+荧光瓷玫瑰|Honje hutan|혼제후탄|ホンジェフタン
+灌状买麻藤|Melinjo|멜린조|メリンジョ
+草棉|Levant cotton|초면|レバントワタ
+大果油瓜|Lard seed vine|라드시드덩굴|ラードシードバイン
+墨西哥异木瓜|Bonete|보네테|ボネテ
+李氏禾|Southern cutgrass|나도겨풀|サヤヌカグサの仲間
+大银合欢|Great leadtree|큰루케나|オオギンネム
+狭瓣辣木|African moringa|아프리카모링가|アフリカモリンガ
+阿根廷牧豆树|White mesquite|흰메스키트|白メスキート
+瓜栗|Guiana chestnut|기아나밤|ギアナグリ
+马拉巴栗|Saba nut|말라바밤|サバナッツ
+澳洲小米|Australian native millet|호주토종기장|オーストラリア在来キビ
+美丽球花豆|Petai|페타이|ペタイ
+翅茎西番莲|Sweet passion fruit|스위트패션프루트|スイートパッションフルーツ
+樟叶西番莲|Water lemon|워터레몬|ウォーターレモン
+绿果西番莲|Sweet calabash|그린패션프루트|スイートカラバッシュ
+四针松|Parry piñon|패리잣나무|パリーピニョン
+新疆五针松|Siberian stone pine|시베리아잣나무|シベリアマツ
+南美油藤|Sacha inchi|사차인치|サチャインチ
+光核桃|Smooth-stone peach|매끈씨복숭아|チベットモモ
+紫杏|Black apricot|검은살구|ブラックアプリコット
+摩洛哥坚果|Argan|아르간|アルガン
+太郎阁|Querétaro pitaya|케레타로피타야|ケレタロピタヤ
+香苹婆|Java olive|자바올리브|ヤツデアオギリ
+榄仁|Tropical almond|열대아몬드|モモタマナ
+林鹧鹕木|Forest mahogany|포리스트마호가니|フォレストマホガニー
+文冠果|Yellowhorn|기름밤나무|ブンカンカ
+水生菰|Southern wild rice|남방야생쌀|南部ワイルドライス
+印度猴耳环|Pannivaka|판니바카|パンニバカ
+籽面包果|Breadnut|브레드너트|ブレッドナッツ
+绒毛波罗蜜|Pedalai|페달라이|ペダライ
+印度圆瓜|Tinda|틴다|ティンダ
+非洲刀豆|African jack bean|아프리카작두콩|アフリカナタマメ
+秘鲁海岸刀豆|Peruvian jack bean|페루해안작두콩|ペルーナタマメ
+墨西哥角果苏铁|Mexican horncone|멕시코뿔소철|メキシコツノソテツ
+雅普拉树|Japurá|자푸라|ジャプラ
+塞浦路斯山黧豆|Cyprus vetch|키프로스나비나물|キプロスベッチ
+密花银合欢|Guaje zacatzin|과헤사카친|グアヘ・サカツィン
+食用银合欢|Red guaje|붉은과헤|赤グアヘ
+披针叶银合欢|Lanceleaf guaje|피침잎과헤|細葉のグアヘ
+陶里斯羽扇豆|Tauris lupin|타우리스루핀|タウリスルピナス
+智利牧豆树|Chilean mesquite|칠레메스키트|チリメスキート
+牧豆树|Mesquite|메스키트|メスキート
+圭亚那奥姆法藤|Guiana omphalea|기아나옴팔레아|ギアナオムファレア
+野生卡鲁卡|Wild karuka|야생카루카|野生カルカ
+亮叶球花豆|Amazonian guarango|아마존과랑고|アマゾンのグアランゴ
+安蒂奥基亚西番莲|Vanilla passionfruit|바닐라패션프루트|バニラパッションフルーツ
+羽托西番莲|Tin tin|틴틴패션프루트|ティンティン
+多穗菜豆|Thicket bean|덤불강낭콩|インゲンマメ属の一種
+圣丽塔山菜豆|Santa Rita mountain bean|산타리타산콩|サンタリタのマメ
+巴库里果|Bacuri|바쿠리|バクリ
+油脂远志|Butter polygala|버터폴리갈라|バターポリガラ
+恩姜桑籽|Njansang|은장상씨|ジャンサンの種
+奥卡里榄仁|Okari nut|오카리너트|オカリナッツ
+小果可可|Small-fruited cacao|작은열매카카오|小果カカオ
+禾叶野豌豆|Grass-leaved vetch|벼잎나비나물|イネ科葉のソラマメ属
+苘麻|velvetleaf|어저귀|イチビ
+菱叶铁苋菜|Siamese acalypha|시암아칼리파|シャムアカリファ
+镰叶非洲罗汉松|Outeniqua Yellowwood|아우테니콰옐로우드|アウテニカイエローウッド
+比里巴果|Biriba|비리바|ビリバ
+玛卡乌巴棕|Macaw palm|마카우바야자|マカウバヤシ
+墨绿龙舌兰|Green pulque agave|녹색풀케용설란|緑のプルケアガベ
+尤卡坦剑麻|Henequen|헤네켄|ヘネケン
+异齿龙舌兰|Rough Agave|거친용설란|アガベ・アスペリマ
+细叶龙舌兰|lechuguilla|레추길라|レチュギージャ
+巨大龙舌兰|Manso agave|만소용설란|マンサアガベ
+大叶龙舌兰|Giant pulque agave|대형풀케용설란|大型のプルケアガベ
+加勒比胎生龙舌兰|Caribbean viviparous agave|카리브태생용설란|カリブのアガベ
+炮弹橘|African powder-flask fruit|아프리카화약병열매|アフリカの火薬入れの実
+五月茶果|Bignay|비그나이|ビグナイ
+亚马孙纤维棕|Amazonian piassaba|아마존피아사바|アマゾンピアサバ
+草莓树果|Strawberry tree fruit|딸기나무열매|イチゴノキの実
+南非国宝茶|Rooibos|루이보스|ルイボス
+巴拿马黑棕|Chunga palm|충가야자|チュンガヤシ
+帕拉星果椰|Pará tucumã|파라투쿠마|パラトゥクマ
+科胡恩棕|Cohune Palm|코훈야자|コフネヤシ
+马里帕棕|Maripa palm|마리파야자|マリパヤシ
+羊蹄甲|Purple orchid tree|자주바우히니아|ムラサキソシンカ
+非洲糖棕|African fan palm|아프리카부채야자|アフリカオウギヤシ
+酸布迪椰果|Sour butiá|신맛부티아|酸味のあるブチア
+亚麻荠籽油|Camelina seed oil|카멜리나씨유|カメリナ油
+云南山茶|Yunnan camellia|운남동백|トウツバキ
+双花羊芙蓉|West Indian tea|서인도차나무|ウェストインディアンティー
+倒地铃|Balloon vine|풍선덩굴|フウセンカズラ
+巨柱仙人掌果|Saguaro fruit|사와로열매|サワロの実
+恰特草|Khat|카트|カート
+墨西哥狭叶龙舌兰|Espadín agave|에스파딘용설란|エスパディンアガベ
+胡克龙舌兰|Hooker's agave|후커용설란|フッケリアガベ
+新泽西茶树|New Jersey tea|뉴저지차나무|ニュージャージーティー
+金粟兰|Pearl orchid|금율란|チャラン
+药西瓜|Colocynth|콜로신스|コロシントウリ
+狭叶咖啡|Highland Coffee of Sierra Leone|시에라리온고지커피|ステノフィラコーヒー
+家花楸|Service tree|유럽마가목|ソルブノキ
+欧洲山茱萸|Cornelian cherry|유럽산수유|セイヨウサンシュユ
+旱地野葫芦|Buffalo Gourd|버펄로박|バッファローゴード
+披针叶萼距花|Lanceleaf cuphea|피침잎쿠페아|クフェア・ランケオラタ
+油莎豆|Tiger nut|타이거너트|タイガーナッツ
+毒蓝蓟|Paterson's curse|에키움 플란타기네움|エキウム・プランタギネウム
+沙枣|Russian olive|보리수속 러시안올리브|ホソバグミ
+美洲油棕|American oil palm|미국기름야자|アメリカアブラヤシ
+阿拉萨果|Arazá|아라사|アラサー
+独干阿萨伊棕|Amazon açaí|아마존아사이야자|アマゾンアサイー
+万年麻|Mauritius hemp|모리셔스삼|フルクラエア・フォエティダ
+美洲格尼帕果|Genipap|제니팝|ジェニパップ
+法尔萨果|Phalsa|팔사열매|ファルサ
+马克西米利安向日葵|Maximilian sunflower|막시밀리안해바라기|マキシミリアンヒマワリ
+香花芥|Dame’s rocket|꽃무냉이|ハナダイコン
+瓜尤萨茶|Guayusa|과유사차|グアユサ
+枸杞菜|Chinese boxthorn leaves|구기자잎|クコの葉
+马胡阿树|Mahua|마후아|マフアノキ
+莫里切棕|moriche palm|모리체야자|モリチェヤシ
+达尔马提亚杂交薄荷|Dalmatian hybrid mint|달마티아교잡민트|ダルマチアの交雑ミント
+卡姆果|Camu-camu|카무카무|カムカム
+巴卡巴棕|Bacaba palm|바카바야자|バカバヤシ
+帕陶阿棕|Patauá palm|파타우아야자|パタウアヤシ
+白毛掌|White-haired prickly pear|흰털선인장|白毛のウチワサボテン
+大掌仙人掌|Canary Islands prickly pear|카나리아제도선인장|カナリア諸島のウチワサボテン
+扭刺仙人掌|Cardón prickly pear|카르돈선인장|カルドンウチワサボテン
+非洲低地竹|African lowland bamboo|아프리카저지대나무|アフリカ低地のタケ
+枳橙类杂交柑橘|Citrange|시트레인지|シトレンジ
+卡林西亚薄荷|Carinthian mint|케른텐민트|ケルンテンミント
+蓝花西番莲|Blue passionflower|푸른시계꽃|トケイソウ
+甜百香果|Sweet granadilla|스위트그라나디야|スイートグラナディラ
+大果西番莲|Giant granadilla|자이언트그라나디야|オオミノトケイソウ
+蕉番莲|Banana passionfruit|바나나패션프루트|バナナパッションフルーツ
+猪油果树|Tallow tree|탤로나무|タローツリー
+香叶多香果|West Indian bay|서인도베이|ベイラムノキ
+赤松|Japanese red pine|소나무|アカマツ
+偃松|Dwarf Siberian pine|눈잣나무|ハイマツ
+青刺果|Himalayan prinsepia|히말라야프린세피아|ヒマラヤプリンセピア
+乌荆子李|Damson plum|댐슨자두|ダムソンプラム
+长柄扁桃油|Longstalk almond oil|긴자루아몬드유|長柄アーモンド油
+黑刺李|Blackthorn|검은가시자두|スピノサスモモ
+桃金娘|Rose myrtle|로즈머틀|テンニンカ
+全缘叶盐肤木|Lemonade berry|레모네이드베리|レモネードベリー
+茅莓|Small-leaf bramble|멍석딸기|ナワシロイチゴ
+北美盐角草|Dwarf glasswort|북미퉁퉁마디|北米のアッケシソウ
+牙刷树|Toothbrush tree|칫솔나무|歯ブラシの木
+蓝果接骨木|Blue elderberry|푸른딱총나무|ブルーエルダーベリー
+耳叶决明|Matura tea tree|마투라차나무|マトゥラティー
+望江南|Coffee senna|커피세나|ハブソウの仲間
+翅子芝麻|Wingseed sesame|날개참깨|翼のあるゴマ
+娑罗树|Sal tree|살나무|サラソウジュ
+霍霍巴|Jojoba|호호바|ホホバ
+拟泽芹|Skirret|스키렛|スキレット
+可可娜果|Cocona|코코나|ココナ
+甜槟榔青|Ambarella|암바렐라|アンバレラ
+栓皮马钱|Corky monkey orange|코르크몽키오렌지|コルクモンキーオレンジ
+利库里棕榈|Licuri palm|리쿠리야자|リクリヤシ
+欧洲椴|Common lime|유럽피나무|セイヨウシナノキ
+乌桕|Chinese tallow tree|오구나무|ナンキンハゼ
+欧洲荚蒾|Guelder rose|유럽가막살나무|セイヨウカンボク
+夏葡萄|Summer grape|여름포도|ナツブドウ
+山葡萄|Amur grape|왕머루|アムールブドウ
+紫葛葡萄|Crimson glory vine|산포도|ヤマブドウ
+秋葡萄|Romanet grape|로마네포도|ロマネブドウ
+托泰棕榈|Totai palm|토타이야자|トタイヤシ
+博罗霍果|Borojó|보로호|ボロホ
+大普鲁伊果|Puruí-grande|푸루이그란데|プルイグランデ
+野生花楸梨|Wild service tree|야생서비스나무|ナナカマド属の野生種
+穆鲁穆鲁脂|Murumuru butter|무루무루버터|ムルムルバター
+图库马棕|Amazon tucumã|투쿠마야자|トゥクマヤシ
+巴伊亚纤棕|Bahia piassava|바이아피아사바|バイアピアサバ
+绒苞布迪椰果|Woolly jelly palm|털부티아열매|毛のあるブチアの実
+穗花南美酸果|Locust berry|로커스트베리|ロカストベリー
+占帕果|Champa|참파열매|チャンパ
+卡龙达果|Karonda|카론다|カロンダ
+蓝升麻|Blue cohosh|블루코호시|ブルーコホシュ
+低地金粟兰|Lowland chloranthus|저지대홀아비꽃대속|低地のチャラン属
+埃克塞尔萨咖啡|Excelsa coffee|엑셀사커피|エクセルサコーヒー
+乌瓦亚果|Uvaia|우바이아|ウバイア
+拉加斯大戟|Lagasca's spurge|라가스카대극|ラガスカトウダイ
+非洲金叶树果|African star apple|아프리카스타애플|アフリカスターアップル
+硬叶利卡尼亚|Hard-leaved licania|경엽리카니아|硬葉のリカニア
+卢库马果|Lúcuma|루쿠마|ルクマ
+乌库耶果|Ucuye|우쿠예|ウクイェ
+智利油菊|Chilean tarweed|칠레타르위드|チリのタールウィード
+坎布伊果|Guavaberry|과바베리|グアバベリー
+扇叶巴卡巴棕|Fan bacaba|부채바카바야자|扇葉のバカバヤシ
+大刺仙人掌|Large-thorned prickly pear|큰가시선인장|大きな刺のウチワサボテン
+杨山牡丹|Fengdan tree peony|펑단모란|鳳丹牡丹
+紫斑牡丹|Rock's tree peony|자반모란|紫斑牡丹
+亮叶西番莲|Bell apple|벨애플|ベルアップル
+芬德勒囊果芥|Fendler’s bladderpod|펜들러블래더포드|フェンドラーのブラダーポッド
+卡瓦胡椒|Kava|카바|カバ
+帕拉乌马里果|Umari-gordo|우마리고르두|ウマリゴルド
+丝毛乌马里果|Umarí|우마리|ウマリ
+米拉贝尔李|Mirabelle plum|미라벨자두|ミラベルスモモ
+北美三裂荚蒾|American cranberrybush|미국크랜베리부시|アメリカカンボク
+牡丹籽油|Peony seed oil|모란씨유|ボタン種子油
+香玉牡丹花|Xiangyu peony flower|샹위모란꽃|香玉牡丹の花
+长毛黄葵|Hairy okra|털오크라|毛のあるオクラ
+金钱蒲|Japanese sweet flag|석창포|セキショウ
+大藨草|Giant bulrush|큰고랭이류|大型のホタルイ類
+长白沙参|Serrate ladybell|긴백사삼|ツリガネニンジン属の一種
+加拿大韭|Canada onion|캐나다부추|カナダネギ
+宽叶韭|Hooker's chives|후커부추|ヒロハニラ
+尖尾芋|Hooded elephant ear|후드알로카시아|シマクワズイモ
+热亚海芋|Giant taro|큰알로카시아|クワズイモ
+白魔芋|White konjac|흰곤약|アモルフォファルス・アルブス
+西盟魔芋|Krause's konjac|크라우제곤약|クラウゼコンニャク
+香港魔芋|Porang|포랑곤약|ムカゴコンニャク
+疣柄魔芋|Elephant foot yam|코끼리발마|ゾウコンニャク
+攸乐魔芋|Yule konjac|유러곤약|ユーローコンニャク
+二穗水蕹|Cape pondweed|케이프폰드위드|キボウホウヒルムシロ
+山棕|Taiwan sugar palm|대만설탕야자|クロツグ
+蕨麻|Common silverweed|눈양지꽃|ガチョウイチゴ
+意大利疆南星|Italian arum|이탈리아아룸|イタリアアラム
+斑叶疆南星|Cuckoo-pint|얼룩아룸|アルム・マクラツム
+长刺天门冬|Wild asparagus|야생아스파라거스|野生アスパラガス
+欧洲拳参|Common bistort|유럽범꼬리|イブキトラノオの仲間
+土贝母|Paniculate bolbostemma|토패모|土貝母
+红花竹叶吊钟|Salsilla|살시야|サルシラ
+地栗芹|Great pignut|그레이트피그너트|グレートピグナッツ
+花蔺|Flowering rush|꽃골풀|ハナイ
+牧根风铃草|Rampion|꽃초롱|ランピオン
+粉美人蕉|Water canna|물칸나|カンナ・グラウカ
+七叶吉贝|Pochote|포초테|ポチョテ
+安乔特|Anchote|안초테|アンチョーテ
+毛喉鞘蕊花|Woolly plectranthus|콜레우스 바르바투스|コレウス・バルバツス
+饭包草|Tropical spiderwort|고깔닭의장풀|マルバツユクサ
+朱蕉|Ti plant|홍죽|センネンボク
+矮朱蕉|Dwarf cabbage tree|작은코르딜리네|コルジリネ・プミリオ
+高大贝叶棕|Gebang palm|게방야자|ゲバンヤシ
+芒果姜|Mango ginger|망고생강|マンゴージンジャー

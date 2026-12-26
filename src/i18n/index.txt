@@ -1,0 +1,510 @@
+颜色|Colour|색|色
+保藏|Preserving|보존|保存
+酸与气泡|Acids and bubbles|산과 기포|酸と気泡
+凝固|Setting|응고|凝固
+增稠与凝胶|Thickeners and gels|점도와 겔|とろみとゲル
+分散与乳化|Dispersion and emulsions|분산과 유화|分散と乳化
+甜味|Sweetness|단맛|甘み
+表面与粉体|Surfaces and powders|표면과 분말|表面と粉体
+核黄素|Riboflavin|리보플라빈|リボフラビン
+叶绿素及叶绿酸盐|Chlorophylls and chlorophyllins|클로로필과 클로로필린|クロロフィルとクロロフィリン
+叶绿素及叶绿酸盐的铜络合物|Copper complexes of chlorophylls and chlorophyllins|클로로필과 클로로필린의 구리 착물|クロロフィルとクロロフィリンの銅錯体
+普通焦糖色|Plain caramel|캐러멜색소 I|カラメルⅠ
+植物炭黑|Vegetable carbon|식물탄소|植物炭末色素
+胡萝卜素|Carotenes|카로틴류|カロテン類
+胭脂树橙|Annatto|안나토색소|アナトー色素
+辣椒红|Paprika extract|파프리카색소|パプリカ色素
+甜菜红|Beet red|비트레드|ビートレッド
+花色苷|Anthocyanins|안토시아닌류|アントシアニン類
+碳酸钙类|Calcium carbonates|탄산칼슘류|炭酸カルシウム類
+山梨酸|Sorbic acid|소브산|ソルビン酸
+山梨酸钾|Potassium sorbate|소브산칼륨|ソルビン酸カリウム
+苯甲酸钠|Sodium benzoate|안식향산나트륨|安息香酸ナトリウム
+乳酸链球菌素|Nisin|니신|ナイシン
+丙酸|Propionic acid|프로피온산|プロピオン酸
+丙酸钙|Calcium propionate|프로피온산칼슘|プロピオン酸カルシウム
+乙酸|Acetic acid|초산|酢酸
+乳酸|Lactic acid|젖산|乳酸
+二氧化碳|Carbon dioxide|이산화탄소|二酸化炭素
+苹果酸|Malic acid|사과산|リンゴ酸
+抗坏血酸|Ascorbic acid|아스코르브산|アスコルビン酸
+抗坏血酸钠|Sodium ascorbate|아스코르브산나트륨|アスコルビン酸ナトリウム
+富含生育酚的提取物|Tocopherol-rich extract|토코페롤 농축물|トコフェロール濃縮物
+柠檬酸钠类|Sodium citrates|구연산나트륨류|クエン酸ナトリウム類
+L-酒石酸|L-tartaric acid|L-주석산|L-酒石酸
+酒石酸钾类|Potassium tartrates|주석산칼륨류|酒石酸カリウム類
+碳酸钠类|Sodium carbonates|탄산나트륨류|炭酸ナトリウム類
+碳酸氢铵|Ammonium bicarbonate|탄산수소암모늄|炭酸水素アンモニウム
+氯化钙|Calcium chloride|염화칼슘|塩化カルシウム
+氯化镁|Magnesium chloride|염화마그네슘|塩化マグネシウム
+硫酸钙|Calcium sulfate|황산칼슘|硫酸カルシウム
+葡萄糖酸-δ-内酯|Glucono-δ-lactone|글루코노-δ-락톤|グルコノδラクトン
+海藻酸|Alginic acid|알긴산|アルギン酸
+海藻酸钠|Sodium alginate|알긴산나트륨|アルギン酸ナトリウム
+卡拉胶|Carrageenan|카라기난|カラギナン
+刺槐豆胶|Locust bean gum|로커스트콩검|ローカストビーンガム
+塔拉胶|Tara gum|타라검|タラガム
+结冷胶|Gellan gum|젤란검|ジェランガム
+魔芋胶|Konjac gum|곤약검|コンニャクガム
+纤维素|Cellulose|셀룰로스|セルロース
+甲基纤维素|Methylcellulose|메틸셀룰로스|メチルセルロース
+羧甲基纤维素钠|Sodium carboxymethylcellulose|카복시메틸셀룰로스나트륨|カルボキシメチルセルロースナトリウム
+磷脂|Phospholipids|인지질|リン脂質
+聚山梨酯80|Polysorbate 80|폴리소르베이트80|ポリソルベート80
+脂肪酸单甘油酯和双甘油酯|Mono- and diglycerides of fatty acids|지방산 모노·디글리세리드|脂肪酸のモノ・ジグリセリド
+双乙酰酒石酸单双甘油酯|Diacetyl tartaric acid esters of mono- and diglycerides|디아세틸주석산 모노·디글리세리드|ジアセチル酒石酸モノ・ジグリセリド
+聚甘油蓖麻醇酸酯|Polyglycerol polyricinoleate|폴리글리세린축합리시놀레인산에스테르|ポリグリセリン縮合リシノレイン酸エステル
+氧化淀粉|Oxidised starch|산화전분|酸化デンプン
+乙酰化二淀粉己二酸酯|Acetylated distarch adipate|아세틸아디핀산이전분|アセチル化アジピン酸架橋デンプン
+羟丙基二淀粉磷酸酯|Hydroxypropyl distarch phosphate|히드록시프로필인산이전분|ヒドロキシプロピル化リン酸架橋デンプン
+辛烯基琥珀酸淀粉钠|Starch sodium octenyl succinate|옥테닐호박산나트륨전분|オクテニルコハク酸デンプンナトリウム
+5′-鸟苷酸二钠|Disodium 5′-guanylate|5′-구아닐산이나트륨|5′-グアニル酸二ナトリウム
+5′-肌苷酸二钠|Disodium 5′-inosinate|5′-이노신산이나트륨|5′-イノシン酸二ナトリウム
+5′-呈味核苷酸二钠|Disodium 5′-ribonucleotides|5′-리보뉴클레오티드이나트륨|5′-リボヌクレオチド二ナトリウム
+山梨糖醇|Sorbitol|소르비톨|ソルビトール
+甘露糖醇|Mannitol|만니톨|マンニトール
+甘油|Glycerol|글리세린|グリセリン
+乙酰磺胺酸钾|Acesulfame K|아세설팜칼륨|アセスルファムK
+阿斯巴甜|Aspartame|아스파탐|アスパルテーム
+三氯蔗糖|Sucralose|수크랄로스|スクラロース
+甜菊糖苷|Steviol glycosides|스테비올배당체|ステビオール配糖体
+木糖醇|Xylitol|자일리톨|キシリトール
+赤藓糖醇|Erythritol|에리스리톨|エリスリトール
+二氧化硅|Silicon dioxide|이산화규소|二酸化ケイ素
+氯化钾|Potassium chloride|염화칼륨|塩化カリウム
+黑胡椒与白胡椒|Black and white pepper|흑후추와 백후추|黒胡椒と白胡椒
+小米椒类|Small hot chillies|작은 매운 고추류|小型の唐辛子
+孜然粒|Whole cumin|통커민|クミンシード
+小茴香籽|Fennel seeds|회향씨|フェンネルシード
+葫芦巴籽|Fenugreek seeds|호로파씨|フェヌグリークシード
+芹菜籽|Celery seeds|셀러리씨|セロリシード
+洋茴香籽|Anise seeds|아니스씨|アニスシード
+莳萝籽|Dill seeds|딜씨|ディルシード
+印度藤黄果皮|Malabar tamarind rind|가르시니아 열매껍질|ガルシニアの果皮
+芥菜籽|Mustard seeds|겨자씨|マスタードシード
+干石榴籽|Dried pomegranate seeds|말린 석류씨|乾燥ザクロ種子
+肉豆蔻衣|Mace|메이스|メース
+迷迭香叶|Rosemary leaves|로즈메리잎|ローズマリーの葉
+青花椒|Green Sichuan pepper|청화자오|青花椒
+苏玛克果粉|Ground sumac|수마크 가루|スマック粉
+香橙皮|Yuzu peel|유자 껍질|ユズの皮
+箭叶橙叶|Makrut lime leaves|마크루트라임잎|コブミカンの葉
+大豆分离蛋白|Soy protein isolate|분리대두단백|分離大豆たんぱく
+大豆浓缩蛋白|Soy protein concentrate|농축대두단백|濃縮大豆たんぱく
+组织化植物蛋白|Textured vegetable protein|조직식물단백|組織状植物たんぱく
+豌豆蛋白|Pea protein|완두단백|エンドウたんぱく
+小麦蛋白|Wheat protein|밀단백|小麦たんぱく
+大米蛋白|Rice protein|쌀단백|米たんぱく
+蚕豆蛋白|Fava bean protein|잠두단백|ソラマメたんぱく
+鹰嘴豆蛋白|Chickpea protein|병아리콩단백|ヒヨコマメたんぱく
+绿豆蛋白|Mung bean protein|녹두단백|緑豆たんぱく
+羽扇豆蛋白|Lupin protein|루핀단백|ルピナスたんぱく
+燕麦蛋白|Oat protein|귀리단백|オーツたんぱく
+葵花籽蛋白|Sunflower protein|해바라기씨단백|ヒマワリ種子たんぱく
+南瓜籽蛋白|Pumpkin seed protein|호박씨단백|カボチャ種子たんぱく
+油菜籽蛋白|Rapeseed protein|유채씨단백|菜種たんぱく
+花生蛋白|Peanut protein|땅콩단백|落花生たんぱく
+玉米醇溶蛋白|Zein|제인|ゼイン
+小米|Foxtail millet|조|アワ
+木薯淀粉|Tapioca starch|카사바전분|タピオカでんぷん
+红薯淀粉|Sweet potato starch|고구마전분|サツマイモでんぷん
+糯米粉|Glutinous rice flour|찹쌀가루|もち米粉
+澄粉|Wheat starch|밀전분|小麦でんぷん
+面包酵母|Baker’s yeast|제빵용 효모|パン酵母
+柠檬皮屑|Lemon zest|레몬 제스트|レモンの表皮
+橘皮调味|Mandarin peel seasoning|귤껍질 양념|ミカン果皮の調味料
+姜片与姜末|Sliced and minced ginger|편생강과 다진 생강|薄切りとみじん切りのショウガ
+干辣椒碎|Chilli flakes|건고추 조각|唐辛子フレーク
+玫瑰茄萼|Roselle calyces|로젤 꽃받침|ローゼルの萼
+鲜枣|Fresh jujube|생대추|生ナツメ
+火龙果|Dragon fruit|용과|ドラゴンフルーツ
+油麦菜|Chinese leaf lettuce|긴잎상추|葉レタス
+萝卜缨|Radish tops|무청|ダイコンの葉
+茴香苗|Fennel shoots|회향순|フェンネルの若芽
+赤豆|Adzuki|팥|小豆
+豆腐干|Pressed tofu|건두부|押し豆腐
+腐竹|Tofu skin sticks|푸주|乾燥棒湯葉
+黑巧克力|Dark chocolate|다크초콜릿|ダークチョコレート
+杏仁粉|Almond flour|아몬드 가루|アーモンド粉
+圆叶当归|Garden angelica|서양당귀|ヨーロッパトウキ
+芹菜调味|Celery seasoning|셀러리 양념|セロリ調味料
+酸杨桃|Sour star fruit|신 스타프루트|酸味の強いスターフルーツ
+黑芥籽|Black mustard seed|흑겨자씨|クロガラシの種子
+阴香|Indonesian cassia|인도네시아계피|インドネシアカシア
+大清桂|Saigon cinnamon|베트남계피|サイゴンシナモン
+枫茅|Ceylon citronella|실론시트로넬라|セイロンシトロネラ
+甘草根|Liquorice root|감초 뿌리|カンゾウの根
+青芒果粉|Green mango powder|풋망고 가루|青マンゴー粉
+薄荷叶|Mint leaves|민트잎|ミントの葉
+芝麻粒|Sesame seeds|참깨|ゴマの種子
+当归根|Chinese angelica root|중국당귀 뿌리|当帰の根
+荒漠肉苁蓉|Desert cistanche|사막육종용|ホンオニク
+龙眼肉|Longan flesh|용안육|リュウガンの果肉
+干枣|Dried jujube|말린 대추|乾燥ナツメ
+卡宴辣椒粉|Ground cayenne|카옌페퍼 가루|カイエンペッパー
+烟熏红椒粉|Smoked paprika|훈제 파프리카 가루|燻製パプリカ
+线椒|Slender chilli|가는 고추|細長い唐辛子
+杭椒|Hangzhou pepper|항저우고추|杭州唐辛子
+泰国罗勒|Thai basil|타이바질|タイバジル
+紫叶罗勒|Purple basil|자색바질|紫バジル
+葱粉|Scallion powder|파 가루|ねぎ粉
+香菇粉|Shiitake powder|표고버섯 가루|シイタケ粉
+花椒面|Ground Sichuan pepper|화자오 가루|花椒粉
+接骨木花|Elderflower|엘더플라워|エルダーフラワー
+匍匐百里香|Creeping thyme|크리핑타임|クリーピングタイム
+苜蓿|Alfalfa|알팔파|アルファルファ
+青柠与青皮柠檬|Lime and green lemon|라임과 그린레몬|ライムとグリーンレモン
+香水柠檬|Fragrant lemon|향수레몬|香水レモン
+红心柚|Red pomelo|홍자몽형 포멜로|赤肉ポメロ
+鲜杏|Fresh apricot|생살구|生アンズ
+青梅干|Dried green ume|말린 풋매실|干し青梅
+黄金百香果|Golden passion fruit|노란 패션프루트|黄パッションフルーツ
+白草莓|White strawberry|흰딸기|白イチゴ
+豌豆尖|Pea tips|완두순|豆苗
+鸡毛菜|Baby bok choy|어린 청경채|青梗菜の若葉
+红菜薹|Purple flowering choy|적채심|紅菜苔
+甜脆豌豆|Sugar snap peas|스냅완두|スナップエンドウ
+架豆|Climbing beans|덩굴강낭콩|つるありインゲン
+栗味小南瓜|Small chestnut squash|미니밤호박|ミニ栗カボチャ
+彩色甜椒|Coloured bell peppers|색색의 파프리카|カラーピーマン
+水果黄瓜|Snacking cucumber|미니오이|ミニキュウリ
+水果玉米|Sweet corn|단옥수수|スイートコーン
+血糯米|Red glutinous rice|붉은 찹쌀|赤もち米
+糯高粱|Waxy sorghum|찰수수|もちモロコシ
+燕麦粒与粗粮|Oats and coarse grains|통귀리와 잡곡|オーツ麦と雑穀
+大豆肽粉|Soy peptide powder|대두 펩타이드 분말|大豆ペプチド粉
+冻豆腐|Frozen tofu|언두부|凍り豆腐
+甜杏仁油|Sweet almond oil|스위트아몬드유|スイートアーモンド油
+麦芽提取物|Malt extract|맥아추출물|麦芽エキス
+土豆粉|Potato flour|감자 가루|ジャガイモ粉
+魔芋粉|Konjac flour|곤약 가루|コンニャク粉
+拟谷物|Pseudocereals|유사곡물|擬穀類
+淀粉与粉料|Starches and flours|전분과 가루|でんぷんと粉類
+复配辅料|Blended ingredients|복합 부재료|配合副原料
+食用菌|Edible fungi|식용균류|食用きのこ類
+杂粮与淀粉|Grains and starches|잡곡과 전분|雑穀とでんぷん
+果蔬配料|Fruit and vegetable ingredients|과채 원료|果実・野菜原料
+种子及外层多汁部分|Seeds and juicy covering|씨와 과즙 많은 겉부분|種子と外側の多汁部
+未开放花蕾|Unopened flower buds|피기 전 꽃봉오리|開花前のつぼみ
+地下部分的油胶树脂|Oleoresin from underground parts|지하부의 올레오레진|地下部のオレオレジン
+肉质球果|Fleshy cone|육질 구과|肉質の球果
+果实与种子团|Fruit and seed mass|열매와 씨 덩어리|果実と種子の塊
+种子团|Seed mass|씨 덩어리|種子の塊
+叶与叶鞘|Leaves and sheaths|잎과 잎집|葉と葉鞘
+种子外层|Outer seed layer|씨의 바깥층|種子の外層
+复配粉末|Powder blend|혼합 분말|混合粉
+复配香辛料|Spice blend|혼합 향신료|混合香辛料
+干香草混合料|Dried herb blend|말린 허브 믹스|乾燥ハーブミックス
+复配颗粒|Granule blend|혼합 과립|混合顆粒
+香料酱|Spice paste|향신료 페이스트|香辛料ペースト
+坚果与香料碎|Crushed nuts and spices|잘게 부순 견과와 향신료|砕いたナッツと香辛料
+整粒复配|Whole spice mix|통향신료 혼합|粒の混合香辛料
+大豆种子|Soybean seeds|대두 씨|大豆の種子
+以大豆为例|Soybean example|대두의 예|大豆の例
+豌豆种子|Pea seeds|완두 씨|エンドウの種子
+小麦胚乳|Wheat endosperm|밀 배젖|小麦の胚乳
+蚕豆种子|Fava bean seeds|잠두 씨|ソラマメの種子
+鹰嘴豆种子|Chickpea seeds|병아리콩 씨|ヒヨコマメの種子
+绿豆种子|Mung bean seeds|녹두 씨|緑豆の種子
+以窄叶羽扇豆为例|Narrow-leaved lupin example|좁은잎루핀의 예|ホソバルピナスの例
+燕麦籽粒|Oat grains|귀리 낟알|オーツ麦の穀粒
+向日葵种仁|Sunflower kernels|해바라기씨 알맹이|ヒマワリの種仁
+以西葫芦种仁为例|Courgette seed example|주키니씨의 예|ズッキーニの種仁の例
+以甘蓝型油菜为例|Rapeseed example|유채의 예|セイヨウアブラナの例
+花生种仁|Peanut kernels|땅콩 알맹이|落花生の種仁
+玉米胚乳|Maize endosperm|옥수수 배젖|トウモロコシの胚乳
+酵母来源|From yeast|효모 유래|酵母由来
+真菌来源|From fungi|균류 유래|菌類由来
+微藻等原料|Microalgae and others|미세조류 등|微細藻類など
+去壳种仁|Hulled kernels|껍질 벗긴 알맹이|殻を除いた種仁
+矿物盐|Mineral salts|무기염|鉱物塩
+甘蔗或甜菜等|Sugar cane or beet|사탕수수·사탕무 등|サトウキビやテンサイなど
+甘蔗制糖|Cane sugar production|사탕수수 제당|サトウキビの製糖
+淀粉糖|Starch sugars|전분당|でんぷん糖
+淀粉水解产物|Starch hydrolysate|전분 가수분해물|でんぷん加水分解物
+蔗糖水解产物|Sucrose hydrolysate|자당 가수분해물|ショ糖加水分解物
+胚乳淀粉|Endosperm starch|배젖 전분|胚乳でんぷん
+块茎淀粉|Tuber starch|덩이줄기 전분|塊茎でんぷん
+块根淀粉|Root starch|덩이뿌리 전분|塊根でんぷん
+种子淀粉|Seed starch|씨앗 전분|種子でんぷん
+糯稻米粒|Glutinous rice grain|찹쌀 낟알|もち米の粒
+种仁压榨余料|Seed press cake|씨앗 압착박|種仁の搾りかす
+固体胚乳油|Oil from solid endosperm|고형 배젖 기름|固形胚乳の油
+种仁脂肪|Seed fat|씨앗 지방|種仁の脂肪
+豆类等发酵|Fermented pulses and others|콩류 등의 발효|豆類などの発酵
+发酵调味液|Liquid fermented seasoning|발효 조미액|発酵調味液
+酵母提取物|Yeast extract|효모추출물|酵母エキス
+酵母菌体|Yeast cells|효모 균체|酵母菌体
+混合发酵|Mixed fermentation|혼합발효|混合発酵
+复配膨松体系|Blended leavening system|복합 팽창제|複合膨張剤
+质地配料|Texture ingredients|식감 원료|食感を作る原料
+界面配料|Surface-active ingredients|계면 원료|界面に働く原料
+叶片和叶鞘|Leaf blades and sheaths|잎몸과 잎집|葉身と葉鞘
+管状叶|Tubular leaves|관 모양 잎|筒状の葉
+外果皮|Exocarp|외과피|外果皮
+果皮和胎座等|Pericarp and placenta|과피와 태좌 등|果皮・胎座など
+地上部分或果实|Aerial parts or fruit|지상부 또는 열매|地上部または果実
+增厚的花萼|Thickened calyx|두꺼워진 꽃받침|肥厚した萼
+盐与研磨香料|Salt and ground spices|소금과 간 향신료|塩と粉末香辛料
+果皮香气进入油脂|Oil infused with peel|껍질 향을 우린 기름|果皮の香りを移した油
+芥籽调味酱|Mustard condiment|겨자 소스|マスタードソース
+水性风味浸出液|Water-based flavour extract|수성 향미 추출액|水性風味抽出液
+聚合果|Aggregate fruit|취과|集合果
+隐头花序形成的聚花果|Syconium|은두화서에서 생긴 다화과|隠頭花序の複合果
+梨果|Pome|이과|ナシ状果
+核果|Drupe|핵과|核果
+棕榈果实|Palm fruit|야자 열매|ヤシの果実
+蔷薇果|Rose hip|장미 열매|バラ状果
+瓠果|Pepo|박과열매|ウリ状果
+果实与假种皮|Fruit and aril|열매와 헛씨껍질|果実と仮種皮
+肉质浆果|Fleshy berry|육질 장과|多肉質の液果
+肉质果实|Fleshy fruit|다육과|多肉果
+叶与嫩茎|Leaves and young stems|잎과 어린 줄기|葉と若茎
+叶与叶柄|Leaves and stalks|잎과 잎자루|葉と葉柄
+茎与叶|Stems and leaves|줄기와 잎|茎と葉
+叶和叶柄|Leaves and petioles|잎과 잎자루|葉と葉柄
+嫩梢和叶|Young shoots and leaves|어린순과 잎|若い芽と葉
+幼嫩的竹秆|Young bamboo culm|어린 대나무 줄기|若い竹の稈
+根状茎|Rhizome|뿌리줄기|根茎
+花序与嫩茎|Inflorescences and young stems|꽃차례와 어린 줄기|花序と若茎
+真菌子实体|Fungal fruiting body|균류 자실체|菌類の子実体
+真菌商品名|Fungal trade name|버섯 상품명|菌類の商品名
+根状茎淀粉|Rhizome starch|뿌리줄기 전분|根茎でんぷん
+豆科种子|Legume seeds|콩과 씨앗|マメ科の種子
+坚果中的种仁|Nut kernel|견과 알맹이|堅果の種仁
+大豆凝胶|Soy gel|대두 겔|大豆ゲル
+压制豆制品|Pressed soy product|압착 콩 가공품|圧搾大豆製品
+豆浆表面薄膜|Soy milk skin|두유 표면의 막|豆乳の表面膜
+发酵豆制品|Fermented soy product|발효 콩 가공품|発酵大豆製品
+酒基调味品|Alcohol-based seasoning|주류 기반 조미료|酒を使った調味料
+豆类发酵调味料|Fermented bean seasoning|콩 발효 양념|豆の発酵調味料
+发酵豆粒|Fermented beans|발효 콩|発酵豆
+研磨籽酱|Ground seed paste|씨앗 페이스트|種子のペースト
+树液浓缩物|Concentrated sap|수액 농축물|樹液濃縮物
+可可制品|Cocoa products|카카오 제품|カカオ製品
+茶叶粉末|Powdered tea|가루차|粉末茶
+种仁粉末|Ground kernels|씨앗 가루|種仁の粉
+果蔬糖制品|Sugar-preserved produce|과채 당절임|果実・野菜の砂糖漬け
+水果加工品|Processed fruit|과일 가공품|果実加工品
+调香配料|Flavouring material|착향 원료|香味原料
+含磷酸盐配料|Phosphate ingredient|인산염 함유 원료|リン酸塩含有原料
+粉状复合配料|Powdered blend|분말 혼합물|粉状の配合原料
+叶鞘和叶片|Sheaths and blades|잎집과 잎몸|葉鞘と葉身
+果实、嫩枝或根的调味记录|Fruit, shoots or roots used for flavour|열매·어린 가지·뿌리의 조미 기록|果実・若枝・根の調味記録
+叶片与叶柄|Leaf blade and petiole|잎몸과 잎자루|葉身と葉柄
+叶的调味记录|Leaf seasoning records|잎 조미 기록|葉の調味記録
+未熟果肉的干粉|Dried unripe pulp powder|말린 풋과육 가루|未熟果肉の乾燥粉
+叶和嫩茎|Leaves and young stems|잎과 어린 줄기|葉と若茎
+嫩芽和嫩叶|Buds and young leaves|새싹과 어린잎|新芽と若葉
+叶和花序|Leaves and inflorescences|잎과 꽃차례|葉と花序
+芳香茎叶|Aromatic stems and leaves|향기로운 줄기와 잎|香る茎葉
+果实与种仁辨名|Fruit and kernel names|열매와 씨알 구별|果実と種仁の名称
+干果粉|Dried fruit powder|말린 과일 가루|乾燥果実の粉
+烟熏干制果实|Smoked dried fruit|훈제 건조 열매|燻製乾燥果実
+细长果实|Slender fruit|가는 열매|細長い果実
+叶和嫩梢|Leaves and shoots|잎과 어린순|葉と若い芽
+汤料用根|Roots for soup|국물용 뿌리|スープ用の根
+脱水葱叶和叶鞘|Dried scallion leaves and sheaths|말린 파 잎과 잎집|乾燥ねぎの葉と葉鞘
+干子实体粉|Dried fruiting body powder|건조 자실체 분말|乾燥子実体の粉
+果皮粉|Peel powder|껍질 가루|果皮粉
+调味油|Seasoned oil|향미유|調味油
+辣椒与油|Chilli and oil|고추와 기름|唐辛子と油
+混合调味盐|Seasoned salt|혼합 조미소금|調味塩
+熟芝麻与盐|Toasted sesame and salt|볶은 깨와 소금|いりゴマと塩
+液体复合调味料|Liquid seasoning blend|액상 복합조미료|液体の複合調味料
+叶和嫩枝|Leaves and sprigs|잎과 어린 가지|葉と若枝
+头状花序|Flower head|두상꽃차례|頭状花序
+花序和花萼|Inflorescence and calyx|꽃차례와 꽃받침|花序と萼
+芳香地上部|Aromatic aerial parts|향기로운 지상부|香る地上部
+带叶嫩枝|Leafy shoots|잎 달린 어린 가지|葉付きの若枝
+芳香叶片|Aromatic leaves|향기로운 잎|芳香のある葉
+茎叶与种子|Stems, leaves and seeds|줄기·잎·씨|茎葉と種子
+柑果|Hesperidium|감과|ミカン状果
+果皮和汁囊|Peel and juice vesicles|과피와 과즙낭|果皮と砂じょう
+柠檬类商品|Lemon products|레몬류 상품|レモン類の商品
+汁囊|Juice vesicles|과즙낭|砂じょう
+核果果肉|Stone fruit flesh|핵과의 과육|核果の果肉
+梅果加工品|Processed ume|매실 가공품|梅の加工品
+干制或腌制果实|Dried or pickled fruit|건조·절임 열매|乾燥・漬けた果実
+假种皮和种子|Aril and seed|헛씨껍질과 씨|仮種皮と種子
+聚合果和花托|Aggregate fruit and receptacle|취과와 꽃턱|集合果と花托
+嫩荚和籽粒|Young pods and seeds|어린 꼬투리와 씨|若ざやと種子
+鲜嫩籽粒|Young fresh kernels|싱싱한 어린 낟알|若い生の粒
+地下子实体|Underground fruiting body|지하 자실체|地下生の子実体
+带稃小麦|Hulled wheat|껍질밀|皮付き小麦
+籽粒外层组分|Outer grain layers|낟알의 겉층|穀粒外層
+有色糯稻籽粒|Pigmented glutinous grains|유색 찹쌀|有色もち米
+去壳籽粒|Dehulled grain|껍질 벗긴 낟알|脱穀した粒
+大豆蛋白水解物|Hydrolysed soy protein|대두단백 가수분해물|大豆たんぱく加水分解物
+小麦蛋白水解物|Hydrolysed wheat protein|밀단백 가수분해물|小麦たんぱく加水分解物
+冷冻豆制品|Frozen soy products|냉동 콩 가공품|冷凍大豆製品
+甜味配料的通称|Sweetener category|감미 원료 일반명|甘味原料の総称
+米粒与水磨浆|Rice and wet-milled slurry|쌀알과 습식 분쇄액|米粒と水びき液
+加工油脂|Processed fats|가공 유지|加工油脂
+扁桃仁压榨油举例|Pressed almond oil example|압착 아몬드유의 예|圧搾アーモンド油の例
+粉状调味料|Powdered seasoning|분말 조미료|粉末調味料
+半固态调味料|Semi-solid seasoning|반고체 조미료|半固形調味料
+麦芽浸提液或浓缩物|Malt extract or concentrate|맥아 추출액·농축액|麦芽抽出液・濃縮物
+功能性复配料|Functional blend|기능성 혼합 원료|機能性配合原料
+面包干燥碎屑|Dry breadcrumbs|마른 빵가루|乾燥パン粉
+经处理的淀粉|Modified starch|가공전분|加工でんぷん
+薯粉或粉条|Tuber flour or starch noodles|서류 가루·당면|いも粉・春雨
+一组纤维成分|Fibre group|섬유 성분군|繊維成分群
+地下球茎制粉|Corm flour|알줄기 분말|球茎の粉
+微生物制剂|Microbial preparation|미생물 제제|微生物製剤
+油料和油脂|Oil crops and fats|유지작물과 유지|油糧作物と油脂
+糖料|Sugar crops|당료작물|糖料作物
+营养强化剂|Nutrient fortifiers|영양강화제|栄養強化剤
+食品菌种|Food cultures|식품용 미생물|食品用菌株
+食品添加剂公告|Food additive notice|식품첨가물 공고|食品添加物の公告
+热带和亚热带水果Ⅰ|Tropical and subtropical fruits I|열대·아열대 과일Ⅰ|熱帯・亜熱帯果実Ⅰ
+热带和亚热带水果Ⅱ|Tropical and subtropical fruits II|열대·아열대 과일Ⅱ|熱帯・亜熱帯果実Ⅱ
+浆果和小果|Berries and small fruits|베리와 소과류|ベリー類と小果類
+水果总类|Fruits, general|과일 전체|果実全般
+仁果|Pome fruits|인과류|仁果類
+谷物与拟谷物|Cereals and pseudocereals|곡물과 유사곡물|穀類と擬穀類
+制糖作物|Sugar-producing crops|제당작물|製糖作物
+带壳坚果|Nuts in shell|껍데기 있는 견과|殻付きナッツ
+油籽油料|Oilseeds|유지 종실|油糧種子
+饮料用种子|Seeds for beverages|음료용 씨|飲料用種子
+甘蓝及花椰菜类|Cabbages and flowering brassicas|양배추와 꽃양배추류|キャベツ・花蕾類
+鳞茎蔬菜|Bulb vegetables|인경채소|鱗茎野菜
+瓜类|Cucurbits|박과류|ウリ類
+其他果菜及食用菌|Other fruiting vegetables and fungi|기타 과채류와 식용균|その他の果菜と食用きのこ
+根茎类|Roots and tubers|뿌리·덩이줄기류|根菜・いも類
+茎菜|Stem vegetables|줄기채소|茎菜類
+蔬菜总类|Vegetables, general|채소 전체|野菜全般
+碾磨谷物及副产品|Milled cereals and by-products|제분곡류와 부산물|製粉穀類と副産物
+植物衍生制品|Plant derivatives|식물 유래 가공품|植物由来製品
+茶与代用茶|Teas and infusion plants|차와 대용차|茶と代用茶
+植物原油|Crude vegetable oil|식물성 원유|植物粗油
+食用植物油|Edible vegetable oil|식용 식물유|食用植物油
+谷物复合制品|Composite cereal products|곡류 복합 가공품|穀類の複合製品
+单一蔬菜制品|Single-vegetable products|단일 채소 가공품|単一野菜製品
+水果干|Dried fruit|말린 과일|乾燥果実
+干制香草|Dried herbs|말린 허브|乾燥ハーブ
+干制蔬菜|Dried vegetables|건조 채소|乾燥野菜
+初加工谷物|Primary cereal products|1차 가공 곡물|一次加工穀類
+膨松剂|Raising agent|팽창제|膨張剤
+护色剂|Colour retention agent|발색제|発色剤
+酸度调节剂|Acidity regulator|산도조절제|酸度調整剤
+面粉处理剂|Flour treatment agent|밀가루개량제|小麦粉処理剤
+其他|Other|기타|その他
+被膜剂|Glazing agent|피막제|光沢剤
+抗结剂|Anticaking agent|고결방지제|固結防止剤
+稳定剂和凝固剂|Stabiliser and coagulant|안정제·응고제|安定剤・凝固剤
+水分保持剂|Moisture retention agent|보습제|保湿剤
+漂白剂|Bleaching agent|표백제|漂白剤
+稳定和凝固剂|Stabiliser and coagulant|안정제·응고제|安定・凝固剤
+萃取溶剂|Extraction solvent|추출용매|抽出溶剤
+浸油溶剂|Oil extraction solvent|유지추출용매|油脂抽出溶剤
+提取溶剂|Extraction solvent|추출용매|抽出溶媒
+防黏剂|Anti-stick agent|점착방지제|付着防止剤
+发酵用营养物质|Fermentation nutrient|발효용 영양물질|発酵用栄養物質
+胆固醇提取剂|Cholesterol extraction agent|콜레스테롤 추출제|コレステロール抽出剤
+澄清剂|Clarifying agent|청징제|清澄剤
+脱色剂|Decolourising agent|탈색제|脱色剤
+冷却剂|Coolant|냉각제|冷却剤
+消泡剂|Antifoaming agent|소포제|消泡剤
+脱模剂|Release agent|이형제|離型剤
+润滑剂|Lubricant|윤활제|潤滑剤
+吸附剂|Adsorbent|흡착제|吸着剤
+助滤剂|Filter aid|여과보조제|ろ過助剤
+推进剂|Propellant|분사제|噴射剤
+脱硫剂|Desulfurising agent|탈황제|脱硫剤
+去碘剂|Iodine removal agent|요오드제거제|ヨウ素除去剤
+食用油脱色剂|Edible oil bleaching agent|식용유 탈색제|食用油脱色剤
+油脂酯交换催化剂|Fat interesterification catalyst|유지 에스테르교환 촉매|油脂のエステル交換触媒
+黏度调节剂|Viscosity modifier|점도조절제|粘度調整剤
+结晶剂|Crystallising agent|결정화제|結晶化剤
+絮凝剂|Flocculant|응집제|凝集剤
+分散剂|Dispersant|분산제|分散剤
+精炼脱胶|Degumming in refining|정제 탈검|精製脱ガム
+自溶促进剂|Autolysis promoter|자가분해 촉진제|自己消化促進剤
+助分离剂|Separation aid|분리보조제|分離助剤
+中和除皂|Neutralisation and soap removal|중화·비누 제거|中和・脱石けん
+催化剂|Catalyst|촉매|触媒
+脱毛剂|Dehairing agent|제모제|脱毛剤
+脱酸剂|Deacidifying agent|탈산제|脱酸剤
+沉降剂|Settling agent|침강제|沈降剤
+交联剂|Crosslinking agent|가교제|架橋剤
+起泡剂|Foaming agent|기포제|起泡剤
+防粘剂|Anti-stick agent|부착방지제|付着防止剤
+脱皮剂|Peeling agent|박피제|剥皮剤
+姜黄粉里谁最黄？|What gives turmeric its yellow?|강황 가루의 노란빛은 어디서 올까요?|ウコンの黄色の正体は？
+维生素也能给食物上色？|Can a vitamin colour food?|비타민도 음식에 색을 낼까요?|ビタミンで色をつけられる？
+叶子为什么一煮就变暗？|Why do leaves darken as they cook?|잎은 왜 익히면 어두워질까요?|葉を煮ると色がくすむのはなぜ？
+看懂绿色里的铜|The copper behind the green|초록빛 속의 구리|緑の中にある銅
+褐色和焦糖香是两件事|Brown colour and caramel aroma|갈색과 캐러멜 향의 차이|褐色とカラメルの香り
+黑色来自微细颗粒|Tiny particles that give a deep black|검은빛을 내는 미세 입자|黒を生む小さな粒
+胡萝卜的橙色在哪里？|Where does a carrot hide its orange?|당근의 주황빛은 어디에 있을까요?|ニンジンの橙色はどこにある？
+一颗种子两种分散方式|One seed, two ways to disperse colour|씨앗 하나, 색을 퍼뜨리는 두 방법|一粒から色を広げる二つの方法
+红得鲜艳就一定辣吗？|Does brighter red mean hotter?|빨갈수록 매울까요?|赤いほど辛い？
+番茄红和胡萝卜橙有多像？|How close are tomato red and carrot orange?|토마토의 빨강과 당근의 주황은 얼마나 닮았을까요?|トマトの赤とニンジンの橙は似ている？
+根里的红也能溶进汤里|How red travels from root to broth|뿌리에서 국물로 퍼지는 붉은빛|根の赤がスープに溶け出す
+同一种花色苷也能变色|One anthocyanin, several colours|같은 안토시아닌이 내는 여러 색|一つのアントシアニンが見せる色
+白色颗粒怎样让食物显白？|How do white particles brighten food?|흰 입자가 음식을 하얗게 보이게 하는 원리는?|白い粒が食品を白く見せる仕組みは？
+为什么同种防腐成分换到另一杯饮料效果会变？|Why does one preservative act differently in two drinks?|같은 보존료가 음료마다 다르게 작용하는 이유는?|飲料によって保存料の働きが違うのはなぜ？
+山梨酸为什么做成钾盐？|Why turn sorbic acid into a potassium salt?|소브산을 칼륨염으로 만드는 이유는?|ソルビン酸をカリウム塩にする理由は？
+从配料表里的“钠”认识有机酸盐|Reading sodium salts on a label|원재료명의 나트륨과 유기산염|表示のナトリウムから知る有機酸の塩
+发酵菌也能产生小肽|Small peptides made by fermentation microbes|발효균이 만드는 작은 펩타이드|発酵菌が作る小さなペプチド
+面包里为什么会有丙酸？|Why is there propionic acid in bread?|빵에 프로피온산이 있는 이유는?|パンにプロピオン酸があるのはなぜ？
+面包里为什么会见到丙酸盐？|What are propionates doing in bread?|빵에 들어가는 프로피온산염의 역할은?|パンに使うプロピオン酸塩の役割は？
+醋的酸能闻到吗？|Can you smell the acidity of vinegar?|식초의 신맛도 냄새로 느낄까요?|酢の酸っぱさは香りでも分かる？
+一坛白菜怎么变酸？|How does cabbage turn sour in a jar?|항아리 속 배추는 왜 시어질까요?|つぼの白菜が酸っぱくなるのはなぜ？
+气泡水为什么会“咬”舌头？|Why does sparkling water bite?|탄산수는 왜 혀를 톡 쏠까요?|炭酸水が舌を刺激する理由は？
+青苹果里的酸是什么？|What makes green apples tart?|풋사과의 신맛은 무엇일까요?|青リンゴの酸味の正体は？
+切开的苹果为什么慢一点变褐？|What slows browning in a cut apple?|깎은 사과의 갈변을 늦추는 것은?|切ったリンゴの褐変を遅らせるものは？
+维生素 C 如何换成盐？|How does vitamin C form a salt?|비타민 C가 염이 되는 원리는?|ビタミンCが塩になる仕組みは？
+油脂里的抗氧化成分|Antioxidants in oils|기름 속 항산화 성분|油脂の中の抗酸化成分
+柠檬酸为什么没有柠檬香？|Why doesn’t citric acid smell of lemon?|구연산은 왜 레몬 향이 안 날까요?|クエン酸にレモンの香りがないのはなぜ？
+调酸为什么也需要盐？|What do salts do for acidity?|산도 조절에 염이 필요한 이유는?|酸味の調整になぜ塩が要る？
+葡萄里的酸会结成晶体吗？|Can the acid in grapes crystallise?|포도 속 산이 결정으로 변할까요?|ブドウの酸は結晶になる？
+塔塔粉和葡萄有什么关系？|What links cream of tartar to grapes?|크림 오브 타타와 포도의 관계는?|クリームターターとブドウの関係は？
+一个大类里藏着几种碱|Several alkalis under one name|한 이름에 담긴 여러 알칼리|一つの分類に入るいくつものアルカリ
+面糊里的小气孔从哪儿来？|Where do holes in batter come from?|반죽의 작은 구멍은 어디서 올까요?|生地の小さな穴はどこから？
+薄脆饼干里的另一种膨松方式|Another way to raise a crisp biscuit|얇은 과자를 부풀리는 또 다른 방법|薄焼きビスケットを膨らませる別の方法
+钙离子怎样把几条长链连起来？|How can calcium join long chains?|칼슘 이온이 긴 사슬을 잇는 원리는?|長い鎖をカルシウムイオンでつなぐには？
+盐卤怎样让豆浆变成豆腐？|How does brine set soy milk?|간수는 두유를 어떻게 두부로 만들까요?|にがりが豆乳を固める仕組みは？
+石膏豆腐里的钙从哪来？|Where does the calcium in gypsum-set tofu come from?|석고 두부의 칼슘은 어디서 올까요?|石膏で固めた豆腐のカルシウムはどこから？
+内酯豆腐为什么那么细？|Why is lactone tofu so silky?|글루코노락톤 두부는 왜 고울까요?|ラクトンで固めた豆腐がなめらかなのはなぜ？
+海带的细胞壁里有什么？|Inside a kelp cell wall|다시마 세포벽 안에는 무엇이 있을까요?|昆布の細胞壁にあるものは？
+会流动的液体怎样包上一层皮？|How does liquid grow a skin?|액체에 어떻게 막을 씌울까요?|液体を薄い膜で包むには？
+凉了凝固，升温又能融化|Set when cool, liquid when warm|식으면 굳고 데우면 녹아요|冷やすと固まり温めると溶ける
+同叫卡拉胶，为什么有的弹、有的稠？|Why do some carrageenans bounce and others thicken?|카라기난마다 탄력과 점도가 다른 이유는?|同じカラギナンでも弾力と粘りが違うのは？
+角豆粉和角豆胶差在哪里？|How do carob powder and gum differ?|캐롭 분말과 검의 차이는?|キャロブ粉とガムはどう違う？
+一粒豆子里，哪部分负责增稠？|Which part of a bean thickens liquids?|콩의 어느 부분이 걸쭉하게 만들까요?|豆のどこがとろみをつける？
+树上渗出的胶怎么留住香气？|How does tree gum hold an aroma?|나무에서 나온 검이 향을 잡는 원리는?|樹液のガムが香りを保つ仕組みは？
+酱汁静置时浓，摇起来却好倒|Thick at rest, easy to pour when shaken|가만히 두면 걸쭉하고 흔들면 잘 흘러요|置くと濃く振ると注ぎやすいソース
+同一种多糖为什么有三种手感？|One polysaccharide, three textures|다당류 하나가 내는 세 가지 질감|一つの多糖類から三つの食感
+饮料里的小颗粒为什么能悬在半空？|What keeps particles suspended in a drink?|음료 속 작은 입자가 떠 있는 이유는?|飲料の中で小さな粒が浮くのはなぜ？
+魔芋的主角藏在地下|The heart of konjac lies underground|곤약의 주인공은 땅속에 있어요|コンニャクの主役は土の中
+果酱冷下来为什么能凝住？|Why does jam set as it cools?|잼이 식으면 굳는 이유는?|ジャムは冷めるとなぜ固まる？
+蔬菜的“骨架”能用来调口感吗？|Can a plant’s framework change texture?|채소의 뼈대로 식감을 바꿀 수 있을까요?|野菜の骨組みで食感を変えられる？
+为什么这类胶一加热反而凝住？|Why does this gum set when heated?|이 검은 왜 열을 받으면 굳을까요?|温めると固まるガムの不思議
+原本不溶的纤维怎样变成稠液？|How can insoluble fibre make a thick liquid?|안 녹는 섬유가 어떻게 걸쭉한 액체가 될까요?|溶けない繊維が粘る液体になるまで
+大豆磷脂怎样帮油和水混在一起？|How does soy lecithin bring oil and water together?|대두 레시틴이 물과 기름을 섞는 원리는?|大豆レシチンはどうやって水と油を混ぜる？
+名字这么长，先找亲水和亲油的部分|Finding the ends that favour oil or water|긴 이름 속 친수성과 친유성 찾기|長い名前から親水部と親油部を探す
+从油脂分子上少一条尾巴会怎样？|What if a fat molecule lost one tail?|지방 분자의 꼬리가 하나 줄면?|油脂の分子の尾が一本減ると？
+乳化剂为什么会出现在面包里？|Why put an emulsifier in bread?|빵에 유화제를 쓰는 이유는?|パンに乳化剤を使うのはなぜ？
+巧克力流动前要先推一把？|Does chocolate need a push to flow?|초콜릿이 흐르려면 힘이 필요할까요?|チョコを流すには最初に力が必要？
+同样是白色粉末，煮开的糊为什么不同？|White powders, different pastes|흰 가루를 끓이면 왜 다르게 풀릴까요?|同じ白い粉でものりが違う理由は？
+酱汁经受搅拌后还能挂在勺上吗？|Will a stirred sauce still coat the spoon?|저은 소스도 숟가락에 잘 묻을까요?|かき混ぜたソースはスプーンに絡む？
+一碗浓汤冷冻再化开，水会不会跑出来？|Will soup separate after freezing and thawing?|걸쭉한 수프를 얼렸다 녹이면 물이 분리될까요?|濃いスープを凍らせて戻すと水が分かれる？
+淀粉怎么帮忙分散橙皮油？|How does starch disperse orange peel oil?|전분은 오렌지 껍질 기름을 어떻게 퍼뜨릴까요?|でんぷんでオレンジ果皮油を分散させるには？
+味精为什么能让汤更鲜？|Why does MSG add umami to broth?|MSG는 왜 국물에 감칠맛을 더할까요?|グルタミン酸ナトリウムでだしの旨味が増す理由は？
+干香菇里的鲜味线索|Umami in dried shiitake|말린 표고버섯의 감칠맛|干し椎茸の旨味を探る
+为什么鱼汤能和昆布搭在一起？|Why pair fish broth and kelp?|생선 국물과 다시마는 왜 잘 어울릴까요?|魚のだしと昆布が合う理由は？
+复合调味料里的 I 和 G 是什么？|What are I and G in a seasoning mix?|복합 조미료의 I와 G는 무엇일까요?|複合調味料のIとGは何？
+为什么有些糕点放凉后仍然柔软？|Why do some cakes stay soft after cooling?|식어도 부드러운 케이크의 비밀은?|冷めても柔らかいお菓子の秘密は？
+同样的原子排出两种糖醇|The same atoms, two sugar alcohols|같은 원자로 만든 두 가지 당알코올|同じ原子で二つの糖アルコール
+带甜味的黏稠液体|A thick, sweet liquid|달고 걸쭉한 액체|甘くとろみのある液体
+为什么饮料里有好几种甜味剂？|Why blend sweeteners in a drink?|음료에 감미료를 여러 가지 넣는 이유는?|飲み物に甘味料をいくつも使う理由は？
+氨基酸也能组成甜味分子|Sweet molecules built from amino acids|아미노산으로 이루어진 단맛 분자|アミノ酸からできる甘い分子
+从蔗糖结构得到的新甜味|A new sweetness from sucrose|설탕 구조에서 얻은 새로운 단맛|ショ糖の構造から生まれる新たな甘み
+甜叶菊的叶片为什么甜？|What makes stevia leaves sweet?|스테비아 잎은 왜 달까요?|ステビアの葉はなぜ甘い？
+在巧克力里替换糖还得考虑什么？|What else changes when you replace sugar in chocolate?|초콜릿에서 설탕을 바꾸면 또 무엇이 달라질까요?|チョコの砂糖を置き換えるとき他に何を考える？
+为什么嚼起来有些凉？|Why does chewing it feel cool?|씹을 때 살짝 시원한 이유는?|かむとひんやりするのはなぜ？
+入口的凉与回甜|A cooling sensation and a sweet finish|시원한 첫맛과 달콤한 끝맛|口に広がる清涼感と甘い余韻
+粉末为什么容易结成小团？|Why do powders clump?|가루는 왜 쉽게 뭉칠까요?|粉に小さな塊ができる理由は？
+同样带咸味，尾调为什么不一样？|Two salty tastes with different finishes|같은 짠맛에 다른 끝맛이 나는 이유는?|同じ塩味でも後味が違うのはなぜ？

@@ -1,0 +1,729 @@
+单品显微|Single sample|단일 시료|単品の顕微像
+混合粉|Powder blend|혼합 가루|混合粉
+穗|Spike|이삭|穂
+种子与果|Seeds & fruit|씨와 열매|種と実
+芽苗|Seedlings|새싹|芽生え
+生境|Habitat|서식지|生息環境
+果皮与壳|Rind & shell|껍질과 껍데기|皮と殻
+物种与分布|Species & range|종과 분포|種と分布
+国际分类|International classes|국제 분류|国際分類
+食品添加剂国标|Chinese additive standard|중국 첨가물 표준|中国の添加物規格
+日本 · 食品成分|Japan · Food composition|일본 · 식품 성분|日本・食品成分
+药材对照图|Materia medica|약재 대조도|生薬対照図
+组织切面显微图|Tissue micrograph|조직 단면 현미경상|組織切片の顕微像
+粉末显微图|Powder micrograph|분말 현미경상|粉末の顕微像
+干样图版|Dry specimen|건조 표본|乾燥標本
+标本与组织显微图|Specimen & tissue|표본과 조직 현미경상|標本と組織の顕微像
+显微图绘|Microscopic drawing|현미경 세밀화|顕微鏡図
+历史图绘|Historical plate|옛 그림|歴史図版
+X 射线断层|X-ray section|엑스선 단층|Ｘ線断層
+种实萌发图|Germination|종자 발아|発芽図
+四唑染色图|Tetrazolium stain|테트라졸륨 염색|テトラゾリウム染色
+单粒种实图|Single seed|종자 한 알|種一粒
+种实显微图|Seed micrograph|종자 현미경상|種の顕微像
+种实 X 光图|Seed radiograph|종자 엑스선상|種のＸ線像
+X 射线透照|Radiograph|엑스선 투과|Ｘ線透過
+种检样本|Seed test|종자 검사 표본|種子検査標本
+论文显微图|Published micrograph|논문 현미경상|論文の顕微像
+论文图|Published figure|논문 도판|論文の図
+馆藏标本|Museum specimen|소장 표본|収蔵標本
+结构图|Structure|구조도|構造図
+图绘|Drawing|삽화|図画
+观察实拍|Field photo|현장 사진|観察写真
+观察记录|Field record|관찰 기록|観察記録
+样品实拍|Sample photo|시료 사진|試料写真
+显微图|Micrograph|현미경상|顕微像
+对照图|Reference|대조 사진|比較図
+原机构开放声明|Source terms|원기관 공개 조건|所蔵元の公開条件
+缩放转 WebP|Resized and converted to WebP|크기 조절 및 WebP 변환|縮小・WebP変換
+可看局部|Detail available|상세 보기 가능|拡大可
+幅资料图|source images|자료 사진|資料画像
+按形态选图|Find a view|형태 선택|形態を選ぶ
+幅示意图|illustrations|그림|模式図
+跳转到代表图|Go to a key view|대표 사진으로 이동|代表画像に移動
+对照|Compare|대조|対照
+形态对照|Compare|비교|比較
+回到本条配图|Original view|원래 사진으로|元の図へ
+形态图册|Gallery|도판집|図版集
+共|Total|총|計
+幅|views|장|枚
+放大查看|Enlarge|크게 보기|拡大
+层|Layer|층|層
+翻看 CT 断层|Browse CT slices|CT 단층 보기|CT断層を見る
+选择形态图|Choose a view|형태 사진 선택|形態写真を選ぶ
+细看|Detail|자세히|拡大
+能量未列|Energy unlisted|열량 미기재|熱量未記載
+香港数码中药标本馆|Hong Kong Digital Materia Medica|홍콩 디지털 중약 표본관|香港デジタル生薬標本館
+份标本|specimens|표본|標本
+资料集|Dataset|자료집|資料集
+使用条款|Terms of use|이용 약관|利用条件
+相关天然香料|Related natural flavourings|관련 천연 향료|関連する天然香料
+条|records|건|件
+厨房里的不同形态|Forms in the kitchen|주방에서의 형태|台所での姿
+查看|View|보기|見る
+的结构式与风味|Structure and flavour|구조식과 풍미|構造式と風味
+在样本中查找|Search samples|시료 검색|試料を検索
+没有匹配的样本|No matching samples|일치하는 시료가 없어요|該当する試料なし
+本条|This record|현재 항목|この項目
+另看|See also|함께 보기|関連
+条记录|records|건|件
+各地叫法与样本|Regional names and samples|지역별 이름과 시료|地域の呼び名と試料
+相关食材与制品|Related ingredients|관련 식재료와 가공품|関連食材と加工品
+对照原始名录|Source catalogues|원본 목록 대조|原目録と照合
+文献与延伸阅读|Further reading|문헌과 더 읽을거리|文献と関連資料
+中国食药物质|China’s food–medicine list|중국 식약물질|中国の食薬物質
+年|Year|년|年
+文件与适用范围|Scope and sources|문서와 적용 범위|資料と適用範囲
+上下级分类|Parent and child classes|상하위 분류|上位・下位分類
+各地对照|Regions|지역 비교|地域比較
+互动图鉴|Explore|체험 도감|体験図鑑
+株|Plant|식물체|株
+源|Source|기원|由来
+核|Stone|핵|核
+孢|Spore|포자|胞子
+芽与繁殖|Buds and propagation|싹과 번식|芽と繁殖
+部|Part|부위|部位
+取材部位|Parts used|쓰는 부위|利用部位
+干|Dried|건조|乾燥
+制|Processed|가공|加工
+香港中药材标准|Hong Kong Chinese Materia Medica Standards|홍콩 중약재 표준|香港中薬材標準
+武当百草园|Wudang Herb Garden|우당 약초원|武当百草園
+药材标本|Medicinal specimen|약재 표본|生薬標本
+南京中医药大学|Nanjing University of Chinese Medicine|난징중의약대학|南京中医薬大学
+（地上部对照）|(aerial parts)|(지상부 비교)|（地上部の比較）
+香港卫生署|Hong Kong Department of Health|홍콩 위생서|香港衛生署
+馆藏与文献|Collections and references|소장처와 문헌|所蔵と文献
+项|items|항목|項目
+联网查看馆藏与原图|Collections and full images require a connection|소장처와 원본은 온라인에서 볼 수 있어요|所蔵元と原画像はオンラインで閲覧できます
+图版索引|Plate index|도판 색인|図版索引
+联网查看原图|View online|온라인 원본|オンラインで原図を見る
+对照标本|Reference specimen|대조 표본|比較標本
+局部|Detail|부분|細部
+已选|Selected|선택됨|選択中
+图版各有比例|Scales vary|도판마다 배율이 달라요|縮尺は図ごとに異なります
+点开单幅可查来源|Open a plate for credits|도판을 열어 출처 확인|図版を開くと出典を確認できます
+再选一幅|Pick another|한 장 더|もう一枚選ぶ
+依次选两幅图|Select two views|사진 두 장 선택|二枚を選ぶ
+点图放大|Tap to enlarge|눌러서 확대|タップで拡大
+取消对照|Cancel|비교 취소|比較を中止
+选两幅对照|Compare two|두 장 비교|二枚を比較
+其余图版|Other plates|나머지 도판|その他の図版
+外观|Exterior|겉모습|外観
+切面显微|Section micrograph|단면 현미경상|断面の顕微像
+外观与切面|Outside and inside|외관과 단면|外観と断面
+浸膏与粉末|Extracts and powders|추출물과 가루|抽出物と粉末
+样本|Sample|시료|試料
+视图|View|보기|表示
+研究图版|Research plates|연구 도판|研究図版
+图录|Index|도록|図録
+全图|Full image|전체 사진|全体
+看图中细节|Details|세부 보기|細部を見る
+局部对照|Compare details|부분 비교|部分比較
+放大对照|Compare close-ups|확대 비교|拡大比較
+结束对照，保留第一处|Finish comparison and keep first|비교를 끝내고 첫 부분 유지|比較を終えて最初の箇所を残す
+退出对照|End comparison|비교 끝내기|比較を終了
+幼芽|Young shoot|어린싹|幼芽
+外壳|Shell|겉껍질|外殻
+芽接|Bud graft|눈접|芽接ぎ
+分蘖苗|Tiller|분얼묘|分げつ苗
+侧芽|Lateral bud|곁눈|側芽
+插枝|Cutting|꺾꽂이|挿し枝
+茎段|Stem segment|줄기 토막|茎の切片
+压条|Layering|휘묻이|取り木
+根茎芽|Rhizome bud|뿌리줄기 눈|根茎の芽
+根插|Root cutting|뿌리꽂이|根挿し
+胎生苗|Viviparous seedling|태생묘|胎生苗
+籽核|Seeds & stones|씨와 핵|種と核
+果壳|Fruit shell|열매껍질|果殻
+生长阶段|Life stages|생장 단계|生育段階
+细节与结构|Details & structure|세부와 구조|細部と構造
+3D · 联网|3D · Online|3D · 온라인|3D・オンライン
+示意|Diagram|모식도|模式図
+处细节|details|곳|か所
+全部显微图|All micrographs|전체 현미경 사진|すべての顕微鏡写真
+粉末实拍|Powder photo|분말 실사|粉末写真
+显微观察|Microscopy|현미경 관찰|顕微鏡観察
+共享图像|Shared image|공유 사진|共有画像
+自然观察|Field observation|자연 관찰|自然観察
+馆藏资料|Collection|소장 자료|収蔵資料
+无效的图片编号|Invalid image ID|잘못된 사진 번호|無効な画像番号
+图片不完整|Incomplete image|불완전한 사진|画像が不完全です
+图像暂时无法加载|Image unavailable|사진을 불러올 수 없어요|画像を読み込めません
+图中用名|Name on plate|도판의 이름|図中の名称
+属内示例|Same genus|같은 속의 예|同属の例
+亲本参照|Parent reference|부모종 비교|親の参照
+异名对照|Synonyms|이명 대조|異名対照
+放大看图|Enlarge|확대|拡大
+收回图版|Collapse|접기|閉じる
+原图请到资料馆查阅|Full image at source|원본은 소장처에서 확인하세요|原図は所蔵元でご覧ください
+取材示例|Part shown|채취 예시|利用例
+花与果|Flowers & fruit|꽃과 열매|花と実
+镜下|Under the lens|현미경으로|顕微鏡で
+拆开看原料|Ingredients up close|원료 살펴보기|原料を分けて見る
+相关图版|Related plates|관련 도판|関連図版
+按形态看相关图版|Related plates by form|형태별 관련 도판|形態別の関連図版
+馆藏记录|Collection record|소장 기록|収蔵記録
+腊叶标本|Herbarium sheet|석엽 표본|押し葉標本
+旋转看|Rotate|회전|回転
+馆方目录|Catalogue|소장 목록|収蔵目録
+麻油|Sesame oil|참기름|ごま油
+番茄酱|Tomato sauce|토마토소스|トマトソース
+蛋白质|Protein|단백질|たんぱく質
+香草精|Vanilla extract|바닐라 추출물|バニラエッセンス
+面包粉|Bread flour|강력분|パン用粉
+紫薯|Purple sweet potato|자색고구마|紫芋
+红酒|Red wine|레드와인|赤ワイン
+芥末酱|Mustard|겨자소스|マスタード
+面|Noodles|면|麺
+蛋白|Protein|단백질|たんぱく
+西红柿|Tomato|토마토|トマト
+花椒粉|Sichuan pepper powder|화자오 가루|花椒粉
+豆干|Dried tofu|건두부|干し豆腐
+豆奶|Soy milk|두유|豆乳
+蛋白粉|Protein powder|단백질 분말|プロテイン粉末
+菠菜叶|Spinach leaves|시금치 잎|ホウレンソウの葉
+烘焙粉|Baking powder|베이킹파우더|ベーキングパウダー
+苏打粉|Baking soda|베이킹소다|重曹
+酱|Sauce|소스|ソース
+可乐|Cola|콜라|コーラ
+净水|Purified water|정제수|精製水
+柠檬汁|Lemon juice|레몬즙|レモン果汁
+蒜|Garlic|마늘|ニンニク
+燕麦片|Oat flakes|오트밀|オートミール
+肉桂棒|Cinnamon sticks|계피 스틱|シナモンスティック
+奇异果|Kiwifruit|키위|キウイ
+红糖|Brown sugar|흑설탕|黒糖
+地瓜|Sweet potato|고구마|サツマイモ
+饮料|Beverage|음료|飲料
+花菜|Cauliflower|콜리플라워|カリフラワー
+西蓝花|Broccoli|브로콜리|ブロッコリー
+豆乳|Soy milk|두유|豆乳
+白砂糖|Granulated sugar|백설탕|グラニュー糖
+调料|Seasonings|조미료|調味料
+盐|Salt|소금|塩
+糖|Sugar|설탕|砂糖
+醋|Vinegar|식초|酢
+米|Rice|쌀|米
+米饭|Cooked rice|밥|ご飯
+水稻|Rice plant|벼|イネ
+大米|Rice|쌀|米
+茶|Tea|차|茶
+蘑菇|Mushroom|버섯|キノコ
+菌菇|Mushrooms|버섯류|キノコ類
+咖喱|Curry|카레|カレー
+橙子|Orange|오렌지|オレンジ
+橙|Orange|오렌지|オレンジ
+意面|Pasta|파스타|パスタ
+水|Water|물|水
+豆|Bean|콩|豆
+碳水|Carbs|탄수화물|炭水化物
+鳄梨|Avocado|아보카도|アボカド
+哈密瓜|Hami melon|하미멜론|ハミウリ
+小葱|Scallion|쪽파|葉ネギ
+具膨大茎基|Swollen stem base|밑동 비대|茎の基部が肥大
+地上芽植物|Phanerophyte|지상식물|地上植物
+附生|Epiphytic|착생|着生
+沼生植物|Marsh plant|습지식물|沼生植物
+一年生水生植物|Aquatic annual|한해살이 수생식물|一年生水生植物
+水生地下芽植物|Aquatic geophyte|수생 지중식물|水生地中植物
+多年生水生植物|Aquatic perennial|여러해살이 수생식물|多年生水生植物
+水生亚灌木|Aquatic subshrub|수생 아관목|水生亜低木
+岩生植物|Rock plant|암생식물|岩生植物
+岩生|Rock-dwelling|암생|岩生
+一生只结实一次|Monocarpic|일회결실성|一回結実性
+半肉质|Semi-succulent|반다육성|半多肉質
+有时为|Sometimes|때로는|時に
+一年生|Annual|한해살이|一年生
+乔木|Tree|교목|高木
+灌木|Shrub|관목|低木
+亚灌木|Subshrub|아관목|亜低木
+攀援植物|Climber|덩굴식물|つる植物
+木质藤本|Woody climber|목본 덩굴|木本性つる植物
+二年生|Biennial|두해살이|二年生
+块茎型|Tuberous|덩이줄기형|塊茎型
+地下芽植物|Geophyte|지중식물|地中植物
+鳞茎型|Bulbous|비늘줄기형|鱗茎型
+根茎型|Rhizomatous|뿌리줄기형|根茎型
+攀援|Climbing|덩굴성|よじ登り性
+蔓生|Trailing|포복성|ほふく性
+藻类|Algae|조류|藻類
+竹类|Bamboo|대나무류|タケ類
+多肉|Succulent|다육성|多肉
+附生植物|Epiphyte|착생식물|着生植物
+或|or|또는|または
+功能未列明|Function unlisted|기능 미기재|機能記載なし
+调味用途|Seasoning|조미용|調味用
+蔬菜用途|Vegetable|채소용|野菜用
+种子用途|Seed|종자용|種子用
+淀粉来源|Starch source|전분 원료|でんぷん原料
+干豆|Dry beans|마른 콩|乾燥豆
+制糖|Sugar production|제당|製糖
+芫荽|Coriander|고수|コリアンダー
+青花菜|Broccoli|브로콜리|ブロッコリー
+马铃薯|Potato|감자|ジャガイモ
+甘薯|Sweet potato|고구마|サツマイモ
+酪梨|Avocado|아보카도|アボカド
+葱|Scallion|파|ネギ
+凤梨|Pineapple|파인애플|パイナップル
+莱姆|Lime|라임|ライム
+花生米|Peanut|땅콩|落花生
+巴旦木|Almond|아몬드|アーモンド
+扁桃|Almond|아몬드|アーモンド
+莴苣|Lettuce|상추|レタス
+上海青|Shanghai pak choi|상하이 청경채|上海チンゲンサイ
+青江菜|Pak choi|청경채|チンゲンサイ
+奇亚|Chia|치아|チア
+西芹|Celery|셀러리|セロリ
+栉瓜|Zucchini|주키니|ズッキーニ
+洋芋|Potato|감자|ジャガイモ
+甜菊|Stevia|스테비아|ステビア
+紫苏叶|Perilla leaf|차조기잎|シソの葉
+沙姜粉|Sand ginger powder|산내 가루|バンウコン粉
+春笋|Spring bamboo shoot|봄 죽순|春のタケノコ
+冬笋|Winter bamboo shoot|겨울 죽순|冬のタケノコ
+水萝卜|Radish|래디시|ラディッシュ
+生菜球|Head lettuce|양상추|玉レタス
+巴西莓|Açaí|아사이|アサイー
+花红|Chinese crab apple|능금|ワリンゴ
+蛇果|Red Delicious|레드 딜리셔스|レッドデリシャス
+油桃|Nectarine|천도복숭아|ネクタリン
+桃驳李|Nectarine|천도복숭아|ネクタリン
+黑小麦|Black wheat|검은밀|黒小麦
+藕粉|Lotus root starch|연근 전분|レンコンでんぷん
+阳光玫瑰|Shine Muscat|샤인머스캣|シャインマスカット
+粉葛|Edible kudzu|분갈|食用クズ
+菜花|Cauliflower|콜리플라워|カリフラワー
+球芽甘蓝|Brussels sprouts|방울양배추|芽キャベツ
+蒜苗|Garlic greens|풋마늘|葉ニンニク
+蒜薹|Garlic scapes|마늘종|ニンニクの芽
+蒜苔|Garlic scapes|마늘종|ニンニクの芽
+胡椒粉|Ground pepper|후춧가루|コショウの粉
+藤椒|Green Sichuan pepper|청화자오|青花椒
+黄芥末|Yellow mustard|옐로 머스터드|黄マスタード
+碳酸氢钠|Sodium bicarbonate|탄산수소나트륨|炭酸水素ナトリウム
+谷氨酸钠|Monosodium glutamate|글루탐산나트륨|グルタミン酸ナトリウム
+瓜尔胶|Guar gum|구아검|グァーガム
+芥末|Mustard|겨자|カラシ
+青芥辣|Wasabi paste|고추냉이 페이스트|練りワサビ
+鼠尾草籽|Sage seeds|세이지씨|セージの種
+洛神花|Roselle|로젤|ローゼル
+紫包菜|Red cabbage|적양배추|紫キャベツ
+玉桂|Cassia|계피|カシア
+红椒粉|Paprika|파프리카 가루|パプリカ粉
+肉蔻|Nutmeg|육두구|ナツメグ
+红花椒|Red Sichuan pepper|홍화자오|赤花椒
+收藏此条|Save record|항목 저장|この項目を保存
+仅本页有效|This page only|이 페이지에서만|このページのみ
+重新加载名录收藏|Reload saved records|저장한 목록 다시 읽기|保存した目録を再読込
+风味笔记|Flavor notes|풍미 노트|風味ノート
+相关名称与栽培类型|Related names and cultivars|관련 이름과 품종|関連名と栽培型
+植物资料|Botanical data|식물 자료|植物資料
+Wikidata 名称|Wikidata name|위키데이터 이름|Wikidata名
+食药同源|Food & medicine|약식동원|薬食同源
+食药物质|Food–medicine list|식약물질|食薬物質
+仅作香辛料和调味品|Spices and seasonings only|향신료와 조미료에만 사용|香辛料・調味料に限る
+正在整理|Preparing|준비 중|準備中
+文件学名简写|Abridged scientific name|문서의 축약 학명|文書中の学名略記
+另有毒物用途记录|Poison use also recorded|독물 용도 기록 있음|毒物利用の記録あり
+作物记录|Crop record|작물 기록|作物記録
+个上级|broader|상위|上位
+个下级|narrower|하위|下位
+能量暂无数据|Energy not listed|열량 자료 없음|熱量データなし
+原理笔记|Science notes|원리 노트|しくみのノート
+关联图鉴|Related plate|연결 도판|関連図版
+文件名目与观察笔记|Source names and observations|원문 이름과 관찰 노트|原資料名と観察記録
+暂时没找到相关记录|No related records yet|관련 기록이 없어요|該当する記録はありません
+查看全部|View all|모두 보기|すべて見る
+各类用途|All uses|모든 용도|すべての用途
+全部科|All families|모든 과|すべての科
+所有科|All families|모든 과|すべての科
+引入地区|Introduced range|도입 지역|移入地域
+原生地区|Native range|자생 지역|原産地域
+全部样品类|All samples|전체 시료|すべての試料
+从总类浏览|Browse from the top|최상위부터 보기|最上位から見る
+所有食品类|All food groups|전체 식품군|全食品群
+全部年份|All years|모든 연도|すべての年
+所有形态|All forms|모든 형태|すべての形態
+全部笔记主题|All topics|모든 주제|全テーマ
+全部功能标签|All functions|모든 기능|全機能
+重置条件|Reset filters|조건 초기화|条件をリセット
+再看|More|더 보기|もっと見る
+这个条件下还没找到|No matches for these filters|조건에 맞는 결과가 없어요|この条件に合う項目はありません
+名录暂时没有加载成功|Could not load the index|목록을 불러오지 못했어요|目録を読み込めません
+未找到原始记录|Source record not found|원본 기록을 찾을 수 없어요|原記録が見つかりません
+原生|Native|자생|自生
+引入|Introduced|도입|移入
+存疑|Uncertain|불확실|不明
+当地已消失|Locally extinct|지역 절멸|地域絶滅
+个地区|regions|개 지역|地域
+详卡沿用|Plate name|상세 도판의 이름|図版の名称
+对应分类名称|Corresponding taxon|해당 분류명|対応する分類名
+英文俗名|English name|영문 통칭|英語の通称
+生活型|Growth form|생육형|生活形
+目|Order|목|目
+科|Family|과|科
+属|Genus|속|属
+红色名录代码（数据快照）|IUCN code (snapshot)|적색목록 코드(자료 시점)|レッドリストコード（収録時点）
+GRIN 栽培记录|GRIN cultivation records|GRIN 재배 기록|GRIN栽培記録
+有|Yes|있음|あり
+逛逛同科植物|Explore this family|같은 과의 식물|同じ科の植物を見る
+地理分布|Distribution|지리적 분포|地理的分布
+此版本没有分布记录|No distribution data in this edition|이 판에는 분포 정보가 없어요|この版に分布記録はありません
+食用记录文献|References for food use|식용 기록 문헌|食用記録の文献
+见原数据|See source|원자료 참조|原資料を参照
+IPNI 名称索引|IPNI name index|IPNI 명칭 색인|IPNI名称索引
+Kew · 植物学检索|Kew botanical search|큐 식물원 검색|キュー植物園で検索
+英文名|English name|영문명|英名
+本索引未细分|Not subdivided|세부 분류 없음|細分なし
+列入全球蔬菜物种数据集|Global vegetable species dataset|세계 채소종 자료집 수록|世界野菜種データ収録
+查分布与文献|Distribution & references|분포와 문헌|分布と文献
+同科作物|Same family|같은 과 작물|同じ科の作物
+俗名|Common names|통칭|通称
+缺失保留为 —|Missing values shown as —|누락값은 —로 표시|欠測値は—で表示
+粗蛋白 g|Crude protein (g)|조단백질(g)|粗たんぱく質(g)
+粗脂肪 g|Crude fat (g)|조지방(g)|粗脂肪(g)
+分类原名|Original term|원 분류명|原分類名
+标识符|Identifier|식별자|識別子
+上级分类|Broader terms|상위 분류|上位分類
+下级分类|Narrower terms|하위 분류|下位分類
+FoodOn 术语与关系|FoodOn terms and links|FoodOn 용어와 관계|FoodOnの用語と関係
+USDA 原始营养记录|USDA nutrient record|USDA 영양 원자료|USDA栄養記録
+来源库功能分类|Functions in source|출처의 기능 분류|原資料の機能分類
+安安网 · 区分两种藿香|Distinguishing two herbs · Anan|두 약초 구별 · 안안망|二種の藿香の見分け方・安安網
+相关生物举例|Related species|관련 생물 예|関連生物の例
+动物来源|Animal origin|동물 유래|動物由来
+藻菌|Algae & fungi|조류와 균류|藻類と菌類
+查相关植物|Related plants|관련 식물|関連植物
+GBIF · 物种检索|GBIF species search|GBIF 종 검색|GBIF種検索
+关联详卡|Related profile|관련 상세 도판|関連図版
+取用记录涉及|Parts on record|사용 기록 부위|利用記録の部位
+看取花的食材|Flower ingredients|꽃을 쓰는 식재료|花を利用する食材
+食品添加剂（含品种组）|Food additives (incl. groups)|식품첨가물(품목군 포함)|食品添加物（品種群を含む）
+食品用天然香料|Natural flavourings|식품용 천연 향료|食品用天然香料
+食品用合成香料|Synthetic flavourings|식품용 합성 향료|食品用合成香料
+加工助剂 · 表 C.1|Processing aids · C.1|가공보조제 · C.1|加工助剤・C.1
+加工助剂 · 表 C.2|Processing aids · C.2|가공보조제 · C.2|加工助剤・C.2
+食品用酶制剂|Food enzymes|식품용 효소제|食品用酵素製剤
+酸乳|Yogurt|요구르트|ヨーグルト
+藤椒油|Green pepper oil|청화자오유|青花椒油
+圣女果|Cherry tomato|방울토마토|ミニトマト
+苤蓝|Kohlrabi|콜라비|コールラビ
+山嵛菜|Wasabi|고추냉이|ワサビ
+鸡头米|Fox nut|가시연밥|オニバスの実
+箬叶|Bamboo leaf|대나무잎|笹の葉
+芥兰|Chinese kale|카이란|カイラン
+藕|Lotus root|연근|レンコン
+马蹄|Water chestnut|물밤|シナクログワイ
+芭乐|Guava|구아바|グアバ
+车厘子|Cherry|체리|サクランボ
+释迦|Sugar apple|슈가애플|バンレイシ
+桂圆|Longan|용안|リュウガン
+李|Plum|자두|スモモ
+莽吉柿|Mangosteen|망고스틴|マンゴスチン
+兵豆|Lentil|렌틸콩|レンズマメ
+黄豆|Soybean|대두|大豆
+食用盐|Table salt|식탁용 소금|食塩
+牛至叶|Oregano leaves|오레가노 잎|オレガノの葉
+橘子皮|Mandarin peel|귤껍질|ミカンの皮
+黄原胶|Xanthan gum|잔탄검|キサンタンガム
+天门冬酰苯丙氨酸甲酯|Aspartame|아스파탐|アスパルテーム
+瓜儿胶|Guar gum|구아검|グァーガム
+枸橼酸|Citric acid|구연산|クエン酸
+胡桃|Walnut|호두|クルミ
+树坚果|Tree nuts|견과류|木の実
+印度香料局列名|Spices Board India|인도 향신료위원회|インド香辛料庁
+编辑选录|Editor’s selection|편집자 선정|編集部選
+植物蛋白|Plant protein|식물성 단백질|植物性たんぱく質
+厨房辅料|Pantry|주방 부재료|台所の副材料
+分类文件增补|Classification supplement|분류 추가 자료|分類補遺
+农残商品库|Commodity index|농약 잔류물 상품 목록|残留農薬商品分類
+仅供核名|Name check only|명칭 확인용|名称確認用
+页|Page|쪽|ページ
+日本 MEXT|MEXT Japan|일본 MEXT|日本・文部科学省
+美国 USDA|USDA US|미국 USDA|米国USDA
+序|Order|순서|順番
+表|Table|표|表
+序号|No.|번호|番号
+原公告|Original notice|원 공고|原公告
+更新基原名称和食用量要求|Changes to origin and intake terms|기원명과 섭취량 요건 변경|基原名と摂取量要件の改定
+三新食品|Three New Foods|삼신식품|三新食品
+全部分类|All classes|전체 분류|全分類
+全部公告|All notices|전체 공고|全公告
+全部来源|All sources|전체 출처|全出典
+号|No.|호|号
+安安网 · 藿香与广藿香|Anan · Agastache and patchouli|안안망 · 배초향과 광곽향|安安網・カワミドリとパチョリ
+Kew · 学名检索|Kew · Search names|큐 식물원 · 학명 검색|キュー植物園・学名検索
+对照新食品原料公告|Novel food notices|신규 식품 원료 공고|新食品原料の公告
+牛初乳原料使用提示|Colostrum ingredient note|초유 원료 안내|初乳原料の注意
+中国农业大学 · 无花果|China Agricultural University · Fig|중국농업대학 · 무화과|中国農業大学・イチジク
+USDA · 巴西莓|USDA · Açaí|USDA · 아사이|USDA・アサイー
+深圳市委台办 · 青枣|Shenzhen · Green jujube|선전시 · 청대추|深圳市・ナツメ
+FAO · 小粒谷物|FAO · Millets|FAO · 잡곡|FAO・雑穀
+微生物蛋白|Microbial protein|미생물 단백질|微生物たんぱく質
+查中国原料公告|Chinese ingredient notices|중국 원료 공고|中国原料公告
+延伸阅读 · 动植物蛋白|Further reading · Animal and plant proteins|더 읽기 · 동식물성 단백질|関連資料・動植物たんぱく質
+乳与植物蛋白的功能性质|Milk and plant protein properties|우유와 식물성 단백질의 특성|乳・植物たんぱく質の機能
+糖与盐|Sugar & salt|설탕과 소금|砂糖と塩
+发酵与调味|Fermentation & seasoning|발효와 조미|発酵と調味
+主题阅读 · 酱油风味|Reading · Soy sauce|읽을거리 · 간장 풍미|特集・醤油の風味
+主题阅读 · 增稠与凝胶|Reading · Thickening and gels|읽을거리 · 증점과 겔|特集・増粘とゲル
+镰刀菌蛋白|Fusarium protein|푸사리움 단백질|フザリウムたんぱく質
+蛋白核小球藻|Chlorella pyrenoidosa|클로렐라 피레노이도사|クロレラ・ピレノイドサ
+小麦低聚肽|Wheat oligopeptides|밀 올리고펩타이드|小麦オリゴペプチド
+在全站查相关记录|Search related records|관련 기록 검색|関連記録を検索
+印度香料局|Spices Board India|인도 향신료위원회|インド香辛料庁
+厨房观察|Kitchen observations|주방 관찰|台所の観察
+常见检索词|Search terms|자주 쓰는 검색어|主な検索語
+部位或形态|Part or form|부위나 형태|部位・形態
+查相关物种与分布|Species & distribution|관련 종과 분포|関連種と分布
+中文检索词|Chinese search terms|중국어 검색어|中国語検索語
+索引分组|Index group|색인 그룹|索引グループ
+商品代码|Commodity code|상품 코드|商品コード
+原表位置|Source location|원표 위치|原表の位置
+相关学名举例|Example taxa|관련 학명 예|関連学名の例
+查物种与分布|Species and distribution|종과 분포|種と分布
+分类文件出处|Classification source|분류 출처|分類の出典
+商品原名|Original product name|원래 상품명|商品原名
+来源分组|Source group|출처 분류|出典区分
+Codex · 商品条目|Codex commodity|Codex 상품 항목|Codex商品項目
+原表类别|Source category|원표 분류|原表の分類
+表格位置|Table location|표 위치|表の位置
+更新后拉丁名|Updated Latin name|변경 학명|更新後の学名
+原用名称|Earlier name|기존 이름|旧名称
+原用拉丁名|Earlier Latin name|기존 학명|旧学名
+所属附录|Appendix|부록|付録
+特殊膳食用食品|Special dietary foods|특수 식이용 식품|特別食用食品
+营养强化剂化合物来源|Fortificant sources|영양강화제 화합물 출처|栄養強化剤の由来
+原表来源名称|Source name|원표의 기원명|原表の由来名
+原表功能|Source function|원표의 기능|原表の機能
+INS 号|INS number|INS 번호|INS番号
+CNS 号|CNS number|CNS 번호|CNS番号
+香料编码|Flavour code|향료 코드|香料番号
+FEMA 号|FEMA number|FEMA 번호|FEMA番号
+查原料公告中的同名项|Find this name in notices|공고에서 같은 이름 찾기|公告で同名を探す
+索引文件|Index source|색인 문서|索引資料
+附件位置|Appendix location|첨부 위치|添付資料の位置
+新食品原料|Novel food ingredient|신규 식품 원료|新食品原料
+此页保留旧公告的出处|Earlier notice retained for reference|이전 공고 출처 유지|旧公告の出典を保持
+人参（人工种植）|Cultivated ginseng|재배 인삼|栽培人参
+国家卫生健康委|National Health Commission of China|중국 국가위생건강위원회|中国国家衛生健康委員会
+公告|Notice|공고|公告
+原表能量项|Original energy field|원표 열량 항목|原表のエネルギー項目
+空缺以长横线表示|Missing values shown as dashes|누락값은 긴 줄표로 표시|欠測値はダッシュで表示
+能量采用|Energy basis|열량 기준|エネルギー基準
+缺失不按零处理|Missing values are not zero|누락값은 0이 아님|欠測値はゼロ扱いしません
+无记录|No record|기록 없음|記録なし
+缩小地图|Zoom out|지도 축소|地図を縮小
+放大地图|Zoom in|지도 확대|地図を拡大
+按地图探索|Explore map|지도 탐색|地図で探す
+记录|Records|기록|記録
+全部分布区|All regions|모든 분포지|すべての分布域
+记录条数|Record count|기록 수|記録数
+查看各地的分布状态|Distribution by region|지역별 분포 상태|地域別の分布
+查看有记录的分布区|View recorded range|기록된 분포지 보기|記録のある分布域を見る
+看该区名录|Regional index|지역 목록 보기|地域の目録
+番红花|Saffron crocus|사프란|サフラン
+桃胶|Peach gum|복숭아나무 수지|桃膠
+桃胶另见新食品原料公告|See the novel food notice for peach gum|복숭아나무 수지는 신규식품 공고 참조|桃膠は新食品原料公告を参照
+虫草花|Cordyceps militaris|밀리타리스동충하초|サナギタケ
+肉苁蓉|Cistanche|육종용|ニクジュヨウ
+铁皮枫斗|Dendrobium coils|철피풍두|鉄皮楓斗
+玫瑰花|Rose flowers|장미꽃|バラの花
+白姜黄|White turmeric|흰강황|白ウコン
+药材名与商品颜色分开核对|Check the herbal name apart from product colour|약재명과 상품색을 별도로 확인|生薬名と商品の色は個別に確認
+白芥子|White mustard seed|백개자|シロガラシの種
+原名单列的是黑胡椒|The list specifies black pepper|목록에는 흑후추가 명시됨|目録記載は黒コショウ
+灵芝孢子粉|Reishi spore powder|영지 포자가루|霊芝胞子粉
+杜仲|Eucommia|두충|トチュウ
+橘红|Citrus exocarp|귤홍|橘紅
+陈皮|Dried mandarin peel|진피|陳皮
+石斛|Dendrobium|석곡|セッコク
+查|Find|찾기|検索
+查国家复函|Official reply|정부 회신|国の回答
+查玫瑰花说明|Rose note|장미꽃 설명|バラの解説
+与文件列名一致|Matches official name|공식 명칭과 일치|公示名と一致
+中国食药物质目录依据|Sources for China’s food–medicine list|중국 식약물질 목록 근거|中国食薬物質目録の根拠
+按公告批次查选录|Browse by notice|공고별 보기|公告別に見る
+核对至|Checked through|확인일|確認日
+选择公告批次|Choose a notice|공고 선택|公告を選択
+下载本站选录|Download selection|선정 목록 받기|収録一覧を取得
+附件|Attachment|첨부|添付資料
+市场监管总局|State Administration for Market Regulation|중국 국가시장감독관리총국|中国国家市場監督管理総局
+公开的答复（106 项）|Public reply (106 entries)|공식 답변(106개)|公開回答（106項目）
+文件列名基原|Listed origins|공식 기원|記載された基原
+文件所属科|Listed family|공식 과명|記載された科
+列明部位|Listed parts|명시 부위|記載部位
+铅 Pb|Lead Pb|납 Pb|鉛 Pb
+镉 Cd|Cadmium Cd|카드뮴 Cd|カドミウム Cd
+砷 As|Arsenic As|비소 As|ヒ素 As
+汞 Hg|Mercury Hg|수은 Hg|水銀 Hg
+二氧化硫 SO₂|Sulphur dioxide SO₂|이산화황 SO₂|二酸化硫黄 SO₂
+公告解读 · 人群提示|Guidance by population|대상별 안내|対象者別の解説
+分项解读|Item notes|항목별 해설|項目別解説
+文件落款|Issue date|문서 일자|発出日
+食药物质目录管理规定|Rules for the food–medicine list|식약물질 목록 관리 규정|食薬物質目録管理規定
+查本站选录|Search selected entries|수록분 검색|収録分を検索
+萌芽过程|Germination|발아 과정|発芽の過程
+桂皮粉|Ground cinnamon|계피 가루|シナモン粉
+孜然饭|Cumin rice|커민밥|クミンライス
+孜然粉|Ground cumin|커민 가루|クミン粉
+果穗|Fruit spike|열매이삭|果穂
+胡椒粒混合|Peppercorn mix|혼합 후추|ミックスペッパー
+藤上的绿色果穗|Green fruit on the vine|덩굴의 풋열매|つるの青い果穂
+干花蕾|Dried flower buds|말린 꽃봉오리|乾燥花蕾
+丁香粉油腺显微图|Oil glands in ground cloves under the microscope|정향 가루의 기름샘 현미경 사진|クローブ粉の油腺の顕微鏡像
+种子与假种皮|Seed and aril|씨와 헛씨껍질|種子と仮種皮
+肉豆蔻粉|Ground nutmeg|육두구 가루|ナツメグ粉
+干香草|Dried herbs|말린 허브|乾燥ハーブ
+枝上果实|Fruit on branch|가지의 열매|枝についた実
+蒜瓣|Garlic cloves|마늘쪽|にんにくの鱗片
+蒜田|Garlic field|마늘밭|にんにく畑
+蒜粉|Garlic powder|마늘 가루|ガーリックパウダー
+圆粒型|Round seeds|둥근씨형|丸粒型
+刺粒型|Spiny seeds|가시씨형|有刺型
+雄株|Male plant|수그루|雄株
+同种甘蓝的角果与种子|Pods and seeds of the same species|같은 종의 꼬투리와 씨|同種の長角果と種子
+凉拌茼蒿|Dressed garland chrysanthemum|쑥갓무침|春菊の和え物
+叶用甜菜|Leaf beet|근대|フダンソウ
+同种图版|Plate of the same species|같은 종의 도판|同種の図版
+同种甜菜根|Beetroot of the same species|같은 종의 비트|同種のビーツ
+同种甜菜的种球|Beet seed clusters|비트 씨뭉치|同種のビートの種球
+叶脉特写|Leaf vein detail|잎맥 확대|葉脈の拡大
+标本|Specimen|표본|標本
+芝麻菜的花|Rocket flowers|루콜라꽃|ルッコラの花
+烹制|Cooking|조리|調理
+未成熟蒴果|Immature capsule|덜 익은 삭과|未熟な蒴果
+藤上果实|Fruit on vine|덩굴의 열매|つるについた実
+刨丝|Shredded|채 썰기|千切り
+巧克力草莓|Chocolate strawberries|초콜릿 딸기|チョコいちご
+草莓表面的瘦果|Achenes on a strawberry|딸기 표면의 수과|イチゴ表面の痩果
+熟豆|Cooked beans|익힌 콩|煮豆
+种植|Cultivation|재배|栽培
+各色米粒|Rice colours|여러 빛깔의 쌀|色とりどりの米
+黑芝麻糊粉|Black sesame paste mix|흑임자죽 가루|黒ゴマしるこの粉
+玉米品种|Maize varieties|옥수수 품종|トウモロコシの品種
+孢子散出|Spore release|포자 방출|胞子の放出
+海带包饭|Kelp rice wrap|다시마 쌈밥|昆布のご飯巻き
+莲蓬与果实|Lotus head and fruits|연방과 열매|ハスの花托と実
+冲调后的藕粉|Prepared lotus starch|물에 갠 연근 전분|練ったれんこん粉
+种子结构图|Seed anatomy|종자 구조도|種子の構造
+枝条|Branch|가지줄기|枝
+鼠尾草小坚果|Sage nutlets|세이지 소견과|セージの小堅果
+调味用牛至|Culinary oregano|조미용 오레가노|調味用のオレガノ
+市售香茅|Market lemongrass|시판 레몬그라스|市販のレモングラス
+采收|Picking|수확|収穫
+各阶段果实|Stages of fruit growth|열매의 성장 단계|果実の発達段階
+腌芥菜|Pickled mustard greens|절인 갓|カラシナの漬物
+褐芥籽|Brown mustard seed|갈색 겨자씨|ブラウンマスタードシード
+葛缕子果实显微图|Caraway fruit under the microscope|캐러웨이 열매 현미경 사진|キャラウェイ果実の顕微鏡像
+花与植株|Flower and plant|꽃과 식물체|花と株
+洋葱粉|Onion powder|양파 가루|オニオンパウダー
+葱饼|Scallion pancake|파전|葱油餅
+果序与种子|Fruit cluster and seeds|열매차례와 씨|果序と種子
+细胞|Cells|세포|細胞
+果实特写|Fruit detail|열매 확대|果実の拡大
+芹菜籽精油|Celery seed oil|셀러리씨 정유|セロリ種子の精油
+种薯|Seed potato|씨감자|種いも
+浆果与种子 · 不可食用|Berries and seeds · Do not eat|열매와 씨 · 먹지 마세요|実と種子 · 食用不可
+烤红薯|Roasted sweet potato|군고구마|焼きいも
+食用豌豆嫩梢|Edible pea tips|식용 완두순|豆苗
+铜锣烧|Dorayaki|도라야키|どら焼き
+发育中的荚果|Developing pods|자라는 꼬투리|生育中のさや
+收获|Harvest|수확물|収穫
+花生胚芽和胚根|Peanut plumule and radicle|땅콩의 어린눈과 어린뿌리|落花生の幼芽と幼根
+麦田|Wheat field|밀밭|小麦畑
+麦穗|Wheat ear|밀 이삭|小麦の穂
+麦粒剖面示意|Wheat grain section|밀알 단면도|小麦粒の断面図
+籽粒萌发|Grain germination|낟알 발아|穀粒の発芽
+燕麦粥|Oat porridge|귀리죽|オートミール粥
+燕麦粒|Oat groats|귀리쌀|オーツ麦の粒
+抹茶包装|Matcha packaging|말차 포장|抹茶の包装
+抹茶饮品|Matcha drink|말차 음료|抹茶飲料
+石磨研制抹茶|Stone-milling matcha|맷돌로 말차 갈기|石臼でひく抹茶
+葡萄藤|Grapevine|포도나무|ブドウのつる
+芒果果核|Mango stone|망고 핵|マンゴーの核
+枣核|Jujube stone|대추 핵|ナツメの核
+山药切段|Yam sections|마 토막|ヤマノイモの切片
+藤上珠芽|Bulbils on vine|덩굴의 살눈|つるのむかご
+罗汉果甜味产品|Monk fruit sweetener|나한과 감미료|ラカンカ甘味料
+山楂片|Hawthorn slices|산사 조각|サンザシの薄切り
+糖葫芦|Tanghulu|탕후루|糖葫蘆
+光果甘草根|Liquorice root (G. glabra)|민감초 뿌리|スペインカンゾウの根
+幼穗|Young ear|어린 이삭|幼穂
+薏米饭|Job’s tears rice|율무밥|ハトムギご飯
+带壳籽粒|Grain in hull|껍질 있는 알곡|殻付きの粒
+孢子电镜图|Spores by electron microscopy|포자 전자현미경 사진|胞子の電子顕微鏡像
+侧耳|Oyster mushroom|느타리|ヒラタケ
+孢子显微图|Spores under the microscope|포자 현미경 사진|胞子の顕微鏡像
+制曲|Koji making|누룩 만들기|製麹
+商品种曲包装|Packaged koji starter|시판 종국 포장|市販の種麹
+生活史|Life cycle|생활사|生活環
+角豆树木材横切面|Carob wood in cross section|캐롭 나무 단면|イナゴマメ材の横断面
+菜肴|Dish|요리|料理
+紫苏 紫苏籽|Perilla · Perilla seed|차조기 · 차조기씨|シソ・シソの種子
+莲子 荷叶|Lotus seed · Lotus leaf|연씨 · 연잎|ハスの実・葉
+防腐剂|Preservative|보존료|保存料
+保湿剂|Humectant|습윤제|保湿剤
+凝固剂|Coagulant|응고제|凝固剤
+抗氧化剂|Antioxidant|산화방지제|酸化防止剤
+增味剂|Flavour enhancer|향미증진제|調味料
+推进气体|Propellant|분사제|噴射剤
+增稠剂|Thickener|증점제|増粘剤
+乳化剂|Emulsifier|유화제|乳化剤
+载体|Carrier|담체|担体
+螯合剂|Sequestrant|금속이온봉쇄제|キレート剤
+稳定剂|Stabiliser|안정제|安定剤
+着色剂|Colour|착색료|着色料
+甜味剂|Sweetener|감미료|甘味料
+零食|Snacks|간식|スナック
+甜食|Sweets|단 과자|菓子
+蔬菜及制品|Vegetables and products|채소와 가공품|野菜と加工品
+美洲原住民食品|Indigenous American foods|아메리카 원주민 음식|アメリカ先住民の食品
+餐厅食品|Restaurant foods|외식 메뉴|外食
+婴儿食品|Infant foods|영유아식|乳幼児食品
+早餐谷物|Breakfast cereals|아침용 시리얼|朝食用シリアル
+豆类及制品|Legumes and products|두류와 가공품|豆類と加工品
+水果果汁|Fruit and juice|과일과 주스|果実と果汁
+谷物面食|Cereals and pasta|곡물과 면류|穀物とパスタ
+坚果种子|Nuts and seeds|견과류와 씨앗|種実類
+主食配菜|Meals and sides|주식과 반찬|主食・副菜
+快餐|Fast food|패스트푸드|ファストフード
+香辛料与香草|Spices and herbs|향신료와 허브|香辛料とハーブ
+汤酱汁|Soups and sauces|수프와 소스|スープとソース
+能量 kcal|Energy kcal|열량 kcal|エネルギー kcal
+蛋白质 g|Protein g|단백질 g|たんぱく質 g
+脂肪 g|Fat g|지방 g|脂質 g
+碳水化合物 g|Carbohydrate g|탄수화물 g|炭水化物 g
+膳食纤维 g|Fibre g|식이섬유 g|食物繊維 g
+钠 mg|Sodium mg|나트륨 mg|ナトリウム mg
+钙 mg|Calcium mg|칼슘 mg|カルシウム mg
+铁 mg|Iron mg|철 mg|鉄 mg
+钾 mg|Potassium mg|칼륨 mg|カリウム mg
+维生素 C mg|Vitamin C mg|비타민 C mg|ビタミンC mg
+谷物类|Grains|곡류|穀類
+淀粉类|Starches|전분류|でんぷん類
+坚果及种子类|Nuts and seeds|견과류와 씨앗|種実類
+水果类|Fruits|과일류|果実類
+蔬菜类|Vegetables|채소류|野菜類
+菇类|Mushrooms|버섯류|きのこ類
+油脂类|Fats and oils|유지류|油脂類
+糖类|Sugars|당류|糖類
+饮料类|Beverages|음료류|飲料類
+调味料及香辛料类|Seasonings and spices|조미료와 향신료|調味料・香辛料
+糕饼点心类|Pastries and snacks|제과와 간식|菓子・軽食
+加工调理食品及其他类|Prepared foods and other products|가공·조리식품과 기타|加工・調理食品ほか
+茎叶与全草|Stems, leaves and whole herbs|줄기·잎·전초|茎葉と全草
+加工原料|Processed materials|가공 원료|加工原料
+肉质茎|Fleshy stem|다육질 줄기|肉質の茎
+外层果皮|Outer peel|겉껍질|外果皮
+格罗宁根大学与德国考古研究院|University of Groningen and German Archaeological Institute|흐로닝언대학교와 독일고고학연구소|フローニンゲン大学・ドイツ考古学研究所
+北卡州立大学|NC State University|노스캐롤라이나주립대학교|ノースカロライナ州立大学
+四批原文、列名口径与管理规定|Four notices, scope and rules|공고 4건과 수록 범위·관리 규정|4件の原文・収録範囲・管理規定
+炒制|Dry-roasted|볶음|焙煎
+树冠和分枝的整体轮廓|Crown and branching|수관과 가지의 윤곽|樹冠と枝ぶり
+查找。|Search.|검색.|検索。
+文中的分子|Molecules in this profile|본문의 분자|本文の分子
+工艺|Process|공정|製法
+实物|Specimen|실물|実物
+放大镜|Magnifier|돋보기|拡大鏡
+其他名称|Other names|다른 이름|別名

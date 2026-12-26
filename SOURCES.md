@@ -258,6 +258,8 @@ README 中四张可点击的照片为下表第 1、2、4、5 项。各图分别�
 
 中文标题与特写使用[朱雀仿宋 v0.212](https://github.com/TrionesType/zhuque/releases/tag/v0.212)（[许可](public/licenses/ZhuqueFangsong.txt)），缺字回退到 [Noto Serif SC](public/licenses/NotoSerifSC.txt) 与系统字体。正文、界面和数字使用 [Noto Sans SC](public/licenses/AtlasSans.txt)，学名斜体使用 [Cormorant Garamond](public/licenses/Cormorant.txt)，刊名使用 [Fraunces](public/licenses/Fraunces.txt)。[子集脚本](scripts/typography.py) 提取并重命名字形子集。网站与离线文件不依赖在线字体。
 
+日文标题用 [Noto Serif JP](https://github.com/google/fonts/tree/main/ofl/notoserifjp)，正文用 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp)。韩文对应 [Noto Serif KR](https://github.com/google/fonts/tree/main/ofl/notoserifkr) 和 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr)。四种语言共用英文刊名、拉丁学名斜体和数字字形。区域字体按译文取字，仅在对应文字范围内加载，随在线与离线版一并提供。原始许可随仓库提供（[NotoSerifJP](public/licenses/NotoSerifJP.txt)、[NotoSansJP](public/licenses/NotoSansJP.txt)、[NotoSerifKR](public/licenses/NotoSerifKR.txt)、[NotoSansKR](public/licenses/NotoSansKR.txt)）。更新译文后可用 `python3 scripts/typography.py <缓存目录> jpsans jpbook krsans krbook` 重新生成字形子集。
+
 早期版面使用的[霞鹜文楷](public/licenses/LXGWWenKai.txt)、[Noto Sans SC](public/licenses/NotoSansSC.txt) 与 [Fredoka](public/licenses/Fredoka.txt) 仍保留在仓库中。各字体遵循 SIL Open Font License 1.1。界面图标使用 [Lucide](public/licenses/Lucide.txt)。
 
 ## 如何纠错

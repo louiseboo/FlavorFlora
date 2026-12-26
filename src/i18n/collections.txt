@@ -1,0 +1,60 @@
+总索引|Index|전체 색인|総索引
+图|Photo|사진|写真
+香草与香辛料|Herbs & spices|허브와 향신료|ハーブとスパイス
+谷物|Grains|곡물|穀物
+食品辅料|Food ingredients|식품 부재료|食品副原料
+厨房笔记|Kitchen notes|주방 노트|台所ノート
+国内分类|China classification|중국 분류|中国の分類
+国际商品|Commodities|국제 식품 분류|国際食品分類
+美日成分|US & Japan|미국과 일본 성분|米国・日本の成分
+添加剂国标|Additives in China|중국 첨가물 표준|中国の添加物規格
+原料公告|Notices|원료 공고|原料の公告
+按食材主题查名录|Explore by topic|주제별 검색|テーマから探す
+按资料来源查名录|Explore by source|출처별 검색|出典から探す
+同一食材可有多个来源、形态及样品。|One ingredient may appear in several sources, forms or samples.|한 식재료에도 여러 출처, 형태, 시료가 있습니다.|ひとつの食材に複数の出典、形態、試料があります。
+从一粒种子开始|Begin with a seed|씨앗 한 알에서 시작하기|ひと粒の種から
+香菜的叶与籽|Coriander leaves & seeds|고수의 잎과 씨|パクチーの葉と種
+南瓜的花与果|Pumpkin blossoms & fruit|호박의 꽃과 열매|カボチャの花と実
+一粒大豆的去向|Where a soybean goes|콩 한 알의 여정|大豆一粒の行方
+叶、根、种子与调味粉|Leaves, roots, seeds and seasonings|잎과 뿌리, 씨앗과 조미 가루|葉、根、種と香辛料の粉
+从嫩芽到根茎，也收菌藻|Shoots, roots, fungi and algae|새싹부터 땅속줄기, 버섯과 해조류까지|芽から根茎、きのこや藻類まで
+鲜果、果干与果汁|Fresh, dried and juiced fruit|생과, 말린 과일과 과즙|生果、ドライフルーツと果汁
+稻麦、杂粮、坚果与籽仁|Grains, nuts and seeds|쌀과 밀, 잡곡, 견과와 씨앗|米や麦、雑穀、ナッツと種
+厨房配料、国标与原料公告|Pantry ingredients, standards and notices|조리 재료와 표준, 원료 공고|調味材料、規格と原料の公告
+植物、菌藻及其制品|Plants, fungi, algae and their products|식물, 균류, 조류와 그 가공품|植物、菌類、藻類とその加工品
+从名字出发|Start with a name|이름으로 찾기|名前から探す
+同一株芫荽，叶子是香菜，干果是香料。同一件食材，在不同资料里也会有不同名字。|Cilantro leaves and dry coriander fruits grow on one plant. The same ingredient may go by several names across sources.|고수 한 포기에서 채소인 잎과 향신료인 말린 열매가 납니다. 같은 재료도 자료마다 이름이 달라질 수 있어요.|パクチーの葉とコリアンダーの乾燥果実は同じ株に育ちます。同じ食材でも資料によって名前が異なります。
+搜索全站|Search the atlas|전체 검색|サイト内検索
+六个主题有重叠，物种、产品和成分样本分别计数。收录不代表所有部位都可食用，也不表示已获当地食品准入。|The six topics overlap. Species, products and samples are counted separately. Inclusion does not imply every part is edible or approved for food use locally.|여섯 주제는 서로 겹칩니다. 종, 제품, 성분 시료는 별도로 집계합니다. 등재가 모든 부위의 식용 가능성이나 현지 식품 허가를 뜻하지는 않습니다.|六つのテーマには重複があります。種、製品、成分試料は別に集計しています。掲載は全部位の食用や現地での許可を意味しません。
+按学名合并作物清单，含调味植物与全球蔬菜。只记录文献用途，不说明部位、处理或安全性。|Seasoning plants and vegetables grouped by scientific name. Uses come from the literature. Listed uses do not establish suitable parts, preparation or safety.|조미 식물과 세계 채소를 학명으로 묶었습니다. 문헌상 용도만 기록하며 사용 부위나 처리법, 안전성을 보장하지 않습니다.|香味植物と世界の野菜を学名で統合しています。文献上の用途のみを記録し、部位、処理法、安全性を示すものではありません。
+如 孜然、豆科、Ocimum、Caraway|Cumin, Fabaceae, Ocimum, caraway|쿠민, Fabaceae, Ocimum, caraway|クミン、Fabaceae、Ocimum、caraway
+中文名、英文名、科属或学名，如 伞形科|Name, family or scientific name|이름, 과, 속 또는 학명|名前・科・属・学名
+中英文关键词或 FoodOn 编号，如 孜然、coriander|Name or FoodOn ID|이름 또는 FoodOn 번호|名前または FoodOn 番号
+搜中文名、样品编号、俗名，如 芫荽|Common name or sample ID|일반명 또는 시료 번호|通称または試料番号
+中英文名、形态或 FDC 编号，如 香菜干叶、170921|Name, form or FDC ID|이름, 형태 또는 FDC 번호|名前・形態・FDC 番号
+中国食药物质目录|Food and medicine in China|중국 식약물질 목록|中国の食薬物質目録
+国家目录共 106 项，本站选录植物、菌藻及其制品 100 项。|100 entries on plants, fungi, algae and their products from China’s 106-entry national list.|중국 국가 목록 106건 중 식물, 균류, 조류 및 그 제품 100건을 실었습니다.|中国の国の目録 106 件から、植物、菌類、藻類とその製品 100 件を収録しています。
+选录中国食药物质目录中的植物、菌藻及其制品。|Plants, fungi, algae and their products from China’s food and medicine list.|중국 식약물질 목록의 식물, 균류, 조류와 그 제품입니다.|中国の食薬物質目録から植物・菌類・藻類とその加工品を収録。
+国标天然香料|Natural flavorings in China|중국 표준 천연 향료|中国規格の天然香料
+未记录|No record|기록 없음|記録なし
+正在检索全球名录…|Searching the world index…|세계 식재료 목록 검색 중…|世界の食材目録を検索中…
+正在核对图版…|Checking plates…|도판 확인 중…|図版を確認中…
+请检查网络，或打开离线版。|Check your connection or open the offline edition.|네트워크를 확인하거나 오프라인 판을 열어 보세요.|通信環境を確認するかオフライン版を開いてください。
+请检查网络。|Check your connection.|네트워크 연결을 확인하세요.|通信環境を確認してください。
+重试|Retry|다시 시도|再試行
+正在查找…|Searching…|검색 중…|検索中…
+加载失败，点此重试|Couldn’t load. Try again.|불러오지 못했습니다. 다시 시도하세요.|読み込めません。再試行してください。
+如 草豆蔻、五香粉、芫荽籽、藜麦|Five-spice, coriander seeds, quinoa|오향분, 고수씨, 퀴노아|五香粉、コリアンダーシード、キヌア
+如 油麦菜、羽衣甘蓝、香菇、罗勒|Lettuce, kale, shiitake, basil|상추, 케일, 표고, 바질|レタス、ケール、シイタケ、バジル
+如 柑橘、罗勒、胡椒、Macadamia|Citrus, basil, pepper, macadamia|감귤, 바질, 후추, 마카다미아|柑橘、バジル、コショウ、マカダミア
+如 香菜、胡萝卜、とうもろこし、Basil|Coriander, carrot, corn, basil|고수, 당근, 옥수수, 바질|パクチー、ニンジン、とうもろこし、バジル
+如 小苏打、INS 500(ii)、N229、丁香叶油|Baking soda, INS 500(ii), N229|베이킹소다, INS 500(ii), N229|重曹、INS 500(ii)、N229
+如 人参、蛹虫草、阿洛酮糖、2026年第7号|Ginseng, allulose, 2026|인삼, 알룰로스, 2026|オタネニンジン、アルロース、2026
+按厨房里的名字找原料。香辛料从印度香料局的 52 个编号展开，另收各地调味、果蔬、谷物和辅料。笔记用来辨名，不能判断准入。|Find ingredients by kitchen name. The spice index starts with 52 Spices Board India headings and adds other seasonings, produce, grains and pantry ingredients. These notes identify names only.|주방에서 쓰는 이름으로 찾아보세요. 인도 향신료위원회의 52개 번호에서 출발해 각지의 조미료, 과일과 채소, 곡물과 부재료를 담았습니다. 명칭 확인용으로 허가 근거가 아닙니다.|台所での名前から探せます。インド香辛料庁の52の番号から各地の調味料、青果、穀物、副材料へ広げました。名称照合用で、使用許可の判断には使えません。
+中国文件中的名称选录。分别索引 GB 2763 的食品类别、GB 14880 的营养强化剂及 2022 年第 4 号公告附件 1 的菌种。各自适用范围不同。|Selected Chinese source names. Separate indexes cover GB 2763 food classes, GB 14880 fortificants and microbial strains in Annex 1 of notice 4 of 2022. Their scopes differ.|중국 공식 명칭을 선별했습니다. GB 2763 식품 분류, GB 14880 영양강화제, 2022년 제4호 공고 부록 1의 균주를 각각 색인했습니다. 적용 범위는 서로 다릅니다.|中国の資料から名称を選録。GB 2763の食品分類、GB 14880の栄養強化剤、2022年第4号公告の付属書1の菌株を別々に索引化しました。適用範囲は異なります。
+FAO / WHO 食品法典。农残库选录 1,103 条植物商品记录，另按 CXA 4-1989 分类文件补查 877 条。含组名、别名及仅供核对的非食用线索，不能据此判断安全或准入。|FAO/WHO Codex. Includes 1,103 plant commodities from the residue database and 877 records from CXA 4-1989, including groups, aliases and non-food references. No safety or market approval is implied.|FAO/WHO 식품규격 자료입니다. 잔류농약 자료의 식물 상품 1,103건과 CXA 4-1989의 877건을 수록했습니다. 분류명과 별명, 비식용 자료도 포함돼 안전이나 허가의 근거가 아닙니다.|FAO/WHOのコーデックス。残留農薬データの植物商品1,103件とCXA 4-1989の877件を選録しました。グループ名、別名、非食用資料を含み、安全性や認可を示すものではありません。
+美国 USDA Foundation Foods 与日本文部科学省成分表。中文是检索提示，样品以原名为准。通常按每 100 克可食部分列示，日本口香糖按咀嚼溶出物计。各来源的测定方法有差异。|USDA Foundation Foods and Japan’s MEXT tables. Use original sample names. Values are usually per 100 g edible portion. Japanese chewing gum values refer to material released during chewing. Methods vary.|미국 USDA Foundation Foods와 일본 문부과학성 성분표입니다. 시료는 원명으로 확인하세요. 대개 가식부 100g 기준이고 일본 껌은 씹을 때 녹아 나오는 양 기준입니다. 출처별 측정법이 다릅니다.|米国USDA Foundation Foodsと日本の文部科学省の成分表です。試料は原名を参照。原則として可食部100g当たりで、日本のガムは咀嚼溶出物を対象とします。測定方法は資料により異なります。
+GB 2760—2024 名称选录。按表 A.1、B.2、B.3、C.1 至 C.3 分列。只提供定位线索，品种组、食品类别、用量、工艺和后续公告须查原文。|Selected names from GB 2760—2024, tables A.1, B.2, B.3 and C.1–C.3. Check the original for groups, food classes, amounts, methods and later notices.|GB 2760—2024의 표 A.1, B.2, B.3, C.1~C.3에서 선별한 명칭입니다. 품목군, 식품 분류, 사용량, 공정과 후속 공고는 원문에서 확인하세요.|GB 2760—2024の表A.1、B.2、B.3、C.1〜C.3から名称を選録。品種群、食品区分、使用量、工程、後続公告は原文をご確認ください。
+国家卫生健康委公告选录。含 2009—2021 汇总目录的两张表及 2022 年至 2026 年第 7 号的相关公告。保留历次调整，同名可重复。食药物质请另查专录。|Selected Chinese National Health Commission notices, including two tables for 2009–2021 and notices from 2022 through no. 7 of 2026. Revisions can repeat names. Food–medicine entries have a separate index.|중국 국가위생건강위원회 공고 선집입니다. 2009~2021년 통합표 두 개와 2022년부터 2026년 제7호까지의 관련 공고를 담았습니다. 개정 이력에 따라 이름이 반복될 수 있습니다. 식약물질은 별도 목록을 보세요.|中国国家衛生健康委員会の公告選録です。2009〜2021年の二表と2022年から2026年第7号までの関連公告を含みます。改定ごとに同じ名称が出ます。食薬物質は別の目録をご覧ください。
+相关名称可涵盖不同物种、配料或制法。学名举例和笔记不代表食品准入，不能据此采食或判断产品用途。|Names may refer to different species, ingredients or methods. Example species and notes do not establish approval, edibility or product use.|이름이 여러 종과 재료, 제법을 아우를 수 있습니다. 학명과 노트만으로 허가 여부나 식용, 제품 용도를 판단하지 마세요.|同じ名称に複数の種、原料、製法が含まれる場合があります。学名例や記録を認可、採食、製品用途の判断に使わないでください。
+食品法典按农残测定需要分类，含不宜直接食用、有毒或受限原料。中文检索词由本项目整理，物种举例只按原表学名关联，不能据此采食或判断准入。|Codex commodity classes serve residue testing and can include toxic, restricted or inedible materials. Chinese search names are editorial. Species links follow the source names. Do not infer edibility or approval.|코덱스 잔류농약 분류에는 독성·제한·비식용 원료도 있습니다. 중문 검색어는 편집부가 정리하고 종은 원표 학명에 따라 연결했습니다. 채취·섭취나 허가 판단에 쓰지 마세요.|コーデックスの残留農薬測定用分類には有毒、制限対象、非食用の原料も含まれます。中国語検索語は編集部が整理し、種は原表の学名で関連付けました。採食や認可の判断には使えません。

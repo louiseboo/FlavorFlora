@@ -1,0 +1,81 @@
+柠檬籽|Lemon seed|레몬씨|レモンの種
+果树|Fruit tree|과일나무|果樹
+鲜皮屑|Fresh zest|생 레몬 제스트|すりたての皮
+干柠檬片|Dried lemon|말린 레몬 조각|乾燥レモン
+调味料|Seasoning|조미료|調味料
+花朵|Blossom|꽃|花
+鲜椒|Fresh chilli|생고추|生のトウガラシ
+干椒|Dried chilli|건고추|乾燥トウガラシ
+辣椒粉|Chilli powder|고춧가루|粉トウガラシ
+叶丛|Foliage|잎무리|葉の茂み
+干果荚|Dried capsule|말린 열매|乾いた果実
+带壳种子|Seed in shell|껍데기째인 씨|殻付きの種
+树上果实|Fruit on the tree|나무에 달린 열매|枝の果実
+裂果|Split fruit|갈라진 열매|裂けた果実
+鲜豆蔻衣|Fresh mace|생 메이스|生のメース
+干豆蔻衣|Dried mace|말린 메이스|乾燥メース
+种仁与粉|Kernel & powder|알맹이와 가루|仁と粉
+实生苗|Seedling|실생묘|実生苗
+转红|Turning red|붉어지는 열매|赤く色づく
+可可籽|Cacao seeds|카카오씨|カカオの種
+枝上开花|Stem flowers|가지에 핀 꽃|枝に咲く花
+可可果|Cacao pod|카카오 열매|カカオの実
+白色果肉|White pulp|흰 과육|白い果肉
+生豆|Raw beans|생두|生豆
+破土|Emergence|흙을 뚫은 싹|出芽
+成熟|Ripening|성숙|完熟
+剥果|Depulping|과육 제거|果肉を除く
+咖啡粉|Ground coffee|분쇄 커피|挽いたコーヒー
+新芽|New shoot|새싹|新芽
+干柱头|Dried stigmas|말린 암술머리|乾いた柱頭
+茶籽|Tea seed|차나무 씨|茶の実
+新梢|New growth|햇순|新梢
+茶花|Tea flower|차나무 꽃|茶の花
+干茶|Dried tea|말린 찻잎|乾燥茶葉
+花穗|Flower spike|꽃이삭|花穂
+干叶碎|Dried flakes|말린 잎 조각|乾燥葉のかけら
+绿叶|Green leaf|푸른 잎|緑の葉
+紫叶|Purple leaf|보라색 잎|紫の葉
+花冠|Corolla|꽃부리|花冠
+鲜苏叶|Fresh shiso|생 차조기잎|生のシソの葉
+腌苏叶|Pickled shiso|절인 차조기잎|シソの葉の漬物
+黄花|Yellow flower|노란 꽃|黄色い花
+幼株|Young plant|어린 포기|若い株
+长角果|Silique|장각과|長角果
+菜干|Dried greens|말린 채소|干し野菜
+花与幼果|Flower & fruitlet|꽃과 어린 열매|花と幼果
+瓜籽|Pumpkin seeds|호박씨|カボチャの種
+藤叶|Vine leaves|덩굴잎|つるの葉
+南瓜花|Pumpkin flower|호박꽃|カボチャの花
+成熟果|Ripe fruit|익은 열매|熟した実
+瓜肉|Pumpkin flesh|호박 속살|カボチャの果肉
+干瓜片|Dried slices|말린 호박|干しカボチャ
+一颗豆|A single bean|콩 한 알|一粒の豆
+萌芽|Sprouting|싹트기|芽吹き
+姜田|Ginger field|생강밭|ショウガ畑
+干姜|Dried ginger|말린 생강|乾燥ショウガ
+姜粉|Ground ginger|생강가루|ショウガの粉
+腌姜|Pickled ginger|생강절임|ショウガの漬物
+鲜姜黄|Fresh turmeric|생강황|生ウコン
+姜黄粉|Ground turmeric|강황가루|ウコンの粉
+丁香树|Clove tree|정향나무|チョウジの木
+鲜花蕾|Fresh buds|생꽃봉오리|生のつぼみ
+晾晒|Sun-drying|햇볕에 말리기|天日干し
+丁香粉|Ground cloves|정향가루|クローブの粉
+单瓣花|Single flower|홑꽃|一重の花
+鲜花|Fresh flowers|생화|生花
+干花|Dried flowers|말린 꽃|乾燥花
+窨茶|Scenting tea|차에 향 입히기|茶の着香
+萌发|Germination|발아|発芽
+韭薹|Chive scape|부추 꽃대|ニラの花茎
+韭叶|Chive leaves|부추 잎|ニラの葉
+栽培|Cultivation|재배|栽培
+鲜菇|Fresh mushroom|생버섯|生キノコ
+干菇|Dried mushroom|말린 버섯|干しキノコ
+入菜|In the kitchen|요리에 쓰기|料理に使う
+干海带|Dried kelp|말린 다시마|乾燥昆布
+海带结|Kelp knot|다시마 매듭|結び昆布
+八角粉|Ground star anise|팔각가루|八角の粉
+青果穗|Green spike|푸른 열매이삭|緑の果穂
+白胡椒|White pepper|백후추|白コショウ
+胡椒碎|Cracked pepper|굵게 간 후추|粗挽きコショウ

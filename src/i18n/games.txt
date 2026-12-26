@@ -1,0 +1,112 @@
+# Scale
+胡椒|Pepper|후추|コショウ
+枸杞|Goji|구기자|クコ
+甘蓝|Cabbage|양배추|キャベツ
+白菜|Chinese cabbage|배추|ハクサイ
+稻|Rice|벼|イネ
+香荚兰|Vanilla|바닐라|バニラ
+枣|Jujube|대추|ナツメ
+莲|Lotus|연꽃|ハス
+月桂|Bay laurel|월계수|ゲッケイジュ
+芹|Celery|셀러리|セロリ
+黑种草|Nigella|니겔라|ニゲラ
+薯蓣|Yam|마|ヤマイモ
+几粒|How many |몇 알의 |何粒の
+的种子，能和一粒| seeds weigh as much as one | 씨가 |の種が、
+的种子一样重？| seed?| 씨 한 알과 무게가 같을까요?|の種一粒と同じ重さでしょう？
+1 粒|1 seed|1알|1粒
+减少一粒|Remove a seed|한 알 빼기|一粒減らす
+左盘的粒数|Seeds on the left pan|왼쪽 접시의 씨앗 수|左の皿の種の数
+增加一粒|Add a seed|한 알 더하기|一粒増やす
+左盘食材|Left ingredient|왼쪽 식재료|左の食材
+右盘食材|Right ingredient|오른쪽 식재료|右の食材
+这是最接近的整粒数！|The closest match in whole seeds!|온전한 씨앗으로는 이게 가장 가까워요!|種を丸ごと使うと、これが最も近い重さです！
+左边重了，减一点试试|Try fewer on the left|왼쪽에서 조금 덜어 보세요|左を少し減らしましょう
+左盘自动放较轻的种子。种子形状为示意，大小不按比例，倾角只提示轻重。|The lighter seeds go on the left. Seeds are drawn for illustration, to different scales. The tilt only shows which side is heavier.|가벼운 씨앗이 왼쪽에 놓입니다. 그림은 실제 크기 비율과 다르며, 저울의 기울기는 어느 쪽이 더 무거운지만 보여 줍니다.|軽い種を左の皿に載せます。種は模式図で、実際の大きさの比率とは異なります。傾きはどちらが重いかだけを示します。
+左盘数量较多，最多画出 420 粒。|Up to 420 seeds are drawn on the left.|왼쪽에는 최대 420알까지 그려집니다.|左の皿は最大 420 粒まで描画します。
+这些数字怎么算？|How are the weights calculated?|무게는 어떻게 계산할까요?|重さの求め方
+取种子数据库里称量材料注明为 Seed 的千粒重中位数，除以 1,000 后换算为毫克。用未四舍五入的数值计算轻重比例。实际种子会随品种、含水量、采集地点和附属结构不同而变化，结果只作量级比较。|We use the median thousand-seed mass for records labeled “Seed” in the database. We divide by 1,000, convert to milligrams and compare values before rounding. Variety, moisture, collection site and attached structures affect actual mass, so this is an approximate comparison.|종자 데이터베이스에서 측정 대상을 Seed로 표시한 기록의 천립중 중앙값을 1,000으로 나눠 밀리그램으로 환산합니다. 비율은 반올림하기 전의 값으로 구합니다. 품종, 수분, 채집 장소, 부속 구조에 따라 무게가 달라지므로 대략적인 비교에만 사용하세요.|種子データベースで測定対象が Seed の記録から、千粒重の中央値を 1,000 で割り、ミリグラムに換算します。比率は丸める前の値で求めます。実際の重さは品種、含水量、採集地、付属物で変わるため、おおよその比較です。
+称量说明|Weighing method|측정 방법|測定方法
+看详卡|View profile|상세 보기|詳細を見る
+点击下面的食材再看看|Explore the ingredients below|아래 식재료를 눌러 더 알아보세요|下の食材を選んで詳しく見る
+# Compare, wheel and quiz
+食材对比|Compare|비교|食材比較
+选两种食材，比一比香气、亲缘和实物形态。|Compare two ingredients by aroma, ancestry and form.|두 식재료의 향과 식물학적 관계, 생김새를 비교해 보세요.|ふたつの食材の香り、植物としてのつながり、形を比べてみましょう。
+生物|Botany|생물|生物
+实物图|Photos|실물 사진|実物写真
+换一对|New pair|다른 조합|組み合わせを変える
+左侧食材|First ingredient|왼쪽 식재료|左の食材
+右侧食材|Second ingredient|오른쪽 식재료|右の食材
+为什么|Why?|그 이유|なぜ？
+试试看|Try this|직접 해 보기|試してみよう
+查看详卡|Open profile|상세 보기|詳細を見る
+详卡|Profile|상세 정보|詳細
+繁殖与原料|Propagation & ingredients|번식과 원료|繁殖と原料
+来龙去脉|History|유래|来歴
+风味标签为感官描述，未做强度测量。图像放大倍率不同。|The labels describe what we sense. They do not measure intensity. Images are shown at different scales.|풍미 표시는 감각을 묘사한 것으로 강도를 측정하지 않았습니다. 이미지의 배율은 서로 다릅니다.|風味のラベルは感覚の描写で、強さの測定値ではありません。写真の倍率は異なります。
+今天想尝什么味道？|What are you in the mood for?|오늘은 어떤 맛이 궁금하세요?|今日はどんな味を楽しみたい？
+选一块颜色，或点中间的小芽随机转一转。|Pick a color or tap the sprout to spin.|색을 고르거나 가운데 새싹을 눌러 돌려 보세요.|色を選ぶか、中央の芽を押して回してみましょう。
+花果|Fruit & bloom|꽃과 과일|花と果実
+甜酸|Sweet-tart|새콤달콤|甘酸
+辛麻|Heat|맵고 얼얼한 맛|辛味としびれ
+焙香|Roasted|구운 향|焙煎香
+鲜醇|Savory|감칠맛|うま味
+苦涩|Bitter|쌉쌀함|苦渋味
+转一转|Spin|돌리기|回す
+转一转，随机选择风味|Spin for a random flavor|돌려서 풍미 고르기|回して風味を選ぶ
+揉开一片叶子|Rub a leaf|잎을 비벼 보세요|葉を一枚もんでみよう
+刚割过的草、撕开的青叶和晒干的草垛，闻起来有哪里不同？|How does fresh-cut grass smell different from a torn leaf or a stack of hay?|갓 벤 풀, 찢은 푸른 잎, 햇볕에 말린 건초는 향이 어떻게 다를까요?|刈りたての草、ちぎった青葉、干し草の山。匂いはどう違うでしょう？
+花瓣还是果皮？|Petal or peel?|꽃잎일까요, 과일 껍질일까요?|花びら、それとも果皮？
+想到香菜时，可以先想它的叶子，再想压碎的熟果。两者的香味并不一样。|Think of fresh coriander leaves, then of its crushed ripe fruits. Can you recall the two scents?|고수 잎에 이어 잘 익은 열매를 으깼을 때를 떠올려 보세요. 두 향은 사뭇 다릅니다.|パクチーの葉と、熟した実を砕いたときの香りを思い浮かべてください。同じ株でも違う香りです。
+闻起来甜，吃起来呢？|It smells sweet. Does it taste sweet?|달콤한 향이 나면 맛도 달까요?|甘い香り、味も甘い？
+肉桂的气味让人联想到甜点。舌头感到的甜味和鼻子闻到的甜香，可以分开描述。|Cinnamon can bring a dessert to mind. Try describing the sweetness on your tongue separately from the sweet scent in your nose.|계피 향을 맡으면 디저트가 떠오르죠. 혀로 느끼는 단맛과 코로 맡는 달콤한 향을 따로 표현해 보세요.|シナモンの香りはお菓子を思わせます。舌で感じる甘さと、鼻で感じる甘い香りを分けて言葉にしてみましょう。
+辣、麻和冲鼻|Heat, tingle and bite|매운맛과 얼얼함, 톡 쏘는 향|辛さ、しびれ、鼻に抜ける刺激
+辣椒给人灼热感，花椒让嘴唇像有细小气泡。它们都能调味，触感却很不一样。|Chili burns. Sichuan pepper feels like tiny bubbles on your lips. Both season a dish, each with a different sensation.|고추는 화끈거리고 화자오는 입술에 작은 거품이 터지는 듯해요. 둘 다 음식에 맛을 더하지만 감각은 다르지요.|唐辛子は熱く、花椒は唇で小さな泡が弾けるようです。どちらも料理に使いますが、刺激の質が違います。
+树皮和松林|Bark and pine woods|나무껍질과 소나무 숲|樹皮と松林
+一片干桂皮和一枝迷迭香来自不同的植物部位，也能让人想到木头和枝叶。|A curl of cinnamon bark and a sprig of rosemary come from different parts of a plant. Both can evoke a walk in the woods.|마른 계피와 로즈메리 가지는 식물에서 얻는 부위가 다르지만 둘 다 나무와 잎을 떠올리게 합니다.|乾いたシナモンの樹皮とローズマリーの小枝。植物の違う部分なのに、どちらも木々や枝葉を思わせます。
+烤箱门打开的一刻|When the oven opens|오븐 문을 여는 순간|オーブンを開けた瞬間
+从生豆到烘焙豆，从麦粒到面包，想想加热前后多了哪些气味。|From green coffee to roasted beans, from wheat to bread, which smells appear with heat?|커피 생두가 원두로, 밀알이 빵으로 바뀔 때 열이 더해지면 어떤 향이 생길까요?|生豆から焙煎豆へ、麦粒からパンへ。熱を加えるとどんな香りが生まれますか。
+鲜味从哪里来？|Where does umami come from?|감칠맛은 어디서 올까요?|うま味はどこから？
+蘑菇、番茄和海带长得完全不同，却都能为一锅汤贡献鲜味。|Mushrooms, tomatoes and kelp look very different. All three can bring umami to a broth.|버섯과 토마토, 다시마는 생김새가 전혀 달라도 모두 국물에 감칠맛을 더합니다.|キノコ、トマト、昆布。見た目はまったく違っても、どれもスープにうま味を添えます。
+细细分辨回味|Follow the aftertaste|여운을 살펴보세요|後味をたどる
+苦是味觉，涩常来自口腔里的收敛感。泥土气息则主要靠鼻子感知。|Bitterness is a taste. Astringency is the puckering feeling in your mouth. Earthy notes come mostly through your nose.|쓴맛은 미각이고 떫은맛은 입안이 조이는 듯한 감각입니다. 흙냄새는 주로 코로 느낍니다.|苦味は味覚、渋さは主に口の中が引き締まる感覚。土の香りは主に鼻で感じます。
+清凉还是清淡？|Cooling or simply mild?|시원한가요, 담백한가요?|ひんやり、それとも淡白？
+薄荷让人感到凉，黄瓜则清淡多汁。清爽的感觉可以有好几种来源。|Mint feels cool. Cucumber is mild and juicy. There’s more than one way to be refreshing.|민트는 서늘하고 오이는 담백하고 수분이 많습니다. 상쾌함도 서로 다른 데서 옵니다.|ミントはひんやり、キュウリは淡くみずみずしい。爽やかさにも、さまざまな由来があります。
+这一组|This group|이 분류|このグループ
+找到|Found|총|該当する食材
+种食材|ingredients|가지 식재료|種
+挑两种对比|Compare two|두 가지 비교|ふたつを比較
+按图鉴里的感官描述分组，色块大小不代表香气强度。|Grouped by sensory notes. The size of a segment does not measure aroma intensity.|도감의 감각 묘사에 따른 분류입니다. 색 영역의 크기는 향의 강도를 뜻하지 않습니다.|図鑑の香味の記述をもとに分類しています。色の面積は香りの強さを示すものではありません。
+实拍来自 Wikimedia Commons，答后显示图源。|Photos from Wikimedia Commons. Credits appear after you answer.|Wikimedia Commons 사진입니다. 정답을 확인하면 출처가 표시됩니다.|写真は Wikimedia Commons より。回答後に出典を表示します。
+待识别的籽粒或果实|Mystery seed or fruit|맞혀 볼 씨앗 또는 열매|クイズの種または実
+待识别的植物示意图|Mystery plant illustration|맞혀 볼 식물 그림|クイズの植物の絵
+看成绩|See results|결과 보기|結果を見る
+# Observation table
+遮住名称|Hide names|이름 가리기|名前を隠す
+显示名称|Show names|이름 보기|名前を表示
+叶片|Leaves|잎|葉
+种子与果实|Seeds & fruit|씨앗과 열매|種と実
+研磨成粉|Powders|가루|粉末
+微观世界|Microscopy|현미경|顕微鏡
+植物图版|Botanical plates|식물 도판|植物図版
+看轮廓和叶脉。试着先找出三种边缘有锯齿的叶子。|Look at the outlines and veins. Can you find three leaves with toothed edges?|잎의 윤곽과 잎맥을 보세요. 가장자리에 톱니가 있는 잎을 세 가지 찾아볼까요?|輪郭と葉脈を見て、縁がギザギザの葉を三つ探してみましょう。
+有些「籽」其实是整个果实。点开看实拍，再沿着图鉴找到它的植株。|Some “seeds” are whole fruits. Open a photo and trace it back to the plant.|‘씨앗’ 중에는 열매 전체인 것도 있습니다. 사진을 열고 도감에서 원래 식물을 찾아보세요.|「種」と呼ぶものが果実そのもののことも。写真を開き、もとの植物をたどりましょう。
+点图查看粉末和原来的样子。色泽也会受光线、干燥和加工方式影响。|Open a photo to see the powder and its source. Light, drying and processing affect color.|사진을 눌러 가루와 원래 모습을 보세요. 빛과 건조, 가공 방식도 색에 영향을 줍니다.|写真を開き、粉と元の姿を見比べます。光や乾燥、加工方法でも色は変わります。
+紫色花朵也可能结出黄色的果实。选一朵花，看看它最后长成了什么。|Even a purple flower might bear yellow fruit. Pick a flower and see what comes next.|보라색 꽃에 노란 열매가 달릴 수도 있어요. 꽃 하나를 골라 무엇이 되는지 보세요.|紫の花が黄色い実を結ぶことも。花をひとつ選び、その先をたどりましょう。
+看看丁香粉里的油腺、芹菜细胞和蘑菇的孢子。各图放大倍数不同。|Look for oil glands in ground cloves, celery cells and mushroom spores. Magnifications vary.|정향 가루의 기름샘, 셀러리 세포, 버섯 포자를 살펴보세요. 사진마다 배율은 다릅니다.|クローブ粉の油腺、セロリの細胞、キノコの胞子を観察しましょう。倍率は写真によって異なります。
+从枝叶一路找到花、果实和剖面。点图可以放大。|From leafy branches to flowers, fruit and sections. Tap to enlarge.|가지와 잎부터 꽃, 열매와 단면까지 살펴보세요. 누르면 커집니다.|枝葉から花、果実、断面まで。画像を押すと拡大できます。
+打乱|Shuffle|섞기|並べ替える
+叶片采用 AI 示意图，请点开查看实拍。各图不按同一比例展示，不能作为采食依据。|The leaves are AI illustrations. Open each one to see photographs. Scales vary. Never decide what to pick or eat from these images.|잎은 AI로 그린 그림입니다. 누르면 실물 사진이 나옵니다. 배율이 다르므로 사진만 보고 채집하거나 먹지 마세요.|葉は AI による模式図です。開くと実物の写真をご覧いただけます。縮尺は異なります。画像だけで採取や食用の判断をしないでください。
+图片取自 Wikimedia Commons，已缩放并转为 WebP。点击查看署名与许可。各图不按同一比例展示，不能作为采食依据。|Wikimedia Commons photos resized and converted to WebP. Open for credits and licenses. Scales vary. Never use images to decide what to pick or eat.|Wikimedia Commons 사진을 축소하고 WebP로 변환했습니다. 누르면 출처와 라이선스가 표시됩니다. 배율은 서로 다르며, 사진만 보고 채집하거나 먹지 마세요.|Wikimedia Commons の写真を縮小し、WebP に変換しました。押すと撮影者とライセンスを表示します。縮尺は異なります。画像だけで採取や食用の判断をしないでください。
+选两种放在一起看|Pick two to compare|두 가지를 골라 비교하세요|ふたつ選んで比較
+点我揭晓|Reveal|정답 보기|答えを見る
+本组图源与许可|Credits & licenses|이미지 출처와 라이선스|画像の出典とライセンス
+剖开果实，浅黄色扁种子就生在白色胎座上。甜椒和很多我其实同种。|Flat yellow seeds grow on my pale placenta. My sweet and hot forms can belong to the same species.|흰 태좌에 연노랑 씨가 붙어요. 매운 것과 달콤한 것이 같은 종일 수 있어요.|白い胎座に平たい薄黄色の種がつきます。甘いものと辛いものが同じ種のこともあります。
+交易中的我籽是细长干果，表面有浅色纵棱。和葛缕子比通常没那么弯。|My “seeds” are long, dry fruits with pale ridges. I am usually straighter than caraway.|씨라고 부르는 건 옅은 세로줄이 있는 긴 마른 열매예요. 캐러웨이보다 덜 굽었어요.|種と呼ばれるのは淡い縦筋のある細長い乾果です。キャラウェイより曲がりが少なめです。
+一枚干我顶端的小圆球是没有开放的花瓣。要等花开放并结果，才谈得上种子。|The little ball on my dried tip is made of closed petals. Seeds would only form after flowering.|말린 꼭대기의 동그란 부분은 아직 닫힌 꽃잎이에요. 꽃이 피고 나야 씨가 생겨요.|乾いた先端の丸い部分は閉じた花弁です。花が開いた後で種ができます。
+栽培我以带芽根茎繁殖。看似小手指的支根茎，切开有鲜艳的橙黄断面。|I grow from a rhizome with buds. Cut one of the finger-like branches and it shines orange inside.|눈이 있는 뿌리줄기로 자라요. 손가락만 한 가지를 자르면 속이 선명한 주황색이에요.|芽のある根茎で増えます。指のような枝を切ると、中は鮮やかな橙黄色です。
+大果剖开，排成行的种子裹着白色黏滑果肉。我豆就是种子。|My large fruit holds rows of seeds in slippery white pulp. Those seeds are sold as beans.|큰 열매를 가르면 하얀 과육에 싸인 씨가 줄지어 있어요. 이 씨를 콩이라고도 불러요.|大きな実の中に白いぬめりのある果肉に包まれた種が並びます。その種が豆と呼ばれます。
+一颗我鲜果通常有两颗种子，平面相对。若只发育一颗，有时形成圆豆。|Two seeds usually face each other in my fruit. If just one develops, it can be round.|한 열매에 보통 씨 두 개가 납작한 면을 마주 봐요. 하나만 자라면 둥근 알이 되기도 해요.|一つの実でふつう二つの種が平らな面を合わせます。一つだけ育つと丸い豆になることもあります。
+常说的我籽是小小的双悬果，成熟后分成两枚分果。|My tiny “seeds” are paired fruits. They split into two mericarps at maturity.|작은 씨처럼 보이는 건 쌍현과예요. 익으면 분과 두 개로 갈라져요.|小さな種に見えるのは双懸果。熟すと二つの分果に分かれます。
+脱去外稃得到我米，可切粒，也可蒸软压成片。|Take off my hull. You can cut the grain or steam and roll it into flakes.|껍질을 벗긴 알을 잘게 자르거나 쪄서 얇게 눌러요.|もみ殻を取り、粒を切ったり蒸して薄く押しつぶしたりします。
+叶腋处长出的我豆是珠芽，可以繁殖，和花后结出的种子不同。|The little beads in my leaf axils are bulbils. They grow into new plants and are distinct from seeds formed after flowering.|잎겨드랑이의 작은 구슬은 주아예요. 새 식물로 자랄 수 있고 꽃이 진 뒤 생기는 씨와 달라요.|葉のわきの小さな粒はむかごです。花後にできる種とは由来が異なり、ここからも新しい株が育ちます。

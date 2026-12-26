@@ -23,6 +23,10 @@ G = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 C = G + "cormorantgaramond/CormorantGaramond"
 SONG = (G+"notoserifsc/NotoSerifSC%5Bwght%5D.ttf", "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9")
 SOURCES = [
+    ("jpsans", G+"notosansjp/NotoSansJP%5Bwght%5D.ttf", "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f", {"wght": (400, 680)}),
+    ("jpbook", G+"notoserifjp/NotoSerifJP%5Bwght%5D.ttf", "2fd527ba12b6a44ec30d796d633360da0aeba6c5d4af1304ce12bb4dc15a7dfc", {"wght": (400, 680)}),
+    ("krsans", G+"notosanskr/NotoSansKR%5Bwght%5D.ttf", "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252", {"wght": (400, 680)}),
+    ("krbook", G+"notoserifkr/NotoSerifKR%5Bwght%5D.ttf", "11f8d5de6f1b79195efba3828aaa2ec95c1178f5ae976fb23c8d53250a9938f3", {"wght": (400, 680)}),
     ("leaf", "https://github.com/TrionesType/zhuque/releases/download/v0.212/ZhuqueFangsong-v0.212.zip", "558c62730844fe54ba220146ed62f859d4e2880188d92d985f8921c6e3743bc4", 400),
     ("sans", G+"notosanssc/NotoSansSC%5Bwght%5D.ttf", "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da", {"wght": (400, 700)}),
     ("press", G+"fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf", "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb", {"wght":535,"SOFT":15,"WONK":0,"opsz":82}),
@@ -66,6 +70,21 @@ for file in ("src/folios/kinship.txt","src/folios/names.txt","public/data/dossie
     typecopy += (ROOT/file).read_text()
 alphabets = book | latin | set(range(384, 591)) | set(map(ord, "→↘↗–—°·±×μ²³%①②③④⑤⑥﹔“”‘’℃₀₁₂₃₄₅₆₇₈₉"))
 alphabets |= {ord(c) for c in set(typecopy) if 0x2000 <= ord(c) < 0xA000 or 0xFF00 <= ord(c) < 0xFFF0}
+# The language editions use the same Latin faces and numerals. Limit the
+# regional Noto faces to scripts and punctuation in the actual translations.
+def edition_chars(column):
+    letters = set("日本語한국어、。〈〉「」『』【】・（）！？：〜々ー")
+    for file in (ROOT / "src/i18n").glob("*.txt"):
+        for row in file.read_text().splitlines():
+            if row and not row.startswith("# "):
+                letters.update(row.split("|")[column])
+    for file in (ROOT / "src/i18n").glob("*.js"):
+        letters.update(file.read_text())
+    return {ord(c) for c in letters if 0x3000 <= ord(c) <= 0x30ff
+            or 0xff01 <= ord(c) <= 0xffef
+            or (column == 3 and 0x3400 <= ord(c) <= 0x9fff)
+            or (column == 2 and 0xac00 <= ord(c) <= 0xd7af)}
+
 def generate(key, url, digest, weight):
     # The previous static and new variable Song subsets use the same source.
     origin = CACHE / ("serif.ttf" if url == SONG[0] else key + ".ttf")
@@ -86,6 +105,8 @@ def generate(key, url, digest, weight):
     opt.hinting = False
     sub = subset.Subsetter(options=opt)
     characters = {"leaf": alphabets, "sans": alphabets, "book": book, "serif": zh, "ink": zh}.get(key, latin)
+    if key[:2] in ("jp", "kr"):
+        characters = edition_chars(3 if key[:2] == "jp" else 2)
     sub.populate(unicodes=characters)
     sub.subset(font)
     if "fvar" in font:

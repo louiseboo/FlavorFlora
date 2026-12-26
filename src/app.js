@@ -57,6 +57,9 @@ import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
 import './print.css'
 import './growing.css'
 import './cover.css'
+import './i18n/styles.css'
+import {namesFor,searchWords,searchKey} from './i18n/catalog'
+import {installLanguages, languagePicker, languageQuery, originalAttribute} from './i18n/locale'
 import {recoverImages} from './image-recovery'
 recoverImages()
 document.documentElement.dataset.photos=read('original-photos',false)?'original':'print'
@@ -66,7 +69,7 @@ const savedCount=()=>saved.size+markCount()
 const pages={plant:'生长与取用',pantry:'食材总索引',home:'食材图鉴',atlas:'全球名录',lab:'风味实验室',quiz:'猜猜我是谁',saved:'我的收藏',board:'标本桌',wheel:'风味轮',molecules:'风味分子',balance:'种子天平',journal:'柠檬皮'}
 const aliases={'香草':'香草香草植物香料','香辛料':'香辛料香料调料调味料','谷豆':'谷豆谷物豆类五谷杂粮','蔬菜':'蔬菜青菜','饮品':'饮料饮品','菌藻':'菌菇藻类蘑菇菌藻'}
 const fields=p=>[p.name,p.alias,p.sci,p.taxon,p.en,p.group,aliases[p.group],p.family,...p.parts,...p.notes,p.med,p.med&&'食药同源 药食同源',p.taste,p.chem,p.seed,p.habit,p.kitchen,p.history]
-const terms=new Map(folios.map(p=>[p.key,[...fields(p),...p.groups,...searchFields(p)].map(norm)]))
+const terms=new Map(folios.map(p=>[p.key,[...fields(p),...p.groups,...searchFields(p),...namesFor(p.name),...searchWords(p)].map(searchKey)]))
 const base=()=>({q:'',group:'全部',flavor:'',part:'',family:'',take:'',look:'',art:'any',panel:false,limit:20})
 let f=base(),page='home',historyStack=[],active=null,oldFocus=null,zoomState,request=0
 const pageHash=()=>location.hash.slice(1).split(/[/?]/)[0]
@@ -97,13 +100,14 @@ function writeAddress(hash,replace=false){
 }
 const saveQuery=()=>writeAddress(address(),true)
 
-const brand='<a href="#home" class="brand" data-act="go:home" aria-label="食趣园，回到封面"><span>食趣园</span></a>'
+const brand='<a href="#home" class="brand" data-act="go:home" aria-label="食趣园，回到封面"><span lang="zh-CN" translate="no">食趣园</span></a>'
 const inLab=()=>['lab','wheel','molecules'].includes(page)
 function nav(){
  const section=inLab()?'lab':['board','plant'].includes(page)?'home':page==='pantry'?'atlas':page
+ const compact={home:'图鉴',atlas:'名录',lab:'实验室',balance:'天平',quiz:'竞猜'}
  const sections=['home','atlas','lab','balance','quiz'].map(id=>{
    const cmd=id==='home'?'browse':'go:'+id
-   return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}>${pages[id]}</a>`
+   return `<a href="#${id}" data-act="${cmd}" ${section===id?'aria-current="page"':''}><span class="navFull">${pages[id]}</span><span class="navShort">${compact[id]}</span></a>`
  }).join('')
  const runningTitle=page==='home'?'':`<a href="#home" class="masthead" data-act="go:home" aria-label="FlavorFlora 首页">${wordmark}</a>`
  const letterTitle=page==='home'?'<span>写给大人和孩子</span><span>卷首语</span>':'卷首语'
@@ -112,8 +116,9 @@ function nav(){
     <nav aria-label="主导航">${sections}</nav>
     <div class="navUtility">
       ${btn('find',icon('Search',20),'findNav','搜索食材')}
-      ${btn('go:saved',icon('Heart',18)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏')}
+      ${btn('go:saved',icon('Heart',18)+'<span>我的收藏</span>'+(savedCount()?'<b>'+savedCount()+'</b>':''),'saveNav '+(page==='saved'?'on':''),'我的收藏'+(savedCount()?' '+savedCount():''))}
       ${githubLink()}
+      ${languagePicker()}
     </div>
   </div>`
 }
@@ -153,13 +158,13 @@ function home(){
 }
 const namesView=()=>f.group===sharedKey&&f.names&&!f.look
 function getList(){
- const q=norm(f.q)
+ const q=searchKey(f.q)
  const a=folios.filter(p=>
   (f.group==='全部'||(f.group===sharedKey?overlap(p.key,f.market):p.groups.includes(f.group)))&&
   belongs(p,f.take)&&(!f.look||matchingPlate(p,f))&&(!f.flavor||p.notes.includes(f.flavor))&&(!f.family||p.family===f.family)&&(!f.part||p.parts.includes(f.part))&&
   (!q||terms.get(p.key).some(t=>t.includes(q))||(f.look==='blends'&&blendMatch(p.key,q))||(namesView()&&nameMatch(p,samplesOf(p.key),f.q))))
  if(q){
-  const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
+  const rank=p=>p.name===f.q||norm(p.en)===q||norm(p.sci)===q||namesFor(p.name).some(n=>searchKey(n)===q)?-2:p.med===f.q||p.alias.split(' ').some(x=>norm(x)===q)?-1:terms.get(p.key).findIndex(t=>t.includes(q))
   a.sort((a,b)=>rank(a)-rank(b))
  }else if(f.group==='药食同源')a.sort((a,b)=>a.medIndex-b.medIndex)
  return a
@@ -280,7 +285,7 @@ function changePlantStep(position,target){
  document.title=pageHeading()+' · 食趣园 FlavorFlora'
  $('.plantAddress')?.remove()
  paintPlant()
- const which=target?.closest?.('.growingPager')?(target.getAttribute('aria-label')||''):''
+ const which=target?.closest?.('.growingPager')?(originalAttribute(target,'aria-label')||''):''
  const button=which?$('.growingPager [aria-label="'+which+'"]:not(:disabled)'):null
  const next=button||$('.bud[aria-current="step"]')
  next?.focus({preventScroll:true})
@@ -288,7 +293,7 @@ function changePlantStep(position,target){
  if(lead&&lead.getBoundingClientRect().top<-70)lead.scrollIntoView({block:'start',behavior:'instant'})
 }
 async function copyPlant(){
- const share=website+plantAddress()
+ const share=website+languageQuery()+plantAddress()
  try{await navigator.clipboard.writeText(share);toast('已复制这幅图版的链接')}
  catch{
   $('.plantAddress')?.remove()
@@ -785,7 +790,7 @@ document.addEventListener('click',async e=>{
  }break
  case 'retryFolio':if(active)openPanel(active,false);break
  case 'view':goView(k,+b);break
- case 'referencePlate':goView(k,+b,'reference',el.dataset.panel,el.closest('.researchStep')?.getAttribute('aria-label'));break
+ case 'referencePlate':goView(k,+b,'reference',el.dataset.panel,originalAttribute(el.closest('.researchStep'),'aria-label'));break
  case 'stage':goView(k,+b,'stage',el.dataset.panel);break
  case 'pairDetail':
  case 'inspect':{
@@ -1251,6 +1256,7 @@ main.addEventListener('touchend',e=>{
  if(e.cancelable)e.preventDefault()
  changePlantStep(trail.at+(dx>0?-1:1))
 },{passive:false})
+installLanguages()
 window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})
 if(!pageHash()||['home','main'].includes(pageHash()))nextIssue(true)

@@ -1,0 +1,49 @@
+:root[lang='zh-CN'] {--sans:var(--grotesk)}
+:root:not([lang='zh-CN']) {--grotesk:var(--sans);--leaf:var(--display)}
+:root[lang='en'] {--sans:'Flora Sans',system-ui,sans-serif}
+:root:not([lang='zh-CN']) :is(h1,h2,h3,.talk strong) {letter-spacing:0;text-wrap:balance}
+:root[lang='en'] .intro aside p:not(.muted) {font:400 clamp(18px,1.48vw,24px)/1.5 Georgia,serif}
+:root:not([lang='zh-CN']) :is(.thumbs button, .turn, .bar, .cell, .legal, .listHead, .intro) {overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .thumbs button {white-space:normal;line-height:1.25}
+:root:not([lang='zh-CN']) .talk output {white-space:normal;text-align:end}
+:root:not([lang='zh-CN']) #export {white-space:normal;line-height:1.3}
+:root:not([lang='zh-CN']) #how {gap:4%}
+:root:not([lang='zh-CN']) .listHead {gap:10px}
+:root:not([lang='zh-CN']) form {align-items:end}
+.brand b {font:inherit;font-family:'Flora Leaf','Songti SC',serif}
+header .brand > span {font-family:'Journal Roman',Georgia,serif}
+nav a {white-space:nowrap}
+@media(max-width:900px) {
+  header nav {gap:14px}
+  header .brand > span {display:none}
+}
+@media(max-width:650px) {
+  header nav a:first-child {display:none}
+  header nav {gap:10px}
+  header nav .languageChoice {gap:4px;font-size:12px}
+  :root:not([lang='zh-CN']) .cell:first-child {flex-wrap:wrap;gap:3px}
+  :root:not([lang='zh-CN']) .turn button {min-width:0;padding:7px}
+  :root:not([lang='zh-CN']) .turn span {flex-shrink:0}
+  #export {max-width:36vw}
+}
+@media(max-width:500px) {
+  header nav a[href="#index"] {display:none}
+  header .brand > span {display:inline}
+}
+@media(max-width:415px) {
+  header .brand > span {display:none}
+}
+
+:root:not([lang='zh-CN']) .thumbs {grid-template-columns:repeat(10,minmax(0,1fr))}
+:root:not([lang='zh-CN']) .thumbs button {grid-template-rows:auto 1fr;min-width:0}
+:root:not([lang='zh-CN']) .thumbs span {align-self:center;text-wrap:balance}
+:root:not([lang='zh-CN']) #how a {margin-inline:.2em}
+@media (max-width:940px) {
+  :root:not([lang='zh-CN']) .thumbs {grid-template-columns:repeat(5,minmax(0,1fr))}
+  :root:not([lang='zh-CN']) .thumbs img {aspect-ratio:1.75}
+}
+@media (max-width:500px) {
+  :root:not([lang='zh-CN']) .thumbs {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin-top:17px}
+  :root:not([lang='zh-CN']) .thumbs button {grid-template:1fr / 32% minmax(0,1fr);gap:9px;align-items:center;padding-bottom:7px}
+  :root:not([lang='zh-CN']) .thumbs img {aspect-ratio:1.3}
+}

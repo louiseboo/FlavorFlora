@@ -1,10 +1,12 @@
 <a href="https://louiseboo.github.io/FlavorFlora/"><img src="docs/cover.png" width="100%" alt="食趣园 FlavorFlora，写给大人和孩子的餐桌植物图鉴。懂得吃，也是一种高级的审美。"></a>
 
 <p align="center">
-  <a href="https://louiseboo.github.io/FlavorFlora/"><strong>翻开图鉴 ↗</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">种子天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest">离线版</a> · <a href="README.en.md">English</a>
+  <a href="https://louiseboo.github.io/FlavorFlora/"><strong>翻开图鉴 ↗</strong></a> · <a href="https://louiseboo.github.io/FlavorFlora/#balance">种子天平</a> · <a href="https://github.com/louiseboo/FlavorFlora/releases/latest">离线版</a> · <a href="README.en.md">English README</a>
 </p>
 
 <p align="center">写给大人和孩子的餐桌植物图鉴</p>
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh"><strong>简体中文</strong></a>　·　<a href="https://louiseboo.github.io/FlavorFlora/?lang=en"><strong>English</strong></a>　·　<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko"><strong>한국어</strong></a>　·　<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja"><strong>日本語</strong></a></p>
 
 ## 一粒大豆，能抵几粒芝麻？
 
@@ -109,7 +111,9 @@
 
 无需注册。手机可以直接[在线翻阅](https://louiseboo.github.io/FlavorFlora/)。带去教室或没有网络的地方，建议[下载文件夹版](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)，完整解压后打开 `index.html`。也可以[只带一个 HTML 文件](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)，首次打开稍慢。
 
-两种版本都包含图鉴、图片、字体和互动。外部文献和馆藏原页需要联网。收藏和答题记录保存在当前浏览器，在线和离线版分开保存。
+点页眉的地球图标，可切换简体中文、英文、韩文或日文。试着搜 **香菜、cilantro、고수、パクチー**，看看是不是同一种植物。1,861 张图鉴的名称、92 张互动卡、10 篇特写和 27 条生长路线都有四种语言。部分研究长文、图注和原始名录保留原文，译名供检索，物种请对照学名。
+
+两种版本都包含图鉴、图片、字体和互动。外部文献和馆藏原页需要联网。语言偏好、收藏和答题记录保存在当前浏览器，在线和离线版分开保存。
 
 <details>
 <summary><strong>开发者 · 本地启动、构建与验证</strong></summary>
@@ -131,6 +135,7 @@ npm run build
 npm run verify
 npm run verify:a11y
 npm run verify:photos
+npm run verify:languages
 ```
 
 `npm run cover` 通过浏览器用本地素材排印本页插图与演示。运行 `npm run build:folder` 会在 `.cache/` 下生成独立文件夹，终端最后一行会列出位置。常规构建同时生成静态网站 `dist/` 和离线单文件 `食趣园.html`。用 `npm run preview` 预览静态站。触控测试可另运行 `npx playwright install webkit` 和 `ENGINE=webkit npm run verify`。

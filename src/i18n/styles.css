@@ -1,0 +1,318 @@
+@import './languages.css';
+
+.navShort, .localLatin { display:none }
+.navbar { gap: clamp(14px, 1.8vw, 27px) }
+.navUtility { gap: clamp(13px, 1.55vw, 26px); margin-left: 0 }
+.navUtility .sourceLink { padding-left: clamp(14px, 1.55vw, 26px) }
+.navbar nav { gap: clamp(16px, 2.2vw, 38px) }
+:root:not([lang='zh-CN']) .navbar nav a { letter-spacing: 0 }
+:root:not([lang='zh-CN']) .letterLink { letter-spacing: 0 }
+:root[lang='en'] :is(h1, h2, h3, .cardtext strong, .deck) {
+  letter-spacing: -.004em;
+  font-synthesis: none;
+}
+:root[lang='en'] .coverTopic h1 {
+  font: 500 clamp(42px,4.6vw,85px)/1.04 var(--display);
+  letter-spacing: -.006em;
+  text-wrap: balance;
+}
+:root[lang='en'] .coverCopy .deck, :root[lang='en'] .featureHead p {
+  font: 400 clamp(18px,1.58vw,27px)/1.45 var(--serif);
+  letter-spacing: 0;
+}
+:root[lang='ko'] .coverTopic h1 { letter-spacing: -.045em; line-height: 1.28 }
+:root[lang='ja'] .coverTopic h1 { font-size: clamp(36px,3.85vw,72px); letter-spacing: .01em }
+:root:not([lang='zh-CN']) .coverCopy .deck { text-wrap: pretty }
+:root:not([lang='zh-CN']) .coverLinks { gap: clamp(14px,1.45vw,27px); flex-wrap: wrap; row-gap: 2px }
+:root:not([lang='zh-CN']) :is(.cardtext strong, .cardId, .cardtext .en, #dialogTitle, .footLinks, .folioSpec, .tags, h1, h2, h3, p) { overflow-wrap: anywhere }
+:root[lang='en'] :is(.cardtext:has(.localLatin) .en, #dialogTitle > [lang='en'], .folioTitle > [lang='en'], .balanceHead small, .subhero small[lang='en']) {display:none}
+:root[lang='en'] .cardtext .localLatin {
+  display: block;
+  margin-top: .12em;
+  color: var(--muted);
+  font: italic 600 18px/1.23 var(--italic);
+  letter-spacing: .005em;
+  overflow-wrap: anywhere;
+}
+:root:not([lang='zh-CN']) .cardtext strong { white-space: normal; line-height: 1.26; text-wrap: balance }
+:root:not([lang='zh-CN']) .footLinks { flex-wrap: wrap; gap: 8px 22px }
+:root:not([lang='zh-CN']) .footLine { flex-wrap: wrap; gap: 6px 25px }
+:root:not([lang='zh-CN']) .tools { gap: clamp(13px,1.7vw,24px) }
+:root:not([lang='zh-CN']) #options .categories { gap: 0 clamp(13px,1.7vw,32px); flex-wrap:wrap }
+:root:not([lang='zh-CN']) .atlasBrowse { flex-wrap: wrap; row-gap: 0 }
+:root:not([lang='zh-CN']) .advancedViews { flex-wrap: wrap }
+:root:not([lang='zh-CN']) .indexLine { flex-wrap: wrap; row-gap: 12px }
+:root:not([lang='zh-CN']) .tags { flex-wrap: wrap }
+:root:not([lang='zh-CN']) .card .tags span { white-space: normal }
+@media (max-width: 1260px) {
+  .identity .masthead { display:none }
+  :root:not([lang='zh-CN']) .saveNav > span, .navUtility .sourceLink span { display: none }
+  .navUtility .sourceLink { padding-left: 0; width: 32px }
+  .navUtility .sourceLink:before { display: none }
+  :root:not([lang='zh-CN']) .letterLink span:first-child { display:none }
+  :root:not([lang='zh-CN']) .letterLink span + span { display:inline }
+}
+@media (max-width: 1060px) {
+  :root:not([lang='zh-CN']) nav .navShort {display:inline}
+  :root:not([lang='zh-CN']) nav .navFull {display:none}
+  .navbar nav { gap: 14px }
+  .navbar .navUtility { gap:10px }
+  .navbar .identity { gap:10px }
+  .navbar .identity .letterLink { padding-left:12px }
+  :root:not([lang='zh-CN']) .explore .sectionbar { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px }
+  :root:not([lang='zh-CN']) .explore .finder { grid-row: 2; grid-column: 1 / -1 }
+}
+@media (max-width: 920px) and (min-width: 816px) {
+  .navUtility .sourceLink { display:none }
+  .navbar nav {gap: 12px}
+  .navbar .identity .brand {font-size: 23px}
+  .navbar .saveNav > span { display: none }
+  .navbar .navUtility {gap: 7px}
+}
+@media (max-width: 815px) {
+  .navbar { gap:0 }
+  .navbar nav { gap:6px }
+  .navbar .navUtility { gap:9px }
+  :root:not([lang='zh-CN']) #options .categories { justify-content: flex-start; gap: 0 18px }
+  .navUtility .sourceLink { display:none }
+  .languageChoice { gap: 5px; font-size:13px }
+  :root:not([lang='zh-CN']) .coverLinks { column-gap:14px; font-size: 13px }
+}
+@media (max-width: 700px) {
+  :root:not([lang='zh-CN']) .coverTopic h1 { font-size: clamp(33px,8.75vw,46px);margin-bottom:0 }
+  :root[lang='en'] .coverTopic h1 { font-size:clamp(37px,9.5vw,50px) }
+  :root:not([lang='zh-CN']) .coverCopy .deck { font-size:clamp(17px,4.5vw,21px) }
+  :root:not([lang='zh-CN']) .explore .sectionbar { grid-template-columns: auto 1fr }
+  :root:not([lang='zh-CN']) .explore .sectionbar .tools { justify-self:end; gap:12px }
+  :root:not([lang='zh-CN']) .sectionbar h2 { font-size:clamp(23px,5.25vw,30px) }
+  :root:not([lang='zh-CN']) .explore .sectionbar small { display:none }
+  :root:not([lang='zh-CN']) .coverLinks .readFeature { gap: 4px }
+  :root:not([lang='zh-CN']) .coverLinks :is(a,button) { min-height: 40px }
+}
+@media (max-width: 520px) {
+  :root:not([lang='zh-CN']) .explore .sectionbar { display:flex; flex-wrap:wrap; gap: 7px 0 }
+  :root:not([lang='zh-CN']) .explore .sectionbar .finder { width:100%;order:3;flex: 1 0 100% }
+  :root:not([lang='zh-CN']) .explore .sectionbar .tools { margin-left:auto }
+  .navbar .identity .letterLink { margin:0 }
+  .navbar .identity { gap:8px }
+  .folioActions .languageChoice span, .folioActions .languageChoice .ic:last-of-type {display:none}
+  .folioActions .languageChoice { width:36px }
+}
+@media (max-width: 374px) {
+  .navbar .navUtility { gap:4px }
+  .languageChoice .ic:last-of-type { display:none }
+  .navbar .identity .letterLink { font-size:12px; padding-left:9px }
+  .navbar .identity .brand { font-size:21px }
+  .navbar .identity { gap:6px }
+  :root:not([lang='zh-CN']) .coverLinks {column-gap:10px;font-size:12px}
+}
+
+/* Two short rows keep every category visible without a horizontal swipe. */
+@media (max-width: 685px) {
+  :root:not([lang='zh-CN']) #options .categories {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap:0 8px;
+  }
+  :root:not([lang='zh-CN']) #options .categories .cat {
+    min-height: 39px;
+    white-space: normal;
+    text-align: start;
+    justify-self: start;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+  :root:not([lang='zh-CN']) #options .categories .cat[aria-pressed='true']::after { bottom: 1px }
+  :root:not([lang='zh-CN']) .trailLink { gap: 6px }
+  :root:not([lang='zh-CN']) .trailLink span { white-space: normal; text-wrap: pretty }
+}
+@media (max-width: 420px) {
+  :root[lang='en'] .explore .sectionbar .tools { gap: 10px }
+  :root[lang='en'] .explore .sectionbar .tools button {font-size:12px}
+  :root[lang='en'] .explore .sectionbar h2 {font-size:clamp(20px,5.3vw,23px)}
+  :root[lang='en'] .explore .sectionbar .tools .ic {display:none}
+  :root[lang='en'] #options .categories .cat {font-size:12px}
+}
+
+:root:not([lang='zh-CN']) .catalogPage.inner:has(#records) .tabs button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  gap: .35em;
+  padding: .58em .25em;
+  text-wrap: balance;
+  line-height: 1.24;
+}
+:root:not([lang='zh-CN']) .catalogPage .tabs button small { font-size: .93em }
+:root:not([lang='zh-CN']) .catalogPage :is(.topicLinks, .catalog, .subhero > div) {min-width:0}
+:root:not([lang='zh-CN']) .topicLinks {flex-wrap:wrap; row-gap: 0}
+:root:not([lang='zh-CN']) .board :is(article,.sample,.sample b,.sample small) {
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  text-wrap:balance;
+}
+:root:not([lang='zh-CN']) .boardHead :is(button,a,h1) {white-space:normal;text-wrap:balance}
+:root[lang='en'] :is(.chemCell small,.boardHead small) {display:none}
+:root:not([lang='zh-CN']) .chemGrid strong {overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .folioTrail {flex-wrap:wrap; row-gap:2px; min-width:0}
+:root:not([lang='zh-CN']) .folioTrail span {white-space:normal; overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .folioActions {flex:none}
+:root:not([lang='zh-CN']) .folioTop {gap:8px}
+:root:not([lang='zh-CN']) .tasting b {flex-shrink:0;min-width:fit-content}
+:root[lang='en'] .balanceHead p b {text-transform: lowercase}
+:root:not([lang='zh-CN']) .balanceHead p {text-wrap:balance}
+:root:not([lang='zh-CN']) .palette .sector span {line-height:1.1; white-space:normal; text-wrap:balance; font-size:clamp(11px,1.11vw,15px)}
+:root:not([lang='zh-CN']) .tabs.labNav {flex-wrap:wrap; row-gap:4px}
+:root:not([lang='zh-CN']) .tabs.labNav button {white-space:normal; text-wrap:balance}
+:root:not([lang='zh-CN']) .subhero h1 {font-size:clamp(32px,4.25vw,66px);line-height:1.2; text-wrap:balance}
+:root[lang='en'] .featureRow p {font-family:var(--serif);font-size:clamp(17px,1.38vw,24px);line-height:1.63}
+:root[lang='en'] .featureRow h2 {text-wrap:balance;line-height:1.17}
+:root:not([lang='zh-CN']) .allStories {flex-wrap:wrap;gap:8px 21px}
+:root:not([lang='zh-CN']) .footTitle {flex-shrink:0}
+:root:not([lang='zh-CN']) .trailLink span {white-space:normal;line-height:1.4}
+:root:not([lang='zh-CN']) .trailLink small {flex:none}
+:root:not([lang='zh-CN']) .branch .bud > span:last-child {white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.35}
+@media(max-width:1490px) {
+  :root:not([lang='zh-CN']) .identity .masthead {display:none}
+}
+@media(max-width:1220px) {
+  :root:not([lang='zh-CN']) .catalogPage.inner:has(#records) .tabs {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:750px) {
+  :root:not([lang='zh-CN']) .catalogPage.inner:has(#records) .tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+  :root:not([lang='zh-CN']) .catalogPage.inner:has(#records) .tabs button:nth-last-child(-n+2) {grid-column:span 1}
+  :root:not([lang='zh-CN']) .catalogPage.inner:has(#records) .tabs button:last-child {grid-column:span 2}
+  :root:not([lang='zh-CN']) .tabs.labNav {gap:8px 3vw}
+  :root:not([lang='zh-CN']) .tabs.labNav button {font-size:clamp(12px,3.32vw,15px)}
+  :root:not([lang='zh-CN']) .boardHead .pill {gap:0; padding-inline:5px}
+  :root:not([lang='zh-CN']) .boardHead .textbutton {line-height:1.25;text-align:left}
+  :root:not([lang='zh-CN']) .subhero h1 {font-size:clamp(26px,7.1vw,38px)}
+  :root:not([lang='zh-CN']) .subhero p {font-size:clamp(14px,3.4vw,16px);line-height:1.48}
+}
+
+.editionActions {display:flex; gap:12px; align-items:center; flex-shrink:0}
+.editionActions .languageChoice {font-size:13px;min-height:34px}
+:root:not([lang='zh-CN']) .scrollChips .pill {white-space:normal;line-height:1.35;text-wrap:balance}
+:root:not([lang='zh-CN']) .topicLinks a {white-space:normal;line-height:1.35; text-wrap:balance}
+:root:not([lang='zh-CN']) .leaves .sample img {width:76%;height:76%}
+@media(max-width:700px) {
+  :root:not([lang='zh-CN']) .scrollChips {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root:not([lang='zh-CN']) .scrollChips .pill {font-size:13px}
+  :root:not([lang='zh-CN']) .topicLinks a {font-size:14px}
+  .editionActions .languageChoice span,.editionActions .languageChoice .ic:last-of-type {display:none}
+  .editionActions .languageChoice {width:32px}
+  .editionActions {gap:6px}
+  .detail .eyebrow {white-space:normal;gap:8px}
+}
+
+/* Keep image labels readable even when a plate has seven or more views. */
+:root:not([lang='zh-CN']) .detail .gallery .thumbs {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(70px, 100%),1fr));
+  align-items:start;
+  gap:8px 5px;
+}
+:root:not([lang='zh-CN']) .detail .gallery .thumbs button {
+  max-width:100%;width:100%;min-width:0;line-height:1.18;
+  white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+  font-size:12px;
+}
+:root:not([lang='zh-CN']) .detail .gallery .thumbs img {max-width:68px; margin-inline:auto}
+:root:not([lang='zh-CN']) .detail .gallery {overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .folioViews .plateTools {gap:8px;flex-wrap:wrap}
+:root:not([lang='zh-CN']) .folioViews .plateTools :is(button,label) {white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .folioViews .viewCap > span {line-height:1.4;overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .editionActions .languageChoice, .folioActions .languageChoice {overflow:clip}
+
+/* Keep facsimile text legible without assigning Japanese glyphs to Chinese sources. */
+:root[lang='zh-CN'] :is(.editionLocal, .sourceReading > summary),
+:root:not([lang='zh-CN']) .editionZh { display:none }
+:root[lang='zh-CN'] .sourceReading { display:contents }
+:root:not([lang='zh-CN']) .sourceReading {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+  margin-block: 8px 12px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.sourceReading summary {
+  cursor: pointer;
+  color: var(--green);
+  font: 530 14px/1.6 var(--sans);
+  padding-block: 6px;
+}
+.sourceReading [lang='zh-CN'] {
+  font-family: 'Flora Sans','PingFang SC','Noto Sans SC',sans-serif;
+  word-break: normal;
+}
+.tasting .sourceReading > div {display:flex;align-items:baseline;gap:16px;margin-top:8px}
+.tasting .sourceReading > div > b {font:600 17px/1.65 var(--display);flex:none;color:var(--muted)}
+:root:not([lang='zh-CN']) .editionDigest {font:530 16px/1.7 var(--sans);color:var(--green)}
+.editionDigest:empty {display:none}
+.letter .letterText .editionCredit {font:400 14px/1.65 var(--sans); color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+:root:not([lang='zh-CN']) .tasting b {max-width:32%}
+:root:not([lang='zh-CN']) .catalogPage .record strong {overflow-wrap:anywhere;word-break:normal;line-height:1.27}
+:root:not([lang='zh-CN']) :is(.record,.folioSamples,.sourceReading,.viewSource) {overflow-wrap:anywhere}
+.languageChoice select {min-width:0;max-width:100%;padding:0}
+
+:root:not([lang='zh-CN']) :is(.captionSource,.folioAlert [lang='zh-CN'],.sourcePart [lang='zh-CN']) {
+  display:block;
+  font:400 13px/1.65 'Flora Sans','PingFang SC','Noto Sans SC',sans-serif;
+  word-break:normal;
+  margin-block-start:3px;
+}
+:root:not([lang='zh-CN']) .captionSource {color:var(--muted)}
+:root:not([lang='zh-CN']) .sourcePart {min-width:0;flex-basis:100%;line-height:1.6;overflow-wrap:anywhere}
+:root:not([lang='zh-CN']) .sourcePart::before {content:none}
+.sourcePart summary {cursor:pointer;color:var(--green)}
+.sourcePart small {font:500 12px/1.5 var(--sans);color:var(--muted)}
+:root:not([lang='zh-CN']) .record .scientific {font-family:var(--italic);font-style:italic}
+:root:not([lang='zh-CN']) .tasting p, :root:not([lang='zh-CN']) .folioAlert {min-width:0;overflow-wrap:anywhere}
+
+/* A legible thumbnail label stays with its image, even on a narrow reader. */
+:root[lang='en'] .proofStrip button {flex-basis:85px;align-items:center}
+:root[lang='en'] .proofStrip img {width:85px;height:65px}
+:root[lang='en'] .proofStrip button > span {text-wrap:balance;line-height:1.35;hyphens:auto}
+:root:not([lang='zh-CN']) .alias .editionLocal {margin-inline-end:.35em}
+:root:not([lang='zh-CN']) .alias [lang='zh-CN'],
+:root:not([lang='zh-CN']) .plantReader figcaption [lang='zh-CN'] {
+  font-family:'Flora Sans','PingFang SC','Noto Sans SC',sans-serif;
+  word-break:normal;
+}
+:root:not([lang='zh-CN']) .plantNarrative .sourceReading {
+  background:none;
+  border:0;
+  border-left:1px solid var(--line);
+  padding:0 0 0 12px;
+}
+:root:not([lang='zh-CN']) .plantNarrative .sourceReading p {font-size:15px;line-height:1.75}
+:root[lang='en'] .plantReader .returnToIndex {font-size:13px}
+
+:root:not([lang='zh-CN']) .essay:has(.sourceReading) {
+  margin-block:0;
+  border-top:1px solid var(--line);
+  padding-block:1px;
+}
+:root:not([lang='zh-CN']) .essay .sourceReading {
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+}
+:root:not([lang='zh-CN']) .essay .sourceReading summary {
+  color:var(--ink);
+  padding:14px 0;
+  font-size:15px;
+  line-height:1.45;
+  text-wrap:pretty;
+}
+.essay .sourceReading summary small {
+  margin-inline-start:10px;
+  font:400 12px var(--sans);
+  color:var(--muted);
+  white-space:nowrap;
+}
+.essay .sourceReading p {padding-bottom:16px}

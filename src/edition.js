@@ -1,4 +1,5 @@
 import { btn, esc, icon, toast } from './ui'
+import { languageQuery } from './i18n/locale'
 import { wordmark } from './journal'
 
 export const repository = 'https://github.com/louiseboo/FlavorFlora'
@@ -20,6 +21,7 @@ export function foreword(close) {
       <blockquote>懂得吃，也是一种高级的审美。</blockquote>
       <p>愿我们都能尝出细微的差别，也说得出自己为什么喜欢这一口。</p>
       <div class="signed">Louise Lu</div>
+      <p class="editionLocal editionCredit">关于译名与原文</p>
       <div class="actions">${btn('item:1', '从香菜开始 ' + icon('ArrowRight', 16), 'pill on')}${btn('go:board', '看看标本桌', 'pill')}${githubLink('Star on GitHub')}</div>
     </div>
   </article>`
@@ -34,7 +36,7 @@ export const shareLink = (p) =>
   )
 
 export async function copyPlate(p, button, sample = '') {
-  const link = website + (p.key ? '#folio/' : '#food/') + p.id + sample
+  const link = website + languageQuery() + (p.key ? '#folio/' : '#food/') + p.id + sample
   if (button.dataset.copying) return
   button.dataset.copying = 'true'
   const initial = button.innerHTML

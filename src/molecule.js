@@ -1,3 +1,4 @@
+import {namesFor} from './i18n/catalog'
 import molecules from './molecules.json'
 import {byId,norm,url} from './data'
 import {icon,btn,image,link,esc,topHero} from './ui'
@@ -11,10 +12,10 @@ const en=m=>commonEN[m.cid]||m.en
 const structure=m=>'<img alt="'+esc(m.name)+'二维结构式" loading="lazy" src="'+url('structures/'+m.cid+'.svg')+'">'
 const formula=m=>m.formula.replace(/[0-9]+/g,x=>'<sub>'+x+'</sub>')
 const moleculeById=cid=>molecules.find(m=>m.cid===cid)
-const matchMol=(m,q)=>[m.name,en(m),m.en,m.cid,m.formula,...m.plates.map(i=>byId(i).name)].some(x=>norm(x).includes(q))
+const matchMol=(m,q)=>[m.name,...namesFor(m.name),en(m),m.en,m.cid,m.formula,...m.plates.flatMap(i=>[byId(i).name,...namesFor(byId(i).name)])].some(x=>norm(x).includes(q))
 const smallLink=m=>btn('mol:'+m.cid,icon('Orbit',16)+esc(m.name),'chemTag')
 export const plateChem=p=>molecules.filter(m=>m.plates.includes(p.id)).map(smallLink).join('')
-export const chemMatches=q=>norm(q)?molecules.filter(m=>[m.name,en(m),m.en,m.formula,m.cid].some(t=>norm(t).includes(norm(q)))).slice(0,5).map(smallLink).join(''):''
+export const chemMatches=q=>norm(q)?molecules.filter(m=>[m.name,...namesFor(m.name),en(m),m.en,m.formula,m.cid].some(t=>norm(t).includes(norm(q)))).slice(0,5).map(smallLink).join(''):''
 export function chemPage(){
  return '<div class="wrap inner chemPage">'+labNav('molecules')+topHero(byId(40),'Sensory Chemistry','风味分子','香气、滋味、刺激感和颜色，各自从哪里来？')+
  '<div class="chemTools"><div class="tabs">'+['全部',...groups].map(g=>btn('chemGroup:'+g,g,g===chemState.group?'on':'')).join('')+'</div><div class="catalogSearch">'+icon('Search')+'<input id="chemSearch" type="search" spellcheck="false" placeholder="搜分子、食材、分子式或 CID" aria-label="搜索风味分子" value="'+esc(chemState.q)+'"></div></div><div id="chemResults">'+chemResults()+'</div><p class="meta">二维结构源自 PubChem 记录，以 RDKit 绘制。所举成分用于解释风味与色泽，不代表含量、用量或食品添加许可。</p></div>'

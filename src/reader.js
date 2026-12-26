@@ -1,3 +1,5 @@
+import { languagePicker } from './i18n/locale'
+import { reading, partLabel, sensory, warning, viewDescription } from './i18n/edition'
 import {trailLink} from './plant-map'
 import {powderStudy} from './powder'
 import { waterLine } from './moisture'
@@ -179,13 +181,13 @@ export function viewer(key,pos,reference=-1){
  const drawings=illustrations(volume.get(key))
  const extra=drawings.length?`<div class="fieldSketches"><span>形态示意</span><div>${drawings.map((item,j)=>btn('compareViews:'+key+':'+pos+':'+(n+j),drawStudy(item,'hint'+j,true)+'<span>'+item.name+'</span>','studyHint','对照'+item.name+'示意图 · '+item.caption)).join('')}</div></div>`:''
  const pair=n+drawings.length>1?btn('compareViews:'+key+':'+pos,'形态对照'+icon('ArrowRight',15),'pickStudy'):''
- const description=`${labels[type]} · ${caption}`
+ const description=viewDescription(volume.get(key).name,labels[type],caption)
  const changed=reference>=0&&reference!==pos
  const reset=changed?btn('view:'+key+':'+reference,'回到本条配图','returnSample','当前为对照图，回到本条配图'):''
  return `<div class="viewPage" data-image="${esc(id)}" data-initial="${reference}">
     <div class="plateTools">${plateIndex(key,pos,pictures,drawings)}${btn('formSheet:'+key,'形态图册','sheetOpen','形态图册 · '+volume.get(key).name+'，共 '+(n+drawings.length)+' 幅')}${pair}</div>
     ${btn('expandView:'+key+':'+pos,`${detailImage(id,picture(id),caption)}<span>${icon('ZoomIn',16)}</span><i class="medium">${medium(id,caption)}</i>`,'viewZoom',medium(id,caption)+' · 放大查看'+caption)}
-    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${esc(description)}${seedDimensions(id)}${reset}${lotSiblings(id,findImage)}</span>${step(key,pos,1)}</div>
+    <div class="viewCap">${step(key,pos,-1)}<span aria-live="polite"><small>${fmt(pos+1)} / ${fmt(n)}</small>${description}${seedDimensions(id)}${reset}${lotSiblings(id,findImage)}</span>${step(key,pos,1)}</div>
     ${detailKeys(id,key)}
     ${pictures[pos][1]==='层'?btn('showScan','翻看 CT 断层'+icon('ArrowRight',15),'paperJump sliceJump'):''}
     ${stageLinks(key,pictures,pos)}
@@ -245,7 +247,7 @@ function moleculeLinks(key){
  if(!ms.length)return ''
  return '<div class="chemLinks">'+ms.map(m=>btn('mol:'+m.cid,m.name+icon('ArrowRight',14),'pill','查看'+m.name+'的结构式与风味')).join('')+'</div>'
 }
-const para=(title,content)=>content?`<div class="essay"><h3>${title}</h3><p>${esc(content)}</p></div>`:''
+const para=(title,content)=>content?`<div class="essay">${reading(content,'',title)}</div>`:''
 function mainlandSources(key){
  const entries=mainlandLinks(key)
  if(!entries.length)return ''
@@ -400,18 +402,19 @@ export function folioHtml(p,{record,close,back,heart,slide}){
  const headlineWarning=study||['Lathyrus sativus','Lupinus luteus','Lupinus mutabilis','Erythrina edulis','Plukenetia volubilis','Prunus mira','Prunus × dasycarpa','Xanthoceras sorbifolium'].includes(p.sci)||['husk','hijiki'].includes(d.caution)
  const naturalHistory=hazard||study==='作物观察'
  const note=warningFor(p,d)
+ const digest=sensory(p,d.aroma,d.taste,naturalHistory)
  return `<article class="folioSpread" data-key="${p.key}">
  ${close}
  <div class="folioTop">
   <div class="folioTrail">${back?btn('back',icon('ArrowLeft',16)+' 返回','textbutton'):''}<span>图版 ${fmt(p.number)}</span><span>${esc(tag)}</span></div>
-  <div class="folioActions">${record?mark:heart}${shareLink({...p,id:p.key})}</div>
+  <div class="folioActions">${languagePicker()}${record?mark:heart}${shareLink({...p,id:p.key})}</div>
  </div>
- <div class="folioTitle"><h2 id="dialogTitle">${esc(name)}</h2>${subtitle&&subtitle!==name?`<span>${esc(subtitle)}</span>`:''}
+ <div class="folioTitle"><h2 id="dialogTitle">${esc(name)}</h2>${subtitle&&subtitle!==name?`<span${subtitle===p.en?' lang="en"':''}>${esc(subtitle)}</span>`:''}
  ${sub?`<small>${esc(sub)}</small>`:''}
- ${headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}</div>
+ ${headlineWarning?`<p class="folioAlert">${warning(note)}</p>`:''}</div>
  <div class="folioViews">${viewer(p.key,initial,record?base:-1)}</div>
  <div class="folioText">
-  <div class="folioSpec">${[p.family,p.sci,d.part].filter(Boolean).map(s=>s===p.sci?`<em lang="la">${esc(s)}</em>`:'<span>'+esc(s)+'</span>').join('')}</div>
+  <div class="folioSpec">${p.family?`<span>${esc(p.family)}</span>`:''}${p.sci?`<em lang="la">${esc(p.sci)}</em>`:''}${d.part?partLabel(p,d.part):''}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?(' / 100 g'+(sampleState(uid)?' '+sampleState(uid):'')):''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${current?waterLine(tab,uid):''}
   ${current&&['food','composition','local'].includes(tab)?`<p class="sampleArtNote">${esc(sampleCaptions[tab+'/'+uid]||'图像用于认识食材。营养数值对应原表所列样品。')}</p>`:''}
@@ -422,10 +425,10 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   ${tab==='forms'?'<p class="termContext">按 FoodOn 食物名称查阅图鉴。同一名称可能包含多个品种或做法，配图用于认识原料。</p>':''}
   ${legal(p,tab)}
   ${noticePanel(p,d,tab,uid)}
-  ${note&&!headlineWarning?`<p class="folioAlert">${esc(note)}</p>`:''}
+  ${note&&!headlineWarning?`<p class="folioAlert">${warning(note)}</p>`:''}
   <section class="tasting"><h3>${naturalHistory?'样本观察 · 香气与味道未列':study?'实验配方的香气与味道':'香气与味道'}</h3>
-  ${d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
-  ${d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}
+  ${digest}${!digest&&d.aroma?`<div>${d.taste?(naturalHistory?'<b>形</b>':'<b>闻</b>'):''}<p>${esc(d.aroma)}</p></div>`:''}
+  ${!digest&&d.taste?`<div><b>${naturalHistory?'样':'味'}</b><p>${esc(d.taste)}</p></div>`:''}
   </section>
   ${powderStudy(p.key,picture)}
   ${para('风味分子与成分',d.chem)}
