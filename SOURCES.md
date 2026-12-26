@@ -8,6 +8,8 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 跨地区名称与样本
 
+[四语食材表](docs/ingredients.csv)由[导出脚本](scripts/kitchen-index.mjs)按[图鉴主题](src/folios/index.json)和[四语名称](src/i18n/plants.txt)编排。[检索词](src/i18n/search.json)还包含部位、加工品、商品名和其他写法，不能互作译名或用作鉴定依据。多原料制品可能没有对应的单一学名。部位、形态及关键词供查阅，包含研究与风险提示。使用条件以各来源说明为准。
+
 [辨名实例](src/folios/species-cases.json)以 USDA 食物编号指向原表，依次比对原名、学名、取材部位和加工状态。同一物种的叶、种子或汁液可在一页并读，能量等成分值随所选样本切换。地域俗名不足以认定物种。来源间有矛盾时保留原记录和辨识说明。旧版样本链接按[原主题、资料库与编号](src/folios/previous.json)查找新页。
 
 [各地对照入口](src/folios/case-links.json)用一组美国样本中的第一个 FDC 编号定位实例，再按地区表和样本编号打开原记录。大陆的链接指向中国疾控中心原页，需要联网。对照组也会收入名称相似但物种或配方不同的例子，不能把同组视作成分相同。
@@ -31,7 +33,19 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
-- GitHub [书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
+[桌面封面](docs/jacket.webp)与[窄屏封面](docs/jacket-small.webp)将公有领域的历史图绘与本项目的食材示意图并排展示。原图经选区、缩放，叠印在浅色纸面上。
+
+| 食材 | 原图 | 图绘者或图谱 |
+| --- | --- | --- |
+| [柠檬](public/photos/37-2.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:Citrus_x_limon_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-041.jpg) | F. E. Köhler · Medizinal-Pflanzen |
+| [肉桂](public/photos/11-3.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_77%29_BHL303718.jpg) | W. Müller · F. E. Köhler · 图版 77 |
+| [香荚兰](public/photos/53-2.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_114%29_%288232785888%29.jpg) | F. E. Köhler · 图版 114 |
+| [八角](public/photos/3-1.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:Illicium_verum00.jpg) | Pierre Jean François Turpin |
+| [香菜](public/photos/1-3.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg) | F. E. Köhler · 图版 145 |
+
+- 封面前景、[认叶子](docs/leaves-wide.webp)和[餐桌观察页](docs/table.pdf)使用本项目 `public/art` 下的 AI 示意图，均非等比例。[排版脚本](scripts/reader-plates.mjs)沿用图鉴中的编号和名称，PDF 答案页可点击进入详卡。
+- [三组断层](docs/sections.webp)取自 Dan Chitwood、Michelle Quigley 和 Margaret Frank 的 [X-ray CT Botanical Images - Set 1](https://doi.org/10.5281/zenodo.15684909)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按各自的序列顺序选取朝鲜蓟、宜昌橙和苹果的切片，调整灰阶、缩放、并排标注并转为 WebP。指示线表示各组内的相对进度，不能换算为长度。单帧与完整数据见[断层影像](#种子与果实的断层影像)。
+- [初版书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
 - [种子天平动图](docs/balance.gif)由图鉴中的天平逐帧演示，另排粒数与中英文名称。图示不表示种子的实际尺寸。数据见[种子资料](#种子植物性状与分布)。
 - GitHub [香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
 
