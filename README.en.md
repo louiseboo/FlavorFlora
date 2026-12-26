@@ -85,28 +85,12 @@ Find the cilantro first, then its look-alike, flat-leaf parsley. Look at the edg
 
 <sub>The food illustrations are AI-generated and vary in scale. The coriander sequence uses photographs. <a href="SOURCES.md#图片与说明">Botanical plates and credits</a></sub>
 
-## How many sesame seeds balance one soybean?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#balance"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" width="100%" alt="A soybean outweighs 20 sesame seeds. Click to add more.">
-</picture></a></p>
-
-There are already 20 sesame seeds on the left. **[How many more would you add? →](https://louiseboo.github.io/FlavorFlora/?lang=en#balance)**
-
-<details>
-<summary>Reveal the estimate</summary>
-
-For this pair, the closest match is **79 sesame seeds**. The balance uses [median thousand-seed weights](SOURCES.md#种子植物性状与分布). A different variety or moisture level can change the result. You can also [compare mint and perilla nutlets on a millimeter scale](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/M82?nutlets=92~106).
-
-</details>
-
 ## Take the atlas with you
 
 **Cooking from a recipe?** [Browse the four-language index](docs/ingredients.csv) · [Download CSV](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)<br>
 Search for *cilantro*, 香菜, 고수 or パクチー. Each of the 1,861 rows links back to the atlas.
 
-**Teaching a class?** [Four A4 worksheets](docs/table.pdf)<br>
+**Teaching a class?** [Four A4 worksheets](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)<br>
 Two quizzes, 12 leaves, 12 spices and two clickable answer keys. Names and questions are bilingual. The notes are in Chinese.
 
 **Developing a recipe?** [Unpack thirteen-spice powder](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/G73?blend=1) · [Explore 43 compounds](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) · [Star anise under a microscope](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/micro?q=%E5%85%AB%E8%A7%92)
@@ -149,7 +133,7 @@ Install a browser with `npx playwright install chromium` if Chrome is unavailabl
 
 [Source code under MIT](LICENSE) · [Credits and separate data licenses](SOURCES.md) · [Contributing](CONTRIBUTING.md)
 
-Run `npm run cover` for the classic cover and seed balance. Use `node scripts/reader-plates.mjs` for the new covers, CT animation and worksheets. Run `node scripts/kitchen-index.mjs` to export the four-language CSV or append `--check` to verify it against the atlas.
+Run `npm run cover` for the original cover and specimen table. Use `node scripts/reader-plates.mjs` for the new covers, CT animation and worksheets. Run `node scripts/kitchen-index.mjs` to export the four-language CSV or append `--check` to verify it against the atlas.
 
 </details>
 

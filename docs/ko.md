@@ -66,28 +66,12 @@
 
 [이름 가리고 보기](https://louiseboo.github.io/FlavorFlora/?lang=ko#board) · [퀴즈 풀기](https://louiseboo.github.io/FlavorFlora/?lang=ko#quiz) · [잎과 향신료 활동지 인쇄하기](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)
 
-## 콩 한 알과 무게가 같은 참깨는 몇 알일까요?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#balance"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" width="100%" alt="콩 한 알보다 가벼운 참깨 스무 알.">
-</picture></a></p>
-
-왼쪽에 참깨를 20알 올렸더니 아직 가볍네요. **[저울의 균형을 맞춰 보세요 →](https://louiseboo.github.io/FlavorFlora/?lang=ko#balance)**
-
-<details>
-<summary>정답과 무게 자료</summary>
-
-이 표본에서는 **약 79알**입니다. [씨앗 1,000알 무게의 중앙값](../SOURCES.md#种子植物性状与分布)을 이용한 추정치입니다. 품종과 수분 함량에 따라 달라질 수 있습니다.
-
-</details>
-
 ## 필요할 때 꺼내 쓰세요
 
 **[4개 언어로 된 식재료 표](ingredients.csv) · [CSV 다운로드](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)**<br>
 ‘고수’, ‘香菜’, ‘パクチー’, ‘cilantro’를 검색하면 같은 항목이 나옵니다. 각 행에서 도감으로 바로 갈 수 있어요.
 
-**[인쇄용 활동지](table.pdf)**　잎 12종과 향신료 12종을 알아맞히는 문제 두 장과 정답 두 장입니다. 문제와 식재료 이름은 중국어와 영어로, 해설은 중국어로 적었습니다. 정답의 그림을 누르면 해당 식재료가 열립니다.
+**[인쇄용 활동지](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)**　잎 12종과 향신료 12종을 알아맞히는 문제 두 장과 정답 두 장입니다. 문제와 식재료 이름은 중국어와 영어로, 해설은 중국어로 적었습니다. 정답의 그림을 누르면 해당 식재료가 열립니다.
 
 **[오프라인 도감](https://github.com/louiseboo/FlavorFlora/releases/latest)**　[ZIP 파일](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)의 압축을 풀고 `index.html`을 열거나 [HTML 파일 하나](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)를 저장하세요. 가입 없이 이용할 수 있습니다.
 

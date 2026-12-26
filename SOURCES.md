@@ -43,11 +43,10 @@ The MIT license covers original software and developer documentation. Data, edit
 | [八角](public/photos/3-1.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:Illicium_verum00.jpg) | Pierre Jean François Turpin |
 | [香菜](public/photos/1-3.webp) | [原图与馆藏信息](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg) | F. E. Köhler · 图版 145 |
 
-- 封面前景、[认叶子](docs/leaves-wide.webp)和[餐桌观察页](docs/table.pdf)使用本项目 `public/art` 下的 AI 示意图，均非等比例。[排版脚本](scripts/reader-plates.mjs)沿用图鉴中的编号和名称，PDF 答案页可点击进入详卡。
+- 封面前景、[认叶子](docs/leaves-wide.webp)和[餐桌观察页](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)使用本项目 `public/art` 下的 AI 示意图，均非等比例。[排版脚本](scripts/reader-plates.mjs)沿用图鉴中的编号和名称，PDF 答案页可点击进入详卡。
 - [香芹酮对照图](docs/carvone-wide.webp)沿用 [RDKit 所绘的 R 型](public/structures/439570.svg)和 [S 型](public/structures/16724.svg)结构，依据 PubChem [439570](https://pubchem.ncbi.nlm.nih.gov/compound/439570) 和 [16724](https://pubchem.ncbi.nlm.nih.gov/compound/16724)。两种气味与原料的联系见[美国化学会 Carvone](https://www.acs.org/molecule-of-the-week/archive/c/carvone.html)。两侧的留兰香与葛缕子为食材示意图。实际食材的气味来自多种成分。
 - [三组断层](docs/sections.webp)取自 Dan Chitwood、Michelle Quigley 和 Margaret Frank 的 [X-ray CT Botanical Images - Set 1](https://doi.org/10.5281/zenodo.15684909)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按各自的序列顺序选取朝鲜蓟、宜昌橙和苹果的切片，调整灰阶、缩放、并排标注并转为 WebP。指示线表示各组内的相对进度，不能换算为长度。单帧与完整数据见[断层影像](#种子与果实的断层影像)。
 - [初版书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
-- [种子天平动图](docs/balance.gif)由图鉴中的天平逐帧演示，另排粒数与中英文名称。图示不表示种子的实际尺寸。数据见[种子资料](#种子植物性状与分布)。
 - GitHub [香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
 
 [图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,221 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。2026 年 12 月 24 日的核对中，30,026 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,847 条预览有柔光设置。

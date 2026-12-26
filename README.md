@@ -87,28 +87,12 @@
 
 <sub>食材插图由 AI 生成，非等比例。香菜生长组图为照片。<a href="SOURCES.md#图片与说明">封面古图与图像出处</a></sub>
 
-## 一粒大豆，抵几粒芝麻？
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#balance"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" width="100%" alt="一粒大豆与二十粒芝麻，芝麻这边还轻。点击后自己调节数量。">
-</picture></a></p>
-
-左盘有 20 粒，还轻了。**[试着配平 →](https://louiseboo.github.io/FlavorFlora/#balance)**
-
-<details>
-<summary>看看你猜得有多准</summary>
-
-这批样本里，最接近平衡的是 **79 粒芝麻**。天平根据[种子数据库的千粒重中位数](SOURCES.md#种子植物性状与分布)估算，品种和含水量都会影响结果。还可以[用毫米尺比较薄荷和紫苏的小坚果](https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106)。
-
-</details>
-
 ## 留一份在手边
 
 **查外文菜谱**　[看四语食材表](docs/ingredients.csv) · [下载 CSV](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)<br>
 试着搜 *cilantro*、고수 或 パクチー。1,861 行，每行都能查回一张图鉴。
 
-**带去上课**　[四页 A4 观察题](docs/table.pdf)<br>
+**带去上课**　[四页 A4 观察题](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)<br>
 前两页请大家认 12 种叶子、猜 12 味香料。后两页对答案，点图看详卡。
 
 **做配方**　[拆开十三香](https://louiseboo.github.io/FlavorFlora/#folio/G73?blend=1) · [43 个分子](https://louiseboo.github.io/FlavorFlora/#molecules) · [八角显微图](https://louiseboo.github.io/FlavorFlora/#plates/all/micro?q=%E5%85%AB%E8%A7%92)
@@ -159,7 +143,7 @@ npm run verify:photos
 npm run verify:languages
 ```
 
-`npm run cover` 生成经典封面与天平演示。用 `node scripts/reader-plates.mjs` 排印新版封面、切片动画和观察页。用 `node scripts/kitchen-index.mjs` 生成四语表，追加 `--check` 可检查是否与站内数据一致。
+`npm run cover` 生成经典封面与标本桌图版。用 `node scripts/reader-plates.mjs` 排印新版封面、切片动画和观察页。用 `node scripts/kitchen-index.mjs` 生成四语表，追加 `--check` 可检查是否与站内数据一致。
 
 运行 `npm run build:folder` 会在 `.cache/` 下生成独立文件夹，终端最后一行会列出位置。常规构建同时生成静态网站 `dist/` 和离线单文件 `食趣园.html`。用 `npm run preview` 预览静态站。触控测试可另运行 `npx playwright install webkit` 和 `ENGINE=webkit npm run verify`。
 

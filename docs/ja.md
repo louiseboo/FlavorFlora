@@ -66,28 +66,12 @@
 
 [名前を隠して遊ぶ](https://louiseboo.github.io/FlavorFlora/?lang=ja#board) · [クイズに挑戦](https://louiseboo.github.io/FlavorFlora/?lang=ja#quiz) · [葉とスパイスの問題を印刷](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)
 
-## 大豆 1 粒と釣り合うゴマは何粒？
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#balance"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" width="100%" alt="大豆 1 粒よりゴマ 20 粒のほうが軽い。">
-</picture></a></p>
-
-左の皿にはゴマが 20 粒。まだ少し軽いようです。**[天びんにゴマを足してみる →](https://louiseboo.github.io/FlavorFlora/?lang=ja#balance)**
-
-<details>
-<summary>答えと重さの出典</summary>
-
-この標本のデータでは約 **79 粒**です。[千粒重の中央値](../SOURCES.md#种子植物性状与分布)を使った推定値で、品種や水分量によって変わります。
-
-</details>
-
 ## 手元に置いて使う
 
 **[4 言語の食材名一覧](ingredients.csv) · [CSV を保存](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)**<br>
 「パクチー」「香菜」「고수」「cilantro」を検索すると、同じ項目が見つかります。各行に図鑑へのリンクがあります。
 
-**[印刷用シート](table.pdf)**　葉とスパイスを各 12 種。中国語と英語の問題、写真や解説に飛べる解答を合わせて A4 判 4 ページです。
+**[印刷用シート](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)**　葉とスパイスを各 12 種。中国語と英語の問題、写真や解説に飛べる解答を合わせて A4 判 4 ページです。
 
 **[オフライン版](https://github.com/louiseboo/FlavorFlora/releases/latest)**　[ZIP](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip) を展開して `index.html` を開くか、[HTML ファイル](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)を保存してください。登録は不要です。
 

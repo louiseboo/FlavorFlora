@@ -47,7 +47,7 @@ npm run verify:a11y
 
 改动图鉴名称、部位、风味或检索词后，请运行 `node scripts/kitchen-index.mjs` 更新[四语表](docs/ingredients.csv)。用 `node scripts/kitchen-index.mjs --check` 比对，保留 CSV 开头的 UTF-8 BOM。
 
-`npm run cover` 重绘经典书封和种子天平等图版。`node scripts/reader-plates.mjs` 用本地图版、结构式和 CT 切片排印仓库的窄屏和宽屏插图、静态版及 A4 练习页。可在命令末尾选填一个或多个项目，例如 `aroma`、`cover`、`quiz`、`scan`、`print`。发布前核对 [SOURCES.md](SOURCES.md) 的署名。导读中的插图、CSV 和 PDF 直链固定在提供文件的提交上，更新时先发布素材，再同步修改各语言导读中的链接。日常构建无需更新字体。修改子集时请阅读 [scripts/typography.py](scripts/typography.py) 中的来源、版本摘要与 [SOURCES.md](SOURCES.md) 中的许可。
+`npm run cover` 重绘经典书封、香菜生长图和标本桌图版。`node scripts/reader-plates.mjs` 用本地图版、结构式和 CT 切片排印仓库的窄屏和宽屏插图、静态版及 A4 练习页。可在命令末尾选填一个或多个项目，例如 `aroma`、`cover`、`quiz`、`scan`、`print`。发布前核对 [SOURCES.md](SOURCES.md) 的署名。导读中的插图、CSV 和 PDF 直链固定在提供文件的提交上，更新时先发布素材，再同步修改各语言导读中的链接。日常构建无需更新字体。修改子集时请阅读 [scripts/typography.py](scripts/typography.py) 中的来源、版本摘要与 [SOURCES.md](SOURCES.md) 中的许可。
 
 ## Contributions in English
 

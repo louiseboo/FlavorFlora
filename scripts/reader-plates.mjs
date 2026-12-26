@@ -341,10 +341,7 @@ try {
     await cover(false)
     await cover(true)
   }
-  if (all || process.argv.includes('scan')) {
-    await tomography()
-    await sharp('docs/balance.gif', { page: 0 }).webp({ quality: 96 }).toFile('docs/balance-still.webp')
-  }
+  if (all || process.argv.includes('scan')) await tomography()
   if (all || process.argv.includes('print')) await workshop()
   if (all || process.argv.includes('quiz')) await puzzle()
   if (all || process.argv.includes('aroma')) await aroma()

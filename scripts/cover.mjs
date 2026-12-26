@@ -15,7 +15,7 @@ const browser = await chromium.launch(
       ? { channel: 'chrome' }
       : {},
 )
-// Capture live examples for both READMEs so they stay in sync with the edition.
+// Keep the field notes aligned with the plant reader and specimen table.
 async function renderExamples(address) {
   const demo = await browser.newPage({
     viewport: { width: 1440, height: 1110 },
@@ -44,80 +44,7 @@ async function renderExamples(address) {
     return { x, y, width, height }
   })
   await demo.screenshot({ path: 'docs/leaves.png', clip })
-  await demo.goto(address + '#balance')
-  await demo.locator('[data-act="samplePair:0"]').click()
-  // Show the working instrument rather than embedding non-interactive controls.
-  // Keep the actual beam, grain positions and counter bound to the live game.
-  await demo.addStyleTag({content: `
-    .balanceGame {width:1392px; margin:0; padding:0; border:0}
-    .balanceGame .balanceHead {display:none}
-    .balanceGame .sliderBlock {margin-top:0}
-    .balanceGame .weigh {
-      width:1392px;height:430px;margin:0;
-      display:grid;grid-template-columns: 1fr 850px 1fr;align-items:center;
-      background:var(--paper);padding:0 20px;
-    }
-    .balanceGame .scaleArt {grid-column:2;grid-row:1;margin:0}
-    .balanceGame .sampleRow {display:none}
-    .balanceGame .counter {
-      position:static;grid-row:1;color:var(--ink);padding:0;background:none;border:0;
-      font:500 43px/1.4 var(--display);
-    }
-    .balanceGame .counter b {display:block;font:500 104px/1.2 var(--mast);margin-bottom:10px}
-    .balanceGame .counter i {display:block;font:italic 500 34px/1.2 var(--italic);color:var(--brass)}
-    .balanceGame .leftCount {grid-column:1}
-    .balanceGame .rightCount {grid-column:3}
-  `})
-  const scale = demo.locator('.weigh')
-  await scale.evaluate(async el=>{
-    for(const [key,label,english] of [['leftCount','芝麻','Sesame'],['rightCount','大豆','Soybean']]){
-      const cell = el.querySelector('.'+key)
-      const count = cell.querySelector('b')
-      cell.append(label, Object.assign(document.createElement('i'),{textContent:english}))
-      count.textContent = count.textContent.split(' ')[0]
-    }
-    await document.fonts.ready
-  })
-  const frames = [],
-    delay = []
-  let raw
-  // Let the beam cross level, then leave the exact answer for the reader.
-  for (const n of [20, 22, 26, 32, 40, 49, 58, 66, 73, 78, 82, 87, 94, 101, 108, 112, 114, 113, 110, 104, 96, 86, 77, 70, 66, 65]) {
-    await demo.locator('#quantity').fill(String(n))
-    await demo.locator('#unitCount').evaluate((el,n)=>{
-      if (el.textContent.split(' ')[0] !== String(n)) throw Error('Unexpected counter')
-      el.textContent=String(n)
-    }, n)
-    const shot = await scale.screenshot({ animations: 'disabled' })
-    const { data, info } = await sharp(shot)
-      .resize(1100)
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true })
-    if (raw && raw.pageHeight !== info.height) throw Error('Balance example changed size')
-    raw = {
-      width: info.width,
-      height: info.height * (frames.length + 1),
-      pageHeight: info.height,
-      channels: info.channels,
-    }
-    frames.push(data)
-    delay.push(n === 20 || n === 114 ? 820 : 110)
-  }
-  await demo.locator('[data-act="solve"]').click()
-  if (await demo.locator('#quantity').inputValue() !== '79' || !(await demo.locator('.balanceGame.solved').count()))
-    throw Error('Balance example did not resolve')
-  await sharp(Buffer.concat(frames), { raw })
-    .gif({
-      delay,
-      loop: 1,
-      effort: 7,
-      colours: 192,
-      dither: 0.25,
-      interFrameMaxError: 4,
-    })
-    .toFile('docs/balance.gif')
-  console.log('docs/leaves.png and docs/balance.gif rendered')
+  console.log('docs/coriander.png and docs/leaves.png rendered')
   await demo.close()
 }
 

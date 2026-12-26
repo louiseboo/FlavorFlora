@@ -46,12 +46,6 @@
 
 <a href="https://louiseboo.github.io/FlavorFlora/#folio/M82?nutlets=92~106"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/nutlets.png" width="630" alt="薄荷和紫苏的小坚果同尺轮廓图，长 0.92 和 1.55 毫米"></a>
 
-## 一粒大豆，大约等于几粒芝麻？
-
-<a href="https://louiseboo.github.io/FlavorFlora/#balance"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance-still.webp"><img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/balance.gif" alt="种子天平演示。按图鉴中的样本数据，左盘增加到 79 粒芝麻时，与右盘一粒大豆最接近平衡。" width="100%"></picture></a>
-
-先猜一个数，再去[拖动天平](https://louiseboo.github.io/FlavorFlora/#balance)。用这组样本的千粒重换算，最接近的整数是 **79 粒**。换一批种子，答案可能就变了。每一组都可以追到称量数据和材料说明。
-
 ## 「粉姜」和「姜粉」，只差一个字的位置？
 
 [粉薑](https://louiseboo.github.io/FlavorFlora/#folio/C109/local/E1900102)是台湾地区成分表里的一块生姜。[薑粉](https://louiseboo.github.io/FlavorFlora/#folio/C109/local/P0102001)已经磨成了粉。换成[姜黄粉](https://louiseboo.github.io/FlavorFlora/#folio/C82/food/172231)，连植物都换了。
@@ -94,9 +88,12 @@
 
 ## 不切开，能看见里面吗？
 
-<a href="https://louiseboo.github.io/FlavorFlora/#folio/R140?scan=1"><img width="32%" src="../public/cabinet/d9c0eebe255d48.webp" alt="朝鲜蓟层叠的总苞片"></a> <a href="https://louiseboo.github.io/FlavorFlora/#folio/C301?scan=1"><img width="32%" src="../public/cabinet/d9a391bb3fdac8.webp" alt="宜昌橙的果皮与种子"></a> <a href="https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1"><img width="32%" src="../public/cabinet/df3fe0f0aeb024.webp" alt="苹果果心里的籽"></a>
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="从左到右，朝鲜蓟、宜昌橙和苹果的 CT 切片。点击查看苹果内部。">
+</picture></a></p>
 
-从左到右是朝鲜蓟、宜昌橙和苹果。点开苹果，来回翻看第 735、794 层，找一找哪两颗籽长在同一格。再去[番茄籽里转个方向](https://louiseboo.github.io/FlavorFlora/#folio/K233?scan=1)，看一枚小小的胚怎么卷起来。
+从左到右是[朝鲜蓟](https://louiseboo.github.io/FlavorFlora/#folio/R140?scan=1)、[宜昌橙](https://louiseboo.github.io/FlavorFlora/#folio/C301?scan=1)和[苹果](https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1)。点开苹果，来回翻看第 735、794 层，找一找哪两颗籽长在同一格。再去[番茄籽里转个方向](https://louiseboo.github.io/FlavorFlora/#folio/K233?scan=1)，看一枚小小的胚怎么卷起来。
 
 [13 个主题，410 幅 CT 选图](https://louiseboo.github.io/FlavorFlora/#plates/all/ct) · 上图来自 [Dan Chitwood、Michelle Quigley 和 Margaret Frank](https://doi.org/10.5281/zenodo.15684909)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 调整灰阶、缩放及转码。
 
