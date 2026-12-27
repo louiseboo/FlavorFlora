@@ -1,8 +1,8 @@
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh">打开食趣园 ↗</a></strong>　<a href="README.en.md">English</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh"><picture>
-  <source media="(max-width: 640px)" srcset="docs/pepper-small.webp">
-  <img src="docs/pepper.webp" width="100%" alt="食趣园 FlavorFlora · 餐桌上的植物图鉴，花椒、黑胡椒与柠檬">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper.webp" width="100%" alt="食趣园 FlavorFlora · 餐桌上的植物图鉴，花椒、黑胡椒与柠檬">
 </picture></a></p>
 
 **这本植物图鉴，可以倒着翻。** 从一粒种子读到一瓶香料，也能循着一缕香气去找食材。
@@ -25,10 +25,10 @@
 我做食品研发，常常先想好味道，再去找食材。点开[风味轮](https://louiseboo.github.io/FlavorFlora/?lang=zh#wheel)，从「花果」找到「柑橘」。紧挨着柠檬的，是一株草。
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#wheel"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/taste-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/taste-still.webp">
-  <source media="(max-width: 640px)" srcset="docs/taste-small.webp">
-  <img src="docs/taste.webp" width="100%" alt="风味轮从柑橘、木香转到坚果。柑橘这一格里有柠檬、香茅和香菜。">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste.webp" width="100%" alt="风味轮从柑橘、木香转到坚果。柑橘这一格里有柠檬、香茅和香菜。">
 </picture></a></p>
 
 **香茅。** 拍松一小段，放进汤里试试。
@@ -38,10 +38,10 @@
 ## 一把香菜，一瓶芫荽籽
 
 <p align="center">
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-leaf.png"><img width="23.5%" src="docs/coriander-leaf.png" alt="香菜鲜叶"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-flower.png"><img width="23.5%" src="docs/coriander-flower.png" alt="香菜的白花"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-fruit.png"><img width="23.5%" src="docs/coriander-fruit.png" alt="未成熟的青果"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-seed.png"><img width="23.5%" src="docs/coriander-seed.png" alt="干果，俗称芫荽籽"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="香菜鲜叶"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="香菜的白花"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="未成熟的青果"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="干果，俗称芫荽籽"></picture></a>
 </p>
 
 菜场里论把卖，香料店里论瓶卖。中间隔着的，就是这几朵小白花。
@@ -53,10 +53,10 @@
 ## 苹果里藏着几颗籽？
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/K198?scan=1"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/sections-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/sections-still.webp">
-  <source media="(max-width: 640px)" srcset="docs/sections-small.webp">
-  <img src="docs/sections.webp" width="100%" alt="苹果 CT 扫描，果心呈五角星。宽屏还可见朝鲜蓟和宜昌橙。">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="苹果 CT 扫描，果心呈五角星。宽屏还可见朝鲜蓟和宜昌橙。">
 </picture></a></p>
 
 打开[苹果的 CT 切片](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/K198?scan=1)，在第 11 张和第 12 张之间来回拖一拖。果心那颗五角星里，有一格挤了两粒籽。找到了吗？
@@ -66,8 +66,8 @@
 ## 哪片是香菜，哪片是欧芹？
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#board"><picture>
-  <source media="(max-width: 640px)" srcset="docs/leaves-small.webp">
-  <img src="docs/leaves-wide.webp" width="100%" alt="12 片叶子，按从左到右、从上到下的顺序标注了 01 到 12。">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="12 片叶子，按从左到右、从上到下的顺序标注了 01 到 12。">
 </picture></a></p>
 
 <details>
@@ -80,7 +80,7 @@
 
 </details>
 
-[打印题目和答案](docs/table.pdf) · [再猜五道](https://louiseboo.github.io/FlavorFlora/?lang=zh#quiz) · [标本桌](https://louiseboo.github.io/FlavorFlora/?lang=zh#board)
+[打印题目和答案](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf) · [再猜五道](https://louiseboo.github.io/FlavorFlora/?lang=zh#quiz) · [标本桌](https://louiseboo.github.io/FlavorFlora/?lang=zh#board)
 
 ---
 
@@ -92,7 +92,7 @@
 
 ## 留一份在手边
 
-- **买菜时查名字**　[四语食材表](docs/ingredients.csv)里有 1,861 张图文卡的入口。搜 *cilantro*、고수 或 パクチー，都能找到香菜。
+- **买菜时查名字**　[四语食材表](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)里有 1,861 张图文卡的入口。搜 *cilantro*、고수 或 パクチー，都能找到香菜。
 - **做配方时查原料**　[拆开一包十三香](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/G73?blend=1)，看看哪几味取的是根，哪几味取的是果实。也可以查[香气分子](https://louiseboo.github.io/FlavorFlora/?lang=zh#molecules)和[原始记录](https://louiseboo.github.io/FlavorFlora/?lang=zh#pantry)。
 - **断网也能翻**　下载 [ZIP 文件夹](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)，解压后打开 `index.html`。也可保存[单个 HTML 文件](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)。两个版本都含图片和字体，约 1 GB，建议用电脑下载。
 

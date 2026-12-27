@@ -1,8 +1,8 @@
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko">도감 열기 ↗</a></strong>　<a href="../README.md">简体中文</a> · <a href="../README.en.md">English</a> · <a href="ja.md">日本語</a></p>
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko"><picture>
-  <source media="(max-width: 640px)" srcset="pepper-small.webp">
-  <img src="pepper.webp" width="100%" alt="FlavorFlora · 화자오, 흑후추, 레몬">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper.webp" width="100%" alt="FlavorFlora · 화자오, 흑후추, 레몬">
 </picture></a></p>
 
 **이 식물 도감은 거꾸로 읽어도 좋습니다.** 씨앗 한 알이 향신료 병에 담기기까지 따라가도 좋고, 국물 한 모금에서 맡은 향을 따라 그 잎을 찾아가도 좋습니다.
@@ -23,10 +23,10 @@
 식품을 개발하다 보면 원하는 향을 먼저 떠올리고 거기에 어울리는 재료를 찾을 때가 많습니다. [풍미 휠](https://louiseboo.github.io/FlavorFlora/?lang=ko#wheel)에서 ‘꽃과 과일’을 거쳐 ‘감귤 향’으로 가 보세요. 레몬 옆에 풀이 하나 보입니다.
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#wheel"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="taste-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="taste-still.webp">
-  <source media="(max-width: 640px)" srcset="taste-small.webp">
-  <img src="taste.webp" width="100%" alt="풍미 휠에서 감귤 향을 따라가면 레몬, 레몬그라스, 고수 잎이 나옵니다.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste.webp" width="100%" alt="풍미 휠에서 감귤 향을 따라가면 레몬, 레몬그라스, 고수 잎이 나옵니다.">
 </picture></a></p>
 
 **레몬그라스예요.** 줄기 한 토막을 살짝 두드려 국물에 넣어 보세요.
@@ -36,10 +36,10 @@
 ## 고수 한 단과 고수 씨 한 병
 
 <p align="center">
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-leaf.png"><img width="23.5%" src="coriander-leaf.png" alt="고수 잎"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-flower.png"><img width="23.5%" src="coriander-flower.png" alt="고수의 흰 꽃"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-fruit.png"><img width="23.5%" src="coriander-fruit.png" alt="풋열매"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-seed.png"><img width="23.5%" src="coriander-seed.png" alt="코리앤더 시드로 팔리는 말린 열매"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="고수 잎"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="고수의 흰 꽃"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="풋열매"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="코리앤더 시드로 팔리는 말린 열매"></picture></a>
 </p>
 
 채소 코너에서 한 단씩 파는 고수와 향신료 코너에서 작은 병에 담아 파는 고수 씨. 그 사이에 이렇게 작은 흰 꽃이 핍니다.
@@ -51,10 +51,10 @@
 ## 사과 안에 씨가 몇 개나 있을까요?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="sections-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="sections-still.webp">
-  <source media="(max-width: 640px)" srcset="sections-small.webp">
-  <img src="sections.webp" width="100%" alt="사과의 CT 단면에 보이는 별 모양 씨방. 넓은 화면에서는 아티초크와 이창오렌지도 함께 보입니다.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="사과의 CT 단면에 보이는 별 모양 씨방. 넓은 화면에서는 아티초크와 이창오렌지도 함께 보입니다.">
 </picture></a></p>
 
 [사과 CT](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/K198?scan=1)를 열고 11번째와 12번째 사진을 번갈아 보세요. 사과 한가운데 별 모양을 따라가다 보면, 한 칸에 씨 두 개가 나란히 들어 있어요. 찾으셨나요?
@@ -64,8 +64,8 @@
 ## 어느 게 고수고 어느 게 파슬리일까요?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ko#board"><picture>
-  <source media="(max-width: 640px)" srcset="leaves-small.webp">
-  <img src="leaves-wide.webp" width="100%" alt="왼쪽 위부터 차례로 01에서 12까지 번호를 매긴 잎 그림.">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="왼쪽 위부터 차례로 01에서 12까지 번호를 매긴 잎 그림.">
 </picture></a></p>
 
 <details>
@@ -78,7 +78,7 @@
 
 </details>
 
-[문제와 정답 인쇄](table.pdf) · [다섯 문제 더 풀기](https://louiseboo.github.io/FlavorFlora/?lang=ko#quiz) · [표본 놓아 보기](https://louiseboo.github.io/FlavorFlora/?lang=ko#board)
+[문제와 정답 인쇄](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf) · [다섯 문제 더 풀기](https://louiseboo.github.io/FlavorFlora/?lang=ko#quiz) · [표본 놓아 보기](https://louiseboo.github.io/FlavorFlora/?lang=ko#board)
 
 ---
 
@@ -90,7 +90,7 @@
 
 ## 곁에 두고 쓰는 법
 
-- **장 볼 때**　[4개 언어 식재료 이름표](ingredients.csv)에서 1,861개 항목을 바로 열 수 있습니다. 고수, 香菜, *cilantro*, パクチー 중 어느 이름으로 찾아도 됩니다.
+- **장 볼 때**　[4개 언어 식재료 이름표](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)에서 1,861개 항목을 바로 열 수 있습니다. 고수, 香菜, *cilantro*, パクチー 중 어느 이름으로 찾아도 됩니다.
 - **재료를 고를 때**　[십삼향 한 봉지](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/G73?blend=1)를 열어 뿌리와 열매를 구분해 보세요. [풍미 분자](https://louiseboo.github.io/FlavorFlora/?lang=ko#molecules)와 [원자료](https://louiseboo.github.io/FlavorFlora/?lang=ko#pantry)도 찾아볼 수 있어요.
 - **인터넷이 안 되는 곳에서**　[ZIP 파일](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)의 압축을 풀어 `index.html` 을 열거나 [HTML 파일 하나](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)를 저장하세요. 이미지와 글꼴이 들어 있어 각각 약 1GB입니다.
 

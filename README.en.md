@@ -1,8 +1,8 @@
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=en">Open the atlas ↗</a></strong>　<a href="README.md">简体中文</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en"><picture>
-  <source media="(max-width: 640px)" srcset="docs/pepper-small.webp">
-  <img src="docs/pepper.webp" width="100%" alt="FlavorFlora · Sichuan pepper, black pepper and lemon">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper.webp" width="100%" alt="FlavorFlora · Sichuan pepper, black pepper and lemon">
 </picture></a></p>
 
 **You can read this field guide backwards.** Follow a seed all the way to the spice jar, or start with a scent in a bowl of soup and work your way back to the plant.
@@ -23,10 +23,10 @@ I work in food development. Often I know the flavor I want long before I know wh
 Take a clear broth. I want the fragrance of lemon without the sourness of the juice. What else could I use? Open the [flavor wheel](https://louiseboo.github.io/FlavorFlora/?lang=en#wheel) and follow *Fruit & bloom* out to *Citrus*. Right next to lemon is a grass.
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#wheel"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/taste-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/taste-still.webp">
-  <source media="(max-width: 640px)" srcset="docs/taste-small.webp">
-  <img src="docs/taste.webp" width="100%" alt="The wheel cycles through citrus, woody and nutty notes. The citrus segment shows lemon, lemongrass and cilantro.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste.webp" width="100%" alt="The wheel cycles through citrus, woody and nutty notes. The citrus segment shows lemon, lemongrass and cilantro.">
 </picture></a></p>
 
 **Lemongrass.** Bruise a piece of the stalk and let it steep in the broth.
@@ -36,10 +36,10 @@ Take a clear broth. I want the fragrance of lemon without the sourness of the ju
 ## A bunch of cilantro, a jar of coriander
 
 <p align="center">
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-leaf.png"><img width="23.5%" src="docs/coriander-leaf.png" alt="Cilantro leaves"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-flower.png"><img width="23.5%" src="docs/coriander-flower.png" alt="Coriander flowers"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-fruit.png"><img width="23.5%" src="docs/coriander-fruit.png" alt="Unripe fruit"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-seed.png"><img width="23.5%" src="docs/coriander-seed.png" alt="Dried fruit sold as coriander seed"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="Cilantro leaves"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="Coriander flowers"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="Unripe fruit"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="Dried fruit sold as coriander seed"></picture></a>
 </p>
 
 I love that you can visit the same plant twice on a grocery run. Once in the produce aisle, once among the spices.
@@ -51,10 +51,10 @@ Between those two stops are the little white flowers in the photo. They give way
 ## How many seeds are in an apple?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/sections-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/sections-still.webp">
-  <source media="(max-width: 640px)" srcset="docs/sections-small.webp">
-  <img src="docs/sections.webp" width="100%" alt="CT scan of the star-shaped apple core. Wider screens also show an artichoke and an Ichang papeda.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="CT scan of the star-shaped apple core. Wider screens also show an artichoke and an Ichang papeda.">
 </picture></a></p>
 
 Open the [apple scan](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1). Move back and forth between frames 11 and 12 and watch the star in the middle. Can you find the pocket with two seeds tucked inside?
@@ -64,8 +64,8 @@ Open the [apple scan](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K19
 ## Cilantro or parsley?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#board"><picture>
-  <source media="(max-width: 640px)" srcset="docs/leaves-small.webp">
-  <img src="docs/leaves-wide.webp" width="100%" alt="Twelve sets of leaves, numbered from left to right and top to bottom.">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="Twelve sets of leaves, numbered from left to right and top to bottom.">
 </picture></a></p>
 
 <details>
@@ -78,7 +78,7 @@ Open the [apple scan](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K19
 
 </details>
 
-[Print the activity sheets](docs/table.pdf) · [Take the quiz](https://louiseboo.github.io/FlavorFlora/?lang=en#quiz) · [Lay out specimens](https://louiseboo.github.io/FlavorFlora/?lang=en#board)
+[Print the activity sheets](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf) · [Take the quiz](https://louiseboo.github.io/FlavorFlora/?lang=en#quiz) · [Lay out specimens](https://louiseboo.github.io/FlavorFlora/?lang=en#board)
 
 ---
 
@@ -90,7 +90,7 @@ I made FlavorFlora for the grown-ups and children sitting at the same table. If 
 
 ## For the market, the kitchen or the classroom
 
-- **Look up a name.** The [four-language index](docs/ingredients.csv) links to all 1,861 illustrated entries. Try *cilantro*, 香菜, 고수 or パクチー.
+- **Look up a name.** The [four-language index](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv) links to all 1,861 illustrated entries. Try *cilantro*, 香菜, 고수 or パクチー.
 - **Check a blend.** [Open a packet of Chinese thirteen-spice](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/G73?blend=1) and see which ingredients come from roots and which from fruits. Explore [flavor molecules](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) or [look up a source record](https://louiseboo.github.io/FlavorFlora/?lang=en#pantry).
 - **Read offline.** Unzip the [folder edition](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip) and open `index.html`, or download a [single HTML file](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html). Both include fonts and images. Allow about 1 GB per download.
 

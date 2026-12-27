@@ -1,8 +1,8 @@
 <p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja">図鑑を開く ↗</a></strong>　<a href="../README.md">简体中文</a> · <a href="../README.en.md">English</a> · <a href="ko.md">한국어</a></p>
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja"><picture>
-  <source media="(max-width: 640px)" srcset="pepper-small.webp">
-  <img src="pepper.webp" width="100%" alt="食趣園 FlavorFlora · 花椒、黒コショウ、レモン">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/pepper.webp" width="100%" alt="食趣園 FlavorFlora · 花椒、黒コショウ、レモン">
 </picture></a></p>
 
 **この植物図鑑は、逆からも読めます。** 一粒の種がスパイスの瓶に収まるまでをたどる。あるいは、ひと口のスープにふっと香った、あの葉を探しに行く。
@@ -23,10 +23,10 @@
 食品の開発をしていると、ほしい香りが先に決まって、そこから材料を探すことがあります。[風味の輪](https://louiseboo.github.io/FlavorFlora/?lang=ja#wheel)で「花と果実」から「柑橘」へ。レモンのすぐ隣に、一本の草があります。
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#wheel"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="taste-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="taste-still.webp">
-  <source media="(max-width: 640px)" srcset="taste-small.webp">
-  <img src="taste.webp" width="100%" alt="風味の輪。柑橘の香りをたどると、レモン、レモングラス、パクチーが並ぶ。">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/taste.webp" width="100%" alt="風味の輪。柑橘の香りをたどると、レモン、レモングラス、パクチーが並ぶ。">
 </picture></a></p>
 
 **レモングラス。** 茎の根元を軽くたたいてから、スープに入れてみてください。
@@ -36,10 +36,10 @@
 ## 青果売り場と、スパイスの棚で
 
 <p align="center">
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-leaf.png"><img width="23.5%" src="coriander-leaf.png" alt="パクチーの葉"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-flower.png"><img width="23.5%" src="coriander-flower.png" alt="白い花"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-fruit.png"><img width="23.5%" src="coriander-fruit.png" alt="青い実"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="coriander-seed.png"><img width="23.5%" src="coriander-seed.png" alt="コリアンダーシードと呼ばれる乾燥果実"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="パクチーの葉"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="白い花"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="青い実"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="コリアンダーシードと呼ばれる乾燥果実"></picture></a>
 </p>
 
 青果売り場に並ぶパクチーの束と、瓶に入ったコリアンダーシード。その間に、こんな小さな白い花が咲きます。
@@ -51,10 +51,10 @@
 ## リンゴの種は何粒？
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="sections-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="sections-still.webp">
-  <source media="(max-width: 640px)" srcset="sections-small.webp">
-  <img src="sections.webp" width="100%" alt="リンゴの星形の芯が見える CT 画像。横長の画面にはアーティチョークとイーチャンパペダも表示。">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@801983e8463cadd7da73152e873736dcb211894e/docs/sections-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="リンゴの星形の芯が見える CT 画像。横長の画面にはアーティチョークとイーチャンパペダも表示。">
 </picture></a></p>
 
 [リンゴの CT 画像](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/K198?scan=1)を開いて、11 枚目と 12 枚目を交互に見てみてください。星形の芯の中に、種が二粒並んだ部屋が一つ。見つかりましたか。
@@ -64,8 +64,8 @@
 ## パクチーとパセリ、どれとどれ？
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=ja#board"><picture>
-  <source media="(max-width: 640px)" srcset="leaves-small.webp">
-  <img src="leaves-wide.webp" width="100%" alt="左上から順に 01 から 12 まで番号を振った葉の図。">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="左上から順に 01 から 12 まで番号を振った葉の図。">
 </picture></a></p>
 
 <details>
@@ -78,7 +78,7 @@
 
 </details>
 
-[問題と答えを印刷](table.pdf) · [あと 5 問](https://louiseboo.github.io/FlavorFlora/?lang=ja#quiz) · [標本を並べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#board)
+[問題と答えを印刷](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf) · [あと 5 問](https://louiseboo.github.io/FlavorFlora/?lang=ja#quiz) · [標本を並べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#board)
 
 ---
 
@@ -90,7 +90,7 @@
 
 ## 手元に置いておくには
 
-- **名前を調べる**　[4 言語の食材名一覧](ingredients.csv)から全 1,861 項目を開けます。パクチーは、香菜、*cilantro*、고수 でも検索できます。
+- **名前を調べる**　[4 言語の食材名一覧](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)から全 1,861 項目を開けます。パクチーは、香菜、*cilantro*、고수 でも検索できます。
 - **材料を調べる**　[十三香の中身](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/G73?blend=1)を広げて、根を使うものと実を使うものを探してみましょう。[風味分子](https://louiseboo.github.io/FlavorFlora/?lang=ja#molecules)や[元の資料](https://louiseboo.github.io/FlavorFlora/?lang=ja#pantry)もたどれます。
 - **オフラインで読む**　[ZIP 版](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)を展開して `index.html` を開くか、[単一 HTML 版](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)を保存してください。どちらも画像とフォントを含み、約 1 GB あります。
 
