@@ -53,7 +53,7 @@ import {cover,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issue
 import {plates,byId,unique,norm,herbs,amount} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
-import {diagramChange,data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,nutrientTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,attachedFolio,recordByUid,recordPath,taxonIndex} from './atlas'
+import {diagramChange,data as getCatalog,relatedGuide,relatedCommodity,recordName,catalogTotal,tabs,relatedHerb,regionFor,showMarks,toggleMark,markCount,readMarks,quickResults,cropWorld,formRoot,atlas,atlasResults,atlasScreen,setTab,recordHtml,attachedFolio,recordByUid,recordPath,taxonIndex} from './atlas'
 import {quiz,game,answer,startQuiz,compare,lab,laboratory} from './play'
 import './print.css'
 import './growing.css'
@@ -132,7 +132,7 @@ $('footer').innerHTML=`<div class="wrap foot">
     <a href="#pantry" data-act="go:pantry" class="textbutton">食材总索引</a>
     ${btn('about','资料来源','textbutton','关于与资料来源')}
     <a href="${repository}/issues/new/choose" class="textbutton" target="_blank" rel="noopener noreferrer">勘误与建议</a>
-    ${githubLink('Star on GitHub')}
+    ${githubLink()}
   </div>
   ${btn('top',icon('ArrowUp',19),'circle','回到顶部')}
   <div class="footLine"><span>懂得吃，也是一种高级的审美。</span><small>写给大人和孩子的餐桌植物图鉴。仅供科普，请勿据图采食。</small></div>
@@ -155,7 +155,7 @@ function home(){
    <div id="options"></div>
    <div id="catalogStatus" class="resultsHeading sr" role="status" aria-atomic="true"></div>
    <div id="list"></div>
-   ${referenceBar(catalogTotal)}
+   <div id="referenceBar" role="group" aria-label="全球名录"></div>
  </section>`
 }
 const namesView=()=>f.group===sharedKey&&f.names&&!f.look
@@ -212,6 +212,11 @@ function relatedReading(){
 }
 function list(){
  clearTimeout(searchWait)
+ const references=$('#referenceBar')
+ if(references.dataset.query!==f.q){
+  references.innerHTML=referenceBar(catalogTotal,f.q)
+  references.dataset.query=f.q
+ }
  if(f.look||namesView()){
   const hash=f.look?plateAddress(f):regionAddress(f)
   if(location.hash!==hash)writeAddress(hash,true)
@@ -244,8 +249,7 @@ function list(){
  const molecules=expand&&norm(f.q).length>=2?chemMatches(f.q):''
  $('#list').innerHTML=results+filterHint(f)+advisory+rule+(molecules?'<div class="chemLinks">'+molecules+'</div>':'')+(expand?'<section id="quick" aria-live="polite"><p class="meta">正在检索全球名录…</p></section>':'')+comparison+
  (ps.length?(namesView()?'<div class="nameTable"><p class="nameHint">点食材看图版，点各地的名称核对原记录。每列先列三条，搜索命中的样本排在前面。中国疾控中心的成分表需联网查看。</p>'+regionRows(ps.slice(0,f.limit),samplesOf,f.q)+'</div>':'<div class="grid">'+homeCards(ps.slice(0,f.limit))+'</div>')+(ps.length>f.limit?btn('more','加载更多　'+Math.min(ps.length,f.limit)+' / '+ps.length+icon('ChevronDown',17),'pill more'):''):expand||(f.group===sharedKey&&hasOriginCase(f.q))?'':f.look?empty('当前条件下还没有这种图','换个形态，或回到食材默认图版。',btn('clearLook','回到默认图版','textbutton')):empty('详卡里暂时没找到','试试其他名称，或在全球名录里继续找。',btn('reset','回到全部','pill')))+
- relatedReading()+
- '<div class="extra"><div><h3>'+(f.q?'在全球名录继续查“'+esc(f.q)+'”':'好奇更多食材？')+'</h3><p>26,622 条植物分类记录 · '+amount(nutrientTotal)+' 条成分样本 · 食药物质选录 '+herbs.length+' 项</p></div><div class="actions">'+(f.q?'':btn('exploreEarth',icon('Globe2',16)+' 分布地图','pill'))+['作物','植物','营养','分类','辅料','食药'].map((n,i)=>btn('extend:'+['crops','world','local','forms','additives','med'][i],n+icon('ArrowRight',14),'pill')).join('')+'</div></div>'
+ relatedReading()
  if(expand)searchWait=setTimeout(()=>quickResults(f.q,exact||!!molecules,!!ps.length),195)
  $('.random').disabled=!ps.some(canExplore)
 }

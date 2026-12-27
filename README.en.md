@@ -1,130 +1,111 @@
+<p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=en">Open the atlas ↗</a></strong>　<a href="README.md">简体中文</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
+
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket.webp" width="100%" alt="FlavorFlora · Lemon, cassia, vanilla, star anise and coriander with their historic botanical plates.">
+  <source media="(max-width: 640px)" srcset="docs/pepper-small.webp">
+  <img src="docs/pepper.webp" width="100%" alt="FlavorFlora · Sichuan pepper, black pepper and lemon">
 </picture></a></p>
 
-<h3 align="center">How many flavors in one plant?</h3>
-
-<p align="center"><strong>Edible plants, from seed to table.</strong><br>A field guide for cooks and kids.</p>
-
-<p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=en">Open atlas ↗</a></strong> · <a href="README.md">中文</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
-
-## Cilantro or coriander?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="Ribbed coriander fruit, sold as seed"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="Fresh cilantro leaves"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="Umbels of tiny white flowers"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?image=w799d4db015378"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="Green fruit before ripening"></picture></a></p>
-
-Rub a cilantro leaf and your fingers smell of cut grass. Crush a coriander seed and you get a warm, floral scent. **The herb and the spice grow on the same plant.**
-
-The white flowers in the third photo give way to the green fruit in the fourth. That fruit ripens and dries into the “seed” in the first photo. When a recipe calls for *ground coriander*, reach for the [powder made from that fruit](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/powder). Dried cilantro leaves taste quite different.
-
-**[Follow coriander in nine photos →](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed)** · [Compare dried leaves and “seeds”](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?pair=guide)
+**You can read this field guide backwards.** Follow a seed all the way to the spice jar, or start with a scent in a bowl of soup and work your way back to the plant.
 
 <details>
-<summary>How can the same plant smell so different?</summary>
+<summary><strong>Which is closer to Sichuan pepper, black pepper or lemon?</strong></summary>
 
-Several aldehydes in the leaves remind some people of soap. In the ripe fruit, a floral compound called linalool is often the main component of the essential oil. Search for “linalool” in the [flavor lab](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) and open its card to find a connection between ripe coriander fruit and some varieties of basil.
+**Lemon.** [Sichuan pepper](https://louiseboo.github.io/FlavorFlora/?lang=en#food/8) and [lemon](https://louiseboo.github.io/FlavorFlora/?lang=en#food/37) belong to the citrus family, Rutaceae. [Black pepper](https://louiseboo.github.io/FlavorFlora/?lang=en#food/15) belongs to Piperaceae. Crush a Sichuan pepper husk between your fingers. Can you pick out a hint of orange peel?
 
-Compare the USDA records for [fresh leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79/food/169997), [dried leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79/food/170921) and [seeds](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79/food/170922). The [regional index](https://louiseboo.github.io/FlavorFlora/?lang=en#regions/names?q=%E9%A6%99%E8%8F%9C) pairs names with the plant parts and original sample IDs.
-
-[Photo credits and licenses](SOURCES.md#香菜图版) · [Flavor wheel](https://louiseboo.github.io/FlavorFlora/?lang=en#wheel) · [Compare two ingredients](https://louiseboo.github.io/FlavorFlora/?lang=en#lab)
+[See the plant](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C108) · [Check the taxonomy](SOURCES.md#三样食材的亲缘关系)
 
 </details>
 
-## What makes a peppercorn white?
+## A hint of lemon in the broth
 
-Black and white pepper come from [the same kind of fruit](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/fruit). The wrinkles on a [black peppercorn](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/dry) are its skin, shriveled as it dried. For [white pepper](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C99/whole), producers remove the skin to reveal the pale interior.
+I work in food development. Often I know the flavor I want long before I know what to put in the pot.
 
-## Find an ingredient by aroma
+Take a clear broth. I want the fragrance of lemon without the sourness of the juice. What else could I use? Open the [flavor wheel](https://louiseboo.github.io/FlavorFlora/?lang=en#wheel) and follow *Fruit & bloom* out to *Citrus*. Right next to lemon is a grass.
 
-I work in food development. Sometimes I know the scent I want long before I know the ingredient. Which herbs could give a broth a hint of freshly peeled orange?
-
-Search by scent and plant part to compare cilantro, dill and lemongrass.
-
-**[Citrusy leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/leaves?flavor=%E6%9F%91%E6%A9%98)** · [Woody spices](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [Nutty seeds](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
-
-## What sets spearmint and caraway apart?
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#molecules"><picture>
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-wide.webp" width="100%" alt="Carvone enantiomers. R with spearmint and S with caraway.">
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#wheel"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="docs/taste-small.webp">
+  <img src="docs/taste.webp" width="100%" alt="The wheel cycles through citrus, woody and nutty notes. The citrus segment shows lemon, lemongrass and cilantro.">
 </picture></a></p>
 
-Find the dashed wedge and the solid one. The two forms of carvone are mirror images, like your left and right hands. **R-carvone** smells of spearmint. **S-carvone** is characteristic of caraway.
+**Lemongrass.** Bruise a piece of the stalk and let it steep in the broth.
 
-Search for “carvone” in the [flavor lab](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) and open either card to compare both structures. [Credits](SOURCES.md#图片与说明)
+[Spin the wheel ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#wheel) · [Citrusy leaves](https://louiseboo.github.io/FlavorFlora/?lang=en#parts/leaves?flavor=柑橘) · [Compare two ingredients](https://louiseboo.github.io/FlavorFlora/?lang=en#lab)
 
-## How many of these leaves can you name?
+## A bunch of cilantro, a jar of coriander
 
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#board"><picture>
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="Twelve numbered leaf illustrations. Number 04 has rounded lobes and 09 has sharper tips.">
-</picture></a></p>
+<p align="center">
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-leaf.png"><img width="23.5%" src="docs/coriander-leaf.png" alt="Cilantro leaves"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-flower.png"><img width="23.5%" src="docs/coriander-flower.png" alt="Coriander flowers"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-fruit.png"><img width="23.5%" src="docs/coriander-fruit.png" alt="Unripe fruit"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-seed.png"><img width="23.5%" src="docs/coriander-seed.png" alt="Dried fruit sold as coriander seed"></picture></a>
+</p>
 
-Ask a child to find the cilantro while you look for its double, flat-leaf parsley. Look at the edges. Which two numbers would you pick?
+I love that you can visit the same plant twice on a grocery run. Once in the produce aisle, once among the spices.
 
-<details>
-<summary><strong>Check your guesses</strong></summary>
+Between those two stops are the little white flowers in the photo. They give way to small green fruits. Once ripe and dry, those fruits are sold as coriander seeds. When a recipe calls for *ground coriander*, that’s what goes into the grinder.
 
-**04 is [cilantro](https://louiseboo.github.io/FlavorFlora/?lang=en#food/1). 09 is [parsley](https://louiseboo.github.io/FlavorFlora/?lang=en#food/22).** In these drawings the lobes of the cilantro leaf are rounder. Now see how its leaves change [as the flower stalk grows](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/plant).
+[Follow the plant in nine photographs ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed) · [Dried leaf or seed?](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?pair=guide)
 
-01 Kale · 02 Swiss chard · 03 Arugula · 04 Cilantro · 05 Rosemary · 06 Water spinach<br>
-07 Sweet basil · 08 Spearmint · 09 Parsley · 10 Dill · 11 Perilla · 12 Spinach
-
-</details>
-
-**[Print both quizzes and answer keys ↗](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)** · [Hide the labels at the specimen table](https://louiseboo.github.io/FlavorFlora/?lang=en#board) · [Play five rounds](https://louiseboo.github.io/FlavorFlora/?lang=en#quiz)
-
-<sub>The food illustrations are AI-generated and vary in scale. The coriander sequence uses photographs. <a href="SOURCES.md#图片与说明">Botanical plates and credits</a></sub>
-
-<details>
-<summary><strong>Look inside an apple with CT</strong> · What’s inside an uncut apple?</summary>
+## How many seeds are in an apple?
 
 <p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="CT sections through an artichoke, Ichang papeda and apple. Open the apple viewer.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="docs/sections-small.webp">
+  <img src="docs/sections.webp" width="100%" alt="CT scan of the star-shaped apple core. Wider screens also show an artichoke and an Ichang papeda.">
 </picture></a></p>
 
-Open the apple and slide between slices **735** and **794**. Look for the five-pointed star at its core. Two seeds share one chamber.
+Open the [apple scan](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1). Move back and forth between frames 11 and 12 and watch the star in the middle. Can you find the pocket with two seeds tucked inside?
 
-[Artichoke](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/R140?scan=1) · [Ichang papeda](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C301?scan=1) · **[Apple ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/K198?scan=1)** · [All 410 CT slices across 13 subjects](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/ct)
+[Artichoke](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/R140?scan=1) · [Ichang papeda](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C301?scan=1) · [All 410 slices](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/ct)
 
-<sub>CT data by <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood, Michelle Quigley and Margaret Frank</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected slices adjusted for grayscale, resized, sequenced and encoded as WebP.</sub>
+## Cilantro or parsley?
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=en#board"><picture>
+  <source media="(max-width: 640px)" srcset="docs/leaves-small.webp">
+  <img src="docs/leaves-wide.webp" width="100%" alt="Twelve sets of leaves, numbered from left to right and top to bottom.">
+</picture></a></p>
+
+<details>
+<summary>Check your guesses</summary>
+
+**04 is [cilantro](https://louiseboo.github.io/FlavorFlora/?lang=en#food/1). 09 is [parsley](https://louiseboo.github.io/FlavorFlora/?lang=en#food/22).** Look at the rounded lobes of the first and the sharper tips of the second. Then see what happens to [cilantro leaves as the plant flowers](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/plant).
+
+01 Kale · 02 Swiss chard · 03 Arugula · 04 Cilantro · 05 Rosemary · 06 Water spinach<br>
+07 Basil · 08 Spearmint · 09 Parsley · 10 Dill · 11 Perilla · 12 Spinach
 
 </details>
 
-## Take the atlas with you
+[Print the activity sheets](docs/table.pdf) · [Take the quiz](https://louiseboo.github.io/FlavorFlora/?lang=en#quiz) · [Lay out specimens](https://louiseboo.github.io/FlavorFlora/?lang=en#board)
 
-The atlas has 1,861 illustrated entries, including 577 on herbs and spices.
+---
 
-**Cooking from a recipe?** [Browse the four-language index](docs/ingredients.csv) · [Download CSV](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)<br>
-Search for *cilantro*, 香菜, 고수 or パクチー. Each of the 1,861 rows links back to the atlas.
+**Knowing how to taste is an art in itself.**
 
-**Teaching a class?** [Four A4 worksheets](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)<br>
-Two quizzes, 12 leaves, 12 spices and two clickable answer keys. Names and questions are bilingual. The notes are in Chinese.
+I made FlavorFlora for the grown-ups and children sitting at the same table. If someone asks whether star anise always has eight points, my favorite answer is “I haven’t counted. [Shall we?](https://louiseboo.github.io/FlavorFlora/?lang=en#food/3)”
 
-**Developing a recipe?** [Unpack thirteen-spice powder](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/G73?blend=1) · [Explore 43 compounds](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) · [Star anise under a microscope](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/micro?q=%E5%85%AB%E8%A7%92)
+[Louise Lu](https://github.com/louiseboo) · [Foreword](https://louiseboo.github.io/FlavorFlora/?lang=en#letter) · [More questions from the table, in Chinese](docs/field-notes.md)
 
-**Checking a source?** [47,055 records in 13 collections](https://louiseboo.github.io/FlavorFlora/?lang=en#atlas) · [Food and medicine in China](https://louiseboo.github.io/FlavorFlora/?lang=en#atlas/med) · [Illustrated index TSV](docs/folios.tsv)
+## For the market, the kitchen or the classroom
 
-**Going offline?** [Download the folder](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip), unzip it and open `index.html`. Or [get a single HTML file](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html).
-
-No account needed. Choose a language on the web or [offline](https://github.com/louiseboo/FlavorFlora/releases/latest).<br>
-[简体中文](https://louiseboo.github.io/FlavorFlora/?lang=zh) · [English](https://louiseboo.github.io/FlavorFlora/?lang=en) · [한국어](https://louiseboo.github.io/FlavorFlora/?lang=ko) · [日本語](https://louiseboo.github.io/FlavorFlora/?lang=ja)
+- **Look up a name.** The [four-language index](docs/ingredients.csv) links to all 1,861 illustrated entries. Try *cilantro*, 香菜, 고수 or パクチー.
+- **Check a blend.** [Open a packet of Chinese thirteen-spice](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/G73?blend=1) and see which ingredients come from roots and which from fruits. Explore [flavor molecules](https://louiseboo.github.io/FlavorFlora/?lang=en#molecules) or [look up a source record](https://louiseboo.github.io/FlavorFlora/?lang=en#pantry).
+- **Read offline.** Unzip the [folder edition](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip) and open `index.html`, or download a [single HTML file](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html). Both include fonts and images. Allow about 1 GB per download.
 
 <details>
-<summary>What’s included? How much is translated?</summary>
+<summary>Coverage, languages and image credits</summary>
 
-The [1,861 entries](docs/folios.tsv) focus on herbs, spices and vegetables, with fruit, grains, pulses, fungi, algae and selected pantry ingredients. Animal-derived ingredients are excluded. There are 577 entries tagged as herbs or spices. Start with a seed, kernel or seed-like fruit in 775 entries. Twenty-seven sequences have notes for every step. Photos may show different plants. One entry can hold several regional or processed samples, so record counts are distinct from entry and species counts.
+The guide focuses on herbs, spices and vegetables. It also covers fruit, grains, legumes, fungi, algae and selected pantry ingredients. It excludes animal-derived foods. Of [1,861 entries](docs/folios.tsv), 577 cover herbs or spices. The [world index](https://louiseboo.github.io/FlavorFlora/?lang=en#atlas) contains 47,055 records from 13 collections. One ingredient may have several records for different countries, preparations or samples.
 
-Names for all 1,861 entries, 92 interactive profiles, 10 features and 27 guided sequences are available in four languages. Some research notes, captions and source records remain in their original language. The parts and flavor tags in the CSV are in Chinese. Related searches include preparations. Check the scientific name and plant part when matching names.
+All entry names, 92 interactive profiles, 10 features and 27 narrated growth sequences are available in Chinese, English, Japanese and Korean. Some long texts, captions and source records remain in the original language. The name index uses Chinese for parts and flavor tags. Favorites and quiz progress stay in this browser, separately for each edition. External collections and [3D specimens](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/model) require an internet connection.
 
-The [food and medicine selection](SOURCES.md#中国食药物质与调味名称) covers 100 of the 106 entries in the Chinese directory used for this edition. The atlas is for learning. Never rely on a picture to judge edibility or medicinal use. Check current rules and labels for permitted uses and allergens.
+The [food and medicine selection](https://louiseboo.github.io/FlavorFlora/?lang=en#atlas/med) includes 100 of 106 entries in the Chinese lists used for this edition. See the [scope and original notices](SOURCES.md#中国食药物质与调味名称). Use the atlas for learning. It cannot establish whether a plant is safe to eat, a treatment is appropriate or an ingredient is permitted.
 
-Both offline packages include images, fonts and activities. Original references, [3D specimens](https://louiseboo.github.io/FlavorFlora/?lang=en#plates/all/model) and external collections require internet access. Favorites, language and quiz history stay in the current browser. Web and offline copies keep separate records.
+The cover, wheel and leaf quiz use AI-generated illustrations at different scales. The [coriander photographs](SOURCES.md#香菜图版) retain their respective CC BY-SA licenses. CT images by Dan Chitwood, Michelle Quigley and Margaret Frank, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with frame selection, grayscale adjustment, scaling and encoding for the web.
 
-[Field notes in Chinese](docs/field-notes.md) · [Photo index and lighting comparison](https://louiseboo.github.io/FlavorFlora/photographs.html?lang=en) · [Credits and licenses](SOURCES.md)
+[Photo credits and light settings](https://louiseboo.github.io/FlavorFlora/photographs.html) · [Sources and licenses](SOURCES.md)
 
 </details>
 
@@ -148,10 +129,4 @@ Run `npm run cover` for the original cover and specimen table. Use `node scripts
 
 </details>
 
----
-
-I made this atlas for everyone at the table, young and old. I hope it helps you put a name to the flavors you love.
-
-**Knowing how to eat is an art in itself.**　[Foreword](https://louiseboo.github.io/FlavorFlora/?lang=en#letter) · [Louise Lu](https://github.com/louiseboo)
-
-**Star** FlavorFlora to find it on your next trip to the market. What do you call cilantro where you live? [Share a local name](https://github.com/louiseboo/FlavorFlora/issues/new?template=curiosity.md) · [Suggest a correction](https://github.com/louiseboo/FlavorFlora/issues/new?template=correction.md)
+What do you call cilantro where you live? [Share a local name](https://github.com/louiseboo/FlavorFlora/issues/new?template=curiosity.md) or [suggest a correction](https://github.com/louiseboo/FlavorFlora/issues/new?template=correction.md). A **Star** makes it easy to find your way back.

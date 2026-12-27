@@ -380,19 +380,44 @@
   }
 }
 
-/* The two reference links finish the catalogue directly above the colophon. */
+/* One continuous reading line, from the last plate to the colophon. */
+#referenceBar,
+.referenceTopics,
 .indexLine {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 16px;
+  justify-content: center;
+  column-gap: clamp(18px, 2.3vw, 36px);
+}
+#referenceBar {
   margin-top: clamp(20px, 2vw, 30px);
   border-top: 1px solid var(--line);
-  padding: 6px 0;
+  padding-block: 6px;
+}
+.referenceQuery {
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  padding-top: 6px;
+}
+.referenceTopics button {
+  font-size: 14px;
+  min-height: 42px;
+  color: var(--muted);
+}
+.referenceTopics button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 main:has(> .explore) + footer .foot {
   margin-top: 0;
+  padding-top: 18px;
+}
+main:has(> .explore) + footer .footLinks [data-act='go:pantry'] {
+  display: none;
 }
 .indexLine > a,
 .indexHead a {
@@ -553,11 +578,17 @@ main:has(> .explore) + footer .foot {
   }
 }
 @media (max-width: 800px) {
-  .indexLine {
-    column-gap: 10px;
-    padding: 3px 0;
+  #referenceBar {
+    padding-block: 3px;
   }
+  .referenceTopics,
+  .indexLine {
+    column-gap: clamp(12px, 3.5vw, 24px);
+  }
+  .referenceTopics button,
   .indexLine > a {
+    min-height: 40px;
+    padding-inline: 0;
     font-size: 13px;
     gap: 5px;
   }
@@ -565,19 +596,29 @@ main:has(> .explore) + footer .foot {
     font-size: 12px;
   }
 }
-@media (max-width: 559px) {
-  .indexLine > a {
-    min-height: 40px;
+@media (max-width: 639px) {
+  :root[lang='en'] .referenceTopics {
+    max-width: 290px;
+    column-gap: 14px;
   }
   .indexLine svg {
     width: 14px;
   }
-  :root:not([lang='zh-CN']) .indexLine > a {
-    justify-content: space-between;
-    width: 100%;
+  :root:not([lang='zh-CN']) .indexLine {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    align-items: stretch;
   }
-  .indexLine small {
-    margin-left: auto;
+  :root:not([lang='zh-CN']) .indexLine > a {
+    flex-direction: column;
+    justify-self: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 2px;
+    padding-block: 6px;
+  }
+  :root:not([lang='zh-CN']) .indexLine svg {
+    display: none;
   }
 }
 @media (max-width: 560px) {

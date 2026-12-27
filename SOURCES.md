@@ -33,6 +33,14 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ## 图片与说明
 
+### 三样食材的亲缘关系
+
+封面选用了花椒、黑胡椒和柠檬。这里的花椒指 *Zanthoxylum bungeanum*，各地叫作花椒的植物还有其他种。英国皇家植物园邱园的 Plants of the World Online 将花椒和柠檬归入芸香科，将黑胡椒归入胡椒科。[花椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:775625-1) · [柠檬](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60454758-2) · [黑胡椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:682369-1)
+
+[封面](docs/pepper.webp)与[风味轮动图](docs/taste.webp)由[图版脚本](scripts/reader-plates.mjs)排印。封面学名来自[图鉴索引](docs/folios.tsv)。动图复用[站内轮盘](src/wheel-dial.js)与[各组食材](src/wheel-guide.js)，取「柑橘」「木香」「坚果」三种选择，旁列该组的三种食材。风味词供描述和比较，扇形面积不表示浓度或强度。食材为本项目 `public/art/` 的 AI 示意图，未按统一比例绘制。
+
+### 历版图绘与照片
+
 [桌面封面](docs/jacket.webp)与[窄屏封面](docs/jacket-small.webp)将公有领域的历史图绘与本项目的食材示意图并排展示。原图经选区、缩放，叠印在浅色纸面上。
 
 | 食材 | 原图 | 图绘者或图谱 |
@@ -45,7 +53,7 @@ The MIT license covers original software and developer documentation. Data, edit
 
 - 封面前景、[认叶子](docs/leaves-wide.webp)和[餐桌观察页](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)使用本项目 `public/art` 下的 AI 示意图，均非等比例。[排版脚本](scripts/reader-plates.mjs)沿用图鉴中的编号和名称，PDF 答案页可点击进入详卡。
 - [香芹酮对照图](docs/carvone-wide.webp)沿用 [RDKit 所绘的 R 型](public/structures/439570.svg)和 [S 型](public/structures/16724.svg)结构，依据 PubChem [439570](https://pubchem.ncbi.nlm.nih.gov/compound/439570) 和 [16724](https://pubchem.ncbi.nlm.nih.gov/compound/16724)。两种气味与原料的联系见[美国化学会 Carvone](https://www.acs.org/molecule-of-the-week/archive/c/carvone.html)。两侧的留兰香与葛缕子为食材示意图。实际食材的气味来自多种成分。
-- [三组断层](docs/sections.webp)取自 Dan Chitwood、Michelle Quigley 和 Margaret Frank 的 [X-ray CT Botanical Images - Set 1](https://doi.org/10.5281/zenodo.15684909)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按各自的序列顺序选取朝鲜蓟、宜昌橙和苹果的切片，调整灰阶、缩放、并排标注并转为 WebP。指示线表示各组内的相对进度，不能换算为长度。单帧与完整数据见[断层影像](#种子与果实的断层影像)。
+- [三组断层](docs/sections.webp)和[窄屏苹果切片](docs/sections-small.webp)取自 Dan Chitwood、Michelle Quigley 和 Margaret Frank 的 [X-ray CT Botanical Images - Set 1](https://doi.org/10.5281/zenodo.15684909)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按各自的序列顺序选取朝鲜蓟、宜昌橙和苹果的切片，调整灰阶、缩放、并排标注并转为 WebP。指示线表示各组内的相对进度，不能换算为长度。单帧与完整数据见[断层影像](#种子与果实的断层影像)。
 - [初版书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
 - GitHub [香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
 

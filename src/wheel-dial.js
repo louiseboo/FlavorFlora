@@ -107,9 +107,9 @@ export function dial(families, selection, compact) {
   </div>`
 }
 
-export function wheelButtons(families, selection) {
+export function wheelButtons(families, selection, compact = isCompact()) {
   return `<div class="roulette" role="group" aria-label="风味轮" aria-describedby="dialHelp">
-    ${dial(families, selection, isCompact())}
+    ${dial(families, selection, compact)}
     <button type="button" data-act="spin" title="转一转，随机选择风味" class="spin">${hub}<span>转一转</span></button>
     <span id="dialHelp" class="sr">左右键沿圆环移动，上下键切换层级，回车键选取。</span>
   </div>`

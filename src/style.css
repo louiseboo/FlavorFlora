@@ -727,35 +727,10 @@ input::placeholder {
   padding: 12px 27px;
   font-size: 15px;
 }
-.extra {
-  margin: 56px 0 0;
-  border-top: 1px solid var(--ink);
-  padding: 28px 0;
-  display: flex;
-  gap: 26px;
-  align-items: center;
-  justify-content: space-between;
-}
-.extra h3 {
-  font: 600 clamp(22px, 1.95vw, 33px)/1.4 var(--display);
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-.extra p,
 .meta,
 .sources p {
   font-size: 14px;
   color: var(--muted);
-}
-.extra .pill {
-  padding: 7px 10px;
-  min-height: 36px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-}
-.extra .actions {
-  gap: 8px;
-  justify-content: flex-end;
 }
 
 /* Colophon */
@@ -772,8 +747,8 @@ input::placeholder {
   align-items: baseline;
 }
 .footTitle > span {
-  font: 500 25px/1 var(--roman);
-  letter-spacing: -0.045em;
+  font: 500 26px/1 var(--mast);
+  letter-spacing: -0.025em;
 }
 .footLinks {
   gap: 24px;
@@ -900,12 +875,6 @@ input::placeholder {
   .categories {
     gap: 4px;
   }
-  .extra {
-    align-items: baseline;
-  }
-  .extra .actions {
-    max-width: 52%;
-  }
   .tools {
     gap: 18px;
   }
@@ -1029,14 +998,6 @@ input::placeholder {
   }
   .footLine {
     order: 4;
-  }
-  .extra {
-    display: block;
-  }
-  .extra .actions {
-    max-width: none;
-    justify-content: flex-start;
-    margin-top: 18px;
   }
   .cardtext {
     flex-direction: column;
@@ -1202,13 +1163,6 @@ input::placeholder {
   .more {
     margin-top: 33px;
   }
-  .extra {
-    margin-top: 36px;
-    padding: 27px 0 0;
-  }
-  .extra .pill {
-    font-size: 14px;
-  }
   .foot {
     margin-top: 48px;
     gap: 14px;
@@ -1260,6 +1214,19 @@ input::placeholder {
   }
   .footLinks {
     column-gap: 14px;
+  }
+  :root[lang='zh-CN'] main:has(> .explore) + footer .footLinks {
+    column-gap: 8px;
+    justify-content: space-between;
+  }
+  .footLinks .textbutton,
+  .footLinks .sourceLink {
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  :root[lang='zh-CN'] main:has(> .explore) + footer .sourceLink span {
+    display: none;
   }
 }
 @media (max-width: 380px) {

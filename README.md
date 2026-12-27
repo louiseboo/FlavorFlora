@@ -1,133 +1,113 @@
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-small-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/jacket.webp" width="100%" alt="食趣园 FlavorFlora · 懂得吃，也是一种高级的审美。柠檬、肉桂、香草荚、八角、香菜与各自的植物图版。">
+<p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh">打开食趣园 ↗</a></strong>　<a href="README.en.md">English</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh"><picture>
+  <source media="(max-width: 640px)" srcset="docs/pepper-small.webp">
+  <img src="docs/pepper.webp" width="100%" alt="食趣园 FlavorFlora · 餐桌上的植物图鉴，花椒、黑胡椒与柠檬">
 </picture></a></p>
 
-<h3 align="center">一株植物，能吃出几种味道？</h3>
-
-<p align="center">写给大人和孩子的<strong>植物风味图鉴</strong>。<br>从种子到餐桌，看风味怎么变。</p>
-
-<p align="center"><strong><a href="https://louiseboo.github.io/FlavorFlora/">翻开图鉴 ↗</a></strong> · <a href="README.en.md">English</a> · <a href="docs/ja.md">日本語</a> · <a href="docs/ko.md">한국어</a></p>
-
-## 一把香菜，一瓶芫荽籽
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="芫荽籽，表面有纵棱的干果"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="香菜鲜叶，裂片圆钝"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="香菜的白花，像一把把小伞"></picture></a> <a href="https://louiseboo.github.io/FlavorFlora/#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="青果，花后长出的绿色小球"></picture></a></p>
-
-揉开一片香菜叶，指尖留着青草气。压碎一粒芫荽籽，闻到的却是温甜的花香。这两种味道，都来自一株香菜。
-
-白花谢后，枝头结出青果。等它成熟、晒干，就成了第一张照片里的芫荽籽。**厨房里叫作「籽」的这一粒，其实是整颗果实。**
-
-菜谱里写 *cilantro*，买一把鲜香菜。写着 *ground coriander*，就去香料架上找[芫荽籽粉](https://louiseboo.github.io/FlavorFlora/#plant/C79/powder)。把香菜叶晒干磨碎，得不到籽的甜香。
-
-**[用九张照片看懂香菜 →](https://louiseboo.github.io/FlavorFlora/#plant/C79/seed)** · [对照干叶和芫荽籽](https://louiseboo.github.io/FlavorFlora/#folio/C79?pair=guide)
+**这本植物图鉴，可以倒着翻。** 从一粒种子读到一瓶香料，也能循着一缕香气去找食材。
 
 <details>
-<summary>同一株香菜，叶子和籽为什么闻起来不同？</summary>
+<summary><strong>看图猜一猜，花椒跟谁更亲？</strong></summary>
 
-鲜叶里的几种脂肪醛让一些人想到肥皂。成熟果实的挥发油里，带花香的芳樟醇常常占了大头。在[风味实验室](https://louiseboo.github.io/FlavorFlora/#molecules)搜「芳樟醇」，点开分子卡，就能看到芫荽熟果和某些罗勒共有的香气成分。
+**是柠檬。** [花椒](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/8)和[柠檬](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/37)都在芸香科，[黑胡椒](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/15)另属胡椒科。
 
-查配方时也要分清这三份样本。美国农业部单独记录了[鲜叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/169997)、[干叶](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170921)和[芫荽籽](https://louiseboo.github.io/FlavorFlora/#folio/C79/food/170922)。在[各地叫法](https://louiseboo.github.io/FlavorFlora/#regions/names?q=%E9%A6%99%E8%8F%9C)里，可以继续对照中文名称、部位和原始编号。
+下次炝锅前，先捻开一粒花椒，闻闻手指。有没有一丝刚剥开橘子时的清香？
 
-[九幅照片署名与许可](SOURCES.md#香菜图版) · [风味轮](https://louiseboo.github.io/FlavorFlora/#wheel) · [并排比较两种食材](https://louiseboo.github.io/FlavorFlora/#lab)
+[去看花椒长在树上时的样子](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/C108) · [查植物分类的出处](SOURCES.md#三样食材的亲缘关系)
 
 </details>
 
-## 黑胡椒和白胡椒，差在哪一步？
+## 一碗汤里的柠檬香
 
-两种胡椒都来自[胡椒藤上成串的果实](https://louiseboo.github.io/FlavorFlora/#plant/C99/fruit)。放大看，[黑胡椒](https://louiseboo.github.io/FlavorFlora/#plant/C99/dry)表面的皱纹是果皮干缩留下的。[白胡椒](https://louiseboo.github.io/FlavorFlora/#plant/C99/whole)加工时去掉了果皮，所以颜色浅，摸起来也更光滑。
+想给清汤添点柠檬香，又怕挤了柠檬汁会酸，放什么好？
 
-## 按香气找食材
+我做食品研发，常常先想好味道，再去找食材。点开[风味轮](https://louiseboo.github.io/FlavorFlora/?lang=zh#wheel)，从「花果」找到「柑橘」。紧挨着柠檬的，是一株草。
 
-做食品研发，有时我先想到一种气味，再去找食材。比如，想让一碗汤里有点新鲜橘皮的清香，可以试试哪些叶子？
-
-选「柑橘」和「叶」，就能把香菜、莳萝和香茅放在一起比。
-
-**[柑橘香的叶](https://louiseboo.github.io/FlavorFlora/#parts/leaves?flavor=%E6%9F%91%E6%A9%98)** · [带木香的干料](https://louiseboo.github.io/FlavorFlora/#plates/spices/dry?flavor=%E6%9C%A8%E9%A6%99) · [坚果香的籽](https://louiseboo.github.io/FlavorFlora/#parts/grain?flavor=%E5%9D%9A%E6%9E%9C)
-
-## 留兰香和葛缕子，香气差在哪儿？
-
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#molecules"><picture>
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/carvone-wide.webp" width="100%" alt="两种香芹酮的结构。R 型与留兰香，S 型与葛缕子。">
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#wheel"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/taste-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/taste-still.webp">
+  <source media="(max-width: 640px)" srcset="docs/taste-small.webp">
+  <img src="docs/taste.webp" width="100%" alt="风味轮从柑橘、木香转到坚果。柑橘这一格里有柠檬、香茅和香菜。">
 </picture></a></p>
 
-找找两张图里的小三角，一边是虚线，一边是实心。两种香芹酮的空间结构像左手和右手，互为镜像。**R 型**常让人想到留兰香，**S 型**则带着葛缕子的辛甜。
+**香茅。** 拍松一小段，放进汤里试试。
 
-[打开风味实验室](https://louiseboo.github.io/FlavorFlora/#molecules)，搜「香芹酮」，点开任意一张卡就能并排比较。[查看图源](SOURCES.md#图片与说明)
+[转转风味轮 ↗](https://louiseboo.github.io/FlavorFlora/?lang=zh#wheel) · [找带柑橘香的叶子](https://louiseboo.github.io/FlavorFlora/?lang=zh#parts/leaves?flavor=柑橘) · [对比食材](https://louiseboo.github.io/FlavorFlora/?lang=zh#lab)
 
-## 这十二片叶，你认得几片？
+## 一把香菜，一瓶芫荽籽
 
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#board"><picture>
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-small.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/leaves-wide.webp" width="100%" alt="12 组编号叶片示意图。第 04 组叶子分成圆钝的裂片，第 09 组裂片较尖。">
+<p align="center">
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-leaf.png"><img width="23.5%" src="docs/coriander-leaf.png" alt="香菜鲜叶"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-flower.png"><img width="23.5%" src="docs/coriander-flower.png" alt="香菜的白花"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-fruit.png"><img width="23.5%" src="docs/coriander-fruit.png" alt="未成熟的青果"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="docs/coriander-seed.png"><img width="23.5%" src="docs/coriander-seed.png" alt="干果，俗称芫荽籽"></picture></a>
+</p>
+
+菜场里论把卖，香料店里论瓶卖。中间隔着的，就是这几朵小白花。
+
+花谢了，枝头结出青果。等它成熟、晒干，就成了芫荽籽。英文菜谱里写的 *ground coriander*，磨的就是这颗干果。要是把香菜叶晒干来磨，味道可差远了。
+
+[看香菜的一生 ↗](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed) · [对照干叶和籽](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/C79?pair=guide)
+
+## 苹果里藏着几颗籽？
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/K198?scan=1"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="docs/sections-small-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/sections-still.webp">
+  <source media="(max-width: 640px)" srcset="docs/sections-small.webp">
+  <img src="docs/sections.webp" width="100%" alt="苹果 CT 扫描，果心呈五角星。宽屏还可见朝鲜蓟和宜昌橙。">
 </picture></a></p>
 
-和孩子一起找找香菜和欧芹。只看叶子边缘，你们会选哪两个编号？
+打开[苹果的 CT 切片](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/K198?scan=1)，在第 11 张和第 12 张之间来回拖一拖。果心那颗五角星里，有一格挤了两粒籽。找到了吗？
+
+[朝鲜蓟](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/R140?scan=1) · [宜昌橙](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/C301?scan=1) · [全部 410 张切片](https://louiseboo.github.io/FlavorFlora/?lang=zh#plates/all/ct)
+
+## 哪片是香菜，哪片是欧芹？
+
+<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#board"><picture>
+  <source media="(max-width: 640px)" srcset="docs/leaves-small.webp">
+  <img src="docs/leaves-wide.webp" width="100%" alt="12 片叶子，按从左到右、从上到下的顺序标注了 01 到 12。">
+</picture></a></p>
 
 <details>
-<summary><strong>翻开答案</strong></summary>
+<summary>对答案</summary>
 
-图里的 **04 是[香菜](https://louiseboo.github.io/FlavorFlora/#food/1)，09 是[欧芹](https://louiseboo.github.io/FlavorFlora/#food/22)**。前者的裂片偏圆，后者的尖角更明显。再看同一株香菜[抽薹后的叶子](https://louiseboo.github.io/FlavorFlora/#plant/C79/plant)，轮廓又变了。
+**04 是[香菜](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/1)，09 是[欧芹](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/22)。** 看看叶尖，一片圆些，一片尖些。等香菜抽了薹，[靠近花的叶子](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/plant)又变了模样。
 
 01 羽衣甘蓝 · 02 瑞士甜菜 · 03 芝麻菜 · 04 香菜 · 05 迷迭香 · 06 空心菜<br>
 07 罗勒 · 08 留兰香 · 09 欧芹 · 10 莳萝 · 11 紫苏 · 12 菠菜
 
 </details>
 
-**[打印题目和答案 ↗](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)** · [标本桌](https://louiseboo.github.io/FlavorFlora/#board) · [再猜五题](https://louiseboo.github.io/FlavorFlora/#quiz)
+[打印题目和答案](docs/table.pdf) · [再猜五道](https://louiseboo.github.io/FlavorFlora/?lang=zh#quiz) · [标本桌](https://louiseboo.github.io/FlavorFlora/?lang=zh#board)
 
-<sub>食材插图由 AI 生成，非等比例。香菜生长组图为照片。<a href="SOURCES.md#图片与说明">封面古图与图像出处</a></sub>
+---
 
-<details>
-<summary><strong>再猜一题</strong>　不切苹果，用 CT 能数出几粒籽？</summary>
+**懂得吃，也是一种高级的审美。**
 
-<p align="center"><a href="https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/sections.webp" width="100%" alt="从左到右，朝鲜蓟、宜昌橙和苹果的 CT 切片。点击查看苹果内部。">
-</picture></a></p>
+我想做一本大人和孩子能在饭桌上一起翻的书。小朋友问「八角真有八个角吗？」大人也可以说「我没数过，咱们[一起数数](https://louiseboo.github.io/FlavorFlora/?lang=zh#food/3)。」
 
-点开苹果，在编号 **735** 和 **794** 的切片之间来回拖。果心有一颗五角星，其中一格里还挤着两粒籽。
-
-[朝鲜蓟](https://louiseboo.github.io/FlavorFlora/#folio/R140?scan=1) · [宜昌橙](https://louiseboo.github.io/FlavorFlora/#folio/C301?scan=1) · **[苹果 ↗](https://louiseboo.github.io/FlavorFlora/#folio/K198?scan=1)** · [13 组 CT、410 张切片](https://louiseboo.github.io/FlavorFlora/#plates/all/ct)
-
-<sub>真实 CT 切片来自 <a href="https://doi.org/10.5281/zenodo.15684909">Dan Chitwood、Michelle Quigley 和 Margaret Frank</a>。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，经灰阶调整、缩放、选帧与并排转码。</sub>
-
-</details>
+[Louise Lu](https://github.com/louiseboo) · [卷首语](https://louiseboo.github.io/FlavorFlora/?lang=zh#letter) · [还有些饭桌上的小问题](docs/field-notes.md)
 
 ## 留一份在手边
 
-全书收录 1,861 个图文主题，其中 577 个与香草或香辛料有关。
-
-**查外文菜谱**　[看四语食材表](docs/ingredients.csv) · [下载 CSV](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/ingredients.csv)<br>
-试着搜 *cilantro*、고수 或 パクチー，都会找到香菜。每一行都能点回图鉴。
-
-**带去上课**　[四页 A4 观察题](https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/table.pdf)<br>
-前两页请大家认 12 种叶子、猜 12 味香料。后两页对答案，点图看详卡。
-
-**做配方**　[拆开十三香](https://louiseboo.github.io/FlavorFlora/#folio/G73?blend=1) · [43 个分子](https://louiseboo.github.io/FlavorFlora/#molecules) · [八角显微图](https://louiseboo.github.io/FlavorFlora/#plates/all/micro?q=%E5%85%AB%E8%A7%92)
-
-**找出处**　[全球名录](https://louiseboo.github.io/FlavorFlora/#atlas) · [食药选录](https://louiseboo.github.io/FlavorFlora/#atlas/med) · [索引 TSV](docs/folios.tsv)<br>
-13 个资料库收录 47,055 条记录，可追溯到原始样本和文献。
-
-**离线用**　[下载文件夹](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)，解压后打开 `index.html`，或[下载单个 HTML](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)。
-
-无需注册。在线和[离线](https://github.com/louiseboo/FlavorFlora/releases/latest)都能切换语言。<br>
-[简体中文](https://louiseboo.github.io/FlavorFlora/?lang=zh) · [English](https://louiseboo.github.io/FlavorFlora/?lang=en) · [한국어](https://louiseboo.github.io/FlavorFlora/?lang=ko) · [日本語](https://louiseboo.github.io/FlavorFlora/?lang=ja)
+- **买菜时查名字**　[四语食材表](docs/ingredients.csv)里有 1,861 张图文卡的入口。搜 *cilantro*、고수 或 パクチー，都能找到香菜。
+- **做配方时查原料**　[拆开一包十三香](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/G73?blend=1)，看看哪几味取的是根，哪几味取的是果实。也可以查[香气分子](https://louiseboo.github.io/FlavorFlora/?lang=zh#molecules)和[原始记录](https://louiseboo.github.io/FlavorFlora/?lang=zh#pantry)。
+- **断网也能翻**　下载 [ZIP 文件夹](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora-folder.zip)，解压后打开 `index.html`。也可保存[单个 HTML 文件](https://github.com/louiseboo/FlavorFlora/releases/latest/download/FlavorFlora.html)。两个版本都含图片和字体，约 1 GB，建议用电脑下载。
 
 <details>
-<summary>收了什么？哪些资料有四种语言？</summary>
+<summary>收录范围、图片署名与使用说明</summary>
 
-从香草、香辛料和蔬菜出发，也收水果、谷豆、菌藻和部分厨房辅料，不收动物来源食材。[1,861 个图文主题](docs/folios.tsv)里，577 个标有香草或香辛料，775 个可从籽、核等看起，27 个有逐图导读。各阶段照片可能来自不同植株。一个主题可对应多份地区或加工样本，主题数、物种数和资料条数不能相加。
+以香草、香辛料和蔬菜为主，也收水果、谷豆、菌藻和部分厨房辅料。已排除动物来源食材。[1,861 张图文卡](docs/folios.tsv)中有 577 张与香草或香辛料有关。点开[全球名录](https://louiseboo.github.io/FlavorFlora/?lang=zh#atlas)可查 13 个资料库的 47,055 条记录。同一食材在不同地区、不同加工阶段可能有多份记录。
 
-1,861 个主题名称、92 张互动卡、10 篇特写和 27 条生长路线支持中英日韩。部分研究长文、图注及原始名录保留原文。四语表的部位、形态和风味标签用中文。检索词也包含相关制品，辨名请对照学名和部位。
+四种语言覆盖全部卡片名称、92 张互动卡、10 篇特写和 27 条生长路线。部分长文、原始资料和图注沿用原文。四语表的部位与风味标签保留中文。收藏和答题记录留在本机浏览器，在线和离线分开保存。查阅馆藏原页、外部文献和 [3D 标本](https://louiseboo.github.io/FlavorFlora/?lang=zh#plates/all/model)需要联网。
 
-食药物质按本版采用的中国目录 106 项选录其中 100 项，[详见选录说明](SOURCES.md#中国食药物质与调味名称)。图鉴供学习，请勿据图采食、用药或判断食品准入。使用条件及过敏原请查现行文件和产品标签。
+[食药物质选录](https://louiseboo.github.io/FlavorFlora/?lang=zh#atlas/med)收录本版所据中国目录 106 项中的 100 项。[选录依据和使用条件](SOURCES.md#中国食药物质与调味名称)可逐项核对。图鉴供学习，请勿据图采食、用药或判断食品准入。
 
-两种离线版都包含图片、字体和互动。外部文献、[3D 标本](https://louiseboo.github.io/FlavorFlora/#plates/all/model)和馆藏原页需要联网。收藏、语言偏好和答题记录保留在当前浏览器，在线与离线分开保存。
+封面、风味轮旁的食材和认叶题使用 AI 示意图，未按相同比例绘制。[香菜组图](SOURCES.md#香菜图版)为不同作者的照片，按各自的 CC BY-SA 许可使用。CT 图像来自 Dan Chitwood、Michelle Quigley 和 Margaret Frank，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 选帧、调整灰阶、缩放并转码。
 
-[餐桌上的小问题](docs/field-notes.md) · [照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [资料来源与许可](SOURCES.md)
+[照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [原图、数据与许可](SOURCES.md)
 
 </details>
 
@@ -162,12 +142,4 @@ npm run verify:languages
 
 </details>
 
----
-
-我希望同桌的大人和孩子，都能认出盘里的食物，说得出自己为什么喜欢这一口。
-
-**懂得吃，也是一种高级的审美。**
-
-[读卷首语](https://louiseboo.github.io/FlavorFlora/#letter) · [Louise Lu](https://github.com/louiseboo)
-
-点 **Star** 收藏，下次读菜谱、挑香料时翻一翻。你家乡管香菜叫什么？[留个地方叫法](https://github.com/louiseboo/FlavorFlora/issues/new?template=curiosity.md) · [纠错](https://github.com/louiseboo/FlavorFlora/issues/new?template=correction.md)
+你家那边管香菜叫什么？[告诉我一个家乡的叫法](https://github.com/louiseboo/FlavorFlora/issues/new?template=curiosity.md)，或[帮我改一处错](https://github.com/louiseboo/FlavorFlora/issues/new?template=correction.md)。想留着下次翻，点个 **Star** 就好。

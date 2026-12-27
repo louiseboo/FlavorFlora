@@ -76,10 +76,9 @@ CT 断层|CT slices|CT 단면|CT 断層像
 继续逛逛|Keep exploring|계속 둘러보기|探索を続ける
 去看食材图鉴|Explore the atlas|식재료 도감 보기|食材図鑑を見る
 回到全部|Show all|전체 보기|すべて表示
-好奇更多食材？|What else is on the table?|다른 식재료도 궁금한가요?|ほかの食材も見てみませんか？
 全球分布|Distribution|세계 분포|世界の分布
 分布地图|Distribution map|분포 지도|分布地図
-食药物质选录|China’s food and medicine list|중국 식약물질 목록|中国の食薬物質一覧
+食药物质选录|Food & medicine|중국 식약물질 목록|中国の食薬物質一覧
 作物|Crops|작물|作物
 植物|Plants|식물|植物
 营养|Nutrition|영양|栄養

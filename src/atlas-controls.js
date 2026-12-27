@@ -41,10 +41,25 @@ export function options(state) {
     ${photoMode()}
   </div>`
 }
-export function referenceBar(total) {
-  return `<div class="indexLine">
-   <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(total)} 条</small> ${icon('ArrowRight', 16)}</a>
-   <a href="#atlas/med" data-act="topic:med">食药物质选录 <small>${herbs.length} 项</small> ${icon('ArrowRight', 16)}</a>
+// The medicine shortcut and the topic link open the same records. When
+// searching, carry the term into the catalogue just like the other sources.
+const sources = [
+  ['crops', '作物'],
+  ['world', '植物'],
+  ['local', '营养'],
+  ['forms', '分类'],
+  ['additives', '辅料'],
+]
+export function referenceBar(total, query = '') {
+  const map = query ? '' : btn('exploreEarth', icon('Globe2', 16) + '分布地图')
+  const suffix = query ? '?' + new URLSearchParams({ q: query }) : ''
+  return `${query ? `<p class="referenceQuery">在全球名录继续查“${esc(query)}”</p>` : ''}
+  <div class="referenceTopics">
+    ${map}${sources.map(([key, label]) => btn('extend:' + key, label)).join('')}
+  </div>
+  <div class="indexLine">
+    <a href="#pantry" data-act="go:pantry">食材总索引 <small>${amount(total)} 条</small> ${icon('ArrowRight', 16)}</a>
+    <a href="#atlas/med${suffix}" data-act="${query ? 'extend:med' : 'topic:med'}">食药物质选录 <small>${herbs.length} 项</small> ${icon('ArrowRight', 16)}</a>
   </div>`
 }
 

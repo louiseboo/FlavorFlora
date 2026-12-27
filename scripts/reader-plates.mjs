@@ -46,7 +46,7 @@ async function typeset(css, html, title = 'FlavorFlora') {
 }
 async function frame(css, html) {
   await typeset(css, html)
-  return page.locator('main').screenshot()
+  return page.locator('main').screenshot({ animations: 'disabled' })
 }
 async function publish(name, frames, delay, quality = 89) {
   const still = 'docs/' + name + '-still.webp'
@@ -335,8 +335,136 @@ async function aroma() {
   }
 }
 
+// The chapter opener uses the same type, ingredient illustrations and Latin
+// names as the atlas. A phone gets its own crop instead of tiny captions.
+async function frontispiece() {
+  const names = new Map(read('docs/folios.tsv').trim().split('\n').map(line => {
+    const [,name,,scientific] = line.split('\t')
+    return [name, scientific]
+  }))
+  const specimens = [8, 15, 37].map(id => {
+    const [name] = entries[id - 1]
+    const scientific = names.get(name)
+    assert(scientific)
+    return `<figure><img src="/art/${id}.webp"><figcaption>${name}<i>${scientific}</i></figcaption></figure>`
+  }).join('')
+  const css = `
+    .title{width:1600px;padding:42px 59px 51px;background:#f8f6ec;color:#10382c;text-align:center}
+    .mast{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #234d3b;padding-bottom:24px}
+    .mast h1{font:500 222px/1 'Journal Roman',serif;letter-spacing:-.029em;margin-left:-9px}
+    .mast b{display:block;font:600 84px/1.12 'Flora Leaf','Journal Song',serif;letter-spacing:.11em;text-indent:.11em}
+    .mast span{font-size:40px;display:block;margin-top:17px}
+    .group{display:flex;align-items:flex-end;margin-top:32px}
+    .group figure{width:33.3333%}
+    .group img{object-fit:contain;width:340px;height:319px;margin:0 auto 21px;filter:drop-shadow(4px 10px 8px #402c121e)}
+    .group figure:last-child img{transform:scale(1.06)}
+    .group figure:first-child img{transform:scale(.91)}
+    figcaption{font-size:46px}figcaption i{color:#79562e;display:block;font-size:39px;margin-top:5px}
+    .narrow{width:936px;padding:35px 30px 36px}
+    .narrow .mast h1{font-size:139px;margin-left:-4px}
+    .narrow .mast b{font-size:65px;letter-spacing:.025em}
+    .narrow .mast span,.narrow i{display:none}
+    .narrow .group img{width:269px;height:239px;margin-bottom:17px}
+    .narrow figcaption{font-size:47px}`
+  for (const narrow of [false, true]) {
+    const image = await frame(css, `<main class="title ${narrow ? 'narrow' : ''}">
+      <div class="mast"><h1>FlavorFlora</h1><div><b>食趣园</b><span>餐桌上的植物图鉴</span></div></div>
+      <div class="group">${specimens}</div></main>`)
+    await sharp(image).webp({ quality: 94 }).toFile('docs/pepper' + (narrow ? '-small' : '') + '.webp')
+  }
+}
+
+// Print the live dial, including its selected sector. Read examples from
+// the same reference table as the interactive wheel; never re-key labels.
+async function tasting() {
+  const { createServer } = await import('vite')
+  const vite = await createServer({ server: { middlewareMode: true, watch: null, hmr: false }, appType: 'custom',
+    optimizeDeps: { noDiscovery: true } })
+  try {
+    const { families } = await vite.ssrLoadModule('/src/wheel.js')
+    const { references } = await vite.ssrLoadModule('/src/wheel-guide.js')
+    const { wheelButtons } = await vite.ssrLoadModule('/src/wheel-dial.js')
+    const css = `${read('src/style.css')}${read('src/wheel.css')}
+      .taste *{animation:none!important;transition:none!important}
+      main.taste{display:flex;align-items:center;justify-content:space-between;background:var(--paper);width:1600px;padding:28px 61px 28px 30px}
+      .taste .roulette{width:873px;flex-shrink:0}
+      .taste aside{width:594px;display:block;text-align:left}
+      .taste h2{display:flex;gap:32px;align-items:baseline;font:590 84px/1.18 var(--display);margin:0 0 19px;padding:0 0 31px;border-bottom:2px solid var(--ink)}
+      .taste h2 i{color:var(--brass);font-size:59px}
+      .taste figure{display:flex;align-items:center;gap:49px;padding:12px 16px;height:207px}
+      .taste figure img{width:183px;height:179px;object-fit:contain;filter:drop-shadow(4px 9px 6px #402c1218)}
+      .taste figure+figure{border-top:2px solid var(--line)}
+      .taste figcaption{font:560 51px/1.26 var(--display)}
+      .taste figcaption i{display:block;font-size:41px;color:var(--muted)}
+      .taste.narrow{display:block;width:936px;padding:24px 24px 34px}
+      .narrow .roulette{width:100%}
+      .narrow .sector{font-size:3.8cqw}.narrow .descriptor,.narrow .rimLabel{font-size:3.23cqw}
+      .narrow .spin span{font-size:3.28cqw}
+      .narrow aside{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+      .narrow h2{grid-column:1/-1;justify-content:center;padding:0 0 18px;font-size:59px;margin:10px 24px}
+      .narrow h2 i{font-size:50px}
+      .narrow figure{padding:0;gap:0;flex-direction:column;height:auto}
+      .narrow figure+figure{border:0}
+      .narrow figure img{height:164px}
+      .narrow figcaption{font-size:42px;text-align:center}
+      .narrow figcaption i{font-size:36px}`
+    for (const narrow of [false, true]) {
+      const frames = []
+      for (const [tag, en] of [['柑橘','Citrus'], ['木香','Woody'], ['坚果','Nutty']]) {
+        const family = families.findIndex(group => group[3].includes(tag))
+        const selection = { family, tag }
+        const chart = wheelButtons(families, selection, narrow)
+        const samples = references[tag].map(id => {
+          const [name, english] = entries[id - 1]
+          return `<figure><img src="/art/${id}.webp"><figcaption>${name}<i>${english}</i></figcaption></figure>`
+        }).join('')
+        frames.push(await frame(css, `<main class="taste ${narrow ? 'narrow' : ''}">${chart}
+          <aside><h2>${tag}<i>${en}</i></h2>${samples}</aside></main>`))
+      }
+      await publish('taste' + (narrow ? '-small' : ''), frames, [4600, 3900, 3900], 89)
+    }
+  } finally {
+    await vite.close()
+  }
+}
+
+
+// A full-width apple on phones makes the two adjacent seeds visible.
+// Print the archive's actual slice position, not a frame counter.
+async function appleScan() {
+  const scan = JSON.parse(read('public/data/scan-K198.json'))
+  assert.equal(scan.doi, '10.5281/zenodo.15684909')
+  const { images, positions } = scan.axes[0]
+  const selected = [735, 794, 853, 911, 970, 911, 853, 794, 735, 676, 617, 559, 617, 676]
+  const css = `.apple{width:632px;background:#070b0a;color:#f8f4e4;padding:12px 40px 31px}
+    .apple img{width:520px;height:504px;object-fit:contain;margin:auto;mix-blend-mode:screen}
+    .rule,.caption{display:flex;align-items:center;justify-content:space-between}
+    .rule{height:20px;margin:2px 0 22px}
+    .rule b{width:2px;height:8px;background:#8b8369}
+    .rule b:nth-child(5n+1){height:15px}
+    .rule b.active{height:20px;width:4px;background:#ffe198}
+    .caption{font:500 35px/1.15 'Flora Sans',sans-serif}
+    .caption i{font-size:38px;color:#dbcca4}
+    .caption span{font:550 37px/1 'Flora Leaf','Journal Song',serif}`
+  const cache = new Map()
+  for (const n of new Set(selected)) {
+    const index = positions.indexOf(n)
+    assert(index >= 0)
+    const ticks = positions.map(p => p === n ? '<b class="active"></b>' : '<b></b>').join('')
+    cache.set(n, await frame(css, `<main class="apple">
+      <img src="data:image/webp;base64,${images[index]}">
+      <div class="rule">${ticks}</div><div class="caption"><span>苹果 <i>Apple</i></span><i>${index+1} / ${positions.length}</i> Y · ${String(n).padStart(4, '0')}</div></main>`))
+  }
+  await publish('sections-small', selected.map(n => cache.get(n)),
+    selected.map((n, i) => i < 2 ? 1350 : n === 735 || n === 794 ? 560 : 255), 82)
+}
+
+
 const all = process.argv.length === 2
 try {
+  if (all || process.argv.includes('apple')) await appleScan()
+  if (all || process.argv.includes('pepper')) await frontispiece()
+  if (all || process.argv.includes('taste')) await tasting()
   if (all || process.argv.includes('cover')) {
     await cover(false)
     await cover(true)

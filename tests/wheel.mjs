@@ -99,4 +99,25 @@ export async function checkIndexSpacing(page) {
   assert(gap >= 0 && gap <= 10, 'Unexpected gap before footer: ' + gap)
   assert.equal(positions.length, 2)
   assert.equal(positions[0], positions[1])
+
+  // Measure the entire strip, including the space above it. Checking only
+  // the final two links missed a second, much taller block of shortcuts.
+  const strip = await page.locator('#referenceBar').evaluate(bar => {
+    const [first, last] = [...bar.querySelectorAll('a')].map(a => a.getBoundingClientRect())
+    const box = bar.getBoundingClientRect()
+    return {
+      wide: innerWidth >= 1024,
+      height: box.height,
+      before: box.top - document.querySelector('#list').getBoundingClientRect().bottom,
+      between: last.left - first.right,
+      actions: [...bar.querySelectorAll('[data-act]')].map(el => el.dataset.act),
+    }
+  })
+  assert(strip.height <= (strip.wide ? 60 : 96), 'Tall index strip: ' + strip.height)
+  assert(strip.before >= 0 && strip.before <= 32, 'Gap before index: ' + strip.before)
+  assert(strip.between > 0 && strip.between <= 40, 'Index links separated: ' + strip.between)
+  assert.deepEqual(strip.actions, [
+    'exploreEarth', 'extend:crops', 'extend:world', 'extend:local', 'extend:forms',
+    'extend:additives', 'go:pantry', 'topic:med',
+  ])
 }
