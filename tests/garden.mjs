@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
 import { preview } from 'vite'
+import { picturePath } from '../src/picture-path.js'
 import { stories } from '../src/stories.js'
 import { stops } from '../src/garden-stops.js'
 import { fieldNotes } from '../src/field-notes.js'
@@ -86,8 +87,23 @@ async function run(lang, width, offline = false) {
     await visible('.hero[data-issue="' + id + '"][data-stop="' + n + '"] .coverPhoto')
     const current = await find('.hero').evaluate(async (root) => {
       const img = root.querySelector('.coverPhoto img')
-      await img.decode()
+      const initial = img.src
+      try {
+        await img.decode()
+      } catch (err) {
+        // decode() rejects when a successful full-size swap interrupts the
+        // preview. Only that exact transition may have a second decode.
+        if (
+          err.name !== 'EncodingError' ||
+          !initial.startsWith('data:image/webp;') ||
+          img.src.startsWith('data:')
+        )
+          throw err
+        await img.decode()
+      }
+      if (!img.complete || !img.naturalWidth || !img.isConnected) throw Error('Missing visible cover')
       return {
+        url: img.src.startsWith('data:') ? null : img.getAttribute('src'),
         pictures: root.querySelectorAll('img').length,
         act: img.closest('button').dataset.act,
         caption: root.querySelector('.deck').textContent.trim(),
@@ -104,11 +120,16 @@ async function run(lang, width, offline = false) {
     if (n) {
       const [photo, caption] = stops[id][n - 1]
       assert.ok(current.act.endsWith(':' + photo), current.act)
+      if (current.url) assert.equal(current.url, './' + picturePath(photo))
       const actual = words.get(caption)[['zh', 'en', 'ko', 'ja'].indexOf(lang)]
       assert.equal(current.caption, actual, label + ' ' + id + ' ' + n + ' ' + current.caption)
       assert.equal(current.alt, actual)
       visits++
-    } else assert.equal(current.act, 'print:0')
+    } else {
+      assert.equal(current.act, 'print:0')
+      if (current.url)
+        assert.equal(current.url, './journal/' + stories.find((s) => s.id === id).shots[0] + '.webp')
+    }
     await fit(id + '/' + n)
   }
   const openPhoto = async (sel, photo) => {
