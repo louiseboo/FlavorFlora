@@ -1,6 +1,6 @@
 import { dialLabel } from './dial-labels'
 import { icon, read, save } from '../ui'
-import { locales } from './catalog'
+import { locales, lookup } from './catalog'
 import { translate, growthHabit } from './messages'
 
 const languages = {
@@ -60,6 +60,9 @@ function localize(node, attr) {
   let next = code === 'zh' ? source
     : !attr && element.hasAttribute('data-habit') ? growthHabit(context, code)
       : translate(context, code)
+  // Use the short caption under the cover only. Full names stay in the index.
+  if (code !== 'zh' && !attr && element.hasAttribute('data-plate-name'))
+    next = lookup('图版·' + source, code) || next
   if (!attr && element.hasAttribute('data-engraved')) next = dialLabel(element, source, code, next)
   if (alternate && code !== 'zh') {
     const heading = element.parentElement.querySelector('strong[data-alt-text]')

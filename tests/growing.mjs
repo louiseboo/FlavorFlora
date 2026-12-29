@@ -55,6 +55,8 @@ try {
     assert.ok(sequences[key], article.title)
     const tour=tours[article.id]
     assert.equal(tour.length,3)
+    const names = [article.coverLabel, ...tour.map(([, , label]) => label)]
+    assert.ok(names.every(Boolean) && new Set(names).size === 4, article.title)
     assert.equal(new Set(['p'+article.shots[0], ...tour.map(([id]) => id)]).size, 4)
     for (const [id, caption] of tour) {
       assert.ok(caption && credits[id] && book[key].photos.some(row=>row[0]===id),key+'/'+id)
@@ -67,6 +69,12 @@ try {
     assert.doesNotMatch(screen, /class="seedmark"|从一粒种子开始/)
     assert.equal((screen.match(/<img /g) || []).length, 1)
     assert.ok(screen.includes('<h1>' + article.title + '</h1>'))
+    assert.ok(screen.includes(volume.get(key).family))
+    assert.doesNotMatch(screen, /promenade\.webp|gardenArt|millSails|游园|温室|工坊/)
+    for (const [i, name] of names.entries()) {
+      assert.ok(screen.includes('data-act="gardenStop:' + i + '"'))
+      assert.ok(screen.includes('data-plate-name>' + name + '</span>'))
+    }
     assert.ok(screen.includes('#plant/' + key + '/'))
     assert.doesNotMatch(screen, /摄影|basketPhoto|contactStrip|Nº/)
   }

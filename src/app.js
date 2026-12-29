@@ -1157,7 +1157,7 @@ window.addEventListener('keydown',e=>{
  if(page==='home'&&e.target.closest?.('.gardenScene,.openingPhoto')&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault()
   const hero=$('.hero'),n=(Number(hero.dataset.stop)+(e.key==='ArrowRight'?1:3))%4
-  if(e.target.closest('.gardenScene'))hero.querySelector(n?'[data-act="gardenStop:'+n+'"]':'.tourPlay').focus({preventScroll:true})
+  if(e.target.closest('.gardenScene'))hero.querySelector('[data-act="gardenStop:'+n+'"]').focus({preventScroll:true})
   visit(hero,n,frontMatter())
   return
  }

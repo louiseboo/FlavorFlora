@@ -12,7 +12,11 @@ import { fieldNotes } from '../src/field-notes.js'
 const read = (path) => fs.readFileSync(path, 'utf8')
 const credits = JSON.parse(read('public/data/plateCredits.json'))
 const words = new Map(
-  read('src/i18n/garden.txt')
+  fs
+    .readdirSync('src/i18n')
+    .filter((name) => name.endsWith('.txt'))
+    .map((name) => read('src/i18n/' + name))
+    .join('\n')
     .trim()
     .split(/\r?\n/)
     .map((line) => line.split('|'))
@@ -109,13 +113,32 @@ async function run(lang, width, offline = false) {
         caption: root.querySelector('.deck').textContent.trim(),
         alt: img.alt,
         pressed: [...root.querySelectorAll('.gardenStop[aria-pressed=true]')].map((el) => el.dataset.act),
-        returning: !root.querySelector('.tourHome').hidden,
+        returning: root.querySelector('.tourHome').getAttribute('aria-pressed') === 'false',
+        active: [...root.querySelectorAll('.plateNames [aria-pressed=true]')].map((el) => el.dataset.act),
+        labels: [...root.querySelectorAll('.plateNames button')].map((el) => el.textContent.trim()),
+        photograph: root.querySelector('.coverPhoto').getBoundingClientRect().bottom,
+        controls: root.querySelector('.gardenScene').getBoundingClientRect().top,
+        play: root.querySelector('.tourPlay').getBoundingClientRect().left,
+        last: root.querySelector('.plateNames button:last-child').getBoundingClientRect().right,
         busy: root.querySelector('.openingPhoto').hasAttribute('aria-busy'),
       }
     })
     assert.equal(current.pictures, 1)
     assert.equal(current.busy, false)
     assert.equal(current.returning, n > 0)
+    assert.deepEqual(current.active, ['gardenStop:' + n])
+    assert.equal(new Set(current.labels).size, 4)
+    assert.ok(current.controls >= current.photograph - 1, 'Controls must not cover the photograph')
+    assert.ok(current.last <= current.play, label + ' · caption overlaps play')
+    const names = [stories.find((s) => s.id === id).coverLabel, ...stops[id].map(([, , name]) => name)]
+    const column = ['zh', 'en', 'ko', 'ja'].indexOf(lang)
+    assert.deepEqual(
+      current.labels,
+      names.map((name) => {
+        if (!column) return name
+        return (words.get('图版·' + name) || words.get(name))[column]
+      }),
+    )
     assert.deepEqual(current.pressed, n ? ['gardenStop:' + n] : [])
     if (n) {
       const [photo, caption] = stops[id][n - 1]
@@ -147,14 +170,14 @@ async function run(lang, width, offline = false) {
     await page.goto(root + '?lang=' + lang + '#cover/37', { waitUntil: 'domcontentloaded', timeout: 120_000 })
     await visible('.tourPlay')
     assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : lang)
-    const motion = await find('.millSails').evaluate((e) => getComputedStyle(e).animationName)
-    assert.equal(motion === 'none', reduced, label + ' motion')
-    await find('.gardenArt image').evaluate(async (tag) => {
-      const img = new Image()
-      img.src = tag.getAttribute('href')
-      await img.decode()
-      if (!img.naturalWidth) throw Error('The illustration is missing')
-    })
+    assert.equal(await find('.gardenArt, .millSails, .gardenSteam, .gardenFlight').count(), 0)
+    assert.equal(await find('.plateNames button').count(), 4)
+    assert.equal(await find('.plateNames [aria-pressed=true]').getAttribute('data-act'), 'gardenStop:0')
+    const progress = () =>
+      find('.plateNames [aria-pressed="true"] span').evaluate(
+        (el) => getComputedStyle(el, '::after').animationName,
+      )
+    assert.equal(await progress(), 'none')
     for (const { id } of stories) {
       if (id !== 37) await route('cover/' + id)
       await checked(id, 0)
@@ -178,13 +201,20 @@ async function run(lang, width, offline = false) {
     await find('.gardenStop').nth(1).focus()
     await page.keyboard.press('ArrowLeft')
     await checked(73, 1)
+    await page.keyboard.press('ArrowLeft')
+    await checked(73, 0)
+    assert.equal(await find('.tourHome:focus').count(), 1)
+    await page.keyboard.press('ArrowLeft')
+    await checked(73, 3)
     await action('gardenStop:0')
     await checked(73, 0)
     await click('.tourPlay')
     await checked(73, 1)
     assert.ok(await find('.hero.isPlaying').count())
+    assert.equal(await progress(), reduced ? 'none' : 'reading')
     await click('.tourPlay')
     assert.equal(await find('.hero.isPlaying').count(), 0)
+    assert.equal(await progress(), 'none')
     await click('.tourPlay')
     await checked(73, 2)
     if (!reduced) {
@@ -259,8 +289,8 @@ async function run(lang, width, offline = false) {
     await context.close()
   }
 }
-// A slow first visit used to leave the moving sails floating on bare paper.
-// Hold back the script and all photographs separately to test both layers.
+// A slow visit must open on the same masthead, never a second illustration.
+// Hold the app and then every full photograph back independently.
 async function slowOpening() {
   const page = await browser.newPage({ viewport: { width: 375, height: 804 }, reducedMotion: 'reduce' })
   let loadScript, loadImages
@@ -281,17 +311,22 @@ async function slowOpening() {
     })
     await page.goto(url + '?lang=en#cover/37', { waitUntil: 'commit' })
     await page.locator('.bookOpening').waitFor({ timeout: 4000 })
-    const artwork = await page
-      .locator('.bookOpening')
-      .evaluate((el) => getComputedStyle(el, '::after').backgroundImage)
-    assert.match(artwork, /^url\("data:image\/webp;base64,/)
+    const opening = page.locator('.bookOpening')
+    const first = await opening.locator('.wordmark').evaluate(async (el) => {
+      await document.fonts.ready
+      return [el.textContent, getComputedStyle(el).fontFamily, el.getBoundingClientRect().width]
+    })
+    assert.equal(first[0], 'FlavorFlora')
+    assert.equal(await opening.locator('img,svg').count(), 0)
+    assert.equal(await opening.evaluate((el) => getComputedStyle(el, '::after').backgroundImage), 'none')
+    assert.ok(!(await page.evaluate(() => document.documentElement.innerHTML.includes('promenade.webp'))))
     loadScript()
-    await page.locator('.gardenArt').waitFor()
+    await page.locator('.plateNames').waitFor()
     assert.equal(await page.locator('.bookOpening').count(), 0)
-    assert.equal(
-      await page.locator('.gardenArt').evaluate((el) => getComputedStyle(el).backgroundImage),
-      artwork,
-    )
+    const live = await page
+      .locator('.hero .wordmark')
+      .evaluate((el) => [el.textContent, getComputedStyle(el).fontFamily, el.getBoundingClientRect().width])
+    assert.deepEqual(live, first)
     const img = page.locator('.coverPhoto img')
     await img.evaluate((el) => el.decode())
     assert.ok(await img.evaluate((el) => el.src.startsWith('data:image/webp;') && el.naturalWidth > 0))
@@ -312,7 +347,9 @@ async function slowOpening() {
     )
     assert.match(await img.getAttribute('src'), /photos\/37-g3.webp$/)
     assert.equal(await page.locator('.hero').getAttribute('data-stop'), '1')
-    console.log('OK · slow opening, art and 4 requested views before full downloads, no stale completion')
+    console.log(
+      'OK · slow opening, matching mastheads and 4 requested views before full downloads, no stale completion',
+    )
   } finally {
     loadScript()
     loadImages()

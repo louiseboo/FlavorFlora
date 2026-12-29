@@ -59,7 +59,7 @@ The MIT license covers original software and developer documentation. Data, edit
 
 [图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,222 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。截至 2026 年 12 月 28 日，30,027 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,844 条预览有柔光设置。各条记录的核对日期保留在导出表中。
 
-[温室、工坊与厨房](docs/garden.md)是为首页创作的导览插画。园景使用图像生成工具，风车叶片、蝴蝶和炊烟用 SVG 绘制。食材图版与插图分别署名。[图版索引](docs/garden-audit.tsv)列出本次核对的原图、署名、许可和本地尺寸。
+封面每篇有四幅食材照片。点开照片可查原图、署名和许可。[图文校勘](docs/garden.md)保留了旧版导览插画的创作说明。[原图核对表](docs/garden-audit.tsv)列出核对过的图像与尺寸。
 
 爱丁堡皇家植物园的 584 条馆藏图像收录时标为 CC BY-SA 2.5。[园方说明](https://www.rbge.org.uk/science-and-conservation/preserved-collections/herbarium/using-the-herbarium/digitisation/)与核对时的 GBIF 馆藏记录标为 CC0 1.0。索引同时列出收录时和本次核对的标注。转载时请以原图页的具体条款为准。
 

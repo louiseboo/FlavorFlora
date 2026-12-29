@@ -1,8 +1,8 @@
-# 温室、工坊与厨房
+# 一株香菜，四幅照片
 
-[推开温室的门](https://louiseboo.github.io/FlavorFlora/?lang=zh#cover/1)时，是一把香菜。走进工坊，掌心多了几颗有棱的小圆球。花谢以后，香菜结的果就长这样。压开一颗，在[放大镜](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed)下看，两半各裹着一粒种子。
+[花序、鲜叶、芫荽籽、芫荽粉](https://louiseboo.github.io/FlavorFlora/?lang=zh#cover/1)。前两幅容易在菜地里找到，后两幅常在香料架上挨着放。点「芫荽籽」，先看果皮上的棱。再去[放大镜下](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed)找那条接缝。沿着它分开，两半各裹着一粒种子。
 
-三处园景都能点。想慢慢看，停在一张图上，选「原图」读摄影者的说明。也可以按「游园」，一路看到厨房。手指左右滑动能翻页。打开放大镜后，拖动或用方向键看细节，按 Esc 收起。
+照片下方的名字可以直接点，左右滑动也能翻页。点播放键，四幅照片会按顺序切换。点开照片可以查看完整画面、署名和许可。生长图谱里还可以拖动放大镜，或用方向键移动，按 Esc 收起。
 
 ## 有几幅图，得换个读法
 
@@ -24,9 +24,9 @@
 - [图像索引](https://louiseboo.github.io/FlavorFlora/photographs.html)中的 37,222 条记录包括缩略图、切片和示意图。程序核对可读性、像素尺寸、柔光设置和生长图版链接。其余图像的物种、部位和文字仍有待逐项复核。
 - [图版阅读资料](../src/field-notes.js)收录各主题的出处。相关分子用来理解该形态的常见成分，不表示对照片中的样品做过检测。对照两味食材时还要考虑含量、配比和加工。可参阅 [FlavorDB2 使用说明](https://cosylab.iiitd.edu.in/flavordb2/how_to_use)和[玉朴食研的椒麻笔记](https://mendiet.cn/xiangliao/jiaoma)。
 
-## 园景插画
+## 旧版插画存档
 
-游览动线受到 [S&B 香草香料博物馆](https://www.sbfoods-worldwide.com/museum/farm/)的启发。三座建筑与花园使用 OpenAI 图像生成工具单独绘制，作为[导览底图](../public/art/promenade.webp)。[风车、蝴蝶和炊烟](../src/garden-scene.js)分别用 SVG 绘制。园景只用于导航，食材观察取自各自署名的照片或文献图版。
+v1.33.0 的园景受 [S&B 香草香料博物馆](https://www.sbfoods-worldwide.com/museum/farm/)启发。[园景插图](../public/art/promenade.webp)使用 OpenAI 图像生成工具绘制，[风车、蝴蝶和炊烟](https://github.com/louiseboo/FlavorFlora/blob/v1.33.0/src/garden-scene.js)用 SVG 绘制。自 v1.33.1 起，封面直接用食材照片和图注翻页，插图仅留作存档。
 
 <details>
 <summary>查看园景插画的原始提示词</summary>

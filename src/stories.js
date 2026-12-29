@@ -2,6 +2,7 @@
 export const stories = [
   {
     id: 37,
+    coverLabel: "鲜果",
     title: "柠檬皮",
     place: "Siracusa, Sicilia",
     lead: ["拌沙拉挤了半只柠檬。", "最香的那一层，还在案板上。"],
@@ -27,6 +28,7 @@ export const stories = [
   },
   {
     id: 1,
+    coverLabel: "花序",
     title: "香菜",
     place: "Coriandrum sativum",
     lead: ["有人会把香菜一根根挑走，", "却喜欢咖喱里的芫荽籽。"],
@@ -52,6 +54,7 @@ export const stories = [
   },
   {
     id: 2,
+    coverLabel: "红椒",
     title: "辣椒",
     place: "Capsicum annuum",
     lead: ["切开一只红辣椒，", "最辣的地方藏在哪里？"],
@@ -77,6 +80,7 @@ export const stories = [
   },
   {
     id: 18,
+    coverLabel: "花朵",
     title: "绿豆蔻",
     place: "Elettaria cardamomum",
     lead: ["一颗浅绿的小果子，", "从印度茶杯走进北欧面包。"],
@@ -102,6 +106,7 @@ export const stories = [
   },
   {
     id: 20,
+    coverLabel: "裂果",
     title: "肉豆蔻",
     place: "Myristica fragrans",
     lead: ["一颗果子从中间裂开，", "香料铺多了两样东西。"],
@@ -127,6 +132,7 @@ export const stories = [
   },
   {
     id: 38,
+    coverLabel: "果面",
     title: "草莓",
     place: "Fragaria × ananassa",
     lead: ["一口咬下半颗草莓，", "你吃下了多少个果实？"],
@@ -152,6 +158,7 @@ export const stories = [
   },
   {
     id: 39,
+    coverLabel: "花簇",
     title: "可可",
     place: "Theobroma cacao",
     lead: ["巧克力的故事，", "始于老树干上的一朵小花。"],
@@ -177,6 +184,7 @@ export const stories = [
   },
   {
     id: 40,
+    coverLabel: "烘焙豆",
     title: "咖啡豆",
     place: "Coffea arabica",
     lead: ["一颗果子里住着两颗豆。", "它们的平面原先贴在一起。"],
@@ -202,6 +210,7 @@ export const stories = [
   },
   {
     id: 54,
+    coverLabel: "采花",
     title: "西红花",
     place: "Crocus sativus",
     lead: ["一片紫色的田，", "收成是一根根细细的红丝。"],
@@ -227,6 +236,7 @@ export const stories = [
   },
   {
     id: 73,
+    coverLabel: "新梢",
     title: "茶树",
     place: "Camellia sinensis",
     lead: ["同一片嫩叶，", "怎样做成绿茶或红茶？"],

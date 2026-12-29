@@ -21,7 +21,7 @@ if(!desktop || !process.argv.includes('--reuse-dist')){
  await photoDirectory()
 }
 // Keep the legacy artwork in the source archive, outside both published editions.
-for(const id of [89,90,91,92,'garden'])fs.rmSync('dist/art/'+id+'.webp',{force:true})
+for(const id of [89,90,91,92,'garden','promenade'])fs.rmSync('dist/art/'+id+'.webp',{force:true})
 fs.writeFileSync('dist/data/food-medicine-cn.csv',medicineCSV(JSON.parse(fs.readFileSync('src/regulations.json','utf8'))))
 const read=p=>fs.readFileSync('dist/'+p,'utf8')
 const file=ext=>{

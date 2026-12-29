@@ -1,5 +1,5 @@
 import { coverSource } from './cover-preview'
-import { gardenScene, tourControls } from './garden-scene'
+import { tourControls } from './garden-scene'
 import { printAttrs } from './print'
 import { inlineRail } from './growing'
 import { volume, folioFromPlate } from './folios'
@@ -109,14 +109,13 @@ export function cover() {
       <div class="masthead">${wordmark}</div>
     </div>
     <div class="coverSpread">
-      <figure class="openingPhoto">${opening.photo}${tourControls()}</figure>
+      <figure class="openingPhoto">${opening.photo}${tourControls(issue)}</figure>
       <div class="coverCopy">
-        <div class="coverTopic">
+        <div class="coverTopic leafTitle">
           <h1>${esc(issue.title)}</h1>
-          <i lang="la">${esc(subject.sci)}</i>
+          <p><i lang="la">${esc(subject.sci)}</i>${esc(subject.family)}</p>
         </div>
         <p class="deck" aria-live="polite" aria-atomic="true">${opening.lead}</p>
-        ${gardenScene()}
         <div class="coverLinks">
           ${btn("go:journal", "读故事 " + icon("MoveRight", 23), "readFeature", "读故事 · " + issue.title)}
           ${inlineRail(issue.id)}

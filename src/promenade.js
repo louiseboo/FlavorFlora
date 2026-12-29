@@ -3,7 +3,7 @@ import { printAttrs } from './print'
 import { btn, esc, toast } from './ui'
 import { coverSource, upgradeCover } from './cover-preview'
 import { stops } from './garden-stops'
-import { tourLabel } from './garden-scene'
+import { playButton, updatePlay } from './garden-scene'
 
 // A guided reading is opt-in. Manual navigation, backgrounding the tab,
 // scrolling past the plate and opening a detail all give control back.
@@ -17,24 +17,18 @@ const redraw = () => {
   if (hero) {
     const at = Number(hero.dataset.stop)
     hero.classList.toggle('isPlaying', playing)
-    hero.querySelector('.tourPlay').innerHTML = tourLabel(state(at, 3))
+    updatePlay(hero.querySelector('.tourPlay'), state(at, 3))
   }
   const film = document.querySelector('.plantFilm')
   if (film) {
     const mode = state(+film.dataset.at, +film.dataset.last)
-    const label = filmLabels[mode]
-    film.innerHTML = tourLabel(mode, label)
-    film.setAttribute('aria-label', label)
-    film.title = label
+    updatePlay(film, mode)
     film.closest('.growingSheet').classList.toggle('isPlaying', playing)
   }
 }
 const state = (at, last) => (playing ? 'pause' : !at ? 'play' : at === last ? 'again' : 'resume')
-const filmLabels = { play: '连续看图', pause: '暂停', resume: '接着看图', again: '再看一遍' }
 export function filmButton(at, last) {
-  const mode = state(at, last)
-  const label = filmLabels[mode]
-  return `<button type="button" class="plantFilm" data-act="plantPlay" data-at="${at}" data-last="${last}" aria-label="${label}" title="${label}">${tourLabel(mode, label)}</button>`
+  return playButton(state(at, last), { at, last })
 }
 
 export function pauseTour() {
@@ -78,10 +72,10 @@ function arrive(node, direction = 1) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !node?.animate) return
   node.animate(
     [
-      { opacity: 0.28, transform: 'translateX(' + direction * 10 + 'px)' },
+      { opacity: 0.62, transform: 'translateX(' + direction * 5 + 'px)' },
       { opacity: 1, transform: 'none' },
     ],
-    { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' },
+    { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)' },
   )
 }
 
@@ -130,21 +124,16 @@ export async function visit(hero, at, original, automatic = false) {
   }
   if (request !== sequence || !hero.isConnected) return
   const old = hero.querySelector('.coverPhoto')
-  const home = hero.querySelector('.tourHome')
   const focus = old.matches(':focus')
-  if (!at && home.matches(':focus')) hero.querySelector('.tourPlay').focus({ preventScroll: true })
-  home.hidden = !at
   old.replaceWith(replacement)
   upgradeCover(image)
   if (focus) replacement.focus({ preventScroll: true })
   hero.dataset.stop = at
   const deck = hero.querySelector('.deck')
   deck.innerHTML = at ? esc(caption) : original.lead
-  hero.querySelectorAll('.gardenStop').forEach((el, i) => el.setAttribute('aria-pressed', i + 1 === at))
-  hero.querySelectorAll('.tourProgress i').forEach((el, i) => {
-    el.classList.toggle('visited', i < at)
-    el.classList.toggle('here', i + 1 === at)
-  })
+  for (const label of hero.querySelectorAll('.plateNames button')) {
+    label.setAttribute('aria-pressed', label.dataset.act === 'gardenStop:' + at)
+  }
   arrive(image, at < previous ? -1 : 1)
   arrive(deck, at < previous ? -1 : 1)
   if (at === page.length) pauseTour()

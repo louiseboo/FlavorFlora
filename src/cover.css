@@ -22,17 +22,31 @@
 }
 .coverSpread {
   display: grid;
-  grid-template-columns: 58fr 36fr;
-  align-items: center;
-  gap: 6%;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: var(--bookgap);
 }
-.openingPhoto,
-.coverCopy {
-  min-width: 0;
-}
-.coverPhoto {
-  width: 100%;
-  aspect-ratio: 1.88;
+.openingPhoto, .coverCopy { min-width: 0; container-type: inline-size }
+@media (min-width:701px) {
+  .openingPhoto {
+    display: grid;
+    grid-template-rows: minmax(clamp(288px, 28vw, 470px), 1fr) auto;
+  }
+  .openingPhoto .coverPhoto img { position: absolute; inset: 0 }
+  .coverCopy {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(10px, 1.15vw, 20px);
+  }
+  .coverTopic {
+    margin-top: auto;
+    border: none;
+    padding-bottom: 0;
+  }
+  .coverLinks {
+    margin-top: auto;
+    min-height: 48px;
+  }
 }
 .coverPhoto img {
   object-position: var(--focal,50% 52%);
@@ -42,18 +56,14 @@
   font: 610 clamp(48px,5vw,86px)/1.2 var(--display);
   letter-spacing: .02em;
 }
-.coverTopic i[lang='la'] {
-  display: block;
-  color: var(--muted);
-  font-size: clamp(20px,1.62vw,28px);
-  line-height: 1.32;
-  overflow-wrap: anywhere;
-}
 .coverCopy .deck {
   color: var(--ink);
-  font: 490 clamp(18px,1.6vw,27px)/1.7 var(--display);
-  margin: clamp(16px,1.8vw,35px) 0 clamp(20px,2vw,38px);
+  font: 480 clamp(19px, 1.73vw, 28px)/1.68 var(--display);
+  margin: clamp(15px, 1.95vw, 32px) 0 clamp(14px, 1.3vw, 24px);
+  min-height: 3.36em;
+  text-wrap: pretty;
 }
+.hero:not([data-stop='0']) .deck { text-wrap: balance }
 .coverLinks,
 .coverLinks :is(button, a) {
   display: flex;
@@ -71,23 +81,14 @@
   font: 500 1em/1.4 var(--sans);
 }
 .coverLinks .readFeature {
-  position: relative;
   font-weight: 570;
   gap: .8em;
-}
-.coverLinks .readFeature::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1px;
-  height: 1px;
-  background: currentColor;
 }
 .coverLinks .seedIntro {
   color: var(--green);
 }
 .coverLinks .swapCover {
+  margin-left: auto;
   color: var(--muted);
   gap: .36em;
 }
@@ -98,8 +99,8 @@
   margin-top: 36px;
 }
 .hero + .explore {
-  margin-top: clamp(26px,3.3vw,54px);
-  padding-top: clamp(22px,2.2vw,40px);
+  margin-top: clamp(16px,1.48vw,26px);
+  padding-top: clamp(18px,1.78vw,34px);
 }
 #options {
   border-top: none;
@@ -188,15 +189,14 @@
 @media (max-width: 1150px) {
   .identity {gap: 10px}
   .identity .letterLink {margin-left: 0}
-  .coverSpread {grid-template-columns: 55fr 40fr;gap:5%}
-  .coverPhoto {aspect-ratio:1.55}
   .coverLinks {gap:20px}
   .coverCopy .deck {margin: 16px 0}
 }
+@media (max-width: 1080px) {
+  .coverSpread {grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap:3.2vw}
+}
 @media (max-width: 970px) {
   .identity .masthead {width:105px}
-  .coverSpread {grid-template-columns: 52fr 43fr;gap:5%}
-  .coverPhoto {aspect-ratio:1.35}
   .coverLinks {gap:15px}
   .coverTopic h1 {font-size:44px}
   .coverCopy .deck {margin:13px 0}
@@ -211,7 +211,6 @@
   .compactModes .textbutton {font-size:13px}
   .coverLinks {font-size:13px;gap:13px}
   .coverLinks .readFeature {gap:6px}
-  .coverPhoto {aspect-ratio:1.2}
 }
 @media (max-width:700px) {
   .identity {gap:9px}
@@ -220,13 +219,12 @@
   .folioMast {width:100%;padding:2px 0 12px}
   .coverSpread {grid-template-columns:1fr;gap:0}
   .coverPhoto {aspect-ratio:1.85}
-  .coverCopy {padding-top:17px}
-  .coverTopic {display:flex;align-items:baseline;column-gap:13px;flex-wrap:wrap}
+  .coverCopy {padding-top:9px}
+  .coverTopic {border: none;padding:0;column-gap:13px;row-gap:4px}
   .coverTopic h1 {font-size:clamp(32px,8.6vw,44px);margin-bottom:0}
   .coverTopic i[lang='la'] {font-size:clamp(18px,4.85vw,22px)}
-  .coverCopy .deck {font-size:clamp(18px,4.55vw,22px);line-height:1.5;margin:12px 0}
+  .coverCopy .deck {font-size:clamp(18px,4.55vw,22px);line-height:1.5;min-height:3em;margin:12px 0}
   .coverLinks {font-size:14px;gap:25px}
-  .coverLinks .swapCover {margin-left:auto}
   .coverLinks :is(button, a) {min-height:38px}
   .hero+.explore {margin-top:22px;padding-top:19px}
   #options {margin:10px 0 17px}

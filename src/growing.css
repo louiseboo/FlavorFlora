@@ -188,8 +188,11 @@
   margin: 0 0 18px;
   font-size: 16px;
 }
-.growingSheet {
+.growingSheet,
+.hero[data-issue] {
   --bookgap: clamp(32px, 4.4vw, 88px);
+}
+.growingSheet {
   overflow-wrap: anywhere;
 }
 .growingLead {

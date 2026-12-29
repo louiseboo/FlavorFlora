@@ -1,11 +1,36 @@
-点选园景，看看这味食材的来路|Explore this ingredient in three stops|세 곳을 눌러 식재료의 여정을 살펴보세요|三つの場所から食材の道のりをたどる
-温室|Glasshouse|온실|温室
-工坊|Workshop|작업실|工房
-厨房|Kitchen|부엌|台所
-游园|Play tour|정원 산책|庭を巡る
+切换图版|Choose a photograph|사진 고르기|写真を選ぶ
+皮屑|Zest|제스트|皮
+柠檬胡椒|Seasoning|레몬 후추|レモン胡椒
+芫荽粉|Ground|고수 가루|粉末
+果面|Skin|표면|表面
+转色|Ripening|익는 과정|色づき
+蘸巧克力|Chocolate|초콜릿 딥|チョコがけ
+花簇|Flowers|꽃송이|花
+冲煮|Brewing|추출|抽出
+采花|Picking|꽃 수확|花摘み
+花蕊|Centre|꽃술|花の中心
+石磨|Mill|맷돌|石臼
+# The short names below are only used on covers.
+图版·鲜果|Fruit|열매|果実
+图版·切面|Slice|단면|断面
+图版·花序|Umbel|꽃차례|花序
+图版·鲜叶|Leaves|생잎|生葉
+图版·芫荽籽|Fruit|열매|果実
+图版·红椒|Chilli|홍고추|赤唐辛子
+图版·白花|Flower|흰 꽃|白い花
+图版·辣椒籽|Seeds|씨앗|種
+图版·辣椒粉|Powder|고춧가루|唐辛子粉
+图版·花朵|Bloom|꽃|花
+图版·蒴果|Pod|삭과|さや
+图版·豆蔻面包|Buns|빵|パン
+图版·裂果|Split fruit|갈라진 열매|裂けた実
+图版·肉豆蔻粉|Ground|가루|粉末
+图版·可可粉|Powder|가루|パウダー
+图版·烘焙豆|Roast|볶은 원두|焙煎豆
+图版·新梢|Shoot|새순|新芽
+图版·红茶|Black tea|홍차|紅茶
+图版·干柱头|Threads|말린 암술머리|乾燥柱頭
 暂停|Pause|일시 정지|一時停止
-继续游园|Resume|계속 보기|続きを見る
-再逛一遍|Replay|다시 보기|もう一度
 这张图暂时打不开，请再试一次。|The image could not be loaded. Please try again.|사진을 열 수 없습니다. 다시 시도해 주세요.|画像を開けませんでした。もう一度お試しください。
 连续看图|Play sequence|연속 보기|順に見る
 接着看图|Resume|이어서 보기|続きを見る
@@ -13,13 +38,13 @@
 迎着光看，柠檬籽藏在一瓣瓣果肉里。|Hold a slice to the light. The seeds sit inside the segments.|빛에 비춰 보세요. 레몬 알맹이 사이로 씨가 보여요.|光に透かすと、房の中に種が見えます。
 轻轻刨下黄皮，指尖就沾上了柠檬油。|One light pass of the grater leaves lemon oil on your fingers.|노란 껍질을 살짝 갈면 손끝에 레몬 오일이 묻어요.|黄色い皮をそっとすりおろすと、指先に精油が移ります。
 把皮屑和黑胡椒一起捣，撒在烤土豆上。|Crush the zest with black pepper and scatter it over roast potatoes.|레몬 껍질과 통후추를 함께 빻아 구운 감자에 뿌려 보세요.|黒こしょうと皮を一緒に砕いて、焼いたじゃがいもにひと振り。
-揉一揉鲜叶，那股青气里有好几种醛。|Rub a leaf. Several aldehydes give it that green smell.|잎을 비벼 보세요. 여러 알데하이드가 풀 향을 냅니다.|葉をもむと青い香り。数種類のアルデヒドが関わっています。
+把香菜叶揉开，几种醛一起散发出青草气。|Rub a leaf and several aldehydes release a grassy scent.|잎을 비비면 여러 알데하이드가 풀 향을 냅니다.|葉をもむと、数種類のアルデヒドが草の香りを放ちます。
 芫荽籽其实是干果，熟了会有柑橘香。|Coriander “seeds” are dried fruits. Ripening brings out citrus notes.|고수씨는 말린 열매예요. 익으면 감귤 향이 납니다.|コリアンダーシードは乾かした果実。熟すと柑橘の香りがします。
 煮咖喱前，捣开几颗芫荽籽，趁香气正浓下锅。|For curry, crush a few fruits just before they go into the pan.|카레에 넣기 직전 고수씨 몇 알을 빻아 향을 살려 보세요.|カレーに入れる直前に数粒砕くと、香りが立ちます。
 白花谢了，花心里的子房慢慢长成辣椒。|When the petals fall, the ovary grows into a chilli.|흰 꽃잎이 지면 꽃 가운데 씨방이 자라 고추가 돼요.|白い花びらが散ると、中心の子房がトウガラシに育ちます。
 籽也沾辣。辣椒素主要在连着籽的胎座里产生。|Seeds pick up heat from the placenta, where most capsaicin forms.|씨에도 매운맛이 배요. 캡사이신은 주로 씨가 붙은 태좌에서 생겨요.|種にも辛みが移ります。カプサイシンは主に種がつく胎座で作られます。
 同样红的辣椒粉，辣度可能差得很远。|Two powders this red can be worlds apart in heat.|똑같이 빨간 고춧가루도 매운맛은 크게 달라요.|同じように赤い粉でも、辛さには大きな差があります。
-绿豆蔻的果子长在贴近地面的花序上。|Green cardamom fruits grow on flower stalks near the ground.|카르다몸 열매는 땅 가까이 뻗은 꽃차례에 달려요.|カルダモンの実は地面近くに伸びた花序につきます。
+新鲜的豆蔻果还带着青皮，香气藏在里面的籽里。|These fresh green pods hold the aromatic seeds inside.|초록 꼬투리를 열면 향긋한 씨앗이 들어 있어요.|緑のさやの中に、香りの強い種が入っています。
 掰开浅绿的果壳，里面的深色小籽最香。|Crack the pale green pod. The strongest scent is in the dark seeds.|연두색 열매를 열면 향이 짙은 검은 씨가 나와요.|薄緑のさやを割ると、中の黒っぽい種から強い香りがします。
 把籽捣碎揉进面团，掰开面包就闻得到。|Knead crushed seeds into the dough. Smell them as you tear a bun open.|씨를 빻아 반죽에 섞으면 빵을 찢을 때 향이 퍼져요.|砕いた種を生地に練り込むと、パンをちぎるたびに香ります。
 树上这颗浅黄色的果子，熟了会自己裂开。|This pale yellow fruit splits open on the tree when ripe.|나무에 달린 연노란 열매가 익으면 저절로 벌어져요.|木になった淡い黄色の実は、熟すと自然に割れます。

@@ -21,33 +21,32 @@ async function miniature(path, width, quality) {
 }
 
 export async function webOpening(html) {
-  const scene = await miniature('art/promenade.webp', 690, 72)
   const pictures = {}
   for (const story of stories) {
     const files = ['journal/' + story.shots[0] + '.webp', ...stops[story.id].map(([id]) => picturePath(id))]
     for (const file of files) pictures['./' + file] = await miniature(file, 136, 46)
   }
 
+  // The first paint uses the same type and geometry as the printed cover.
+  // Do not show a picture before the selected plant is known.
   const styles = web(`<style>
-    .gardenArt,.bookOpening::after{background:url("${scene}") center/100% 100% no-repeat}
-    .bookOpening{margin:auto;display:grid;justify-items:center;align-content:center;min-height:80vh;gap:clamp(20px,5vw,48px);background:#f9f7ef;color:#133e30}
-    .bookOpening::after{content:'';width:min(580px,85vw);aspect-ratio:3;mix-blend-mode:multiply}
-    .bookOpening span{font:normal min(12vw,86px)/1.1 Georgia,serif;letter-spacing:-.05em}
-    .bookOpening b{width:min(110px,21vw);height:2px;background:#d3c7ae;overflow:hidden;order:1}
-    .bookOpening b::before{content:'';display:block;width:55%;height:100%;background:#795522}
-    @media(prefers-reduced-motion:no-preference){.bookOpening b::before{animation:openPrint 1.4s ease-in-out 3 alternate}}
-    @keyframes openPrint{from{transform:translateX(-90%)}to{transform:translateX(175%)}}
+    .bookOpening{padding-top:68px}
+    .bookOpening .folioMast{position:relative}
+    .bookOpening .folioMast::after{content:'';display:block;height:1px;background:var(--ink);transform:scaleX(.12);transform-origin:center}
+    @media(max-width:815px){.bookOpening{padding-top:96px}}
+    @media(prefers-reduced-motion:no-preference){.bookOpening .folioMast::after{animation:openPrint 1.4s ease-in-out 3 alternate}}
+    @keyframes openPrint{from{transform:scaleX(.12)}to{transform:scaleX(.6)}}
     @media(scripting:none){.bookOpening{display:none}}
   </style>`)
   const title = web(
-    '<div role="status" aria-busy="true" class="bookOpening"><span lang="en">FlavorFlora</span><b aria-hidden="true"></b></div>',
+    '<div role="status" aria-busy="true" class="bookOpening wrap"><div class="folioMast"><div class="masthead"><span class="wordmark" lang="en">Flavor<wbr>Flora</span></div></div></div>',
   )
   const preview = web(`<script>window.FLORA_PREVIEWS=${JSON.stringify(pictures)}</script>`)
   const result = html
     .replace('</head>', () => styles + '</head>')
     .replace('<noscript>', () => title + '<noscript>')
     .replace('</body>', () => preview + '</body>')
-  if (!result.includes('class="bookOpening"') || withoutOpening(result) !== html)
+  if (!result.includes('class="bookOpening wrap"') || withoutOpening(result) !== html)
     throw Error('Web opening markup')
   if (Buffer.byteLength(result) > 250 * 1024) throw Error('Opening exceeds 250 KiB')
   return result

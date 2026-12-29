@@ -48,7 +48,7 @@
 
 花谢了，枝头结出一串绿色的小果子。等它成熟、晒干，就成了芫荽籽。英文菜谱里写的 *ground coriander*，磨的就是这颗干果。要是把香菜叶晒干来磨，味道可差远了。
 
-去[温室、工坊和厨房](https://louiseboo.github.io/FlavorFlora/?lang=zh#cover/1)走一圈。点「游园」，看看这把香菜，怎么从菜篮子走进了香料罐。
+[翻开香菜这一页 ↗](https://louiseboo.github.io/FlavorFlora/?lang=zh#cover/1)　在照片下点「鲜叶」，再点「芫荽籽」。想看果皮上的细棱，点开照片就能放大。
 
 [看香菜的一生 ↗](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed) · [对照干叶和籽](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/C79?pair=guide)
 
@@ -109,7 +109,7 @@
 
 封面、风味轮旁的食材和认叶题使用 AI 示意图，未按相同比例绘制。[香菜组图](SOURCES.md#香菜图版)为不同作者的照片，按各自的 CC BY-SA 许可使用。CT 图像来自 Dan Chitwood、Michelle Quigley 和 Margaret Frank，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 选帧、调整灰阶、缩放并转码。
 
-[照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [原图、数据与许可](SOURCES.md) · [游园插图与图文校勘](docs/garden.md)
+[照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [原图、数据与许可](SOURCES.md) · [照片与图注校勘](docs/garden.md)
 
 </details>
 

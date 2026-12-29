@@ -37,10 +37,12 @@ for (const i of [1, 2, 3]) {
     seen.set(translated, name)
   }
 }
-for (const label of ['温室','工坊','厨房','游园','暂停','继续游园','再逛一遍','回到封面','连续看图','接着看图','再看一遍','相关分子','图像与参考资料','拖动放大镜查看细节','拖动或用方向键移动，按 Esc 收起']) required(label)
+for (const label of ['切换图版','暂停','回到封面','连续看图','接着看图','再看一遍','相关分子','图像与参考资料','拖动放大镜查看细节','拖动或用方向键移动，按 Esc 收起']) required(label)
 for (const story of stories) {
   const album=book[index.find(row=>row[9]===story.id)[0]]
-  for(const [id,note] of tours[story.id]) {
+  required(story.coverLabel)
+  for(const [id,note,view] of tours[story.id]) {
+    required(view)
     required(note)
     required(album.photos.find(row=>row[0]===id)[2])
   }
