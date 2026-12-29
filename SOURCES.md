@@ -57,7 +57,9 @@ The MIT license covers original software and developer documentation. Data, edit
 - [初版书封](docs/cover.png)与[分享图](public/social.png)采用 [F. E. Köhler《Medizinal-Pflanzen》第 145 图版](https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_145%29_%288232800542%29.jpg)中的芫荽（*Coriandrum sativum*）。密苏里植物园与 Biodiversity Heritage Library 提供的公有领域扫描件。[本地图版](public/photos/1-3.webp)在书封中截取花序与果序，以双色印刷效果呈现。
 - GitHub [香料](docs/spices.png)和[叶片](docs/leaf-table.png)由[图版脚本](scripts/gallery.mjs)排印，素材来自本项目 `public/art/` 的 AI 生成示意图。图版中不同食材没有统一比例。科普示意图与照片、历史插图、馆藏和断层数据分开标明。
 
-[图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,221 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。2026 年 12 月 24 日的核对中，30,026 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,847 条预览有柔光设置。
+[图片来源与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html)收录 37,222 条本地图像记录。同一张照片的不同版本、断层切片等分开计数。截至 2026 年 12 月 28 日，30,027 条匹配到原图、馆藏、论文、数据集或项目说明，7,195 条仅核对本地记录。核对范围逐条标明。原色大图保留收录时的颜色，5,844 条预览有柔光设置。各条记录的核对日期保留在导出表中。
+
+[温室、工坊与厨房](docs/garden.md)是为首页创作的导览插画。园景使用图像生成工具，风车叶片、蝴蝶和炊烟用 SVG 绘制。食材图版与插图分别署名。[图版索引](docs/garden-audit.tsv)列出本次核对的原图、署名、许可和本地尺寸。
 
 爱丁堡皇家植物园的 584 条馆藏图像收录时标为 CC BY-SA 2.5。[园方说明](https://www.rbge.org.uk/science-and-conservation/preserved-collections/herbarium/using-the-herbarium/digitisation/)与核对时的 GBIF 馆藏记录标为 CC0 1.0。索引同时列出收录时和本次核对的标注。转载时请以原图页的具体条款为准。
 

@@ -417,7 +417,7 @@ export function folioHtml(p,{record,close,back,heart,slide}){
   <div class="folioSpec">${p.family?`<span>${esc(p.family)}</span>`:''}${p.sci?`<em lang="la">${esc(p.sci)}</em>`:''}${d.part?partLabel(p,d.part):''}</div>
   ${current&&tab!=='cn'?`<p class="viewEnergy">${nutrition(current)}${current[5]!=null?(' / 100 g'+(sampleState(uid)?' '+sampleState(uid):'')):''}${current[4]?' · '+esc(current[4]):''}</p>`:''}
   ${current?waterLine(tab,uid):''}
-  ${current&&['food','composition','local'].includes(tab)?`<p class="sampleArtNote">${esc(sampleCaptions[tab+'/'+uid]||'图像用于认识食材。营养数值对应原表所列样品。')}</p>`:''}
+  ${(tab==='guide'&&sampleCaptions[tab+'/'+uid])||(current&&['food','composition','local'].includes(tab))?`<p class="sampleArtNote">${esc(sampleCaptions[tab+'/'+uid]||'图像用于认识食材。营养数值对应原表所列样品。')}</p>`:''}
   ${record?.quantity||''}
   ${sampleNote(tab,uid,volume,p.key)}
   ${trailLink(p.key)}

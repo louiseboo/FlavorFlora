@@ -1,0 +1,53 @@
+点选园景，看看这味食材的来路|Explore this ingredient in three stops|세 곳을 눌러 식재료의 여정을 살펴보세요|三つの場所から食材の道のりをたどる
+温室|Glasshouse|온실|温室
+工坊|Workshop|작업실|工房
+厨房|Kitchen|부엌|台所
+游园|Play tour|정원 산책|庭を巡る
+暂停|Pause|일시 정지|一時停止
+继续游园|Resume|계속 보기|続きを見る
+再逛一遍|Replay|다시 보기|もう一度
+这张图暂时打不开，请再试一次。|The image could not be loaded. Please try again.|사진을 열 수 없습니다. 다시 시도해 주세요.|画像を開けませんでした。もう一度お試しください。
+连续看图|Play sequence|연속 보기|順に見る
+接着看图|Resume|이어서 보기|続きを見る
+再看一遍|Replay|다시 보기|もう一度
+迎着光看，柠檬籽藏在一瓣瓣果肉里。|Hold a slice to the light. The seeds sit inside the segments.|빛에 비춰 보세요. 레몬 알맹이 사이로 씨가 보여요.|光に透かすと、房の中に種が見えます。
+轻轻刨下黄皮，指尖就沾上了柠檬油。|One light pass of the grater leaves lemon oil on your fingers.|노란 껍질을 살짝 갈면 손끝에 레몬 오일이 묻어요.|黄色い皮をそっとすりおろすと、指先に精油が移ります。
+把皮屑和黑胡椒一起捣，撒在烤土豆上。|Crush the zest with black pepper and scatter it over roast potatoes.|레몬 껍질과 통후추를 함께 빻아 구운 감자에 뿌려 보세요.|黒こしょうと皮を一緒に砕いて、焼いたじゃがいもにひと振り。
+揉一揉鲜叶，那股青气里有好几种醛。|Rub a leaf. Several aldehydes give it that green smell.|잎을 비벼 보세요. 여러 알데하이드가 풀 향을 냅니다.|葉をもむと青い香り。数種類のアルデヒドが関わっています。
+芫荽籽其实是干果，熟了会有柑橘香。|Coriander “seeds” are dried fruits. Ripening brings out citrus notes.|고수씨는 말린 열매예요. 익으면 감귤 향이 납니다.|コリアンダーシードは乾かした果実。熟すと柑橘の香りがします。
+煮咖喱前，捣开几颗芫荽籽，趁香气正浓下锅。|For curry, crush a few fruits just before they go into the pan.|카레에 넣기 직전 고수씨 몇 알을 빻아 향을 살려 보세요.|カレーに入れる直前に数粒砕くと、香りが立ちます。
+白花谢了，花心里的子房慢慢长成辣椒。|When the petals fall, the ovary grows into a chilli.|흰 꽃잎이 지면 꽃 가운데 씨방이 자라 고추가 돼요.|白い花びらが散ると、中心の子房がトウガラシに育ちます。
+籽也沾辣。辣椒素主要在连着籽的胎座里产生。|Seeds pick up heat from the placenta, where most capsaicin forms.|씨에도 매운맛이 배요. 캡사이신은 주로 씨가 붙은 태좌에서 생겨요.|種にも辛みが移ります。カプサイシンは主に種がつく胎座で作られます。
+同样红的辣椒粉，辣度可能差得很远。|Two powders this red can be worlds apart in heat.|똑같이 빨간 고춧가루도 매운맛은 크게 달라요.|同じように赤い粉でも、辛さには大きな差があります。
+绿豆蔻的果子长在贴近地面的花序上。|Green cardamom fruits grow on flower stalks near the ground.|카르다몸 열매는 땅 가까이 뻗은 꽃차례에 달려요.|カルダモンの実は地面近くに伸びた花序につきます。
+掰开浅绿的果壳，里面的深色小籽最香。|Crack the pale green pod. The strongest scent is in the dark seeds.|연두색 열매를 열면 향이 짙은 검은 씨가 나와요.|薄緑のさやを割ると、中の黒っぽい種から強い香りがします。
+把籽捣碎揉进面团，掰开面包就闻得到。|Knead crushed seeds into the dough. Smell them as you tear a bun open.|씨를 빻아 반죽에 섞으면 빵을 찢을 때 향이 퍼져요.|砕いた種を生地に練り込むと、パンをちぎるたびに香ります。
+树上这颗浅黄色的果子，熟了会自己裂开。|This pale yellow fruit splits open on the tree when ripe.|나무에 달린 연노란 열매가 익으면 저절로 벌어져요.|木になった淡い黄色の実は、熟すと自然に割れます。
+红色的网是种子外的假种皮，干后叫肉豆蔻衣。|The red net around the seed is an aril. Dried, it becomes mace.|씨를 감싼 붉은 그물은 헛씨껍질이에요. 말리면 메이스가 돼요.|種を包む赤い網は仮種皮。乾かすとメースになります。
+在白酱上刨几下，落下的是种仁的碎屑。|Grate a little over white sauce. Those flecks come from the seed kernel.|화이트소스 위에 씨앗의 알맹이를 살짝 갈아 넣어 보세요.|ホワイトソースにひと削り。落ちてくるのは種の中の仁です。
+白花中央密密的小点，日后各自结成果实。|Each tiny ovary in the flower’s centre can become a fruit.|흰 꽃 한가운데 모인 작은 씨방들이 저마다 열매가 돼요.|白い花の中心に並ぶ小さな子房が、一つずつ実になります。
+从白到红，草莓鼓起来的那一大块是花托。|As the berry turns red, it’s the flower base that swells.|딸기가 빨갛게 익으며 통통하게 부푸는 부분은 꽃턱이에요.|白から赤へ。ふっくらと膨らむ部分は花の土台の花托です。
+巧克力没裹住的那些小点，每颗都是一枚瘦果。|Each dot peeking out above the chocolate is a fruit called an achene.|초콜릿 위로 보이는 점 하나하나가 수과라는 열매예요.|チョコの上にのぞく粒は、一つずつが痩果という果実です。
+可可果贴着树干长，果皮上有一道道纵沟。|Cacao pods grow right on the trunk. Trace the grooves down the rind.|카카오 열매는 나무줄기에 바로 달려요. 껍질에 세로 홈이 보여요.|幹に直接つくカカオの実。皮に縦の溝が走っています。
+白色果肉裹着可可豆，发酵从果肉里的糖开始。|White pulp wraps each bean. Its sugars feed fermentation.|카카오콩을 감싼 하얀 과육의 당분으로 발효가 시작돼요.|豆を包む白い果肉。その糖分が発酵を支えます。
+压出一部分可可脂，剩下的饼磨成可可粉。|Press out some cocoa butter, then grind the cake into cocoa powder.|코코아버터를 일부 짜낸 뒤 남은 덩어리를 갈면 코코아 가루가 돼요.|カカオバターを一部搾り、残った固まりをひくとココアになります。
+同一根枝上，红果已经熟了，旁边的还青着。|On the same branch, ripe red cherries sit beside green ones.|같은 가지에 익은 빨간 열매와 아직 푸른 열매가 함께 달려요.|同じ枝に熟した赤い実と、まだ青い実が並んでいます。
+剥掉红皮，手上这粒浅色种子就是咖啡豆。|Peel the red cherry. That pale seed in the hand is a coffee bean.|붉은 껍질을 벗기면 나오는 옅은 색 씨가 커피콩이에요.|赤い皮をむくと出てくる、淡い色の種がコーヒー豆です。
+水一浇，细粉就抱了团。磨得粗些，水流又会怎样？|Wet grounds clump. How would water flow through a coarser grind?|물이 닿자 고운 가루가 뭉쳤어요. 더 굵게 갈면 물은 어떻게 흐를까요?|ぬれると固まる細かな粉。粗びきなら水の通り方はどう変わるでしょう。
+从一朵紫花里，找找分成三枝的红色柱头。|Can you spot the three red branches of the stigma in the purple flower?|보라색 꽃잎 사이에서 세 갈래로 갈라진 붉은 암술머리를 찾아보세요.|紫の花びらの間に、三つに分かれた赤い柱頭が見えますか。
+黄色的是花药。采西红花时，要拣出红丝。|The yellow parts are anthers. Saffron pickers separate the red threads.|노란 부분은 꽃밥이에요. 사프란을 거둘 땐 붉은 실을 골라내요.|黄色は葯です。サフランを採るときは赤い糸を選び取ります。
+用温水浸几根干柱头，看看水染成了什么颜色。|Steep a few dried threads in warm water. What colour do they release?|말린 사프란 몇 가닥을 따뜻한 물에 담가 보세요. 무슨 색이 우러날까요?|乾いたサフランを数本、ぬるま湯へ。何色が出てくるでしょう。
+鲜叶摘下后，什么时候加热，会改变茶汤的颜色。|The timing of the first heating shapes the colour of your tea.|찻잎을 딴 뒤 언제 열을 가하느냐에 따라 차 빛깔이 달라져요.|摘んだ葉にいつ熱を加えるかで、お茶の色が変わります。
+做红茶，先让揉过的叶子充分氧化，再烘干。|For black tea, rolled leaves oxidise before they are dried.|홍차는 찻잎을 비빈 뒤 충분히 산화시켜 말려요.|紅茶はもんだ葉を十分に酸化させてから乾燥します。
+换条路做抹茶。石磨里磨的是蒸过、干燥的碾茶。|Matcha takes a different path. The mill grinds steamed, dried tencha.|말차는 과정이 달라요. 찌고 말린 덴차를 맷돌로 곱게 갈아요.|抹茶は別の道へ。蒸して乾かしたてん茶を石臼でひきます。
+拖动或用方向键移动，按 Esc 收起|Drag or use the arrow keys. Press Esc to close.|드래그하거나 방향키로 이동하고 Esc로 닫으세요.|ドラッグまたは矢印キーで移動、Esc で閉じる
+图像与参考资料|Credits & reading|사진 출처와 참고 자료|画像の出典と参考資料
+延伸阅读|Further reading|더 읽기|関連資料
+相关分子|Related molecule|관련 분자|関連分子
+两种食材里都能找到一种分子，闻起来就会一样吗？还要看含量、加工方法，以及和它一起出现的其他成分。|Can two ingredients share a molecule and smell different? Concentration, processing and other compounds all play a part.|같은 분자가 들어 있어도 향이 다를까요? 농도와 가공법, 함께 들어 있는 다른 성분에 따라 달라집니다.|同じ分子を含む二つの食材は同じ香りでしょうか。濃度や加工法、ほかの成分も影響します。
+拖动放大镜查看细节|Drag the lens to look closer.|돋보기를 움직여 자세히 보세요.|虫眼鏡を動かして、細部を見てみましょう。
+配图是干辣椒粉。仅看粉末，分不出用的是哪种辣椒。|This is ground dried chilli. The powder alone cannot tell you the variety.|사진은 말린 고추를 간 가루예요. 가루만 봐서는 고추 품종을 구분하기 어려워요.|写真は乾燥唐辛子の粉末です。粉を見ただけでは品種まではわかりません。
+图中是红椒粉。有没有经过烟熏，要看包装上的工艺说明。|The photo shows paprika. Check the label to see whether it was smoked.|사진은 파프리카 가루예요. 훈연 여부는 포장에 적힌 가공 방법을 확인하세요.|写真はパプリカパウダーです。燻製にしたものかどうかはパッケージの表示で確かめてください。
+配图取自葱叶汁冻干实验，供比较粉末质地。整叶干燥后再研磨，是另一种做法。|Compare the textures in this experiment with freeze-dried scallion juice. Drying and grinding whole leaves is a different process.|사진은 파 잎의 즙을 동결 건조한 실험 자료예요. 가루의 질감을 비교해 보세요. 잎을 통째로 말려 가는 방법과는 달라요.|ネギの葉の搾り汁を凍結乾燥させた実験の写真です。粉の質感を見比べてみましょう。葉を丸ごと乾燥させて挽く方法とは異なります。
+伊朗的西红花干柱头|Dried saffron stigmas from Iran|이란산 사프란의 말린 암술머리|イラン産サフランの乾燥した柱頭
+日本京都宇治的石磨，碾茶磨细后从两块磨盘之间出来，沿下盘积成绿色的一圈|A stone mill in Uji, Kyoto. Finely ground tencha emerges between the stones, forming a green ring on the lower one.|일본 교토 우지의 맷돌이에요. 곱게 간 덴차가 맷돌 사이로 나와 아래 돌 둘레에 초록빛 띠를 이뤄요.|京都府宇治市の石臼。細かく挽かれた碾茶が上下の石の間から出て、下の石に緑の輪を描きます。

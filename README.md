@@ -40,13 +40,15 @@
 <p align="center">
 <a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/leaf"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-leaf.png" alt="香菜鲜叶"></picture></a>
 <a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/flower"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-flower.png" alt="香菜的白花"></picture></a>
-<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="未成熟的青果"></picture></a>
+<a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/fruit"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-fruit.png" alt="绿色的幼果"></picture></a>
 <a href="https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed"><picture><source media="(max-width: 640px)" width="47%" srcset="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png"><img width="23.5%" src="https://cdn.jsdelivr.net/gh/louiseboo/FlavorFlora@fad1029ce3ffcd13edef06fd919f188f069b0ccf/docs/coriander-seed.png" alt="干果，俗称芫荽籽"></picture></a>
 </p>
 
 菜场里论把卖，香料店里论瓶卖。中间隔着的，就是这几朵小白花。
 
-花谢了，枝头结出青果。等它成熟、晒干，就成了芫荽籽。英文菜谱里写的 *ground coriander*，磨的就是这颗干果。要是把香菜叶晒干来磨，味道可差远了。
+花谢了，枝头结出一串绿色的小果子。等它成熟、晒干，就成了芫荽籽。英文菜谱里写的 *ground coriander*，磨的就是这颗干果。要是把香菜叶晒干来磨，味道可差远了。
+
+去[温室、工坊和厨房](https://louiseboo.github.io/FlavorFlora/?lang=zh#cover/1)走一圈。点「游园」，看看这把香菜，怎么从菜篮子走进了香料罐。
 
 [看香菜的一生 ↗](https://louiseboo.github.io/FlavorFlora/?lang=zh#plant/C79/seed) · [对照干叶和籽](https://louiseboo.github.io/FlavorFlora/?lang=zh#folio/C79?pair=guide)
 
@@ -107,7 +109,7 @@
 
 封面、风味轮旁的食材和认叶题使用 AI 示意图，未按相同比例绘制。[香菜组图](SOURCES.md#香菜图版)为不同作者的照片，按各自的 CC BY-SA 许可使用。CT 图像来自 Dan Chitwood、Michelle Quigley 和 Margaret Frank，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 选帧、调整灰阶、缩放并转码。
 
-[照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [原图、数据与许可](SOURCES.md)
+[照片与光影对照](https://louiseboo.github.io/FlavorFlora/photographs.html) · [原图、数据与许可](SOURCES.md) · [游园插图与图文校勘](docs/garden.md)
 
 </details>
 
@@ -132,6 +134,7 @@ npm run verify
 npm run verify:a11y
 npm run verify:photos
 npm run verify:languages
+npm run verify:garden
 ```
 
 `npm run cover` 生成经典封面与标本桌图版。用 `node scripts/reader-plates.mjs` 排印新版封面、切片动画和观察页。用 `node scripts/kitchen-index.mjs` 生成四语表，追加 `--check` 可检查是否与站内数据一致。

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createServer } from 'vite'
 import { stories } from '../src/stories.js'
+import { stops as tours } from '../src/garden-stops.js'
 import { sequences } from '../src/seed-stories.js'
 
 const dir = 'src/i18n/'
@@ -36,7 +37,13 @@ for (const i of [1, 2, 3]) {
     seen.set(translated, name)
   }
 }
+for (const label of ['温室','工坊','厨房','游园','暂停','继续游园','再逛一遍','回到封面','连续看图','接着看图','再看一遍','相关分子','图像与参考资料','拖动放大镜查看细节','拖动或用方向键移动，按 Esc 收起']) required(label)
 for (const story of stories) {
+  const album=book[index.find(row=>row[9]===story.id)[0]]
+  for(const [id,note] of tours[story.id]) {
+    required(note)
+    required(album.photos.find(row=>row[0]===id)[2])
+  }
   for (const s of [story.title, ...story.lead, ...story.captions, ...story.pages.flat()]) required(s)
 }
 const classic = fs.readFileSync('src/entries.txt', 'utf8').split(/\r?\n/).filter(Boolean).map(row => row.split('|'))

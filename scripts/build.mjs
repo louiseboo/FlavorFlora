@@ -1,5 +1,6 @@
 import {photoDirectory} from './photographs.mjs'
 import {folder} from './folder.mjs'
+import {stops} from '../src/garden-stops.js'
 import {library} from './offline.mjs'
 import {coverPhoto} from '../src/portraits.js'
 import {stories} from '../src/stories.js'
@@ -35,6 +36,7 @@ const js=read(file('.js'))
 const {pack,bookmark,write}=desktop?folder():library()
 const images={}, remaining=[]
 const front=new Set(stories.flatMap(s=>s.shots.map(k=>'photos/'+k+'.webp')))
+for(const [photo] of Object.values(stops).flat())front.add(picturePath(photo))
 const rows=JSON.parse(fs.readFileSync('src/folios/index.json','utf8'))
 for(const row of rows){
  if(row[9])front.add('photos/'+coverPhoto({id:row[9]})+'.webp')

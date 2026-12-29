@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { dirname } from 'node:path'
 import sharp from 'sharp'
+import { gunzipSync } from 'node:zlib'
 import { printProfiles } from '../scripts/print-profiles.mjs'
 import { openPlates } from '../scripts/fieldguide/plates.mjs'
 import { picturePath } from '../src/picture-path.js'
@@ -158,4 +159,24 @@ if (process.argv[2] === '--measure') {
   const profiles = printProfiles(stats)
   assert.deepEqual(profiles, load('src/folios/light.json'), 'Preview profiles differ from current images')
   console.log('Verified ' + Object.keys(profiles).length + ' preview profiles')
+  const file = fs.readFileSync('public/photographs.html', 'utf8')
+  const meta = JSON.parse(file.match(/<script id="records"[^>]*>(.*?)<\/script>/)[1])
+  const rows = JSON.parse(gunzipSync(Buffer.from(meta.payload, 'base64')))
+  const paths = load('src/folios/growth.json')
+  assert.equal(rows.length, tasks.length)
+  assert.equal(new Set(rows.map(row => row[12])).size, rows.length)
+  assert.equal(meta.count, rows.filter(r => r[14] !== 'local').length)
+  for (const [kind, count] of Object.entries(meta.quantities)) {
+    assert.equal(rows.filter(r => r[0] === kind).length, count, kind)
+  }
+  for (const row of rows) {
+    const id = row[1], path = row[12]
+    assert.deepEqual(row.slice(10, 12), stats[path]?.slice(0, 2), path)
+    assert.equal(row[9], profiles[id] || '', id)
+    if (row[8]?.includes('#plant/')) {
+      const [key, stage] = row[8].split('#plant/')[1].split('/')
+      assert.ok(paths[key][0].some(([s, photo]) => s === stage && photo === id), id + ' ' + row[8])
+    }
+  }
+  console.log('Verified ' + rows.length + ' directory entries, dimensions, profile IDs and growth links')
 }

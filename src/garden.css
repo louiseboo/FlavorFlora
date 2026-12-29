@@ -1,0 +1,623 @@
+/* A small moving woodcut on the facing page. All three subjects remain
+   proper buttons, including the full area of the illustration above each. */
+.openingPhoto {
+  position: relative;
+  isolation: isolate;
+  background: var(--sand);
+}
+.coverPhoto,
+.growingPrint {
+  touch-action: pan-y pinch-zoom;
+}
+.openingPhoto::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: min(46%, 128px);
+  background: linear-gradient(transparent, rgba(7, 26, 17, 0.48) 46%, rgba(7, 26, 17, 0.86));
+  pointer-events: none;
+}
+.coverPhoto:focus-visible,
+.growingPrint:focus-visible {
+  outline-offset: -4px;
+}
+@media (min-width: 701px) {
+  .openingPhoto {
+    align-self: stretch;
+    min-height: clamp(344px, 30vw, 568px);
+  }
+  .openingPhoto .coverPhoto {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+.hero .coverCopy .deck {
+  margin: clamp(9px, 1vw, 18px) 0 0;
+  min-height: 3.1em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.hero:not([data-stop='0']) .deck {
+  text-wrap: balance;
+}
+.gardenScene {
+  display: flex;
+  position: relative;
+  margin: 6.7% 0 8px;
+  border-bottom: 1px solid var(--divider);
+}
+.gardenArt {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  mix-blend-mode: multiply;
+  overflow: visible;
+  pointer-events: none;
+}
+.gardenStop {
+  width: 33.3333%;
+  position: relative;
+  padding: 33.333% 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.34em;
+  font: 540 clamp(13px, 1.04vw, 16px)/1.3 var(--sans);
+  letter-spacing: 0.06em;
+}
+.gardenStop span {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+}
+.gardenStop svg {
+  color: var(--brass);
+}
+.gardenStop::after {
+  content: '';
+  position: absolute;
+  inset: auto 18% -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.gardenStop:is(:hover, :focus-visible, [aria-pressed='true'])::after {
+  transform: scaleX(1);
+}
+.gardenStop[aria-pressed='true'] {
+  color: var(--brass);
+}
+.gardenStop:focus-visible {
+  outline-offset: -2px;
+}
+:root[lang='en'] .gardenStop {
+  letter-spacing: 0;
+}
+.tourDock,
+.tourPlay,
+.tourHome,
+.tourProgress,
+.readerTransport,
+.plantFilm {
+  display: flex;
+  align-items: center;
+}
+.tourDock {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(10px, 1.15vw, 21px);
+  left: clamp(14px, 1.65vw, 30px);
+  right: clamp(14px, 1.65vw, 30px);
+  color: white;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 510;
+  gap: 1em;
+  pointer-events: none;
+}
+.tourPlay,
+.tourHome {
+  gap: 0.6em;
+  min-height: 44px;
+  pointer-events: auto;
+  color: white;
+  text-shadow: 0 1px 4px #0b251bd1;
+}
+.tourHome[hidden] {
+  display: none;
+}
+.tourHome {
+  margin-left: auto;
+  font-size: 0.92em;
+}
+.tourPlay svg,
+.plantFilm svg {
+  flex-shrink: 0;
+}
+.tourProgress {
+  gap: 4px;
+  flex: 0 1 90px;
+  min-width: 21px;
+}
+.tourProgress i {
+  height: 2px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.48);
+  position: relative;
+}
+.tourProgress .visited {
+  background: #fff;
+}
+.tourDock button:focus-visible {
+  outline-color: white;
+}
+.tourDock button:hover span,
+.tourHome:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.31em;
+}
+.gardenSteam {
+  opacity: 0.58;
+}
+.readerTransport {
+  gap: clamp(10px, 1vw, 16px);
+}
+.plantFilm {
+  gap: 7px;
+  font-size: 13px;
+  min-height: 44px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.plantFilm svg {
+  width: 26px;
+  height: 26px;
+}
+.plantFilm:hover,
+.isPlaying .plantFilm {
+  color: var(--brass);
+}
+.chapterFeet {
+  container-type: inline-size;
+}
+@container (max-width:429px) {
+  .plantFilm span {
+    display: none;
+  }
+  .plantFilm {
+    width: 36px;
+  }
+  .readerTransport {
+    gap: 6px;
+  }
+  .growingPager {
+    gap: 7px;
+  }
+  .growingPager button {
+    width: 36px;
+  }
+}
+@container (max-width:329px) {
+  .growingPager {
+    gap: 4px;
+  }
+  .growingPager button {
+    width: 32px;
+  }
+  .growingPager span > span {
+    margin: 0 0.16em;
+  }
+  .fullProfile {
+    font-size: 12px;
+  }
+}
+@media (max-width: 815px) {
+  .gardenScene {
+    margin-bottom: 5px;
+  }
+  .gardenStop {
+    font-size: 13px;
+  }
+  .tourProgress {
+    flex-basis: 62px;
+  }
+}
+@media (max-width: 700px) {
+  .openingPhoto .coverPhoto {
+    aspect-ratio: 1.8;
+  }
+  .hero .coverCopy .deck {
+    margin-top: 7px;
+    line-height: 1.5;
+    min-height: 3em;
+  }
+  .gardenScene {
+    max-width: 435px;
+    margin: clamp(19px, 5.8vw, 27px) auto 4px;
+  }
+  .gardenStop {
+    font-size: 14px;
+  }
+  .gardenStop span {
+    min-height: 36px;
+  }
+  .tourDock {
+    bottom: 5px;
+    left: 13px;
+    right: 13px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .tourPlay svg {
+    width: 27px;
+    height: 27px;
+  }
+  .openingPhoto::after {
+    height: 92px;
+  }
+}
+@media (max-width: 389px) {
+  :root[lang='en'] .gardenStop {
+    font-size: 12px;
+    gap: 0.1em;
+  }
+  :root[lang='en'] .gardenStop svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gardenStop::after,
+  .gardenStop svg,
+  .tourPlay svg,
+  .plantFilm svg {
+    transition: transform 0.28s ease;
+  }
+  .gardenStop:is(:hover, :focus-visible, [aria-pressed='true']) svg {
+    transform: translateX(3px);
+  }
+  .tourPlay:hover svg,
+  .plantFilm:hover svg {
+    transform: scale(1.1);
+  }
+  .millSails {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: millTurn 4.8s cubic-bezier(0.25, 0.36, 0.39, 1) both;
+  }
+  .gardenFlight {
+    animation: forage 4.5s ease-in-out;
+  }
+  .flightWing {
+    animation: flutter 0.29s ease-in-out 14 alternate;
+  }
+  .gardenSteam {
+    animation: steam 2.2s ease-out 2;
+  }
+  .gardenSteam.second {
+    animation-delay: 0.42s;
+  }
+  .hero[data-stop='1'] .gardenFlight,
+  .gardenScene:has(.gardenStop:nth-of-type(1):is(:hover, :focus-visible)) .gardenFlight {
+    animation: forageAgain 4s ease-in-out;
+  }
+  .hero[data-stop='1'] .flightWing,
+  .gardenScene:has(.gardenStop:nth-of-type(1):is(:hover, :focus-visible)) .flightWing {
+    animation: flutterAgain 0.25s ease-in-out 16 alternate;
+  }
+  .hero[data-stop='2'] .millSails,
+  .gardenScene:has(.gardenStop:nth-of-type(2):is(:hover, :focus-visible)) .millSails {
+    animation: grind 4.4s cubic-bezier(0.17, 0.56, 0.31, 0.99);
+  }
+  .hero[data-stop='3'] .gardenSteam,
+  .gardenScene:has(.gardenStop:nth-of-type(3):is(:hover, :focus-visible)) .gardenSteam {
+    animation-name: steamAgain;
+  }
+  .isPlaying .tourProgress .here {
+    background: rgba(255, 255, 255, 0.48);
+  }
+  .isPlaying .tourProgress .here::after,
+  .isPlaying .bud[aria-current='step'] .budPrint::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: #fff;
+    transform-origin: left;
+    animation: reading var(--dwell, 6.6s) linear both;
+  }
+  .isPlaying .budPrint {
+    position: relative;
+  }
+  .isPlaying .bud[aria-current='step'] .budPrint::before {
+    background: var(--green);
+    height: 3px;
+    z-index: 1;
+  }
+  @keyframes reading {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes millTurn {
+    from {
+      transform: rotate(-180deg);
+    }
+    to {
+      transform: rotate(0);
+    }
+  }
+  @keyframes grind {
+    from {
+      transform: rotate(0);
+    }
+    to {
+      transform: rotate(270deg);
+    }
+  }
+  @keyframes forage {
+    29% {
+      transform: translate(83px, -64px) rotate(20deg);
+    }
+    64% {
+      transform: translate(166px, 26px) rotate(15deg);
+    }
+    78% {
+      transform: translate(58px, 32px) rotate(-21deg);
+    }
+  }
+  @keyframes forageAgain {
+    27% {
+      transform: translate(-79px, 99px) rotate(-32deg);
+    }
+    55% {
+      transform: translate(123px, 60px) rotate(17deg);
+    }
+    78% {
+      transform: translate(179px, -46px) rotate(-12deg);
+    }
+  }
+  @keyframes flutter {
+    to {
+      transform: scaleX(0.28) rotate(12deg);
+    }
+  }
+  @keyframes flutterAgain {
+    to {
+      transform: scaleX(0.4) rotate(-12deg);
+    }
+  }
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    32% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(49px, -94px);
+    }
+  }
+  @keyframes steamAgain {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    32% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(34px, -89px);
+    }
+  }
+}
+
+/* Portable reading glass. Both the glass and the unaltered full view have
+   their own target, so a touch never has to disambiguate a tap and a drag. */
+.printWindow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.printWindow .growingPrint {
+  display: block;
+}
+.printWindow .growingPrint > span,
+.glassSwitch {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 480 13px/1.4 var(--sans);
+  color: #fff;
+  background: rgba(8, 38, 28, 0.88);
+  padding: 8px 11px;
+  bottom: 12px;
+  min-height: 38px;
+  z-index: 3;
+}
+.printWindow .growingPrint > span {
+  right: 12px;
+}
+.glassSwitch {
+  left: 12px;
+}
+.glassSwitch:is(:hover, [aria-pressed='true']) {
+  background: var(--paper);
+  color: var(--deep);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.glassSwitch:focus-visible {
+  outline: 2px solid var(--paper);
+  box-shadow: 0 0 0 5px var(--deep);
+}
+.glassHelp {
+  display: none;
+}
+.inspecting .glassHelp {
+  display: block;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  font: 460 13px/1.5 var(--sans);
+  background: #09251de6;
+  color: #fff;
+  padding: 6px 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+.glassUsed .glassHelp {
+  opacity: 0;
+}
+.glassHelp span:last-child,
+.returnToIndex span:last-child {
+  display: none;
+}
+@media (pointer: coarse) {
+  .glassHelp span:first-child {
+    display: none;
+  }
+  .glassHelp span:last-child {
+    display: inline;
+  }
+}
+@media (max-width: 405px) {
+  :root[lang='en'] .returnToIndex span:first-of-type {
+    display: none;
+  }
+  :root[lang='en'] .returnToIndex span:last-child {
+    display: inline;
+  }
+}
+.glassTrack {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  z-index: 1;
+}
+.glassLens,
+.glassLens img {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+  max-height: none;
+}
+.glassLens {
+  background: var(--sand);
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #faf7ec,
+    0 0 0 4px #75512c,
+    0 4px 25px #09251d66;
+}
+.glassLens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 3px #09251d9e,
+    inset 0 0 12px #09251d40;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glassTrack {
+    animation: glassIn 0.28s ease-out;
+  }
+  @keyframes glassIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.growingLead .readingLinks {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding-top: 8px;
+}
+.readingLinks .out {
+  max-width: 100%;
+  margin: 0;
+}
+.plantNarrative .moleculeCue {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 38px;
+  margin-top: 8px;
+  gap: 0.58em;
+  color: var(--green);
+  font: 480 14px/1.5 var(--sans);
+}
+.moleculeCue span {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.moleculeCue b {
+  font-weight: 560;
+}
+.moleculeCue:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aromaContext {
+  padding-top: 1em;
+}
+@media (max-width: 520px) {
+  .glassSwitch,
+  .printWindow .growingPrint > span {
+    padding: 6px 9px;
+    bottom: 8px;
+    min-height: 35px;
+    font-size: 12px;
+  }
+  .glassSwitch {
+    left: 8px;
+  }
+  .printWindow .growingPrint > span {
+    right: 8px;
+  }
+  .plantNarrative .moleculeCue {
+    margin-top: 1px;
+    font-size: 13px;
+  }
+  .inspecting .glassHelp {
+    left: 8px;
+    top: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 352px) {
+  :root:not([lang='zh-CN']) .explore .sectionbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  :root:not([lang='zh-CN']) .explore .sectionbar .tools {
+    margin-left: auto;
+  }
+  :root:not([lang='zh-CN']) .explore .sectionbar .finder {
+    width: 100%;
+  }
+}

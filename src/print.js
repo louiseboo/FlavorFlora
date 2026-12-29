@@ -15,7 +15,7 @@ export const frontPlates = {
   G72: ['wf56174c138aa6', '五香粉与原料'],
 }
 const framing = {
-  'journal/lemon.webp': '49% 60%',
+  'journal/lemon.webp': '49% 37%',
   'journal/baskets.webp': '47% 59%',
   'journal/1-7.webp': '48% 49%',
   'journal/73-10.webp': '52% 46%',

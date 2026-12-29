@@ -46,6 +46,8 @@ I love that you can visit the same plant twice on a grocery run. Once in the pro
 
 Between those two stops are the little white flowers in the photo. They give way to small green fruits. Once ripe and dry, those fruits are sold as coriander seeds. When a recipe calls for *ground coriander*, that’s what goes into the grinder.
 
+[Walk through the garden](https://louiseboo.github.io/FlavorFlora/?lang=en#cover/1). Choose **Play tour** to follow coriander from the glasshouse to the spice jar.
+
 [Follow the plant in nine photographs ↗](https://louiseboo.github.io/FlavorFlora/?lang=en#plant/C79/seed) · [Dried leaf or seed?](https://louiseboo.github.io/FlavorFlora/?lang=en#folio/C79?pair=guide)
 
 ## How many seeds are in an apple?
@@ -104,6 +106,8 @@ All entry names, 92 interactive profiles, 10 features and 27 narrated growth seq
 The [food and medicine selection](https://louiseboo.github.io/FlavorFlora/?lang=en#atlas/med) includes 100 of 106 entries in the Chinese lists used for this edition. See the [scope and original notices](SOURCES.md#中国食药物质与调味名称). Use the atlas for learning. It cannot establish whether a plant is safe to eat, a treatment is appropriate or an ingredient is permitted.
 
 The cover, wheel and leaf quiz use AI-generated illustrations at different scales. The [coriander photographs](SOURCES.md#香菜图版) retain their respective CC BY-SA licenses. CT images by Dan Chitwood, Michelle Quigley and Margaret Frank, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with frame selection, grayscale adjustment, scaling and encoding for the web.
+
+[Garden artwork and photo corrections](docs/garden.md)
 
 [Photo credits and light settings](https://louiseboo.github.io/FlavorFlora/photographs.html) · [Sources and licenses](SOURCES.md)
 

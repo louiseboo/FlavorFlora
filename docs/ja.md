@@ -46,6 +46,8 @@
 
 花が散ると青い実が残ります。熟して乾いた実がコリアンダーシードです。英語のレシピにある *ground coriander* は、この実を挽いたもの。パクチーの葉を乾かして粉にしても、香りはずいぶん違います。
 
+[パクチーの庭](https://louiseboo.github.io/FlavorFlora/?lang=ja#cover/1)で「庭を巡る」を押すと、温室から工房を通って、台所のスパイス瓶までたどれます。
+
 [写真 9 枚でたどるパクチーの一生 ↗](https://louiseboo.github.io/FlavorFlora/?lang=ja#plant/C79/seed) · [乾燥葉と実を見比べる](https://louiseboo.github.io/FlavorFlora/?lang=ja#folio/C79?pair=guide)
 
 ## リンゴの種は何粒？
@@ -104,6 +106,8 @@
 [中国の食薬物質一覧](https://louiseboo.github.io/FlavorFlora/?lang=ja#atlas/med)は本版が参照した目録 106 項目のうち 100 項目を掲載しています。[選定基準と原文](../SOURCES.md#中国食药物质与调味名称)をご確認ください。学習用の図鑑です。採取、飲食、医療や法令上の判断には使わないでください。
 
 表紙、風味の輪の食材、葉のクイズには縮尺の異なる AI 生成の挿絵を使用。[パクチーの写真](../SOURCES.md#香菜图版)は各作品の CC BY-SA に従います。CT 画像は Dan Chitwood、Michelle Quigley、Margaret Frank によるものです。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づき、断面の選択、階調調整、縮小と形式変換を行いました。
+
+[庭の挿絵と図版の訂正記録](garden.md)
 
 [写真と色調の比較](https://louiseboo.github.io/FlavorFlora/photographs.html) · [資料・ライセンス](../SOURCES.md) · [コードの MIT ライセンス](../LICENSE) · [開発への参加](../CONTRIBUTING.md)
 

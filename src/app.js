@@ -49,7 +49,9 @@ import {shelf,setShelf,pantryResults,pantryScreen} from './pantry'
 import {topics,topicFor} from './topics'
 import {guideNotices} from './catalogs'
 import {githubLink,foreword,copyPlate,repository} from './edition'
-import {cover,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issueTitle,wordmark} from './journal'
+import {toggleLoupe,closeLoupe} from './plate-loupe'
+import {playCover,playPlates,pauseTour,visit,installTour,revealStage} from './promenade'
+import {cover,frontMatter,feature,printZoom,movePrint,nextIssue,selectIssue,issueRoute,issueTitle,wordmark} from './journal'
 import {plates,byId,unique,norm,herbs,amount} from './data'
 import {icon,$,esc,btn,empty,select,rnd,shuffle,toast,read,save} from './ui'
 import {cards,close,detail,stage,zoomContent,heart,about} from './content'
@@ -60,6 +62,7 @@ import './growing.css'
 import './cover.css'
 import './i18n/styles.css'
 import './wheel.css'
+import './garden.css'
 import {namesFor,searchWords,searchKey} from './i18n/catalog'
 import {installLanguages, languagePicker, languageQuery, originalAttribute} from './i18n/locale'
 import {recoverImages} from './image-recovery'
@@ -282,15 +285,20 @@ async function paintPlant(){
   }
  }
  if(!host.isConnected||page!=='plant'||trail.key!==key)return
+ closeLoupe()
  host.innerHTML=plantView(...plantRecords(key))
 }
-function changePlantStep(position,target){
+function changePlantStep(position,target,automatic=false){
+ if(!automatic)pauseTour()
  if(!Number.isInteger(position)||!pathsFor(trail.key)[position]||!foliosReady())return
+ const direction=position>trail.at?1:-1
  trail.at=position
  writeAddress(plantAddress(),true)
  document.title=pageHeading()+' · 食趣园 FlavorFlora'
  $('.plantAddress')?.remove()
  paintPlant()
+ revealStage(direction)
+ if(automatic)return
  const which=target?.closest?.('.growingPager')?(originalAttribute(target,'aria-label')||''):''
  const button=which?$('.growingPager [aria-label="'+which+'"]:not(:disabled)'):null
  const next=button||$('.bud[aria-current="step"]')
@@ -309,6 +317,8 @@ async function copyPlant(){
  }
 }
 function render(){
+ closeLoupe()
+ pauseTour()
  document.body.dataset.page=page
  nav();main.innerHTML=({home,plant:plantShell,pantry:pantryScreen,journal:feature,board:table,lab:laboratory,wheel:tasteWheel,molecules:chemPage,balance:balancePage,quiz:game,atlas:atlasScreen,saved:savedScreen})[page]()
  if(page==='home'){filters();list()}
@@ -637,7 +647,12 @@ document.addEventListener('click',async e=>{
  if(!el||el.disabled||e.ctrlKey||e.metaKey)return
  e.preventDefault()
  const [act,k,b,right]=el.dataset.act.split(':'),i=Number(k)
+ if(act!=='gardenPlay'&&act!=='plantPlay')pauseTour()
  switch(act){
+ case 'gardenPlay':playCover($('.hero'),frontMatter());break
+ case 'gardenStop':visit($('.hero'),i,frontMatter());break
+ case 'loupe':toggleLoupe(el);break
+ case 'plantPlay':closeLoupe();playPlates($('#journey'),trail.at,pathsFor(trail.key),changePlantStep);break
  case 'plant':enterPlant(k,b);break
  case 'plantStep':changePlantStep(i,el);break
  case 'backFromPlant':{
@@ -656,6 +671,10 @@ document.addEventListener('click',async e=>{
   break
  }
  case 'openGrowth':{
+  if(!foliosReady()){
+   try{await loadFolios(getCatalog)}catch{toast('这张图暂时打不开，请再试一次。');break}
+   if(!el.isConnected||zoom.open||dialog.open)break
+  }
   const pos=findImage(k,b)
   if(pos!=null)zoomFolio(k,pos)
   break
@@ -1135,6 +1154,13 @@ window.addEventListener('keydown',e=>{
   }
  }
  if(dialog.open||zoom.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+ if(page==='home'&&e.target.closest?.('.gardenScene,.openingPhoto')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  const hero=$('.hero'),n=(Number(hero.dataset.stop)+(e.key==='ArrowRight'?1:3))%4
+  if(e.target.closest('.gardenScene'))hero.querySelector(n?'[data-act="gardenStop:'+n+'"]':'.tourPlay').focus({preventScroll:true})
+  visit(hero,n,frontMatter())
+  return
+ }
  if(page==='plant'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)&&!e.target.closest?.('details')){
   const pos=e.key==='Home'?0:e.key==='End'?pathsFor(trail.key).length-1:trail.at+(e.key==='ArrowRight'?1:-1)
   e.preventDefault();changePlantStep(pos,e.target);return
@@ -1250,19 +1276,23 @@ function openAddress(event){
 }
 let growthTouch
 main.addEventListener('touchstart',e=>{
- growthTouch=e.target.closest?.('.growingPrint')&&e.touches.length===1?e.touches[0]:null
+ growthTouch=e.target.closest?.('.growingPrint,.coverPhoto')&&e.touches.length===1?e.touches[0]:null
 },{passive:true})
 main.addEventListener('touchcancel',()=>{growthTouch=null})
 main.addEventListener('touchend',e=>{
  const start=growthTouch
  growthTouch=null
- if(!start||e.touches.length||!e.changedTouches.length||page!=='plant')return
+ if(!start||e.touches.length||!e.changedTouches.length||!['plant','home'].includes(page))return
  const finger=e.changedTouches[0],dx=finger.clientX-start.clientX,dy=finger.clientY-start.clientY
  if(Math.abs(dx)<Math.max(48,Math.abs(dy)*1.6))return
  if(e.cancelable)e.preventDefault()
- changePlantStep(trail.at+(dx>0?-1:1))
+ if(page==='home'){
+  const hero=$('.hero')
+  visit(hero,(Number(hero.dataset.stop)+(dx>0?3:1))%4,frontMatter())
+ }else changePlantStep(trail.at+(dx>0?-1:1))
 },{passive:false})
 installLanguages()
+installTour()
 installWheel(main)
 window.addEventListener('hashchange',openAddress)
 window.addEventListener('storage',e=>{if(e.key==='flora:stars'||e.key==='flora:bookmarks'){saved.clear();for(let i of read('stars',[]))if(savedPlate(i))saved.add(i);readMarks();render();if(active)openPanel({...active,scroll:dialog.scrollTop},false)}})

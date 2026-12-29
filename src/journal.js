@@ -1,3 +1,4 @@
+import { gardenScene, tourControls } from './garden-scene'
 import { printAttrs } from './print'
 import { inlineRail } from './growing'
 import { volume, folioFromPlate } from './folios'
@@ -98,20 +99,23 @@ export function printZoom(i) {
 }
 export const wordmark =
   '<span class="wordmark" lang="en">Flavor<wbr>Flora</span>';
+export const frontMatter = () => ({ photo: photo(0, "coverPhoto"), lead: issue.lead.map(esc).join("<br>") })
 export function cover() {
+  const opening = frontMatter()
   const subject = volume.get(folioFromPlate(issue.id))
-  return `<section class="hero wrap" aria-label="${esc(issue.title)}" data-issue="${issue.id}">
+  return `<section class="hero wrap" aria-label="${esc(issue.title)}" data-issue="${issue.id}" data-stop="0">
     <div class="folioMast">
       <div class="masthead">${wordmark}</div>
     </div>
     <div class="coverSpread">
-      <figure class="openingPhoto">${photo(0, "coverPhoto")}</figure>
+      <figure class="openingPhoto">${opening.photo}${tourControls()}</figure>
       <div class="coverCopy">
         <div class="coverTopic">
           <h1>${esc(issue.title)}</h1>
           <i lang="la">${esc(subject.sci)}</i>
         </div>
-        <p class="deck">${issue.lead.map(esc).join("<br>")}</p>
+        <p class="deck" aria-live="polite" aria-atomic="true">${opening.lead}</p>
+        ${gardenScene()}
         <div class="coverLinks">
           ${btn("go:journal", "读故事 " + icon("MoveRight", 23), "readFeature", "读故事 · " + issue.title)}
           ${inlineRail(issue.id)}

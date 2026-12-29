@@ -46,6 +46,8 @@
 
 꽃이 지면 초록빛 열매가 맺혀요. 열매가 다 익은 뒤 말린 게 흔히 말하는 코리앤더 시드입니다. 영문 레시피에 나오는 *ground coriander*는 이 열매를 간 가루예요. 고수 잎을 말려서 갈면 향이 사뭇 다릅니다.
 
+[고수 정원](https://louiseboo.github.io/FlavorFlora/?lang=ko#cover/1)에서 **정원 산책**을 눌러 보세요. 온실에서 작업실을 거쳐 부엌의 향신료 병까지 고수를 따라가요.
+
 [사진 아홉 장으로 보는 고수의 한살이 ↗](https://louiseboo.github.io/FlavorFlora/?lang=ko#plant/C79/seed) · [말린 잎과 씨 비교](https://louiseboo.github.io/FlavorFlora/?lang=ko#folio/C79?pair=guide)
 
 ## 사과 안에 씨가 몇 개나 있을까요?
@@ -104,6 +106,8 @@
 [중국 식약물질 목록](https://louiseboo.github.io/FlavorFlora/?lang=ko#atlas/med)에는 이번 판에서 참조한 목록 106개 항목 중 100개를 실었습니다. [선정 기준과 공고 원문](../SOURCES.md#中国食药物质与调味名称)을 확인하세요. 이 도감은 학습용입니다. 채집, 섭취, 투약이나 식품 허가 여부를 판단하는 근거로 쓰지 마세요.
 
 표지, 풍미 휠, 잎 퀴즈의 식재료는 AI로 그린 예시이며 축척이 서로 다릅니다. [고수 사진](../SOURCES.md#香菜图版)은 각 원작의 CC BY-SA 조건을 따릅니다. CT 원본은 Dan Chitwood, Michelle Quigley, Margaret Frank의 자료입니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)에 따라 단면을 골라 명암과 크기를 조정하고 파일 형식을 바꿨습니다.
+
+[정원 삽화와 사진 교정 기록](garden.md)
 
 [사진과 색조 비교](https://louiseboo.github.io/FlavorFlora/photographs.html) · [자료와 이용 조건](../SOURCES.md) · [코드 MIT 라이선스](../LICENSE) · [개발 참여](../CONTRIBUTING.md)
 

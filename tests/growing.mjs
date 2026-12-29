@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createServer } from 'vite'
+import { fieldNotes, fieldMolecules } from '../src/field-notes.js'
 import { sequences } from '../src/seed-stories.js'
 import { stories } from '../src/stories.js'
+import { stops as tours } from '../src/garden-stops.js'
 
 const get = (name) => JSON.parse(fs.readFileSync(name, 'utf8'))
 const book = get('public/data/dossiers.json'),
@@ -34,9 +36,29 @@ try {
   assert.equal(guideKeys.length, Object.keys(sequences).length)
   assert.equal(volume.size, Object.keys(index).length)
   const { selectIssue, cover } = await load('journal')
+  assert.equal(Object.keys(tours).length, stories.length)
+  const substances = new Map(get('src/molecules.json').map(m => [m.cid, m]))
+  const plates = new Map(get('src/folios/index.json').map(row => [row[0],row[9]]))
+  for (const key of Object.keys(sequences)) assert.ok(fieldNotes[key]?.length,key)
+  for (const [key, links] of Object.entries(fieldNotes)) {
+    assert.ok(book[key] && links.length, key)
+    for (const [name,href] of links) assert.ok(name && new URL(href).protocol==='https:',key)
+  }
+  for (const [key, cues] of Object.entries(fieldMolecules)) {
+    for (const [stage, cid] of Object.entries(cues)) {
+      assert.ok(steps(key).some(f => f.stage === stage),key+'/'+stage)
+      assert.ok(substances.get(cid)?.plates.includes(plates.get(key)),key+'/'+cid)
+    }
+  }
   for (const article of stories) {
     const key = folioFromPlate(article.id)
     assert.ok(sequences[key], article.title)
+    const tour=tours[article.id]
+    assert.equal(tour.length,3)
+    assert.equal(new Set(['p'+article.shots[0], ...tour.map(([id]) => id)]).size, 4)
+    for (const [id, caption] of tour) {
+      assert.ok(caption && credits[id] && book[key].photos.some(row=>row[0]===id),key+'/'+id)
+    }
     assert.match(inlineRail(article.id), new RegExp('#plant/' + key + '/'))
     selectIssue(article.id)
     const screen = cover()
@@ -100,6 +122,15 @@ try {
     steps('C79').map((f) => f.stage),
     ['seed', 'leaf', 'plant', 'flower', 'fruit', 'fresh', 'dry', 'whole', 'powder'],
   )
+  for (const [key, stage, photo] of [
+    ['C109','plant','w06e198fb938dd'],
+    ['C73','fresh','p2-22'],
+    ['C104','powder','p39-37'],
+    ['K233','fruit','waa4aea23b3d7a']
+  ]) assert.equal(steps(key).find(f=>f.stage===stage)?.id, photo, key+'/'+stage)
+  for(const [key,id] of [['C73','wdc76e9aa62757'],['C104','w4b788fb92b50c']])
+    assert.equal(book[key].photos.find(p=>p[0]===id)[1],'制')
+  for(const id of ['IN06','IN10']) assert.equal(get('public/data/guide.json').find(g=>g[0]===id)[5],'成熟干果')
   for (const k of ['C109', 'C82', 'C80']) assert.equal(steps(k)[0].stage, 'origin', k)
   assert.equal(steps('G148')[0].stage, 'spore')
   for (const k of ['P67', 'C35', 'G144', 'C80', 'M73', 'C103'])

@@ -1,3 +1,6 @@
+import { fieldNotes, fieldMolecules } from './field-notes'
+import molecules from './molecules.json'
+import { filmButton } from './promenade'
 import { esc, btn, icon, link } from './ui'
 import { inSource, reading, partLabel, notesLine, warning } from './i18n/edition'
 import { picture, volume, studyLabel, seedWarning, folioFromPlate } from './folios'
@@ -73,7 +76,7 @@ export function photoMode() {
 export function plantShell() {
   return `<div class="wrap plantReader">
   <div class="readerLine">
-    <a href="#home" data-act="backFromPlant" class="returnToIndex">${icon('ArrowLeft', 17)} 食材图鉴</a>
+    <a href="#home" data-act="backFromPlant" class="returnToIndex">${icon('ArrowLeft', 17)} <span>食材图鉴</span><span>图鉴</span></a>
     <div>${choices(trail.key)}${photoMode()}${btn('copyPlant', icon('Link2', 16) + '<span>复制链接</span>', 'sharePlant', '复制链接')}</div>
   </div>
   <div id="journey"><p role="status" class="plantLoading">正在翻开${esc(nameOf(volume.get(trail.key)))}的图版…</p></div>
@@ -103,11 +106,19 @@ function branch(key, frames, current, growing) {
   return `<div class="branch" style="--count:${buttons.length}" role="group" aria-label="${label}">
    <h2>${label}</h2><div>${buttons.join('')}</div></div>`
 }
-const source = (id, credits) => {
+function moleculeCue(key, stage) {
+  const cid = fieldMolecules[key]?.[stage]
+  if (!cid) return ''
+  const name = molecules.find(item => item.cid === cid).name
+  return btn('mol:' + cid, '<span>相关分子</span><b>' + esc(name) + '</b>' + icon('ArrowRight',16), 'moleculeCue')
+}
+const source = (id, credits, key) => {
+  const readings = fieldNotes[key]
   const [name, by, license, terms, src] = credits[id]
-  return `<details class="plantSource"><summary>图像来源与许可</summary>
+  return `<details class="plantSource"><summary>${readings ? '图像与参考资料' : '图像来源与许可'}</summary>
  <p>${link(src, name)} · ${esc(by || '未列个人署名')} · ${link(terms, license)}</p>
- <p>${profileFor(id) ? '预览按版面裁切、调整明暗，点开可看原色全图。' : '图版等比展示，保留原色和图内标记。'}图像经缩放、转为 WebP。</p></details>`
+ <p>${profileFor(id) ? '预览按版面裁切、调整明暗，点开可看原色全图。' : '图版等比展示，保留原色和图内标记。'}图像经缩放、转为 WebP。</p>
+ ${readings ? `<p class="readingLinks"><b>延伸阅读</b>${readings.map(([label, src]) => link(src, label)).join('')}</p>` : ''}</details>`
 }
 function gardenLink(p) {
   const [first] = steps(p.key)
@@ -201,11 +212,15 @@ export function plantView(book, credits, riskNote) {
   return `<article class="growingSheet" data-key="${key}" data-stage="${stage}">
    <div class="growingLead">
     <figure>
+     <div class="printWindow">
      <button class="growingPrint ${profileFor(id) ? '' : 'referencePrint'}" data-act="openGrowth:${key}:${id}" aria-label="原图，放大查看${esc(title)}">
       <img alt="${esc(photo[2])}" src="${picture(id)}" ${printAttrs(id)} fetchpriority="high">
       <span>${icon('ZoomIn', 18)} 原图</span>
      </button>
-     <figcaption><span${inSource(photo[2]) ? ' lang="zh-CN" translate="no"' : ''}>${esc(photo[2])}</span>${source(id, credits)}</figcaption>
+     <button class="glassSwitch" data-act="loupe" aria-pressed="false">${icon('Search',17)} <span>放大镜</span></button>
+     <span class="glassHelp" id="glassHelp"><span>拖动或用方向键移动，按 Esc 收起</span><span>拖动放大镜查看细节</span></span>
+     </div>
+     <figcaption><span${inSource(photo[2]) ? ' lang="zh-CN" translate="no"' : ''}>${esc(photo[2])}</span>${source(id, credits, key)}</figcaption>
     </figure>
     <div class="growingNotes">
      <div class="leafTitle">
@@ -222,9 +237,10 @@ export function plantView(book, credits, riskNote) {
       ${footer && footer !== text
         ? inSource(footer) ? reading(footer) : `<p class="secondaryNote">${esc(footer)}</p>`
         : ''}
+      ${moleculeCue(key, stage)}
      </div>
      ${caution ? `<p class="growthCaution">${warning(caution)}</p>` : ''}
-     <div class="chapterFeet">${nav}${btn('folio:' + p.key, '完整详卡 ' + arrow(), 'fullProfile')}</div>
+     <div class="chapterFeet"><div class="readerTransport">${nav}${frames.length > 1 ? filmButton(at, frames.length - 1) : ''}</div>${btn('folio:' + p.key, '完整详卡 ' + arrow(), 'fullProfile')}</div>
     </div>
    </div>
    <nav class="branches" aria-label="${esc(p.name)}的图版顺序">${branch(key, frames, at, true)}${branch(key, frames, at, false)}</nav>

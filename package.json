@@ -1,6 +1,6 @@
 {
   "name": "flavorflora",
-  "version": "1.32.2",
+  "version": "1.33.0",
   "description": "食趣园 · FlavorFlora | 食物的前世今生",
   "homepage": "https://louiseboo.github.io/FlavorFlora/",
   "repository": "github:louiseboo/FlavorFlora",
@@ -14,7 +14,8 @@
     "cover": "node scripts/cover.mjs",
     "verify:a11y": "node tests/accessibility.mjs",
     "verify:photos": "node tests/photos.mjs",
-    "verify:languages": "node tests/languages.mjs"
+    "verify:languages": "node tests/languages.mjs",
+    "verify:garden": "node tests/garden.mjs"
   },
   "license": "MIT",
   "dependencies": {
