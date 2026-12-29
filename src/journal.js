@@ -1,3 +1,4 @@
+import { coverSource } from './cover-preview'
 import { gardenScene, tourControls } from './garden-scene'
 import { printAttrs } from './print'
 import { inlineRail } from './growing'
@@ -71,7 +72,7 @@ const photo = (i, cls) => {
   const shot = issue.photos[i];
   return btn(
     "print:" + i,
-    `<img ${printAttrs(shot.src.startsWith("journal/")?shot.src:"p"+issue.shots[i])} src="${url(shot.src)}" alt="${esc(shot.description)}" ${i === 0 ? 'fetchpriority="high"' : ""}>`,
+    `<img ${printAttrs(shot.src.startsWith("journal/")?shot.src:"p"+issue.shots[i])} ${cls === 'coverPhoto' ? coverSource(url(shot.src)) : `src="${url(shot.src)}"`} alt="${esc(shot.description)}" ${i === 0 ? 'fetchpriority="high"' : ""}>`,
     cls + " pressPhoto",
     "放大查看" + shot.description,
   );

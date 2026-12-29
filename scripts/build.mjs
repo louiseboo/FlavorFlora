@@ -1,5 +1,6 @@
 import {photoDirectory} from './photographs.mjs'
 import {folder} from './folder.mjs'
+import {webOpening, withoutOpening} from './web-opening.mjs'
 import {stops} from '../src/garden-stops.js'
 import {library} from './offline.mjs'
 import {coverPhoto} from '../src/portraits.js'
@@ -43,7 +44,8 @@ for(const row of rows){
 }
 for(const row of rows.slice(0,40))front.add(picturePath(row[6]))
 for(const [id] of JSON.parse(read('data/dossiers.json')).C79.photos)front.add(picturePath(id))
-const html=read('index.html')
+const plain=withoutOpening(read('index.html'))
+const html=plain
  .replace('./sprout.svg',data('sprout.svg','image/svg+xml'))
  .replace('./apple-touch-icon.png',data('apple-touch-icon.png','image/png'))
  .replace(/<script type="module"[^>]*><\/script>/g,'')
@@ -75,4 +77,5 @@ for(const collection of ['portraits','helpings'])for(const {id,image} of openPla
 }
 images['sprout.svg']=data('sprout.svg','image/svg+xml')
 write(out,html,images,js)
+if(!desktop || !process.argv.includes('--reuse-dist'))fs.writeFileSync('dist/index.html', await webOpening(plain))
 if(!desktop)console.log('Offline HTML ready, '+(fs.statSync(out).size/1024/1024).toFixed(1)+' MiB')

@@ -1,6 +1,7 @@
 import { folioFromPlate, picture } from './folios'
 import { printAttrs } from './print'
 import { btn, esc, toast } from './ui'
+import { coverSource, upgradeCover } from './cover-preview'
 import { stops } from './garden-stops'
 import { tourLabel } from './garden-scene'
 
@@ -58,6 +59,12 @@ function start(node) {
   }
 }
 export function installTour() {
+  if (globalThis.FLORA_PREVIEWS) {
+    // New covers are inserted by the initial render and by the shuffle action.
+    document.addEventListener('load', event => {
+      if (event.target?.matches?.('.coverPhoto img[data-cover-source]')) upgradeCover(event.target)
+    }, true)
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseTour()
   })
@@ -99,7 +106,7 @@ export async function visit(hero, at, original, automatic = false) {
   next.innerHTML = at
     ? btn(
         'openGrowth:' + key + ':' + id,
-        `<img ${printAttrs(id)} alt="${esc(caption)}" src="${picture(id)}">`,
+        `<img ${printAttrs(id)} alt="${esc(caption)}" ${coverSource(picture(id))}>`,
         'coverPhoto pressPhoto',
         '放大查看',
       )
@@ -128,6 +135,7 @@ export async function visit(hero, at, original, automatic = false) {
   if (!at && home.matches(':focus')) hero.querySelector('.tourPlay').focus({ preventScroll: true })
   home.hidden = !at
   old.replaceWith(replacement)
+  upgradeCover(image)
   if (focus) replacement.focus({ preventScroll: true })
   hero.dataset.stop = at
   const deck = hero.querySelector('.deck')

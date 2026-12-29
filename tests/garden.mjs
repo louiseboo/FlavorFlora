@@ -238,7 +238,69 @@ async function run(lang, width, offline = false) {
     await context.close()
   }
 }
+// A slow first visit used to leave the moving sails floating on bare paper.
+// Hold back the script and all photographs separately to test both layers.
+async function slowOpening() {
+  const page = await browser.newPage({ viewport: { width: 375, height: 804 }, reducedMotion: 'reduce' })
+  let loadScript, loadImages
+  const script = new Promise((resolve) => {
+    loadScript = resolve
+  })
+  const images = new Promise((resolve) => {
+    loadImages = resolve
+  })
+  try {
+    await page.route('**/assets/*.js', async (route) => {
+      await script
+      await route.continue()
+    })
+    await page.route('**/*.webp', async (route) => {
+      await images
+      await route.continue()
+    })
+    await page.goto(url + '?lang=en#cover/37', { waitUntil: 'commit' })
+    await page.locator('.bookOpening').waitFor({ timeout: 4000 })
+    const artwork = await page
+      .locator('.bookOpening')
+      .evaluate((el) => getComputedStyle(el, '::after').backgroundImage)
+    assert.match(artwork, /^url\("data:image\/webp;base64,/)
+    loadScript()
+    await page.locator('.gardenArt').waitFor()
+    assert.equal(await page.locator('.bookOpening').count(), 0)
+    assert.equal(
+      await page.locator('.gardenArt').evaluate((el) => getComputedStyle(el).backgroundImage),
+      artwork,
+    )
+    const img = page.locator('.coverPhoto img')
+    await img.evaluate((el) => el.decode())
+    assert.ok(await img.evaluate((el) => el.src.startsWith('data:image/webp;') && el.naturalWidth > 0))
+    for (const n of [1, 2, 3, 1]) {
+      await page
+        .locator('.gardenStop')
+        .nth(n - 1)
+        .click()
+      await page.locator('.hero[data-stop="' + n + '"]').waitFor({ timeout: 2000 })
+      assert.ok(await img.evaluate((el) => el.complete && el.naturalWidth > 0))
+      assert.equal(await img.getAttribute('alt'), await page.locator('.deck').textContent())
+    }
+    loadImages()
+    await page.waitForFunction(
+      () => document.querySelector('.coverPhoto img').naturalWidth > 200,
+      {},
+      { timeout: 7000 },
+    )
+    assert.match(await img.getAttribute('src'), /photos\/37-g3.webp$/)
+    assert.equal(await page.locator('.hero').getAttribute('data-stop'), '1')
+    console.log('OK · slow opening, art and 4 requested views before full downloads, no stale completion')
+  } finally {
+    loadScript()
+    loadImages()
+    await page.close()
+  }
+}
+
 try {
+  if (!process.env.FLORA_URL) await slowOpening()
   for (const [lang, width] of [
     ['zh', 1440],
     ['en', 375],
