@@ -35,7 +35,7 @@ The MIT license covers original software and developer documentation. Data, edit
 
 ### 三样食材的亲缘关系
 
-封面选用了花椒、黑胡椒和柠檬。这里的花椒指 *Zanthoxylum bungeanum*，各地叫作花椒的植物还有其他种。英国皇家植物园邱园的 Plants of the World Online 将花椒和柠檬归入芸香科，将黑胡椒归入胡椒科。[花椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:775625-1) · [柠檬](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60454758-2) · [黑胡椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:682369-1)
+导读对比了花椒、黑胡椒和柠檬。这里的花椒指 *Zanthoxylum bungeanum*，各地叫作花椒的植物还有其他种。英国皇家植物园邱园的 Plants of the World Online 将花椒和柠檬归入芸香科，将黑胡椒归入胡椒科。[花椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:775625-1) · [柠檬](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60454758-2) · [黑胡椒](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:682369-1)
 
 [封面](docs/pepper.webp)与[风味轮动图](docs/taste.webp)由[图版脚本](scripts/reader-plates.mjs)排印。封面学名来自[图鉴索引](docs/folios.tsv)。动图复用[站内轮盘](src/wheel-dial.js)与[各组食材](src/wheel-guide.js)，取「柑橘」「木香」「坚果」三种选择，旁列该组的三种食材。风味词供描述和比较，扇形面积不表示浓度或强度。食材为本项目 `public/art/` 的 AI 示意图，未按统一比例绘制。
 

@@ -34,10 +34,11 @@ const common = `
   .leaf img {transform:rotate(-44deg) scale(.84);margin:0 0 22px}
   .leaf b {font-size:34px}
   .leaf i {font-size:30px}
-  .botanical {width:480px;text-align:center;background:#f8f6ed;padding-bottom:22px}
-  .botanical img {display:block;height:416px;width:100%;object-fit:cover;filter:none}
-  .botanical b {display:block;margin:20px 0 0;font-size:52px;font-weight:600;letter-spacing:.055em}
-  .botanical i {font:italic 450 39px/1.2 'Flora Italic',Georgia,serif;color:${brass}}
+  .botanical {width:410px;text-align:center;background:#faf8f3;border-radius:22px;border:2px solid #dcd7ca;padding:18px 18px 22px}
+  .botanical .photo-box {width:370px;height:354px;border-radius:13px;overflow:hidden;border:1.5px solid rgba(16,56,44,0.12);background:#eae6da}
+  .botanical img {display:block;height:100%;width:100%;object-fit:cover;filter:saturate(0.88) contrast(0.98)}
+  .botanical b {display:block;margin:16px 0 0;font-size:38px;font-weight:600;letter-spacing:.05em;color:#10382c}
+  .botanical i {display:block;margin-top:5px;font:italic 470 28px/1.15 'Flora Italic',Georgia,serif;color:#7d5b34}
 `
 
 function jacket() {
@@ -77,7 +78,7 @@ function coriander() {
     assert(fs.existsSync('public/' + path))
     return [
       'coriander-' + step,
-      `<main class="botanical"><img src="${path}" alt="${name}">
+      `<main class="botanical"><div class="photo-box"><img src="${path}" alt="${name}"></div>
       <b>${name}</b><i lang="en">${label}</i></main>`,
     ]
   })
@@ -113,7 +114,7 @@ export async function renderGallery(browser, address) {
           throw new Error('Unexpected layout or unavailable atlas font')
       })
       const f = `docs/${path}.png`
-      await page.locator('main').screenshot({ path: f, animations: 'disabled' })
+      await page.locator('main').screenshot({ path: f, omitBackground: path.startsWith('coriander-'), animations: 'disabled' })
       console.log(f, fs.statSync(f).size)
       if (path === 'cover') {
         // Keep the site's link preview legible at 2:1 without stretching the type.

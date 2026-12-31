@@ -10,9 +10,12 @@ const read = (name) => readFileSync(name, 'utf8')
 const fontCSS = read('src/style.css').split(':root')[0]
 const common = `${fontCSS}
 *{box-sizing:border-box} html,body,h1,h2,h3,p,figure{margin:0}
-body{font:500 40px/1.2 'Flora Leaf','Journal Song',serif;color:#12392d}
+html,body{background:transparent!important}
+body{font:500 40px/1.2 'Flora Leaf','Journal Song',serif;color:#10382c;-webkit-font-smoothing:antialiased}
 img{display:block}main{width:max-content;position:relative;isolation:isolate;overflow:hidden}
-i{font:italic 470 1em/1.1 'Flora Italic',serif}
+i{font:italic 470 1em/1.15 'Flora Italic',serif}
+.folio-card{width:1676px;background:#faf8f3;border-radius:28px;border:2px solid #dcd7ca;overflow:hidden;position:relative}
+.folio-card.narrow{width:960px;border-radius:24px}
 `
 const entries = read('src/entries.txt')
   .split(/\r?\n/)
@@ -24,7 +27,7 @@ const browser = await chromium.launch(
       ? { channel: 'chrome' }
       : {},
 )
-const page = await browser.newPage({ viewport: { width: 1650, height: 1000 } })
+const page = await browser.newPage({ viewport: { width: 1750, height: 1400 } })
 await page.route('**/*', (route) => {
   const url = new URL(route.request().url())
   if (url.origin !== 'https://press.test') return route.abort()
@@ -46,22 +49,22 @@ async function typeset(css, html, title = 'FlavorFlora') {
 }
 async function frame(css, html) {
   await typeset(css, html)
-  return page.locator('main').screenshot({ animations: 'disabled' })
+  return page.locator('main').screenshot({ omitBackground: true, animations: 'disabled' })
 }
 async function publish(name, frames, delay, quality = 89) {
   const still = 'docs/' + name + '-still.webp'
   const file = 'docs/' + name + '.webp'
   const { width, height } = await sharp(frames[0]).metadata()
-  await sharp(frames[0]).webp({ quality: 93 }).toFile(still)
+  await sharp(frames[0]).webp({ quality: 94, alphaQuality: 98, effort: 5 }).toFile(still)
   const pixels = []
   for (const f of frames) {
-    const rgb = await sharp(f).removeAlpha().raw().toBuffer()
-    assert.equal(rgb.length, width * height * 3)
-    pixels.push(rgb)
+    const rgba = await sharp(f).ensureAlpha().raw().toBuffer()
+    assert.equal(rgba.length, width * height * 4)
+    pixels.push(rgba)
   }
-  const raw = { width, height: height * frames.length, pageHeight: height, channels: 3 }
+  const raw = { width, height: height * frames.length, pageHeight: height, channels: 4 }
   const info = await sharp(Buffer.concat(pixels), { raw })
-    .webp({ quality, loop: 0, delay, effort: 5 })
+    .webp({ quality, alphaQuality: 96, loop: 0, delay, effort: 5 })
     .toFile(file)
   const meta = await sharp(file, { animated: true }).metadata()
   assert.equal(meta.pages, frames.length)
@@ -77,39 +80,39 @@ const spreads = [
   [1, '1-3', '香菜', 'Coriander', 1.11, -1, -4],
 ]
 const coverStyle = `
-.jacket{width:1600px;height:660px;--gold:#e8cd94;background:radial-gradient(ellipse at 14% 20%,#174d39,#0a382d 50%,#05291f);color:#fffae9}
-.jacket:after{position:absolute;inset:0;content:'';pointer-events:none;background:repeating-linear-gradient(95deg,#ffe8b908 0 1px,transparent 2px 4px),repeating-linear-gradient(5deg,transparent 0 2px,#0d190a0c 3px 4px)}
-.page{position:absolute;inset:0 0 0 58%;overflow:hidden;background:#fbf4dd}
-.page img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
-.page:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2a1d095e,#3d310b14 3%,#fff2c917 9%,transparent 20%,transparent 86%,#a2813b18 99%,#ffeab788)}
-.spine{position:absolute;left:58%;top:0;bottom:0;width:60px;transform:translateX(-100%);background:linear-gradient(to left,#07160f8c,transparent 75%)}
-.edition{position:absolute;top:78px;left:78px;display:flex;align-items:center;gap:28px;color:var(--gold);font-size:55px;letter-spacing:.13em;font-weight:550}
-.edition:after{content:'';height:2px;background:#d1b77a;width:113px}
-.jacket h1{font:500 159px/1.07 'Journal Roman',serif;letter-spacing:-.031em;position:absolute;left:68px;top:177px}
-.jacket p{position:absolute;top:370px;left:78px;font-size:37px;letter-spacing:.045em}
-.fig{position:absolute;left:80px;bottom:67px;display:flex;align-items:baseline;gap:25px}
-.fig b{font:500 42px 'Journal Roman',serif;color:var(--gold)}
-.fig b:after{content:'';display:inline-block;border-top:2px solid var(--gold);width:70px;vertical-align:middle;margin-left:25px}
-.fig span{font-size:43px;letter-spacing:.06em}
-.fig i{font-size:43px;color:#f6e0b1}
-.sample{position:absolute;width:443px;height:402px;object-fit:contain;bottom:0;left:698px;filter:drop-shadow(13px 20px 13px #261d0a52)}
-.compact{width:884px;height:816px}
-.compact .page{inset:43% 0 0 42%;transform:rotate(-7deg) translate(16px,16px);transform-origin:75% 75%;box-shadow:0 8px 36px #00150daf;border:14px solid #f8f0d6}
-.compact .spine{display:none}
-.compact .edition{top:48px;left:55px;font-size:50px}
-.compact h1{left:44px;top:110px;font-size:149px}
-.compact p{top:288px;left:54px;font-size:39px}
-.compact .sample{width:396px;height:342px;left:47px;bottom:96px}
-.compact .fig{left:54px;bottom:43px;gap:17px}
-.compact .fig b,.compact .fig i{display:none}
-.compact .fig span{font-size:49px;color:var(--gold)}
+.jacket{width:1676px;height:668px;--gold:#e6ce9a;border-radius:28px;border:2px solid #1c4a39;background:radial-gradient(ellipse at 16% 18%,#184f3c 0%,#0c382b 54%,#06251c 100%);color:#fcf9f1}
+.jacket:after{position:absolute;inset:0;content:'';pointer-events:none;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(235,214,167,0.16);background:repeating-linear-gradient(94deg,rgba(255,240,205,0.026) 0 1px,transparent 2px 4px),repeating-linear-gradient(4deg,transparent 0 2px,rgba(6,18,12,0.05) 3px 4px)}
+.page{position:absolute;inset:0 0 0 58.5%;overflow:hidden;background:#f6f3ea}
+.page img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:saturate(0.88) contrast(0.98)}
+.page:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,22,10,0.28) 0%,rgba(45,36,14,0.06) 4%,rgba(255,250,236,0.1) 11%,transparent 24%,transparent 88%,rgba(145,122,74,0.12) 100%)}
+.spine{position:absolute;left:58.5%;top:0;bottom:0;width:64px;transform:translateX(-100%);background:linear-gradient(to left,rgba(4,16,11,0.52),transparent 78%)}
+.edition{position:absolute;top:82px;left:86px;display:flex;align-items:center;gap:24px;color:var(--gold);font-size:48px;letter-spacing:.15em;font-weight:560}
+.edition .bar{width:80px;height:1.5px;background:rgba(225,198,140,0.72)}
+.edition small{font-size:31px;font-weight:470;color:#cbdad1;letter-spacing:.08em}
+.jacket h1{font:500 158px/1.05 'Journal Roman',serif;letter-spacing:-.03em;position:absolute;left:78px;top:186px;color:#fdfbf4}
+.jacket p{position:absolute;top:384px;left:86px;font-size:38px;letter-spacing:.045em;color:#f1eee4}
+.fig{position:absolute;left:86px;bottom:72px;display:flex;align-items:center;gap:22px}
+.fig b{font:500 38px 'Journal Roman',serif;color:var(--gold);letter-spacing:.05em}
+.fig b:after{content:'';display:inline-block;border-top:1.5px solid #d6bc84;width:56px;vertical-align:middle;margin-left:22px}
+.fig span{font-size:39px;letter-spacing:.06em}
+.fig i{font-size:37px;color:#e5d1a4}
+.sample{position:absolute;width:398px;height:362px;object-fit:contain;bottom:22px;left:774px;filter:drop-shadow(12px 18px 14px rgba(26,20,8,0.34))}
+.compact{width:960px;height:768px;border-radius:24px}
+.compact .page{inset:46% 0 0 47%;transform:rotate(-6deg) translate(18px,18px);transform-origin:75% 75%;box-shadow:0 10px 36px rgba(0,18,11,0.62);border:12px solid #f6f3ea;border-radius:8px}
+.compact .spine,.compact .fig i{display:none}
+.compact .edition{top:56px;left:58px;gap:18px;font-size:44px}
+.compact .edition small{font-size:28px}
+.compact h1{left:50px;top:132px;font-size:138px}
+.compact p{top:308px;left:58px;font-size:35px}
+.compact .sample{width:350px;height:310px;left:56px;bottom:108px}
+.compact .fig{left:58px;bottom:44px;gap:18px}
 `
 async function cover(compact) {
   const frames = []
   for (const [index, [art, plate, zh, en, scale, x, y]] of spreads.entries()) {
     const markup = `<main class="jacket ${compact ? 'compact' : ''}">
       <div class="page"><img src="/photos/${plate}.webp" style="transform:scale(${scale}) translate(${x}%,${y}%)"></div><div class="spine"></div>
-      <div class="edition">食趣园</div><h1>FlavorFlora</h1><p>懂得吃，也是一种高级的审美。</p>
+      <div class="edition">食趣园<span class="bar"></span><small>餐桌上的植物图鉴</small></div><h1>FlavorFlora</h1><p>懂得吃，也是一种高级的审美。</p>
       <div class="fig"><b>0${index + 1}</b><span>${zh}</span><i>${en}</i></div>
       <img class="sample" src="/art/${art}.webp"></main>`
     frames.push(await frame(coverStyle, markup))
@@ -133,16 +136,17 @@ async function tomography() {
     assert.equal(scan.doi, '10.5281/zenodo.15684909')
     return { zh, en, images: scan.axes[0].images }
   })
-  const css = `.film{background:#070b0a;color:#f8f4e4;padding:16px 26px 33px;display:flex}
-  .specimen{width:405px;text-align:center}
-  .specimen img{width:389px;height:357px;object-fit:contain;margin:auto;mix-blend-mode:screen}
-  .spots{margin:5px auto 24px;display:flex;justify-content:space-between;align-items:center;width:75%;height:21px}
-  .spots b{width:2px;height:8px;background:#797364}.spots b:nth-child(5n+1){height:15px}
-  .spots b.hot{height:21px;width:4px;background:#ffe198}
-  .specimen span{font-size:41px;letter-spacing:.06em}.specimen i{display:block;color:#dbcca4;font-size:36px;margin-top:6px}`
+  const css = `.ct-pad{padding:30px 32px}
+  .film{background:#0a0f0d;color:#f6f2e4;border-radius:18px;border:1.5px solid #24302b;padding:22px 20px 30px;display:flex;justify-content:space-around}
+  .specimen{width:500px;text-align:center}
+  .specimen img{width:392px;height:358px;object-fit:contain;margin:0 auto;mix-blend-mode:screen}
+  .spots{margin:8px auto 22px;display:flex;justify-content:space-between;align-items:center;width:74%;height:20px}
+  .spots b{width:2px;height:8px;background:#6f6a5c}.spots b:nth-child(5n+1){height:14px}
+  .spots b.hot{height:20px;width:4px;background:#ffe198}
+  .specimen span{font-size:39px;font-weight:550;letter-spacing:.06em;color:#f7f3e6}.specimen i{display:block;color:#d8c79e;font-size:33px;margin-top:6px}`
   const frames = []
   for (let n = 0; n < 20; n++) {
-    const t = (n + 10) % 20
+    const t = (n + 11) % 20
     const cells = scans.map(({ zh, en, images }) => {
       const i = Math.round((t * (images.length - 1)) / 19)
       const ticks = images.map((_, j) => (j === i ? '<b class="hot"></b>' : '<b></b>')).join('')
@@ -150,7 +154,7 @@ async function tomography() {
         <img src="data:image/webp;base64,${images[i]}">
         <div class="spots">${ticks}</div><span>${zh}</span><i>${en}</i></figure>`
     })
-    frames.push(await frame(css, `<main class="film">${cells.join('')}</main>`))
+    frames.push(await frame(css, `<main class="folio-card"><div class="ct-pad"><div class="film">${cells.join('')}</div></div></main>`))
   }
   await publish(
     'sections',
@@ -286,16 +290,17 @@ async function puzzle() {
     ([id], i) => `<figure>
       <img src="/art/${id}.webp"><div>${String(i + 1).padStart(2, '0')}</div></figure>`,
   )
-  const css = `.board{display:grid;grid-template-columns:repeat(6,236px);padding:30px 28px;background:#f6f3e9;row-gap:27px}
-  .narrow{grid-template-columns:repeat(4,236px)}
-  .board figure{display:grid;justify-items:center;gap:10px}
-  .board img{width:204px;height:194px;object-fit:contain;filter:drop-shadow(4px 7px 4px #2a210c18)}
-  .board figure div{font:500 35px/1.1 'Journal Roman';color:#62451e;display:flex;align-items:center;gap:14px}
-  .board figure div:after,.board figure div:before{content:'';border-top:1.5px solid #bdaf92;width:34px}`
+  const css = `.board{display:grid;grid-template-columns:repeat(6,1fr);padding:38px 46px 44px;row-gap:32px;column-gap:16px}
+  .folio-card.narrow .board{grid-template-columns:repeat(4,1fr);padding:32px 28px 38px;row-gap:26px}
+  .board figure{display:grid;justify-items:center;gap:12px}
+  .board img{width:202px;height:190px;object-fit:contain;filter:drop-shadow(4px 7px 5px rgba(38,28,10,0.10))}
+  .folio-card.narrow .board img{width:186px;height:176px}
+  .board figure div{font:500 33px/1.1 'Journal Roman';color:#7d5b34;display:flex;align-items:center;gap:12px}
+  .board figure div:after,.board figure div:before{content:'';border-top:1.5px solid #c8bea8;width:28px}`
   for (const mobile of [false, true]) {
-    const sheet = await frame(css, `<main class="board ${mobile ? 'narrow' : ''}">${cards.join('')}</main>`)
+    const sheet = await frame(css, `<main class="folio-card ${mobile ? 'narrow' : ''}"><div class="board">${cards.join('')}</div></main>`)
     await sharp(sheet)
-      .webp({ quality: 93 })
+      .webp({ quality: 94, alphaQuality: 98, effort: 5 })
       .toFile('docs/' + (mobile ? 'leaves-small' : 'leaves-wide') + '.webp')
   }
 }
@@ -385,29 +390,30 @@ async function tasting() {
     const { references } = await vite.ssrLoadModule('/src/wheel-guide.js')
     const { wheelButtons } = await vite.ssrLoadModule('/src/wheel-dial.js')
     const css = `${read('src/style.css')}${read('src/wheel.css')}
+      html,body{background:transparent!important}
       .taste *{animation:none!important;transition:none!important}
-      main.taste{display:flex;align-items:center;justify-content:space-between;background:var(--paper);width:1600px;padding:28px 61px 28px 30px}
-      .taste .roulette{width:873px;flex-shrink:0}
-      .taste aside{width:594px;display:block;text-align:left}
-      .taste h2{display:flex;gap:32px;align-items:baseline;font:590 84px/1.18 var(--display);margin:0 0 19px;padding:0 0 31px;border-bottom:2px solid var(--ink)}
-      .taste h2 i{color:var(--brass);font-size:59px}
-      .taste figure{display:flex;align-items:center;gap:49px;padding:12px 16px;height:207px}
-      .taste figure img{width:183px;height:179px;object-fit:contain;filter:drop-shadow(4px 9px 6px #402c1218)}
-      .taste figure+figure{border-top:2px solid var(--line)}
-      .taste figcaption{font:560 51px/1.26 var(--display)}
-      .taste figcaption i{display:block;font-size:41px;color:var(--muted)}
-      .taste.narrow{display:block;width:936px;padding:24px 24px 34px}
+      main.taste{display:flex;align-items:center;justify-content:space-between;background:#faf8f3;--paper:#faf8f3;--surface:#ffffff;--line:#dcd7ca;width:1676px;border-radius:28px;border:2px solid #dcd7ca;padding:36px 64px 38px 42px}
+      .taste .roulette{width:868px;flex-shrink:0;filter:saturate(0.76) contrast(0.98)}
+      .taste aside{width:610px;display:block;text-align:left}
+      .taste h2{display:flex;gap:28px;align-items:baseline;font:590 80px/1.16 var(--display);color:#10382c;margin:0 0 16px;padding:0 0 26px;border-bottom:1.5px solid #10382c}
+      .taste h2 i{color:#7d5b34;font-size:56px}
+      .taste figure{display:flex;align-items:center;gap:44px;padding:14px 14px;height:200px}
+      .taste figure img{width:174px;height:170px;object-fit:contain;filter:drop-shadow(4px 9px 6px rgba(52,36,14,0.11))}
+      .taste figure+figure{border-top:1.5px solid #e5e0d4}
+      .taste figcaption{font:560 49px/1.24 var(--display);color:#10382c}
+      .taste figcaption i{display:block;font-size:39px;color:#54645a;margin-top:4px}
+      .taste.narrow{display:block;width:960px;border-radius:24px;padding:28px 28px 38px}
       .narrow .roulette{width:100%}
       .narrow .sector{font-size:3.8cqw}.narrow .descriptor,.narrow .rimLabel{font-size:3.23cqw}
       .narrow .spin span{font-size:3.28cqw}
-      .narrow aside{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
-      .narrow h2{grid-column:1/-1;justify-content:center;padding:0 0 18px;font-size:59px;margin:10px 24px}
-      .narrow h2 i{font-size:50px}
-      .narrow figure{padding:0;gap:0;flex-direction:column;height:auto}
+      .narrow aside{width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}
+      .narrow h2{grid-column:1/-1;justify-content:center;padding:0 0 18px;font-size:56px;margin:8px 20px 18px}
+      .narrow h2 i{font-size:46px}
+      .narrow figure{padding:0;gap:6px;flex-direction:column;height:auto}
       .narrow figure+figure{border:0}
-      .narrow figure img{height:164px}
-      .narrow figcaption{font-size:42px;text-align:center}
-      .narrow figcaption i{font-size:36px}`
+      .narrow figure img{height:156px}
+      .narrow figcaption{font-size:40px;text-align:center}
+      .narrow figcaption i{font-size:33px}`
     for (const narrow of [false, true]) {
       const frames = []
       for (const [tag, en] of [['柑橘','Citrus'], ['木香','Woody'], ['坚果','Nutty']]) {
@@ -436,24 +442,25 @@ async function appleScan() {
   assert.equal(scan.doi, '10.5281/zenodo.15684909')
   const { images, positions } = scan.axes[0]
   const selected = [735, 794, 853, 911, 970, 911, 853, 794, 735, 676, 617, 559, 617, 676]
-  const css = `.apple{width:632px;background:#070b0a;color:#f8f4e4;padding:12px 40px 31px}
-    .apple img{width:520px;height:504px;object-fit:contain;margin:auto;mix-blend-mode:screen}
+  const css = `.apple-pad{padding:24px}
+    .apple{background:#0a0f0d;color:#f6f2e4;border-radius:18px;border:1.5px solid #24302b;padding:20px 28px 28px}
+    .apple img{width:548px;height:516px;object-fit:contain;margin:auto;mix-blend-mode:screen}
     .rule,.caption{display:flex;align-items:center;justify-content:space-between}
-    .rule{height:20px;margin:2px 0 22px}
-    .rule b{width:2px;height:8px;background:#8b8369}
-    .rule b:nth-child(5n+1){height:15px}
+    .rule{height:20px;width:86%;margin:10px auto 22px}
+    .rule b{width:2px;height:8px;background:#6f6a5c}
+    .rule b:nth-child(5n+1){height:14px}
     .rule b.active{height:20px;width:4px;background:#ffe198}
-    .caption{font:500 35px/1.15 'Flora Sans',sans-serif}
-    .caption i{font-size:38px;color:#dbcca4}
-    .caption span{font:550 37px/1 'Flora Leaf','Journal Song',serif}`
+    .caption{padding:0 16px;font:480 30px/1.15 'Flora Sans',sans-serif;color:#d4cebe}
+    .caption i{font-size:34px;color:#d8c79e;margin-left:10px}
+    .caption span{font:560 38px/1 'Flora Leaf','Journal Song',serif;color:#f7f3e6}`
   const cache = new Map()
   for (const n of new Set(selected)) {
     const index = positions.indexOf(n)
     assert(index >= 0)
     const ticks = positions.map(p => p === n ? '<b class="active"></b>' : '<b></b>').join('')
-    cache.set(n, await frame(css, `<main class="apple">
+    cache.set(n, await frame(css, `<main class="folio-card narrow"><div class="apple-pad"><div class="apple">
       <img src="data:image/webp;base64,${images[index]}">
-      <div class="rule">${ticks}</div><div class="caption"><span>苹果 <i>Apple</i></span><i>${index+1} / ${positions.length}</i> Y · ${String(n).padStart(4, '0')}</div></main>`))
+      <div class="rule">${ticks}</div><div class="caption"><span>苹果<i>Apple</i></span><b>第 ${index+1} / ${positions.length} 张</b></div></div></div></main>`))
   }
   await publish('sections-small', selected.map(n => cache.get(n)),
     selected.map((n, i) => i < 2 ? 1350 : n === 735 || n === 794 ? 560 : 255), 82)
